@@ -59,7 +59,7 @@ class PilotIntegrationTests(unittest.TestCase):
     self.assertEqual(tuple(conn.execute('SELECT identity_id,confirmed,confirmed_at FROM clip_detections WHERE detection_id=(SELECT MIN(detection_id) FROM clip_detections)').fetchone()),(1,1,'kept'))
     self.assertEqual(conn.execute('SELECT COUNT(*) FROM identity_samples').fetchone()[0],0)
     self.assertEqual(conn.execute('SELECT COUNT(*) FROM identity_track_views').fetchone()[0],2)
-   self.assertEqual(seen,[2,2,1,1])
+   self.assertEqual(seen,[2,2,1])
  def test_budget_failure_is_safe_and_closes_reader(self):
   tracks=self.linked();reader=SimpleNamespace(fps=30,close=lambda:None)
   with patch.object(pilot,'GrayFrames',return_value=reader),patch('review_link_core.evaluate',side_effect=pilot.PilotBudgetExceeded('limit')):

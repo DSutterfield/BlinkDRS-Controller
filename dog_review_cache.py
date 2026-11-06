@@ -36,6 +36,9 @@ def signature(conn,did):
 
 
 def store(conn,did,proposal,expected_revision=None,expected_signature=None):
+    from working_identity import accept, resolved
+    if resolved(conn,did):
+        return False
     row=conn.execute("""SELECT d.catalog_id FROM clip_detections d WHERE d.detection_id=? AND d.subject_type='Dog' AND d.confirmed=0
         AND NOT EXISTS(SELECT 1 FROM subject_analysis_exclusions s WHERE s.detection_id=d.detection_id)
         AND NOT EXISTS(SELECT 1 FROM clip_unknown_motion n WHERE n.catalog_id=d.catalog_id)""",(did,)).fetchone()
@@ -48,6 +51,8 @@ def store(conn,did,proposal,expected_revision=None,expected_signature=None):
         profile=conn.execute("SELECT name FROM identities WHERE identity_id=? AND active=1 AND subject_type='Dog'",(iid,)).fetchone()
         if profile and tier in ('possible','probable'):
             hint=dict(detection_id=did,suggested_identity_id=iid,suggested_name=profile[0],suggestion_tier=tier,review_required=True,confirmed=False)
+    if accept(conn,did,hint):
+        return True
     conn.execute("""INSERT INTO dog_review_cache(detection_id,proposal,gallery_revision) VALUES(?,?,?)
         ON CONFLICT(detection_id) DO UPDATE SET proposal=excluded.proposal,gallery_revision=excluded.gallery_revision,updated_at=CURRENT_TIMESTAMP
         WHERE dog_review_cache.proposal<>excluded.proposal OR dog_review_cache.gallery_revision<>excluded.gallery_revision""",(did,json.dumps(hint),rev))
@@ -56,7 +61,8 @@ def store(conn,did,proposal,expected_revision=None,expected_signature=None):
 
 
 def attach(conn,rows):
-    dogs=[x for x in rows if x['subject_type']=='Dog' and not x['confirmed']]
+    terminal={r[0] for r in conn.execute('SELECT detection_id FROM identity_working WHERE detection_id IN ('+','.join('?' for _ in rows)+')',[r['detection_id'] for r in rows])} if rows else set()
+    dogs=[x for x in rows if x['subject_type']=='Dog' and not x['confirmed'] and x['detection_id'] not in terminal]
     if not dogs:return
     # Legacy unconfirmed model names remain stored but are never presented as assignments.
     for row in dogs:row.update(identity_id=None,name=None,review_required=True,refresh_pending=False)
@@ -89,6 +95,7 @@ def request_review(conn,cid):
         SELECT d.detection_id,CAST(strftime('%s','now') AS REAL) FROM clip_detections d
         JOIN identity_evidence e USING(detection_id) LEFT JOIN dog_review_cache g USING(detection_id)
         WHERE d.catalog_id=? AND d.subject_type='Dog' AND d.confirmed=0 AND e.embedding IS NOT NULL
+        AND NOT EXISTS(SELECT 1 FROM identity_working w WHERE w.detection_id=d.detection_id)
         AND d.detection_id NOT IN(SELECT detection_id FROM subject_analysis_exclusions)
         AND NOT EXISTS(SELECT 1 FROM clip_unknown_motion n WHERE n.catalog_id=d.catalog_id)
         AND (g.detection_id IS NULL OR g.gallery_revision<>?)

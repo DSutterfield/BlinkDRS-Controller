@@ -54,6 +54,8 @@ def epoch(conn):
 
 
 def target(conn,did):
+    from working_identity import resolved
+    if resolved(conn,did):return None
     row=conn.execute('''SELECT d.*,e.embedding,e.embedding_model,e.quality_score,e.crop_jpeg
         FROM clip_detections d JOIN identity_evidence e USING(detection_id)
         WHERE d.detection_id=? AND d.confirmed=0 AND d.subject_type IN ('Unknown','Cat','Dog')
@@ -79,6 +81,10 @@ def store(conn,did,proposal,expected_epoch,expected_signature,expected_policy=No
         profile=conn.execute("SELECT name,subject_type FROM identities WHERE identity_id=? AND active=1",(proposal['suggested_identity_id'],)).fetchone()
         if not profile or profile['subject_type'] not in ('Cat','Dog') or item['subject_type'] not in ('Unknown',profile['subject_type']):return False
         proposal=dict(proposal,suggested_name=profile['name'],suggested_subject_type=profile['subject_type'],review_required=True,confirmed=False,detection_id=did)
+    from working_identity import accept
+    if accept(conn,did,proposal):
+        conn.execute('DELETE FROM name_first_requests WHERE detection_id=?',(did,))
+        return True
     conn.execute('''INSERT INTO name_first_cache VALUES(?,?,?,?,?) ON CONFLICT(detection_id) DO UPDATE SET
         proposal=excluded.proposal,epoch=excluded.epoch,signature=excluded.signature,policy=excluded.policy''',
         (did,json.dumps(proposal or {}),expected_epoch,expected_signature,policy()))
@@ -150,6 +156,8 @@ def backfill(db_path,limit=1):
         rows=conn.execute('''SELECT d.detection_id FROM clip_detections d JOIN clips c ON c.id=d.catalog_id
             JOIN identity_evidence e USING(detection_id) LEFT JOIN name_first_requests q USING(detection_id)
             WHERE d.confirmed=0 AND d.subject_type IN ('Unknown','Cat','Dog') AND c.local_present=1
+            AND NOT EXISTS(SELECT 1 FROM identity_working w WHERE w.detection_id=d.detection_id)
+            AND (d.identity_id IS NULL OR d.subject_type='Dog')
             AND e.embedding IS NOT NULL AND (q.detection_id IS NOT NULL OR d.catalog_id IN
                 (SELECT id FROM clips ORDER BY captured_at DESC LIMIT 100))
             ORDER BY q.requested_at IS NULL,q.requested_at DESC,d.detection_id DESC LIMIT 200''').fetchall()

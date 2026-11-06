@@ -236,7 +236,14 @@ def prepare_detections(conn, catalog_id, observations, fingerprint=None):
     if review_pilot:
         from review_link_pilot import publication_sources
         review_observations = publication_sources(conn,catalog_id,fingerprint,observations)
+    from working_identity import resolved_sql
+    stopped={r[0] for r in conn.execute(f'''SELECT e.detection_key FROM identity_evidence e JOIN clip_detections d USING(detection_id)
+        WHERE e.catalog_id=? AND (d.confirmed=1 OR {resolved_sql()})''',(catalog_id,))} if fingerprint else set()
     for item in observations:
+        if stopped and hashlib.sha256(f"{fingerprint}:{item['key']}".encode()).hexdigest() in stopped:
+            continue
+        source=next((t for t in review_observations if t['key']==item['key']),item)
+        review_item=scoring_item(source,review_observations) if review_pilot else item
         if item['subject_type'] == 'Unknown':
             iid, similarity = None, None
         elif item['subject_type'] == 'Dog':
@@ -248,17 +255,14 @@ def prepare_detections(conn, catalog_id, observations, fingerprint=None):
         else:
             iid, similarity = match_identity(conn, item['subject_type'], item.get('embedding_model'), item.get('embedding'),
                                              .90 if item['subject_type'] != 'Person' else .50, .05)
-        from pc_helper_revisions import identity_revision
         from dog_review_revision import revision as dog_revision
         dog_epoch=dog_revision(conn,catalog_id) if item['subject_type']=='Dog' else None
         ranks = []
-        if item['subject_type'] in ('Cat', 'Dog'):
+        if iid is None and item['subject_type'] in ('Cat', 'Dog'):
             from identity_candidates import rank_candidates
             ranks = rank_candidates(conn, item['subject_type'], item.get('embedding_model'), item.get('embedding'), catalog_id)
         item = dict(item)
-        review_source = next((t for t in review_observations if t['key']==item['key']),item)
-        review_item = scoring_item(review_source,review_observations) if review_pilot else item
-        if item['subject_type'] == 'Cat':
+        if iid is None and item['subject_type'] == 'Cat':
             from cat_review_evidence import recommend
             item['_cat_review'] = recommend(conn,review_item,catalog_id,ranks)
         elif item['subject_type']=='Dog':
@@ -274,7 +278,8 @@ def prepare_detections(conn, catalog_id, observations, fingerprint=None):
 def publish_prepared(conn, catalog_id, fingerprint, observations, prepared):
     """Caller owns one write transaction; never commits or opens a connection."""
     require_clip(conn, catalog_id)
-    conn.execute('DELETE FROM clip_detections WHERE catalog_id=? AND confirmed=0 AND detection_id IN (SELECT detection_id FROM identity_evidence WHERE catalog_id=?)', (catalog_id,catalog_id))
+    from working_identity import resolved_sql
+    conn.execute(f'DELETE FROM clip_detections AS d WHERE catalog_id=? AND confirmed=0 AND NOT {resolved_sql()} AND detection_id IN (SELECT detection_id FROM identity_evidence WHERE catalog_id=?)', (catalog_id,catalog_id))
     if conn.execute('SELECT 1 FROM clip_unknown_motion WHERE catalog_id=?', (catalog_id,)).fetchone():
         conn.execute("UPDATE identity_analysis_jobs SET state='done',message='Kept confirmed Unknown Motion / No Visible Subject.',updated_at=CURRENT_TIMESTAMP WHERE catalog_id=?", (catalog_id,))
         return
@@ -283,7 +288,8 @@ def publish_prepared(conn, catalog_id, fingerprint, observations, prepared):
         if conn.execute('SELECT 1 FROM identity_rejections WHERE catalog_id=? AND detection_key=?', (catalog_id,key)).fetchone():
             continue
         existing = conn.execute('SELECT d.detection_id,d.confirmed FROM identity_evidence e JOIN clip_detections d USING(detection_id) WHERE e.catalog_id=? AND e.detection_key=?', (catalog_id,key)).fetchone()
-        if existing and existing['confirmed']:
+        from working_identity import resolved
+        if existing and (existing['confirmed'] or resolved(conn,existing['detection_id'])):
             continue
         from dog_review_config import enabled as dog_pilot
         if item['subject_type']=='Dog' and dog_pilot():iid=None

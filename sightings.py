@@ -3,6 +3,7 @@ import hashlib,json,math
 from datetime import datetime,date,time,timedelta,timezone
 from zoneinfo import ZoneInfo
 from identity_store import connect,require_clip
+from working_identity import resolved_sql
 
 def window(start,end,tz='America/Chicago'):
  try:
@@ -38,12 +39,12 @@ def sightings(db,start,end,camera=None,identity_id=None,status='all',limit=100,o
    FROM clips c JOIN clip_detections d ON d.catalog_id=c.id JOIN identities i USING(identity_id) WHERE {where} GROUP BY i.identity_id ORDER BY i.name'''.replace('SELECT1','SELECT 1'),args)]
   coverage=dict(conn.execute(f'''SELECT COUNT(*) AS total_clips,
    SUM(CASE WHEN j.state='done' THEN1 ELSE0 END) AS analyzed_clips,
-   SUM(CASE WHEN EXISTS(SELECT1 FROM clip_detections d WHERE d.catalog_id=c.id AND d.confirmed=0) THEN1 ELSE0 END) AS clips_needing_review,
+   SUM(CASE WHEN EXISTS(SELECT1 FROM clip_detections d WHERE d.catalog_id=c.id AND d.confirmed=0 AND NOT {resolved_sql()}) THEN1 ELSE0 END) AS clips_needing_review,
    SUM(CASE WHEN j.catalog_id IS NULL THEN1 ELSE0 END) AS not_queued_clips
    FROM clips c LEFT JOIN identity_analysis_jobs j ON j.catalog_id=c.id WHERE {where}'''.replace('SELECT1','SELECT 1').replace('THEN1','THEN 1').replace('ELSE0','ELSE 0'),args).fetchone())
   clauses=[where];params=list(args)
   if identity_id is not None:clauses.append('(d.identity_id=? OR (d.confirmed=0 AND EXISTS(SELECT 1 FROM identity_candidates p JOIN identities pi ON pi.identity_id=p.identity_id WHERE p.detection_id=d.detection_id AND p.identity_id=? AND pi.active=1 AND pi.subject_type=d.subject_type)))');params.extend([identity_id,identity_id])
-  clauses+=({'confirmed':['d.confirmed=1'],'suggested':['d.confirmed=0','d.identity_id IS NOT NULL'],'unknown':['d.identity_id IS NULL'],'review':['d.confirmed=0'],'possible':['d.confirmed=0','EXISTS(SELECT 1 FROM identity_candidates p JOIN identities pi ON pi.identity_id=p.identity_id WHERE p.detection_id=d.detection_id AND pi.active=1 AND pi.subject_type=d.subject_type)']}.get(status,[]))
+  clauses+=({'confirmed':['d.confirmed=1'],'suggested':['d.confirmed=0','d.identity_id IS NOT NULL'],'unknown':['d.identity_id IS NULL'],'review':['d.confirmed=0',f'NOT {resolved_sql()}'],'possible':['d.confirmed=0',f'NOT {resolved_sql()}','EXISTS(SELECT 1 FROM identity_candidates p JOIN identities pi ON pi.identity_id=p.identity_id WHERE p.detection_id=d.detection_id AND pi.active=1 AND pi.subject_type=d.subject_type)']}.get(status,[]))
   where2=' AND '.join(clauses)
   total=conn.execute(f'SELECT COUNT(*) FROM clips c JOIN clip_detections d ON d.catalog_id=c.id WHERE {where2}',params).fetchone()[0]
   rows=[dict(r) for r in conn.execute(f'''SELECT d.*,c.captured_at,c.filename,c.device_name_snapshot AS camera_name,
@@ -53,13 +54,15 @@ def sightings(db,start,end,camera=None,identity_id=None,status='all',limit=100,o
    LEFT JOIN identity_evidence e USING(detection_id) WHERE {where2}
    ORDER BY datetime(c.captured_at) DESC,d.detection_id DESC LIMIT ? OFFSET ?'''.replace('THEN1','THEN 1').replace('ELSE0','ELSE 0'),params+[min(max(limit,1),200),max(offset,0)])]
   for row in rows:
+   from working_identity import resolved
+   row['review_required']=not row['confirmed'] and not resolved(conn,row['detection_id'])
    row['snapshot']=token(row)
    for private in ('embedding','embedding_model','crop_jpeg'):row.pop(private,None)
-   row['possible_matches']=[dict(z) for z in conn.execute('SELECT i.name,p.rank FROM identity_candidates p JOIN identities i USING(identity_id) WHERE p.detection_id=? AND i.active=1 AND i.subject_type=? ORDER BY p.rank',(row['detection_id'],row['subject_type']))] if not row['confirmed'] else []
+   row['possible_matches']=[dict(z) for z in conn.execute('SELECT i.name,p.rank FROM identity_candidates p JOIN identities i USING(identity_id) WHERE p.detection_id=? AND i.active=1 AND i.subject_type=? ORDER BY p.rank',(row['detection_id'],row['subject_type']))] if row['review_required'] else []
   by_id={r['identity_id']:r for r in counts}
   for item in conn.execute(f'''SELECT i.identity_id,i.name,i.subject_type,COUNT(DISTINCT c.id) AS possible_clips
    FROM identity_candidates p JOIN clip_detections d USING(detection_id) JOIN clips c ON c.id=d.catalog_id JOIN identities i ON i.identity_id=p.identity_id
-   WHERE {where} AND d.confirmed=0 AND i.active=1 AND i.subject_type=d.subject_type AND (d.identity_id IS NULL OR d.identity_id<>p.identity_id) GROUP BY i.identity_id''',args):
+   WHERE {where} AND d.confirmed=0 AND NOT {resolved_sql()} AND i.active=1 AND i.subject_type=d.subject_type AND (d.identity_id IS NULL OR d.identity_id<>p.identity_id) GROUP BY i.identity_id''',args):
    r=dict(item);entry=by_id.setdefault(r['identity_id'],dict(identity_id=r['identity_id'],name=r['name'],subject_type=r['subject_type'],confirmed_clips=0,suggested_clips=0));entry['possible_clips']=r['possible_clips']
   counts=sorted(by_id.values(),key=lambda r:r['name']);
   for r in counts:r.setdefault('possible_clips',0)
@@ -72,7 +75,7 @@ def review_groups(db,start,end,camera=None,limit=200):
    COALESCE(CAST(c.device_id AS TEXT),c.device_name_snapshot,'Unknown camera') AS camera,
    e.embedding,e.embedding_model,e.crop_jpeg,e.quality_score FROM clips c
    JOIN clip_detections d ON d.catalog_id=c.id JOIN identity_evidence e USING(detection_id)
-   WHERE {where} AND d.confirmed=0 AND d.subject_type IN ('Cat','Dog') AND e.crop_jpeg IS NOT NULL
+   WHERE {where} AND d.confirmed=0 AND NOT {resolved_sql()} AND d.subject_type IN ('Cat','Dog') AND e.crop_jpeg IS NOT NULL
    ORDER BY datetime(c.captured_at) DESC,d.detection_id DESC LIMIT ?''',args+[min(max(limit,1),200)])]
  groups=[]
  for row in rows:

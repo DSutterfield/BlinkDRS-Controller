@@ -49,6 +49,8 @@ def ensure_identities(conn):
     ensure_subject_exclusions(conn)
     from pc_helper_revisions import ensure as ensure_helper_revisions
     ensure_helper_revisions(conn)
+    from working_identity import ensure as ensure_working
+    ensure_working(conn)
     from dog_review_cache import ensure as ensure_dog_review_cache
     ensure_dog_review_cache(conn)
     from name_first_review_config import enabled as name_first_enabled
@@ -115,6 +117,7 @@ def update_identity(db_path, identity_id, name, subject_type):
         if current['subject_type'] != subject_type:
             conn.execute('DELETE FROM identity_samples WHERE identity_id=?', (identity_id,))
             conn.execute("UPDATE identity_photos SET state='pending',message='Type changed; waiting for bAI',sample_id=NULL WHERE identity_id=?", (identity_id,))
+            conn.execute('UPDATE clip_detections SET identity_id=NULL WHERE identity_id=? AND confirmed=0', (identity_id,))
             conn.execute('UPDATE clip_detections SET subject_type=? WHERE identity_id=?', (subject_type,identity_id))
             conn.execute("UPDATE identity_evidence SET similarity=NULL,embedding=NULL,embedding_model='manual-pending' WHERE detection_id IN (SELECT detection_id FROM clip_detections WHERE identity_id=?)", (identity_id,))
         return dict(conn.execute('SELECT * FROM identities WHERE identity_id=?', (identity_id,)).fetchone())
@@ -130,14 +133,13 @@ def delete_identity(db_path, identity_id):
         conn.execute('DELETE FROM identity_samples WHERE identity_id=?', (identity_id,))
         conn.execute('UPDATE identity_evidence SET similarity=NULL WHERE detection_id IN '
                      '(SELECT detection_id FROM clip_detections WHERE identity_id=?)', (identity_id,))
-        conn.execute('UPDATE clip_detections SET identity_id=NULL, confirmed=1, '
-                     'confirmed_at=CURRENT_TIMESTAMP WHERE identity_id=?', (identity_id,))
+        conn.execute('UPDATE clip_detections SET identity_id=NULL WHERE identity_id=?', (identity_id,))
         conn.execute('DELETE FROM identities WHERE identity_id=?', (identity_id,))
         return {'deleted': True, 'identity_id': identity_id}
 
 
-def clip_identities(conn, catalog_id):
-    rows = [dict(row) for row in conn.execute("""SELECT d.*, i.name, e.similarity,
+def clip_identities(conn, catalog_id, *, promote=False):
+    rows = [dict(row) for row in conn.execute("""SELECT d.*, CASE WHEN i.active=1 THEN i.name END AS name, e.similarity,
         CASE WHEN e.crop_jpeg IS NOT NULL THEN 1 ELSE 0 END AS crop_available
         FROM clip_detections d LEFT JOIN identities i USING(identity_id)
         LEFT JOIN identity_evidence e USING(detection_id)
@@ -156,14 +158,19 @@ def clip_identities(conn, catalog_id):
         from name_first_review import attach as attach_name_first
         attach_name_first(conn,rows)
     excluded={r[0] for r in conn.execute("SELECT detection_id FROM subject_analysis_exclusions")}
-    for row in rows:row["analysis_excluded"]=row["detection_id"] in excluded
+    for row in rows:
+        row["analysis_excluded"]=row["detection_id"] in excluded
+        row["review_required"]=not row["confirmed"] and not row["analysis_excluded"] and not bool(row.get("name"))
+        if row.get("suggestion_tier")=="probable" and row["review_required"] and not promote:
+            # An unresolved Type still needs a human even with a name hint.
+            row["suggestion_tier"]="possible"
     if not rows:
         marked = conn.execute('SELECT 1 FROM clip_unknown_motion WHERE catalog_id=?', (catalog_id,)).fetchone()
         analyzed = conn.execute("SELECT 1 FROM identity_analysis_jobs WHERE catalog_id=? AND state='done'", (catalog_id,)).fetchone()
         if marked or analyzed:
             rows.append({'detection_id': 0, 'identity_id': None,
                          'name': 'Unknown Motion / No Visible Subject', 'subject_type': 'Motion',
-                         'confirmed': bool(marked), 'crop_available': False,
+                         'confirmed': bool(marked), 'review_required': not bool(marked), 'crop_available': False,
                          'first_seen_seconds': None, 'last_seen_seconds': None, 'similarity': None})
     return rows
 
@@ -180,6 +187,10 @@ def mark_unknown_motion(db_path, catalog_id):
 def get_clip_identities(db_path, catalog_id):
     with connect(db_path) as conn:
         require_clip(conn, catalog_id)
+        from working_identity import accept
+        for label in clip_identities(conn, catalog_id, promote=True):
+            if label.get("suggestion_tier")=="probable":
+                accept(conn,label["detection_id"],label)
         # Detailed playback/editor reads prioritize stale hints, without scoring
         # or reanalyzing recordings on this request. List reads remain read-only.
         from dog_review_config import enabled as dog_pilot

@@ -16,7 +16,7 @@ class DogPending(test_name_first_review.Pilot):
             self.assertTrue(get_clip_identities(self.db,1)[0]['refresh_pending'])
         with connect(self.db) as c:
             self.assertEqual(c.execute('SELECT count(*) FROM dog_review_requests').fetchone()[0],1)
-            store(c,self.did,self.proposal)
+            store(c,self.did,dict(self.proposal,suggestion_tier='possible'))
         r=get_clip_identities(self.db,1)[0]
         self.assertFalse(r['refresh_pending']);self.assertEqual(r['suggested_name'],'Duke')
         create_identity(self.db,'Stubby','Dog')

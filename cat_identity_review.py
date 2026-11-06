@@ -62,7 +62,10 @@ def _dog_refresh(conn,item,cid):
     from dog_review_revision import revision as identity_revision
     from dog_review_cache import signature,store
     conn.commit()  # Never hold a writer while doing numerical matching.
-    did=item['detection_id'];epoch=identity_revision(conn,cid);token=signature(conn,did)
+    from working_identity import resolved
+    did=item['detection_id']
+    if resolved(conn,did):return None
+    epoch=identity_revision(conn,cid);token=signature(conn,did)
     row=conn.execute("""SELECT d.detection_id,d.catalog_id,d.subject_type,d.confirmed,d.identity_id,e.embedding,e.embedding_model,e.quality_score
         FROM clip_detections d JOIN identity_evidence e USING(detection_id)
         WHERE d.detection_id=? AND d.catalog_id=? AND d.subject_type='Dog' AND d.confirmed=0""",(did,cid)).fetchone()
@@ -85,7 +88,7 @@ def _review_in_process(db_path,catalog_id,dog_budget=2):
             e.embedding,e.embedding_model,e.quality_score FROM clip_detections d
             JOIN identity_evidence e USING(detection_id) WHERE d.catalog_id=? AND d.confirmed=0
             AND d.detection_id NOT IN (SELECT detection_id FROM subject_analysis_exclusions)
-            AND ((d.subject_type='Cat' AND d.identity_id IS NULL) OR (d.subject_type='Dog' AND ?))
+            AND ((d.subject_type='Cat' AND d.identity_id IS NULL) OR (d.subject_type='Dog' AND ? AND NOT EXISTS(SELECT 1 FROM identity_working w WHERE w.detection_id=d.detection_id)))
             ORDER BY d.detection_id LIMIT 100""",(catalog_id,int(dog_pilot()))).fetchall()
         output=[];cat_budget=12
         from cat_review_cache import store
@@ -111,7 +114,12 @@ def _review_in_process(db_path,catalog_id,dog_budget=2):
             if result:output.append(result)
             elif item['subject_type']=='Dog' and conn.execute("SELECT 1 FROM clip_detections WHERE detection_id=? AND subject_type='Dog' AND confirmed=0",(item['detection_id'],)).fetchone():
                 output.append(dict(detection_id=item['detection_id'],suggested_identity_id=None,suggested_name=None,suggestion_tier=None,review_required=True,confirmed=False))
-        return output
+        from identity_store import clip_identities
+        decided={row['detection_id']:dict(detection_id=row['detection_id'],identity_id=row['identity_id'],
+                                        name=row['name'],review_required=False)
+                 for row in clip_identities(conn,catalog_id)
+                 if not row['confirmed'] and not row['review_required'] and row.get('identity_id') is not None}
+        return [row for row in output if row['detection_id'] not in decided]+list(decided.values())
 
 
 def backfill_requested(db_path,limit=1):
@@ -123,7 +131,7 @@ def backfill_requested(db_path,limit=1):
     from dog_review_config import enabled
     if not enabled():return name_done
     with connect(db_path) as conn:
-        conn.execute("DELETE FROM dog_review_requests WHERE requested_at<CAST(strftime('%s','now') AS REAL)-1800 OR NOT EXISTS(SELECT 1 FROM clip_detections d JOIN clips c ON c.id=d.catalog_id WHERE d.detection_id=dog_review_requests.detection_id AND d.subject_type='Dog' AND d.confirmed=0 AND c.local_present=1 AND d.detection_id NOT IN(SELECT detection_id FROM subject_analysis_exclusions) AND NOT EXISTS(SELECT 1 FROM clip_unknown_motion n WHERE n.catalog_id=d.catalog_id))")
+        conn.execute("DELETE FROM dog_review_requests WHERE requested_at<CAST(strftime('%s','now') AS REAL)-1800 OR NOT EXISTS(SELECT 1 FROM clip_detections d JOIN clips c ON c.id=d.catalog_id WHERE d.detection_id=dog_review_requests.detection_id AND d.subject_type='Dog' AND d.confirmed=0 AND NOT EXISTS(SELECT 1 FROM identity_working w WHERE w.detection_id=d.detection_id) AND c.local_present=1 AND d.detection_id NOT IN(SELECT detection_id FROM subject_analysis_exclusions) AND NOT EXISTS(SELECT 1 FROM clip_unknown_motion n WHERE n.catalog_id=d.catalog_id))")
         rows=conn.execute("""SELECT d.detection_id,d.catalog_id FROM dog_review_requests q
             JOIN clip_detections d USING(detection_id) JOIN identity_evidence e USING(detection_id)
             WHERE e.embedding IS NOT NULL ORDER BY q.requested_at DESC,d.detection_id LIMIT ?""",(max(0,min(limit,2)),)).fetchall()
@@ -150,7 +158,7 @@ def backfill_pending(db_path,limit=2):
             LEFT JOIN dog_review_source_revisions v ON v.catalog_id=d.catalog_id
             WHERE d.confirmed=0 AND d.detection_id NOT IN (SELECT detection_id FROM subject_analysis_exclusions)
             AND ((d.subject_type='Cat' AND d.identity_id IS NULL AND r.detection_id IS NULL)
-              OR (d.subject_type='Dog' AND ? AND (g.detection_id IS NULL OR g.gallery_revision<>(?-COALESCE(v.revision,0)))))
+              OR (d.subject_type='Dog' AND ? AND NOT EXISTS(SELECT 1 FROM identity_working w WHERE w.detection_id=d.detection_id) AND (g.detection_id IS NULL OR g.gallery_revision<>(?-COALESCE(v.revision,0)))))
             AND e.embedding IS NOT NULL AND d.catalog_id IN (SELECT id FROM clips ORDER BY captured_at DESC LIMIT 500)
             ORDER BY d.detection_id DESC LIMIT ?""",(int(dog_pilot()),epoch,limit)).fetchall()
         for row in rows:
@@ -180,6 +188,10 @@ def review_suggestions(db_path,catalog_id):
             output=[]
             for row in clip_identities(conn,catalog_id):
                 if row['confirmed'] or row.get('analysis_excluded'):continue
+                if not row['review_required']:
+                    output.append(dict(detection_id=row['detection_id'],identity_id=row['identity_id'],
+                                       name=row['name'],review_required=False))
+                    continue
                 if row.get('suggested_subject_type') or (name_first_enabled() and (row['subject_type']=='Unknown' or (soft_cat_enabled() and row['subject_type']=='Cat'))):
                     output.append(dict(detection_id=row['detection_id'],suggested_identity_id=row.get('suggested_identity_id'),suggested_name=row.get('suggested_name'),suggested_subject_type=row.get('suggested_subject_type'),suggestion_tier=row.get('suggestion_tier'),review_required=True,confirmed=False))
                 elif row['subject_type']=='Dog':

@@ -13,6 +13,9 @@ def ensure(conn):
 
 
 def store(conn,did,proposal):
+    from working_identity import accept, resolved
+    if resolved(conn,did) or accept(conn,did,proposal):
+        return
     ensure(conn)
     conn.execute('''INSERT INTO cat_review_cache(detection_id,proposal) VALUES(?,?)
         ON CONFLICT(detection_id) DO UPDATE SET proposal=excluded.proposal,updated_at=CURRENT_TIMESTAMP
