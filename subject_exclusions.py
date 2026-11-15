@@ -27,4 +27,6 @@ def mark(db_path,cid,did):
         conn.execute('UPDATE clip_detections SET identity_id=NULL,confirmed=1,confirmed_at=CURRENT_TIMESTAMP WHERE detection_id=?',(did,))
         for table in ('identity_samples','subject_type_samples','identity_candidates','cat_review_cache','dog_review_cache'):
             conn.execute('DELETE FROM '+table+' WHERE detection_id=?',(did,))
+        from clip_review_state import complete_identity_review
+        complete_identity_review(conn,cid)
         return clip_identities(conn,cid)

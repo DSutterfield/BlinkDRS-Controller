@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "controller": "1.2.85",
+  "helper": "1.0.19",
+  "windows": "1.1.76",
+  "paired_source_modules": 138,
+  "two_slot_loop_verified": true,
+  "controller_files": 145,
+  "windows_helper_files": 181,
+  "source_mirrors_match": true,
+  "model_asset_renderer_pins_verified": true,
+  "environment": {
+    "BLINK_ANIMAL_REVIEW_ROUTES": "1",
+    "BLINK_PORTABLE_SOURCE": "1",
+    "BLINK_MOTION_PRESENCE_DISCOVERY": "0",
+    "BLINK_MOTION_BACKGROUND_FILTER": "1",
+    "BLINK_AI_THREADS": "1",
+    "BLINK_AI_CV_THREADS": "3",
+    "BLINK_CROSSING_TRACKER": "0",
+    "BLINK_POSSIBLE_ID_ZOOM": "0",
+    "BLINK_DOG_REVIEW_PILOT": "1",
+    "BLINK_NAME_FIRST_PILOT": "1",
+    "BLINK_SAVED_VIEW_REVIEW_PILOT": "1"
+  },
+  "archive_sha256": "09488efd66f558018845cca9cc3a9a40746dccf86cdef835938eb11ea2e31a0d"
+}

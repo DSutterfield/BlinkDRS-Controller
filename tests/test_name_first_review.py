@@ -43,12 +43,42 @@ class Pilot(unittest.TestCase):
         with connect(self.db) as c:
             old=nf.epoch(c);c.execute("INSERT INTO clips(id,filename,video_path,captured_at,local_present,source) VALUES(3,'3.mp4','3.mp4','2026-10-30',1,'pir')")
             self.assertEqual(nf.epoch(c),old);self.assertTrue(nf.fresh(c,self.did))
-    def test_reference_change_withdraws_then_requests_refresh(self):
+    def test_reference_change_keeps_display_only_possible_then_requests_refresh(self):
         self.prepare();self.save()
         create_identity(self.db,'Stubby','Dog')
-        self.assertNotIn('suggested_subject_type',get_clip_identities(self.db,1)[0])
+        shown=get_clip_identities(self.db,1)[0]
+        self.assertEqual(shown['suggested_subject_type'],'Dog')
+        self.assertEqual(shown['suggestion_tier'],'possible')
+        self.assertTrue(shown['suggestion_refresh_pending'])
+        self.assertEqual((shown['subject_type'],shown['identity_id'],shown['confirmed']),('Unknown',None,False))
         with connect(self.db) as c:
             nf.request_review(c,1);self.assertEqual(c.execute('SELECT count(*) FROM name_first_requests').fetchone()[0],1)
+            self.assertFalse(nf.fresh(c,self.did))
+            self.assertTrue(nf.store(c,self.did,None,nf.epoch(c),nf.signature(c,self.did)))
+        self.assertNotIn('suggested_subject_type',get_clip_identities(self.db,1)[0])
+    def test_pending_hint_cannot_survive_changed_crop_or_profile(self):
+        self.prepare();self.save();create_identity(self.db,'Stubby','Dog')
+        with connect(self.db) as c:c.execute('UPDATE identity_evidence SET quality_score=.7 WHERE detection_id=?',(self.did,))
+        self.assertNotIn('suggested_subject_type',get_clip_identities(self.db,1)[0])
+    def test_pending_hint_cannot_survive_disabled_profile(self):
+        self.prepare();self.save()
+        with connect(self.db) as c:c.execute('UPDATE identities SET active=0 WHERE identity_id=?',(self.iid,))
+        self.assertNotIn('suggested_subject_type',get_clip_identities(self.db,1)[0])
+    def test_pending_cat_hint_stays_possible_without_teaching(self):
+        self.prepare()
+        iid=create_identity(self.db,'Gus','Cat')['identity_id']
+        self.proposal.update(suggested_identity_id=iid,suggested_name='Gus',suggested_subject_type='Cat')
+        self.assertTrue(self.save());create_identity(self.db,'Other','Dog')
+        row=get_clip_identities(self.db,1)[0]
+        self.assertEqual((row['suggested_name'],row['suggested_subject_type'],row['suggestion_tier']),('Gus','Cat','possible'))
+        self.assertTrue(row['review_required']);self.assertFalse(row['confirmed']);self.assertIsNone(row['identity_id'])
+        self.assertEqual(row['subject_type'],'Unknown')
+        with connect(self.db)as c:
+            for table in ('identity_samples','subject_type_samples'):self.assertEqual(c.execute('SELECT count(*)FROM '+table).fetchone()[0],0)
+    def test_pending_hint_cannot_survive_profile_rename(self):
+        self.prepare();self.save()
+        with connect(self.db)as c:c.execute("UPDATE identities SET name='Changed' WHERE identity_id=?",(self.iid,))
+        self.assertNotIn('suggested_subject_type',get_clip_identities(self.db,1)[0])
     def test_accepted_cat_type_is_never_replaced_with_dog(self):
         self.prepare('Cat');self.assertFalse(self.save())
     def test_exclusion_and_no_visible_hide_cached_result(self):

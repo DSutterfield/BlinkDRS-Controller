@@ -1,0 +1,22 @@
+BlinkDRS checkpoint — November 14, 2026
+
+Leave the deployed system and its two PC helpers running while Dan reviews for a day. Next session: investigate Unknown typing in Back Door clip 36451 OFFLINE ON COPIES. Do not restart, add, remove or reconfigure analysis workers for this checkpoint. Keep automatic Possible-ID zoom, shadow adjustment and the 35931 motion-presence fallback OFF.
+
+LIVE: controller 1.2.85, PC helper 1.0.19, Windows 1.1.76. Verified 138 paired module hashes, 145 controller runtime files and 181 Windows/helper files. Exactly two PC slots, Torch1/OpenCV3; helper-only Pi routing. Deployment was backed up and protected human/profile/review data preserved. No live human assignments or requeues by the tests.
+
+Postdeployment: real installed Windows/Pi code passed 21 animal-path confirmations for 64 crops, 13 rejected cross-animal requests, stable 36406/36409 labels, and zero identity scoring after acceptance. The identical runtime had passed 370 regressions and seven negative transfer checks before deployment.
+
+New natural Back Door 36451 was captured 23:35:26UTC, imported 23:35:33 and accepted by normal slot2 at 23:40:38 (266.7s). One dog, three crops, one shared path. Initial automatic stored Type was Unknown on all three blurred crops. The Windows copy test proved one Dog confirmation completes all three. Dan subsequently confirmed the LIVE path as Duke(Dog), identity5, on all three, at 23:49:26/27UTC. Preserve that finished identity and review; do not reanalyze the live clip to investigate typing. This is an automatic typing abstention, not a named identity changing on Playback.
+
+Next investigation: inspect raw detector classes, type-reference ranks, blur/quality and temporal type decisions using the saved ORIGINAL helper packet/reference snapshot and original frames. Keep independent physical ground truth separate from predicted membership. Compare fresh detections on copies and keep older cat/dog crossing controls as safeguards against mixing individuals or typing people as dogs. Do not weaken source hashes or overwrite the reference digest to hide a fixture mutation. Keep an immutable original reference file and a separate working copy.
+
+Evidence root: C:/Users/DanSu/Documents/Codex/2026-11-03/good-morning-sage-can-x20/work/deploy-gap-label-20261114
+Full deployment report: outputs/BlinkDRS-controlled-gap-label-deployment-2026-11-14.txt in that workspace.
+36451 original video SHA256: 7b2352dc8a645971b2ff29a0ef8ad9f6e52868a489970fa3ffc830b5f723067d
+Helper token: 457ce33b7b9b46a7a500401388766f5f
+Immutable reference SHA256: 28f23d233ce45b3bc1084145a3050420ac918287339ea236dff02916dd5bbd6e
+Saved inputs: natural-36451/video.mp4, saved-crops, helper-evidence/{manifest.json,pending-result.json,receipt.json,<reference-sha>.sqlite}.
+
+Naturally occurring recordings are preferred; do not ask Dan to walk for a test. Recent burst 36450–36456 imported normally. Catio Live View temporarily deferred helper work as designed; it was not interrupted. Last deployment sample: done6543/failed22/queued2/running2; failure count unchanged. Do not claim that entire burst finished from that sample. Inspect the next day's backlog separately.
+
+Temporary test APIs, monitors, UI and tunnels were stopped. Normal recording and reviews continue. Raw recordings, private catalogs, model weights and credentials remain local and are not source commits. Required binary/model/reference assets remain in the verified runtime artifact and existing installation; release manifests record their fingerprints. Windows source was recovered from the build whose DLL matches the installed 1.1.76 DLL exactly; controller/helper source matches all 138 deployed module pins.

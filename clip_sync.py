@@ -10,7 +10,8 @@ INSTANCE = uuid.uuid4().hex
 def ensure_clip_sync(conn):
     def current():
         row = conn.execute("SELECT sql FROM sqlite_master WHERE type='trigger' AND name='sync_clips_insert'").fetchone()
-        return row is not None and 'ON CONFLICT(catalog_id) DO UPDATE' in row[0]
+        return row is not None and 'ON CONFLICT(catalog_id) DO UPDATE' in row[0] and conn.execute("SELECT 1 FROM sqlite_master WHERE name='sync_clip_reviews_insert'").fetchone() is not None
+    review_upgrade = conn.execute("SELECT 1 FROM sqlite_master WHERE name='sync_clip_reviews_insert'").fetchone() is None
     if current():return
     conn.commit()
     conn.execute('BEGIN IMMEDIATE')
@@ -25,7 +26,7 @@ def ensure_clip_sync(conn):
 
     def install(table, id_expr, event, when='', select=None):
         body = select or f'SELECT {id_expr}, revision FROM clip_sync_state WHERE id=1'
-        notify = "UPDATE catalog_notifications SET revision=revision+1 WHERE id=1;" if table in ('identity_analysis_jobs','identity_evidence') else ''
+        notify = "UPDATE catalog_notifications SET revision=revision+1 WHERE id=1;" if table in ('identity_analysis_jobs','identity_evidence','clip_reviews') else ''
         conn.execute(f'DROP TRIGGER IF EXISTS sync_{table}_{event.lower()}')
         conn.execute(f"""CREATE TRIGGER sync_{table}_{event.lower()} AFTER {event} ON {table}
             {when} BEGIN
@@ -42,7 +43,7 @@ def ensure_clip_sync(conn):
         row = 'OLD' if event == 'DELETE' else 'NEW'
         when = 'WHEN ' + ' OR '.join(f'OLD.{f} IS NOT NEW.{f}' for f in fields) if event == 'UPDATE' else ''
         install('clips', f'{row}.id', event, when)
-        for table in ('clip_validation','clip_detections','clip_unknown_motion',
+        for table in ('clip_reviews','clip_validation','clip_detections','clip_unknown_motion',
                       'identity_analysis_jobs','identity_evidence'):
             # Updates may change an association: invalidate both old and new IDs.
             select = ("SELECT OLD.catalog_id, revision FROM clip_sync_state WHERE id=1 UNION "
@@ -52,13 +53,14 @@ def ensure_clip_sync(conn):
         install('identities', None, event, select=f"""SELECT DISTINCT d.catalog_id,s.revision
             FROM clip_detections d CROSS JOIN clip_sync_state s
             WHERE d.identity_id={row}.identity_id AND s.id=1""")
+    if review_upgrade:conn.execute('UPDATE clip_sync_state SET epoch=? WHERE id=1',(uuid.uuid4().hex,))
     conn.commit()
 
 
 def sync_clips(db_path, token=None):
     from catalog_store import open_catalog_notifications, list_clips
     conn = sqlite3.connect(db_path)
-    if not conn.execute("SELECT 1 FROM sqlite_master WHERE name='clip_sync_state'").fetchone():
+    if not conn.execute("SELECT 1 FROM sqlite_master WHERE name='clip_sync_state'").fetchone() or not conn.execute("SELECT 1 FROM sqlite_master WHERE name='clip_reviews'").fetchone() or not conn.execute("SELECT 1 FROM sqlite_master WHERE name='sync_clip_reviews_insert'").fetchone():
         conn.close()
         conn = open_catalog_notifications(db_path)
     with closing(conn):

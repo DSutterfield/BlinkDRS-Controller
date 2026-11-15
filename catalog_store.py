@@ -440,6 +440,9 @@ def list_clips(db_path, limit=100, offset=0, include_damaged=False, *, _conn=Non
         if _conn is None:
             ensure_clip_validation(conn)
             ensure_identities(conn)
+            from clip_review_state import ensure as ensure_reviews
+            ensure_reviews(conn)
+            conn.commit()
         visibility = "1 = 1" if include_damaged else "NOT EXISTS (SELECT 1 FROM clip_validation v WHERE v.catalog_id = clips.id AND v.status = 'damaged')"
         total = conn.execute(
             f"""
@@ -454,7 +457,7 @@ def list_clips(db_path, limit=100, offset=0, include_damaged=False, *, _conn=Non
             SELECT COUNT(*)
             FROM clips
             WHERE local_present = 1 AND {visibility}
-              AND COALESCE(watched, 0) = 0
+              AND NOT EXISTS(SELECT 1 FROM clip_reviews r WHERE r.catalog_id=clips.id)
             """
         ).fetchone()[0]
 
@@ -478,6 +481,7 @@ def list_clips(db_path, limit=100, offset=0, include_damaged=False, *, _conn=Non
                 duration_ms,
                 time_zone,
                 thumbnail_path,
+                EXISTS(SELECT 1 FROM clip_reviews r WHERE r.catalog_id=clips.id) AS reviewed,
                 COALESCE((SELECT state FROM identity_analysis_jobs a WHERE a.catalog_id=clips.id), 'not_analyzed') AS analysis_state,
                 (SELECT updated_at FROM identity_analysis_jobs a WHERE a.catalog_id=clips.id AND a.state='running') AS analysis_started_at,
                 COALESCE((SELECT status FROM clip_validation v WHERE v.catalog_id = clips.id), 'unchecked') AS validation_status
@@ -516,6 +520,8 @@ def list_clips(db_path, limit=100, offset=0, include_damaged=False, *, _conn=Non
                     "created_at": row["captured_at"],
                     "updated_at": row["blink_updated_at"],
                     "watched": bool(row["watched"]),
+                    "reviewed": bool(row["reviewed"]),
+                    "review_pending": not bool(row["reviewed"]),
                     "source": row["source"],
                     "type": row["media_type"],
                     "trigger_type": row["trigger_type"],
@@ -711,6 +717,9 @@ def open_catalog_notifications(db_path):
     """)
     from identity_store import ensure_identities
     ensure_identities(conn)
+    from clip_review_state import ensure as ensure_reviews
+    ensure_reviews(conn)
+    conn.commit()
     from clip_sync import ensure_clip_sync
     ensure_clip_sync(conn)
     return conn

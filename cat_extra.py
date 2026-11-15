@@ -116,6 +116,8 @@ class CatSearchModels(SubjectConsensusModels):
         self.scene_proposals=[] if self.proposal_detector is None else self.proposal_detector.detect(frame)
         from identity_motion_zones import permits
         self.scene_proposals=[d for d in self.scene_proposals if permits(self,d["box"],frame.shape)]
+        if __import__('os').environ.get('BLINK_MOTION_BACKGROUND_FILTER')=='1':
+            self.models.__dict__.setdefault('_route_native_proposals',[]).extend(dict(d)for d in self.scene_proposals)
         pending=[];anchors=[];h,w=frame.shape[:2]
         # Existing detections supply the preceding view for later weak
         # proposals. Keeping their crop must not discard this evidence.

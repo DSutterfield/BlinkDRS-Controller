@@ -101,8 +101,19 @@ def attach(conn,rows):
     for row in rows:
         did=row['detection_id']
         if row.get('confirmed') or row.get('analysis_excluded') or row['subject_type'] not in ('Unknown','Cat','Dog'):continue
-        if not fresh(conn,did) or target(conn,did) is None:continue
-        proposal=json.loads(conn.execute('SELECT proposal FROM name_first_cache WHERE detection_id=?',(did,)).fetchone()[0])
+        if target(conn,did) is None:continue
+        hit=conn.execute('SELECT * FROM name_first_cache WHERE detection_id=?',(did,)).fetchone()
+        if not hit or hit['policy']!=policy() or hit['signature']!=signature(conn,did):continue
+        proposal=json.loads(hit['proposal'])
+        if proposal and hit['epoch']!=epoch(conn):
+            # Keep an unchanged crop's last suggestion visible while the gallery
+            # refresh runs. This is display-only: fresh()/store()/accept() retain
+            # their epoch fences, and a scored withdrawal replaces this cache.
+            profile=conn.execute('SELECT name,subject_type FROM identities WHERE identity_id=? AND active=1',
+                (proposal.get('suggested_identity_id'),)).fetchone()
+            if not profile or profile['name']!=proposal.get('suggested_name') or profile['subject_type']!=proposal.get('suggested_subject_type'):continue
+            if row['subject_type'] not in ('Unknown',profile['subject_type']):continue
+            proposal=dict(proposal,suggestion_tier='possible',review_required=True,suggestion_refresh_pending=True)
         if proposal:row.update(proposal,identity_id=None,name=None)
 
 

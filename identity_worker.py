@@ -10,6 +10,7 @@ from identity_analysis import (claim_job, enable_new_clip_queue, finish_job,
                               WorkerHeartbeat)
 from identity_store import connect
 from identity_models import file_hash
+from source_frame_health import scoped_decode
 
 
 def archive_video(root, relative):
@@ -89,6 +90,7 @@ def sampled_frame_indices(frames, max_frames=16):
     return indices, step
 
 
+@scoped_decode
 def analyze_video(path, models, max_frames=16, checkpoint=None):
     cv2 = models.cv2
     from identity_video_decode import SampledFrameReader
@@ -160,7 +162,8 @@ def analyze_video(path, models, max_frames=16, checkpoint=None):
                     review_box,review_rank=review_region(frame.shape,box,detection['confidence'])
                     ra,rb,rc,rd=review_box;review_crop=frame[rb:rd,ra:rc]
                 scale = min(1., 256/max(review_crop.shape[:2]))
-                preview = cv2.resize(review_crop, (max(1,int(review_crop.shape[1]*scale)),max(1,int(review_crop.shape[0]*scale))))
+                from portable_video import preview as source_preview
+                preview = source_preview(cv2,review_crop)
                 encoded_ok, jpeg = cv2.imencode('.jpg', preview, [cv2.IMWRITE_JPEG_QUALITY,85])
                 if not encoded_ok:
                     raise ValueError('Could not encode a subject image.')
@@ -174,12 +177,21 @@ def analyze_video(path, models, max_frames=16, checkpoint=None):
                     if not type_ok:
                         raise ValueError('Could not encode animal Type context.')
                     type_jpeg=type_encoded.tobytes()
-                candidates = [(overlap(track['box'],box),index) for index,track in enumerate(tracks)
-                              if index not in used and track_candidate(track,detection,seconds,step/fps)]
+                from native_animal_continuity import compatible as native_compatible
+                spatial_candidates = [(overlap(track['box'],box),index) for index,track in enumerate(tracks)
+                                      if index not in used and track_candidate(track,detection,seconds,step/fps)]
+                candidates=[(score,index)for score,index in spatial_candidates
+                            if native_compatible(tracks[index],detection,vector,version,quality)]
+                if (os.environ.get('BLINK_ANIMAL_REVIEW_ROUTES')=='1' and
+                        detection['subject_type']in('Cat','Dog') and not candidates and
+                        any(score>=.3 for score,index in spatial_candidates)):
+                    from native_animal_continuity import unsupported_birth
+                    if unsupported_birth(frame_type,type_vector,type_version,type_quality,models):
+                        continue
                 if detection.get('detail_temporal_candidate'):
                     from animal_type_temporal import temporal_animal_match
                     eligible = [index for index,track in enumerate(tracks)
-                                if index not in used and temporal_animal_match(
+                                if index not in used and native_compatible(track,detection,vector,version,quality) and temporal_animal_match(
                                     track,detection,box,seconds,step/fps,vector,
                                     type_vector,type_version,type_quality,models)]
                     # An uncertain new view cannot start a track or choose
@@ -258,7 +270,11 @@ def analyze_video(path, models, max_frames=16, checkpoint=None):
                      len(audit['merged_fragments']), len(audit['background_unknowns']))
         from cat_review_small import enrich
         from review_link_pilot import annotate
-        return annotate(path,enrich(tracks,models),models,checkpoint)
+        from crossing_tracker import annotate as annotate_crossing
+        if os.environ.get('BLINK_ANIMAL_REVIEW_ROUTES')=='1':
+            from animal_route_runtime import run as review_routes
+            return review_routes(path,enrich(tracks,models),models,checkpoint)
+        return annotate_crossing(path,annotate(path,enrich(tracks,models),models,checkpoint),models,checkpoint)
     finally:
         reader.close()
 
@@ -282,13 +298,20 @@ def process_one(db_path, archive_root, job, models, checkpoint=None, *, motion_z
     try:
         scene = PersonConsensusModels(models, checkpoint, catalog_id=job['catalog_id'])
         observations = analyze_video(path, scene, checkpoint=checkpoint)
+        logging.info('Clip %s motion zones %s: suppressed %s proposals, skipped %s views',
+                     job['catalog_id'], motion_zones.revision, motion_zones.suppressed, motion_zones.skipped_views)
+        def verify_source():
+            if file_hash(path) != fingerprint:
+                raise ValueError('Recording changed during analysis; retry once it is stable.')
+        verify_source()
+        from possible_id_zoom import open_zoom
+        with open_zoom(path,scene,checkpoint) as zoom:
+            if zoom is None:
+                publish_detections(db_path,job['catalog_id'],fingerprint,observations)
+            else:
+                publish_detections(db_path,job['catalog_id'],fingerprint,observations,zoom=zoom,verify_source=verify_source)
     finally:
         models.motion_zones = previous_zones
-    logging.info('Clip %s motion zones %s: suppressed %s proposals, skipped %s views',
-                 job['catalog_id'], motion_zones.revision, motion_zones.suppressed, motion_zones.skipped_views)
-    if file_hash(path) != fingerprint:
-        raise ValueError('Recording changed during analysis; retry once it is stable.')
-    publish_detections(db_path,job['catalog_id'],fingerprint,observations)
     logging.info('Analyzed clip %s in %.1f seconds; %s subject appearances',
                  job['catalog_id'], time.monotonic()-started, len(observations))
 

@@ -51,6 +51,8 @@ def ensure_identities(conn):
     ensure_helper_revisions(conn)
     from working_identity import ensure as ensure_working
     ensure_working(conn)
+    from identity_paths import ensure as ensure_paths
+    ensure_paths(conn)
     from dog_review_cache import ensure as ensure_dog_review_cache
     ensure_dog_review_cache(conn)
     from name_first_review_config import enabled as name_first_enabled
@@ -164,6 +166,8 @@ def clip_identities(conn, catalog_id, *, promote=False):
         if row.get("suggestion_tier")=="probable" and row["review_required"] and not promote:
             # An unresolved Type still needs a human even with a name hint.
             row["suggestion_tier"]="possible"
+    from identity_paths import attach as attach_paths
+    attach_paths(conn,catalog_id,rows)
     if not rows:
         marked = conn.execute('SELECT 1 FROM clip_unknown_motion WHERE catalog_id=?', (catalog_id,)).fetchone()
         analyzed = conn.execute("SELECT 1 FROM identity_analysis_jobs WHERE catalog_id=? AND state='done'", (catalog_id,)).fetchone()
@@ -181,6 +185,8 @@ def mark_unknown_motion(db_path, catalog_id):
         if conn.execute('SELECT 1 FROM clip_detections WHERE catalog_id=?', (catalog_id,)).fetchone():
             raise ValueError('Remove the subject labels before marking no visible subject.')
         conn.execute('INSERT OR IGNORE INTO clip_unknown_motion(catalog_id) VALUES(?)', (catalog_id,))
+        from clip_review_state import complete_identity_review
+        complete_identity_review(conn,catalog_id)
         return clip_identities(conn, catalog_id)
 
 
@@ -202,25 +208,56 @@ def get_clip_identities(db_path, catalog_id):
         return clip_identities(conn, catalog_id)
 
 
+def get_clip_identity_snapshot(db_path, catalog_id):
+    """Refresh hints, then bind labels and analysis state to one stable read.
+
+    Legacy label-only reads cannot tell an empty failed/pending result from a
+    completed no-detection result. data_version detects concurrent commits even
+    when the cache schema helpers end a read transaction internally.
+    """
+    get_clip_identities(db_path, catalog_id)
+    with connect(db_path) as conn:
+        require_clip(conn, catalog_id)
+        from clip_review_state import ensure as ensure_reviews
+        ensure_reviews(conn)
+        conn.commit()  # Finish migration before the concurrent read snapshot.
+        for _ in range(3):
+            before=conn.execute('PRAGMA data_version').fetchone()[0]
+            labels=clip_identities(conn,catalog_id)
+            row=conn.execute('SELECT state,message FROM identity_analysis_jobs WHERE catalog_id=?',(catalog_id,)).fetchone()
+            after=conn.execute('PRAGMA data_version').fetchone()[0]
+            if before==after:
+                return dict(labels=labels,reviewed=conn.execute('SELECT 1 FROM clip_reviews WHERE catalog_id=?',(catalog_id,)).fetchone()is not None,analysis_state=row['state'] if row else None,
+                            analysis_message=row['message'] if row else '',identity_revision=after)
+    raise sqlite3.OperationalError('Identity snapshot changed during refresh; retry')
+
+
 def require_clip(conn, catalog_id):
     if not conn.execute('SELECT 1 FROM clips WHERE id=? AND local_present=1',
                         (catalog_id,)).fetchone():
         raise LookupError('Locally available clip not found.')
 
 
-def assign_identity(db_path, catalog_id, identity_id, subject_type, detection_id=None):
+def assign_identity(db_path, catalog_id, identity_id, subject_type, detection_id=None, path_key=None):
     """Explicit human assignment/correction. No fabricated confidence or training sample."""
     if subject_type not in ('Person', 'Cat', 'Dog', 'Vehicle', 'Unknown'):
         raise ValueError('Invalid subject type.')
     if subject_type in ('Vehicle','Unknown') and identity_id is not None:
         raise ValueError('Vehicle and Unknown Type do not support named profiles.')
     with connect(db_path) as conn:
+        conn.execute("BEGIN IMMEDIATE")
         require_clip(conn, catalog_id)
         if identity_id is not None:
             identity = conn.execute('SELECT * FROM identities WHERE identity_id=? AND active=1',
                                     (identity_id,)).fetchone()
             if identity is None or identity['subject_type'] != subject_type:
                 raise ValueError('Choose an active identity of the same subject type.')
+        targets=[detection_id]
+        if path_key is not None:
+            from identity_paths import members
+            targets=members(conn,catalog_id,path_key)
+            if detection_id is None or detection_id not in targets:
+                raise ValueError('The linked path changed. Refresh and review it again.')
         conn.execute('DELETE FROM clip_unknown_motion WHERE catalog_id=?', (catalog_id,))
         if detection_id is None:
             # Repeated Add/Confirm does not create duplicate whole-clip manual labels.
@@ -232,26 +269,29 @@ def assign_identity(db_path, catalog_id, identity_id, subject_type, detection_id
                     (catalog_id,identity_id,subject_type,confirmed,confirmed_at,model_version)
                     VALUES(?,?,?,1,CURRENT_TIMESTAMP,'manual')""", (catalog_id, identity_id, subject_type))
         else:
-            result = conn.execute("""UPDATE clip_detections SET identity_id=?, subject_type=?,
-                confirmed=1, confirmed_at=CURRENT_TIMESTAMP WHERE catalog_id=? AND detection_id=?""",
-                (identity_id, subject_type, catalog_id, detection_id))
-            if result.rowcount != 1:
-                raise LookupError('Detection not found for this clip.')
-            # Explicit Confirm / Change restores this crop to normal use.
-            conn.execute("DELETE FROM subject_analysis_exclusions WHERE detection_id=?",(detection_id,))
-            # A corrected label invalidates old reference samples for this detection.
-            conn.execute('DELETE FROM identity_samples WHERE detection_id=?', (detection_id,))
-            from identity_analysis import learn_confirmed
-            learn_confirmed(conn, detection_id)
-            # A linked subject replaces the redundant whole-clip label for that name.
-            if identity_id is not None and conn.execute(
-                    'SELECT 1 FROM identity_evidence WHERE detection_id=? AND crop_jpeg IS NOT NULL',
-                    (detection_id,)).fetchone():
-                redundant = "catalog_id=? AND identity_id=? AND subject_type=? AND first_seen_seconds IS NULL AND detection_id<>?"
-                args = (catalog_id, identity_id, subject_type, detection_id)
-                conn.execute('DELETE FROM identity_samples WHERE detection_id IN '
-                             '(SELECT detection_id FROM clip_detections WHERE ' + redundant + ')', args)
-                conn.execute('DELETE FROM clip_detections WHERE ' + redundant, args)
+            for detection_id in targets:
+                result = conn.execute("""UPDATE clip_detections SET identity_id=?, subject_type=?,
+                    confirmed=1, confirmed_at=CURRENT_TIMESTAMP WHERE catalog_id=? AND detection_id=?""",
+                    (identity_id, subject_type, catalog_id, detection_id))
+                if result.rowcount != 1:
+                    raise LookupError('Detection not found for this clip.')
+                # Explicit Confirm / Change restores this crop to normal use.
+                conn.execute("DELETE FROM subject_analysis_exclusions WHERE detection_id=?",(detection_id,))
+                # A corrected label invalidates old reference samples for this detection.
+                conn.execute('DELETE FROM identity_samples WHERE detection_id=?', (detection_id,))
+                from identity_analysis import learn_confirmed
+                learn_confirmed(conn, detection_id)
+                # A linked subject replaces the redundant whole-clip label for that name.
+                if identity_id is not None and conn.execute(
+                        'SELECT 1 FROM identity_evidence WHERE detection_id=? AND crop_jpeg IS NOT NULL',
+                        (detection_id,)).fetchone():
+                    redundant = "catalog_id=? AND identity_id=? AND subject_type=? AND first_seen_seconds IS NULL AND detection_id<>?"
+                    args = (catalog_id, identity_id, subject_type, detection_id)
+                    conn.execute('DELETE FROM identity_samples WHERE detection_id IN '
+                                 '(SELECT detection_id FROM clip_detections WHERE ' + redundant + ')', args)
+                    conn.execute('DELETE FROM clip_detections WHERE ' + redundant, args)
+        from clip_review_state import complete_identity_review
+        complete_identity_review(conn,catalog_id)
         return clip_identities(conn, catalog_id)
 
 
@@ -269,4 +309,7 @@ def remove_detection(db_path, catalog_id, detection_id):
         if conn.execute('DELETE FROM clip_detections WHERE catalog_id=? AND detection_id=?',
                         (catalog_id, detection_id)).rowcount != 1:
             raise LookupError('Detection not found for this clip.')
+        from clip_review_state import complete_identity_review
+        complete_identity_review(conn,catalog_id)
         return clip_identities(conn, catalog_id)
+

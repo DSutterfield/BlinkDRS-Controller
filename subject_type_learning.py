@@ -65,9 +65,17 @@ def diverse_cat_references(rows, limit=128):
     return [rows[index] for index in selected]
 
 
-def load_references(db_path, model, exclude_clip):
+def load_references(db_path, model, exclude_clip, *, read_only=False):
     references = []
-    with connect(db_path) as conn:
+    if read_only:
+        import sqlite3
+        from pathlib import Path
+        connection=sqlite3.connect(Path(db_path).resolve().as_uri()+'?mode=ro',uri=True)
+        connection.row_factory=sqlite3.Row
+        from contextlib import closing
+        connection=closing(connection)
+    else:connection=connect(db_path)
+    with connection as conn:
         for kind in ('Person','Cat','Dog','Vehicle'):
             rows = conn.execute("""SELECT t.*,d.catalog_id FROM subject_type_samples t
                 JOIN clip_detections d USING(detection_id)

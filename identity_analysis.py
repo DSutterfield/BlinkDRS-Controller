@@ -168,6 +168,10 @@ def enable_new_clip_queue(db_path):
 
 @defer_when_busy
 def claim_job(db_path):
+    # Controlled route rollout: PC performs video inference; Pi maintenance
+    # continues and queued clips wait safely when the helper is unavailable.
+    import os
+    if os.environ.get('BLINK_PC_ROUTE_HELPER_ONLY')=='1':return None
     with connect(db_path) as conn:
         ensure_analysis(conn)
         conn.execute('BEGIN IMMEDIATE')
@@ -226,7 +230,7 @@ def match_identity(conn, subject_type, model, vector, threshold, margin):
     return best_id, best
 
 
-def prepare_detections(conn, catalog_id, observations, fingerprint=None):
+def prepare_detections(conn, catalog_id, observations, fingerprint=None, *, zoom=None):
     prepared = []
     if conn.execute('SELECT 1 FROM clip_unknown_motion WHERE catalog_id=?', (catalog_id,)).fetchone():
         return prepared
@@ -237,6 +241,8 @@ def prepare_detections(conn, catalog_id, observations, fingerprint=None):
         from review_link_pilot import publication_sources
         review_observations = publication_sources(conn,catalog_id,fingerprint,observations)
     from working_identity import resolved_sql
+    from possible_id_zoom import reconsider
+    path_decisions={}
     stopped={r[0] for r in conn.execute(f'''SELECT e.detection_key FROM identity_evidence e JOIN clip_detections d USING(detection_id)
         WHERE e.catalog_id=? AND (d.confirmed=1 OR {resolved_sql()})''',(catalog_id,))} if fingerprint else set()
     for item in observations:
@@ -244,6 +250,18 @@ def prepare_detections(conn, catalog_id, observations, fingerprint=None):
             continue
         source=next((t for t in review_observations if t['key']==item['key']),item)
         review_item=scoring_item(source,review_observations) if review_pilot else item
+        group=tuple(source['_review_link_keys']) if review_item is not source else ()
+        if group and group in path_decisions:
+            item=dict(item)
+            field,proposal,revision=path_decisions[group]
+            if field is None:
+                prepared.append((item,proposal,None,[]))
+                continue
+            item[field]=proposal
+            if field=='_dog_review':
+                item['_dog_review_revision']=revision
+            prepared.append((item,None,None,[]))
+            continue
         if item['subject_type'] == 'Unknown':
             iid, similarity = None, None
         elif item['subject_type'] == 'Dog':
@@ -264,13 +282,20 @@ def prepare_detections(conn, catalog_id, observations, fingerprint=None):
         item = dict(item)
         if iid is None and item['subject_type'] == 'Cat':
             from cat_review_evidence import recommend
-            item['_cat_review'] = recommend(conn,review_item,catalog_id,ranks)
+            item['_cat_review'] = reconsider(recommend,conn,review_item,catalog_id,ranks,zoom,item)
         elif item['subject_type']=='Dog':
             from dog_review_config import enabled as dog_pilot
             if dog_pilot():
                 from dog_review_evidence import recommend
-                item['_dog_review']=recommend(conn,review_item,catalog_id,ranks)
+                item['_dog_review']=reconsider(recommend,conn,review_item,catalog_id,ranks,zoom,item)
                 item['_dog_review_revision']=dog_epoch
+        if group:
+            field='_dog_review' if item['subject_type']=='Dog' else '_cat_review'
+            proposal=item.get(field)
+            if iid is not None:
+                path_decisions[group]=(None,iid,None)
+            elif proposal and proposal.get('suggestion_tier')=='probable':
+                path_decisions[group]=(field,proposal,dog_epoch)
         prepared.append((item, iid, similarity, ranks))
     return prepared
 
@@ -325,18 +350,22 @@ def publish_prepared(conn, catalog_id, fingerprint, observations, prepared):
         if item['subject_type']=='Dog' and dog_pilot() and item.get('_dog_review_revision') is not None:
             from dog_review_cache import store as store_dog
             store_dog(conn,did,item.get('_dog_review'),expected_revision=item['_dog_review_revision'])
+    from identity_paths import publish as publish_paths
+    publish_paths(conn,catalog_id,fingerprint,observations)
     conn.execute("UPDATE identity_analysis_jobs SET state='done',message=?,updated_at=CURRENT_TIMESTAMP WHERE catalog_id=?",
                  (f"Analyzed sampled frames; {len(observations)} subject appearances. Sampling can miss brief activity.",catalog_id))
 
 
-def publish_detections(db_path, catalog_id, fingerprint, observations):
+def publish_detections(db_path, catalog_id, fingerprint, observations, *, zoom=None, verify_source=None):
     """Preserve confirmed labels and removed evidence on every retry."""
     import time
     for attempt in range(3):
         try:
             with connect(db_path, timeout=30) as conn:
                 require_clip(conn, catalog_id)
-                prepared = prepare_detections(conn, catalog_id, observations, fingerprint=fingerprint)
+                prepared = prepare_detections(conn, catalog_id, observations, fingerprint=fingerprint,zoom=zoom)
+            if verify_source is not None:
+                verify_source()
             with connect(db_path, timeout=30) as conn:
                 conn.execute('BEGIN IMMEDIATE')
                 publish_prepared(conn, catalog_id, fingerprint, observations, prepared)

@@ -1,1 +1,7 @@
 templates/index.html text eol=crlf
+
+# Keep source fingerprints byte-exact across Windows and the Pi.
+*.py -text
+deploy/releases/*.json -text
+source-renderer/provenance.json -text
+source-renderer/COPYING.LGPLv2.1 -text

@@ -10,6 +10,8 @@ MAX_GROUP = 8
 SETTINGS_PATH = Path(__file__).with_name('.saved-view-review-pilot.json')
 
 def enabled():
+    if os.environ.get('BLINK_ANIMAL_REVIEW_ROUTES')=='1':return True
+    if os.environ.get('BLINK_CROSSING_TRACKER')=='1':return True
     if PILOT_ENV in os.environ: return os.environ[PILOT_ENV] == '1'
     try: return json.loads(SETTINGS_PATH.read_text()).get('enabled') is True
     except (OSError,ValueError,AttributeError): return False
@@ -111,14 +113,17 @@ def annotate(path, tracks, models, checkpoint=None):
 def scoring_item(item, observations):
     """Ephemeral view union; caller must publish ORIGINAL item/views, never this copy."""
     if not enabled() or item.get('confirmed') or item.get('identity_id') is not None: return item
+    from animal_review_routes import group_for
+    route_group=group_for(item,observations)
+    limit=16 if route_group else MAX_GROUP
     keys = item.get('_review_link_keys')
-    if not isinstance(keys,list) or not 2 <= len(keys) <= MAX_GROUP or item['key'] not in keys or len(set(keys))!=len(keys): return item
+    if not isinstance(keys,list) or not 2 <= len(keys) <= limit or item['key'] not in keys or len(set(keys))!=len(keys): return item
     by_key = {t['key']:t for t in observations}
     if any(k not in by_key for k in keys): return item
     members = [by_key[k] for k in keys]
     if item['subject_type'] not in ('Cat','Dog') or any(t['subject_type']!=item['subject_type'] or t.get('_review_link_keys')!=keys or t.get('confirmed') or t.get('identity_id') is not None for t in members): return item
-    times = sorted((t['first_seen_seconds'],t['last_seen_seconds']) for t in members)
-    if any(a[1]>=b[0] for a,b in zip(times,times[1:])): return item
+    from review_path_policy import compatible
+    if not compatible(members):return item
     views,seen=[],set()
     for member in members:
         candidates=list(member.get('views',[]))
@@ -142,6 +147,10 @@ def publication_sources(conn,catalog_id,fingerprint,observations):
         LEFT JOIN subject_analysis_exclusions x USING(detection_id)
         WHERE e.catalog_id=? AND (d.confirmed=1 OR x.detection_id IS NOT NULL)""",(catalog_id,)))
     unusable={t['key'] for t in output if hashlib.sha256(f"{fingerprint}:{t['key']}".encode()).hexdigest() in blocked}
+    from cat_fragment_alias import bound
+    from animal_review_routes import bound as route_bound
+    unusable.update(t['key'] for t in output if '_animal_route_certificate' in t and not route_bound(t,fingerprint))
+    unusable.update(t['key'] for t in output if '_cat_alias_certificate' in t and not bound(t,fingerprint))
     groups=[t.get('_review_link_keys',[]) for t in output]
     affected=set().union(*(set(g) for g in groups if unusable.intersection(g))) if groups else set()
     for t in output:

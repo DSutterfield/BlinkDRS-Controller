@@ -24,6 +24,16 @@ class HelperQueueTests(unittest.TestCase):
     def lease(self,ttl=900):
         m=self.q.claim('PC-slot-1','contract',ttl);return self.q.export(m['token'],self.root/m['token'])
     def packet(self,m,rows=None):return encode(m,[self.observation()] if rows is None else rows)
+    def test_pc_route_only_preserves_job_and_remote_claim_still_works(self):
+        with patch.dict('os.environ',BLINK_PC_ROUTE_HELPER_ONLY='1'):
+            self.assertIsNone(claim_job(self.db))
+            self.assertEqual(self.lease()['catalog_id'],1)
+    def test_default_local_claim_remains_available_for_rollback(self):
+        with patch.dict('os.environ',BLINK_PC_ROUTE_HELPER_ONLY='0'):
+            self.assertEqual(claim_job(self.db)['catalog_id'],1)
+    def test_pc_route_only_does_not_open_or_change_catalog(self):
+        with patch.dict('os.environ',BLINK_PC_ROUTE_HELPER_ONLY='1'),patch('identity_analysis.connect',side_effect=AssertionError('Local claim touched DB')):
+            self.assertIsNone(claim_job(self.db))
     def test_atomic_accept_and_exact_duplicate_ack(self):
         m=self.lease();data=self.packet(m);self.assertFalse(self.q.commit(data)['duplicate']);self.now+=10000;self.assertTrue(self.q.commit(data)['duplicate']);self.assertEqual(self.row('SELECT COUNT(*) FROM clip_detections')[0],1);self.assertEqual(self.row('SELECT state FROM identity_analysis_jobs')[0],'done')
     def test_changed_duplicate_is_rejected(self):
@@ -46,6 +56,13 @@ class HelperQueueTests(unittest.TestCase):
     def test_three_releases_fail_job(self):
         for _ in range(3):m=self.q.claim('PC-slot-1','contract');self.q.release(m['token'])
         self.assertEqual(self.row('SELECT state FROM identity_analysis_jobs')[0],'failed');self.assertIsNone(self.q.claim('next','contract'))
+    def test_failed_recording_preserves_reason_without_marking_empty(self):
+        for _ in range(3):
+            m=self.q.claim('PC-slot-1','contract')
+            self.q.release(m['token'],reason='ValueError: Unsupported portable source duration')
+        state,message=self.row('SELECT state,message FROM identity_analysis_jobs')
+        self.assertEqual(state,'failed');self.assertIn('Unsupported portable source duration',message)
+        self.assertEqual(self.row('SELECT COUNT(*) FROM clip_unknown_motion')[0],0)
     def test_successful_runs_do_not_consume_later_retry_budget(self):
         for _ in range(3):m=self.lease();self.q.commit(self.packet(m));queue_clip(self.db,1)
         m=self.q.claim('PC-slot-1','contract',30);self.now+=31;self.assertIsNotNone(self.q.claim('PC-slot-2','contract'))

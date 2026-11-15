@@ -161,5 +161,7 @@ def _store_crop(db_path, catalog_id, seconds, jpeg, identity_id, subject_type, a
             conn.execute('DELETE FROM identity_samples WHERE detection_id IN (SELECT detection_id FROM clip_detections WHERE catalog_id=? AND identity_id=? AND first_seen_seconds IS NULL)', (catalog_id,identity_id))
             conn.execute('DELETE FROM clip_detections WHERE catalog_id=? AND identity_id=? AND first_seen_seconds IS NULL',(catalog_id,identity_id))
         from identity_store import clip_identities
+        from clip_review_state import complete_identity_review
+        complete_identity_review(conn,catalog_id)
         labels = clip_identities(conn, catalog_id)
     return labels

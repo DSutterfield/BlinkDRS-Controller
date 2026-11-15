@@ -23,6 +23,7 @@ class Assignment(BaseModel):
     identity_id: Optional[int] = Field(default=None, gt=0)
     subject_type: Literal['Person', 'Cat', 'Dog', 'Vehicle', 'Unknown']
     detection_id: Optional[int] = Field(default=None, gt=0)
+    path_key: Optional[str] = Field(default=None, min_length=64, max_length=64)
 
 
 class ManualCrop(BaseModel):
@@ -160,6 +161,14 @@ def install_identity_api(app, controller):
     def labels(catalog_id: int):
         return run(get_clip_identities, catalog_id)
 
+    @app.get('/api/v1/clips/catalog/{catalog_id}/identity-snapshot')
+    def identity_snapshot(catalog_id: int):
+        from identity_store import get_clip_identity_snapshot
+        try:
+            return run(get_clip_identity_snapshot,catalog_id)
+        except sqlite3.OperationalError as exc:
+            raise HTTPException(503,'Identity details changed during refresh; retry') from exc
+
     @app.post('/api/v1/clips/catalog/{catalog_id}/identities/{detection_id}/unidentifiable')
     def no_identifiable_subject(catalog_id: int, detection_id: int):
         from subject_exclusions import mark
@@ -171,7 +180,7 @@ def install_identity_api(app, controller):
 
     @app.put('/api/v1/clips/catalog/{catalog_id}/identities')
     def assign(catalog_id: int, body: Assignment):
-        return run(assign_identity, catalog_id, body.identity_id, body.subject_type, body.detection_id)
+        return run(assign_identity, catalog_id, body.identity_id, body.subject_type, body.detection_id, body.path_key)
 
     @app.delete('/api/v1/clips/catalog/{catalog_id}/identities/{detection_id}')
     def remove(catalog_id: int, detection_id: int):

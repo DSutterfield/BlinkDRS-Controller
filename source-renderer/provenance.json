@@ -1,0 +1,9 @@
+{
+  "release": "9.0",
+  "platform": "linux-aarch64",
+  "source_url": "https://ffmpeg.org/releases/ffmpeg-9.0.tar.xz",
+  "source_sha256": "7f607a00dd0d28a729d5a4811205812eef01cf6ef6155025febb6f36a9062d52",
+  "binary_sha256": "bcc9c1270ab90322ef773e499b0a29df23611061f93181e6af8786664adda15e",
+  "version": "ffmpeg version 9.0 Copyright (c) 2000-2026 the FFmpeg developers",
+  "offline_only": true
+}

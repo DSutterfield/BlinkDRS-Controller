@@ -36,8 +36,9 @@ def recover_local_jobs(db):
         conn.execute("""UPDATE identity_analysis_jobs SET state='failed',message='Worker interrupted; retry analysis',updated_at=CURRENT_TIMESTAMP
             WHERE state='running' AND NOT EXISTS(SELECT 1 FROM pc_helper_leases h WHERE h.catalog_id=identity_analysis_jobs.catalog_id AND h.status='leased')""")
 class Coordinator:
-    def __init__(self,db,archive,contract,zones,ready=lambda:False,clock=time.time):
+    def __init__(self,db,archive,contract,zones,ready=lambda:False,clock=time.time,transfer_root=None):
         self.db=Path(db);self.archive=Path(archive);self.contract=contract;self.zones=zones;self.ready=ready;self.clock=clock
+        self.transfer_root=Path(transfer_root) if transfer_root is not None else None
         if not self.db.is_file() or not self.archive.is_dir():raise ValueError('Existing catalog and archive required')
         with connect(db):pass
     def claim(self,owner,contract,ttl=900):
@@ -79,12 +80,13 @@ class Coordinator:
         if type(ttl) is not int or not 30<=ttl<=1800:raise ValueError('Invalid lease duration')
         with transaction(self.db) as conn:
             row,manifest=self._lease(conn,token);conn.execute('UPDATE pc_helper_leases SET expires=? WHERE token=?',(self.clock()+ttl,token));return dict(status='leased',expires=self.clock()+ttl)
-    def release(self,token,terminal=False):
+    def release(self,token,terminal=False,reason=None):
         with transaction(self.db) as conn:
             existing=conn.execute('SELECT status FROM pc_helper_leases WHERE token=?',(token,)).fetchone()
             if existing and existing[0]=='reference_changed':return  # Client cleanup is idempotent.
             row,manifest=self._lease(conn,token);conn.execute("UPDATE pc_helper_leases SET status='released' WHERE token=?",(token,));attempts=conn.execute("SELECT COUNT(*) FROM pc_helper_leases WHERE catalog_id=? AND status IN ('leased','expired','released')",(row['catalog_id'],)).fetchone()[0]
-            conn.execute("UPDATE identity_analysis_jobs SET state=?,message='PC helper returned job',updated_at=CURRENT_TIMESTAMP WHERE catalog_id=?",('failed' if terminal or attempts>=3 else 'queued',row['catalog_id']))
+            message='PC helper returned job'+(': '+reason[:500] if reason else '')
+            conn.execute("UPDATE identity_analysis_jobs SET state=?,message=?,updated_at=CURRENT_TIMESTAMP WHERE catalog_id=?",('failed' if terminal or attempts>=3 else 'queued',message,row['catalog_id']))
     def retry_reference_change(self,token,reason):
         # Only controller-detected input conflicts take this path; callers cannot
         # excuse arbitrary inference failures by supplying a release flag.
@@ -166,6 +168,7 @@ class Coordinator:
                 return dict(status='accepted',duplicate=True)
         # Identity edits need only fresh Pi-side scoring, never repeated PC video
         # inference. Fence that scoring separately under the short write lock.
+        replayed=None
         for attempt in range(3):
             with closing(sqlite3.connect(self.db,timeout=30)) as conn:
                 conn.row_factory=sqlite3.Row
@@ -174,7 +177,17 @@ class Coordinator:
                 if not self.ready():raise Paused('Controller is busy or unavailable')
                 row,manifest=self._lease(conn,packet['token']);cid=row['catalog_id']
                 if 'references_sha256' not in manifest or packet['manifest_sha256']!=sha(canonical(manifest)) or packet['contract']!=self.contract or packet['video_sha256']!=manifest['video_sha256']:raise Conflict('Evidence does not match leased inputs')
+                from pc_helper_route_transfer import CONTRACT
+                if manifest['contract']==CONTRACT and packet['schema']!=2:raise Conflict('Route contract cannot be downgraded')
                 epoch=self._verify_inputs(conn,cid,manifest)
+                if packet['schema']==2:
+                    if self.transfer_root is None:raise Conflict('Route replay transfer root unavailable')
+                    if replayed is None:
+                        from pc_helper_route_transfer import replay
+                        video=path_in(self.archive,conn.execute('SELECT video_path FROM clips WHERE id=?',(cid,)).fetchone()[0])
+                        refs=path_in(self.transfer_root,'outgoing/'+packet['token']+'/references.sqlite')
+                        replayed=replay(packet,observations,manifest,video,refs)
+                    observations=replayed
                 scoring_revision=identity_revision(conn)
                 from identity_analysis import prepare_detections,publish_prepared
                 prepared=prepare_detections(conn,cid,observations,fingerprint=packet['video_sha256'])

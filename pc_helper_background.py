@@ -1,19 +1,23 @@
-"""BlinkDRS PC helper 1.0.6: two independent, supervised background slots."""
+"""BlinkDRS PC helper 1.0.19: two independent, supervised background slots."""
 import os,sys,json,time,uuid,subprocess,threading,logging,gc,re,shutil
 from pathlib import Path
-VERSION='1.0.6'
+VERSION='1.0.19'
 def atomic_json(path,data):
     path=Path(path);stage=path.with_name(path.name+'.'+uuid.uuid4().hex+'.partial');stage.write_text(json.dumps(data,indent=2));os.replace(stage,path)
 class Transport:
     def __init__(self,config):self.config=config
     def command(self,*args):
-        r=subprocess.run([self.config['transport'],*map(str,args)],capture_output=True,text=True,timeout=180,creationflags=0x08000000 if os.name=='nt' else 0)
+        r=subprocess.run([self.config['transport'],*map(str,args)],capture_output=True,text=True,timeout=360 if self.config.get('route_review_pilot') is True else 180,creationflags=0x08000000 if os.name=='nt' else 0)
         if r.returncode:raise ConnectionError((r.stderr or 'Pi connection failed')[-1000:])
         return r.stdout
     def rpc(self,request):
         import shlex
         config=self.config;folder=Path(config['data'])/'requests';folder.mkdir(exist_ok=True);script=folder/(uuid.uuid4().hex+'.sh')
-        command='cd '+shlex.quote(config['remote_source'])+'\nOPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 '+shlex.quote(config['remote_python'])+' pc_helper_bridge.py --root '+shlex.quote(config['remote_root'])+" <<'REQUEST'\n"+json.dumps(request)+"\nREQUEST\n"
+        environment=' '.join(k+'='+shlex.quote(v) for k,v in route_environment(config).items())
+        limits=''
+        if config.get('route_review_pilot') is True:
+            limits='systemd-run --user --scope --quiet -p MemoryMax=1536M -p MemorySwapMax=0 -p CPUQuota=150% /usr/bin/nice -n 19 /usr/bin/ionice -c 3 /usr/bin/env '
+        command='export XDG_RUNTIME_DIR=/run/user/$(id -u)\ncd '+shlex.quote(config['remote_source'])+'\n'+limits+'OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 '+environment+' '+shlex.quote(config['remote_python'])+' pc_helper_bridge.py --root '+shlex.quote(config['remote_root'])+" <<'REQUEST'\n"+json.dumps(request)+"\nREQUEST\n"
         try:
             script.write_text(command,newline='\n');response=json.loads(self.command(script))
         finally:
@@ -45,9 +49,24 @@ def review_pilot_environment(config):
     value='1' if config.get('saved_view_review_pilot') is True else '0'
     return dict(BLINK_SAVED_VIEW_REVIEW_PILOT=value,BLINK_SAVED_VIEW_REVIEW_INFERENCE=value)
 
+def route_environment(config):
+    if config.get('route_review_pilot') is not True:return {}
+    from pc_helper_route_transfer import CONTRACT
+    if config.get('contract')!=CONTRACT:raise ValueError('Portable route contract mismatch')
+    background=config.get('motion_background_filter',False)
+    if type(background)is not bool:raise ValueError('Motion background filter must be boolean')
+    discovery=config.get('motion_presence_discovery',False)
+    if type(discovery)is not bool:raise ValueError('Motion presence discovery must be boolean')
+    return dict(BLINK_ANIMAL_REVIEW_ROUTES='1',BLINK_PORTABLE_SOURCE='1',
+                BLINK_MOTION_PRESENCE_DISCOVERY='1'if discovery else'0',
+                BLINK_MOTION_BACKGROUND_FILTER='1'if background else'0',
+                BLINK_AI_THREADS='1',BLINK_AI_CV_THREADS='3',
+                BLINK_CROSSING_TRACKER='0',BLINK_POSSIBLE_ID_ZOOM='0',
+                BLINK_DOG_REVIEW_PILOT='1',BLINK_NAME_FIRST_PILOT='1',BLINK_SAVED_VIEW_REVIEW_PILOT='1')
+
 def slot(config_path,number):
     config=configured(config_path);data=Path(config['data']);log_setup(data,'slot-'+str(number));os.environ.update(BLINK_AI_THREADS='2',BLINK_AI_CV_THREADS='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1');sys.path[:0]=config['libraries']
-    os.environ.update(review_pilot_environment(config))
+    os.environ.update(review_pilot_environment(config));os.environ.update(route_environment(config))
     logging.info('Saved-view review pilot configured: %s; all suggestions require review',config.get('saved_view_review_pilot') is True)
     if os.name=='nt':
         import ctypes
@@ -60,7 +79,17 @@ def slot(config_path,number):
         if sha((source/name).read_bytes())!=digest:raise RuntimeError('Helper source fingerprint mismatch: '+name)
     for name,digest in config['asset_sha256'].items():
         if sha((Path(config['models'])/name).read_bytes())!=digest:raise RuntimeError('Helper model fingerprint mismatch: '+name)
-    models=LocalModels(config['models']);transport=Transport(config);workspace=data/('slot-'+str(number));workspace.mkdir(exist_ok=True);owner=os.environ.get('COMPUTERNAME','PC')+'-slot-'+str(number);logging.info('Ready: two-thread inference slot %s',owner)
+    if config.get('route_review_pilot') is True:
+        renderer=Path(config['source_ffmpeg'])
+        if not renderer.is_file() or sha(renderer.read_bytes())!=config['renderer_sha256']:raise RuntimeError('Portable renderer fingerprint mismatch')
+        os.environ['BLINK_SOURCE_FFMPEG']=str(renderer)
+        for name,digest in config['route_asset_sha256'].items():
+            if Path(name).name!=name or sha((source/'ai-models'/name).read_bytes())!=digest:raise RuntimeError('Route asset fingerprint mismatch: '+name)
+    models=LocalModels(config['models'])
+    if config.get('route_review_pilot') is True:
+        from cat_proposals import CatProposalDetector,MODEL_FILE
+        models.cat_proposal_detector=CatProposalDetector(models.cv2,source/'ai-models'/MODEL_FILE)
+    transport=Transport(config);workspace=data/('slot-'+str(number));workspace.mkdir(exist_ok=True);owner=os.environ.get('COMPUTERNAME','PC')+'-slot-'+str(number);logging.info('Ready: slot %s; Torch %s / OpenCV %s threads',owner,models.torch.get_num_threads(),models.cv2.getNumThreads())
     while configured(config_path).get('enabled') is True:
         try:
             result=run_one(transport,models,workspace,config['contract'],owner,stop_check=lambda:configured(config_path).get('enabled') is not True)

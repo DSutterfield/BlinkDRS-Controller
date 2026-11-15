@@ -72,7 +72,7 @@ def dispatch(root,request):
             with closing(sqlite3.connect(str(db))) as c:
                 mapping=c.execute('SELECT d.blink_device_id,s.blink_system_id FROM clips c JOIN devices d ON d.id=c.device_id JOIN systems s ON s.id=d.system_id WHERE c.id=?',(row[0],)).fetchone()
             cached=json.loads(cache_path(db,*mapping).read_text());policies[row[0]]=cached['zones']
-    queue=Coordinator(db,archive,config['contract'],zones,ready);action=request.get('action')
+    queue=Coordinator(db,archive,config['contract'],zones,ready,transfer_root=root);action=request.get('action')
     if action=='claim':
         cleanup_transfers(root,db)
         manifest=queue.claim(request['owner'],request['contract'])
@@ -85,7 +85,10 @@ def dispatch(root,request):
     token=request.get('token')
     if not isinstance(token,str) or not re.fullmatch('[a-f0-9]{32}',token):raise ValueError('Invalid attempt token')
     if action=='heartbeat':return queue.heartbeat(token)
-    if action=='release':queue.release(token);cleanup_transfers(root,db);return dict(status='released')
+    if action=='release':
+        reason=request.get('reason')
+        if reason is not None and (not isinstance(reason,str) or len(reason)>500):raise ValueError('Invalid helper failure reason')
+        queue.release(token,reason=reason);cleanup_transfers(root,db);return dict(status='released')
     if action=='cancel':queue.cancel(token);cleanup_transfers(root,db);return dict(status='canceled')
     if action=='commit':
         path=path_in(root,'incoming/'+str(token)+'.partial')

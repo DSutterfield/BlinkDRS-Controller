@@ -1,3 +1,4 @@
+from contextlib import closing
 import sqlite3
 import threading
 import time
@@ -13,7 +14,7 @@ class LockingTests(unittest.TestCase):
 
     def test_status_lock_does_not_abort_worker_and_recovers(self):
         set_worker_status(self.db, 'ready', 'ready')
-        with sqlite3.connect(self.db) as writer:
+        with closing(sqlite3.connect(self.db)) as writer, writer:
             writer.execute('BEGIN IMMEDIATE')
             writer.execute("UPDATE identity_worker_status SET message='held'")
             started = time.monotonic()
@@ -25,7 +26,7 @@ class LockingTests(unittest.TestCase):
 
     def test_claim_defers_without_losing_job(self):
         queue_clip(self.db, 1)
-        with sqlite3.connect(self.db) as writer:
+        with closing(sqlite3.connect(self.db)) as writer, writer:
             writer.execute('BEGIN IMMEDIATE')
             self.assertIsNone(claim_job(self.db))
         self.assertEqual(claim_job(self.db)['catalog_id'], 1)
@@ -39,7 +40,7 @@ class LockingTests(unittest.TestCase):
 
     def test_ranking_releases_writer_and_rechecks_human_edit(self):
         # WAL permits a ranking reader and independent status/human writes.
-        with sqlite3.connect(self.db) as c:
+        with closing(sqlite3.connect(self.db)) as c, c:
             c.execute('PRAGMA journal_mode=WAL')
         item = dict(key='cat',subject_type='Cat',confidence=.8,first_seen_seconds=0.,
                     last_seen_seconds=1.,detector_model='test',crop_jpeg=b'jpeg',

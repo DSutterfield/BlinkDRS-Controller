@@ -130,6 +130,20 @@ class LocalModels:
         for item in kept: item.pop("full_view")
         return kept
 
+    def animal_location_view(self, frame, window, checkpoint=None):
+        """Original-pixel contextual detection; proposes locations, never IDs."""
+        from ssd_views import iter_ssd_views
+        from identity_motion_zones import permits
+        x,y,w,h=window;view=frame[y:y+h,x:x+w];items=[]
+        for _,_,_,result in iter_ssd_views(self,[(view,x,y)],checkpoint):
+            for label,score,box in zip(result['labels'],result['scores'],result['boxes']):
+                label,score=int(label),float(score)
+                if label not in (17,18) or score<.29:continue
+                a,b,c,d=box.tolist();mapped=[a+x,b+y,c+x,d+y]
+                if not permits(self,mapped,frame.shape):continue
+                items.append(dict(subject_type='Cat' if label==17 else 'Dog',confidence=score,box=mapped,detector_model=self.detector_version))
+        return sorted(items,key=lambda t:-t['confidence'])[:8]
+
     def embedding(self, crop, kind):
         if kind == 'Vehicle':
             return None, None, 0  # Category only: no named vehicle matching.

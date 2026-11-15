@@ -1,0 +1,162 @@
+"""Opt-in v2 route evidence: replay association locally, never import capabilities.
+
+Detector proposals/feature vectors have the same trust boundary as ordinary PC
+inference. Membership, source pixels, Type ranking and publication fences do not.
+"""
+import os,re
+from pathlib import Path
+from pc_helper_wire import canonical,sha,number,text,vector,box,geometry,encode_rows,decode
+from source_frame_health import scoped_decode
+
+CONTRACT='animal-route-replay-v3'
+
+def pack_evidence(proof):
+    from portable_video import RENDERING
+    return dict(native=encode_rows(proof['native'],True),data=proof['data'],presence=proof['presence'],model=proof['model'],rendering=RENDERING)
+
+def validate_evidence(proof):
+    from portable_video import RENDERING
+    if not isinstance(proof,dict) or set(proof)!= {'native','data','presence','model','rendering'} or proof['rendering']!=RENDERING:raise ValueError('Missing/unsupported route evidence rendering')
+    model=text(proof['model'])
+    if not model.startswith('dinov2-small-cls-v1:'):raise ValueError('Unsupported route feature model')
+    native=proof['native']
+    if not isinstance(native,list) or len(native)>64:raise ValueError('Too many route sources')
+    if any(not isinstance(t,dict) or '_review_link_keys' in t for t in native):raise ValueError('Route source already grouped')
+    # Reuse all ordinary image/vector/time/duplicate-key limits. Geometry is
+    # separately validated; native inputs cannot carry a serialized certificate.
+    stub=dict(schema=1,token='source',manifest_sha256='source',video_sha256='source',contract='source',observations=native)
+    _,tracks=decode(canonical(stub))
+    for source,target in zip(native,tracks):
+        geometry(source,target,target['first_seen_seconds'],target['last_seen_seconds'])
+        for a,b in zip(source.get('views',[]),target['views']):
+            if 'box' in a:b['box']=box(a['box'])
+    data=proof['data']
+    if not isinstance(data,dict) or set(data)!= {'fps','count','proposals'}:raise ValueError('Malformed route observations')
+    fps=number(data['fps'],.01,120);count=data['count']
+    if type(count) is not int or not 1<=count<=45*fps:raise ValueError('Unsupported route duration')
+    proposals=data['proposals']
+    if not isinstance(proposals,list) or len(proposals)>4096:raise ValueError('Too many motion proposals')
+    for r in proposals:
+        if not isinstance(r,dict) or type(r.get('frame')) is not int or not 0<=r['frame']<count:raise ValueError('Invalid proposal frame')
+        box(r.get('box'));number(r.get('confidence'),0,1)
+        if r.get('subject_type') not in ('Cat','Dog'):raise ValueError('Invalid animal proposal')
+    presence=proof['presence']
+    if not isinstance(presence,dict) or len(presence)>256:raise ValueError('Too much presence evidence')
+    for key,item in presence.items():
+        if not re.fullmatch('[a-f0-9]{64}',key) or not isinstance(item,dict):raise ValueError('Invalid presence evidence')
+        v=vector(item.get('embedding'));number(item.get('quality_score'),0,1)
+        if v is None:
+            # The model deliberately abstains on tiny or low-detail crops.
+            # This is unavailable evidence, never positive animal support.
+            if item.get('embedding_model') is not None or item['quality_score']>=.2:raise ValueError('Presence feature mismatch')
+        elif item.get('embedding_model')!=model or len(v)!=384:
+            raise ValueError('Presence feature mismatch')
+    return tracks
+
+@scoped_decode
+def replay(packet,observations,manifest,video,references):
+    """Return controller-created groups, after replay on pinned ORIGINAL pixels."""
+    if os.environ.get('BLINK_ANIMAL_REVIEW_ROUTES')!='1' or manifest['contract']!=CONTRACT:raise ValueError('Route replay is disabled')
+    from portable_video import enabled
+    if not enabled():raise ValueError('Portable source rendering is disabled')
+    proof=packet['route_evidence']
+    if sha(Path(video).read_bytes())!=manifest['video_sha256'] or sha(Path(references).read_bytes())!=manifest['references_sha256']:raise ValueError('Route replay input changed')
+    if proof is None:
+        if any('_review_link_keys' in t for t in observations):raise ValueError('Route evidence is required')
+        verify_source_crops(video,observations)
+        return observations
+    tracks=validate_evidence(proof)
+    # Association may add a discovered animal, but never drop or rewrite a
+    # native observation. Reject incomplete/altered transfers before decoding.
+    by_key={t['key']:t for t in observations}
+    for source in tracks:
+        target=by_key.get(source['key'])
+        if target is None:raise ValueError('Missing native source observation')
+        left=encode_rows([source],True)[0];right=encode_rows([target],True)[0]
+        if right['subject_type']!=left['subject_type'] and not (right['subject_type'] in ('Cat','Dog','Unknown') and left['subject_type'] in ('Cat','Dog','Unknown')):raise ValueError('Altered native source type')
+        for row in (left,right):row.pop('subject_type',None);row.pop('_review_link_keys',None)
+        if canonical(left)!=canonical(right):raise ValueError('Altered native source observation')
+    from subject_type_learning import load_references
+    from subject_type_check import prepare_references,rank_types
+    from animal_review_routes import recover
+    import cv2
+    threads=int(os.environ.get('BLINK_AI_CV_THREADS','1'))
+    if not 1<=threads<=3:raise ValueError('Invalid controller route thread budget')
+    cv2.setNumThreads(threads)
+    refs=prepare_references(load_references(references,proof['model'],manifest['catalog_id'],read_only=True))
+    def presence(jpeg):
+        item=proof['presence'].get(sha(jpeg))
+        if item is None:raise ValueError('Missing source-bound presence feature')
+        ranks=rank_types(refs,item['embedding'],item['embedding_model'])
+        from route_species import presence_result
+        return presence_result(ranks, item['quality_score'])
+    presence.evidence=proof['presence']
+    from motion_presence_discovery import MODEL,discover
+    if any(t.get('detector_model')==MODEL or t['key'].startswith('motion-presence:')for t in tracks):
+        from identity_motion_zones import MotionZones
+        rebuilt=discover(video,presence,cv2,zones=MotionZones(manifest['zones']))
+        if rebuilt is None:raise ValueError('Motion-presence source could not be independently recovered')
+        native,data,expected,audit=rebuilt
+        if canonical(encode_rows(native,True))!=canonical(encode_rows(tracks,True))or canonical(data)!=canonical(proof['data']):
+            raise ValueError('Motion-presence source geometry/evidence mismatch')
+        if canonical(encode_rows(expected,True))!=canonical(encode_rows(observations,True)):
+            raise ValueError('Controller motion-presence membership mismatch')
+        if sha(Path(video).read_bytes())!=manifest['video_sha256']:raise ValueError('Recording changed during route replay')
+        return expected
+    validator=source_crop_validator(tracks,proof['data']['fps'],proof['data']['count'],cv2)
+    budget=float(os.environ.get('BLINK_ROUTE_REPLAY_SECONDS','180'))
+    if not 1<=budget<=240:raise ValueError('Invalid controller route replay budget')
+    expected,audit=recover(video,tracks,proof['data'],presence,cv2,budget=budget,frame_observer=validator)
+    if validator.pending:raise ValueError('Source crops were not all verified')
+    if audit.get('abstained') or audit.get('disabled'):raise ValueError('Controller route replay abstained')
+    if canonical(encode_rows(expected,True))!=canonical(encode_rows(observations,True)):raise ValueError('Controller route membership/evidence mismatch')
+    if sha(Path(video).read_bytes())!=manifest['video_sha256']:raise ValueError('Recording changed during route replay')
+    return expected
+
+@scoped_decode
+def verify_source_crops(video,tracks):
+    import cv2
+    # Re-read and verify native review JPEGs against the same source coordinates.
+    # This also detects geometry/crop substitutions before motion association.
+    from identity_video_decode import SampledFrameReader
+    reader=SampledFrameReader(video,cv2)
+    try:
+        fps=reader.capture.get(cv2.CAP_PROP_FPS)
+        number(fps,.01,120);count=int(reader.capture.get(cv2.CAP_PROP_FRAME_COUNT))
+        if not 1<=count<=45*fps:raise ValueError('Unsupported source recording duration')
+        validator=source_crop_validator(tracks,fps,count,cv2)
+        for index in sorted(validator.pending):validator(index,reader.read(index))
+        if validator.pending:raise ValueError('Source crops were not all verified')
+    finally:reader.close()
+
+
+def source_crop_validator(tracks,fps,count,cv2):
+    """Exact crop checks consume the same original decode as motion replay.
+
+    Every native canonical crop and saved view must be checked. Nothing is
+    cached across attempts and no packet can provide decoded source pixels.
+    """
+    pending={}
+    number(fps,.01,120)
+    for t in tracks:
+        if t['subject_type'] not in ('Cat','Dog','Unknown'):continue
+        if 'crop_seconds' not in t or 'review_crop_box' not in t:raise ValueError('Missing route crop geometry')
+        images=[(t['crop_seconds'],t['review_crop_box'],t['crop_jpeg'],t['key'])]
+        for v in t.get('views',[]):
+            if 'box' not in v:raise ValueError('Missing source view geometry')
+            images.append((v['seconds'],v['box'],v['crop_jpeg'],t['key']+':view'))
+        for at,coordinates,jpeg_bytes,key in images:
+            index=round(at*fps)
+            if not 0<=index<count:raise ValueError('Source crop time outside recording')
+            pending.setdefault(index,[]).append((coordinates,jpeg_bytes,key))
+    def verify(index,image):
+        for coordinates,jpeg_bytes,key in pending.get(index,[]):
+            a,b,c,d=coordinates
+            if any(type(n) is not int for n in (a,b,c,d)) or not 0<=a<c<=image.shape[1] or not 0<=b<d<=image.shape[0]:raise ValueError('Source crop outside recording')
+            from portable_video import preview as source_preview
+            crop=image[b:d,a:c];preview=source_preview(cv2,crop)
+            ok,jpeg=cv2.imencode('.jpg',preview,[cv2.IMWRITE_JPEG_QUALITY,85])
+            if not ok or jpeg.tobytes()!=jpeg_bytes:raise ValueError('Source crop differs from recording: '+key)
+        pending.pop(index,None)
+    verify.pending=pending
+    return verify

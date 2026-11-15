@@ -11,7 +11,7 @@ class EarlySsdPostprocess:
         self.original = detector.postprocess_detections
         self.enabled = enabled
         # Re-audit NMS backend selection before enabling on another version.
-        self.supported = torchvision.__version__ == '0.23.0'
+        self.supported = torchvision.__version__ in ('0.23.0','0.23.0+cpu')
         self.fast_images = 0
         self.fallback_images = 0
 

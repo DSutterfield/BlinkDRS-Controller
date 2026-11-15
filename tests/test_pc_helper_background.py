@@ -24,3 +24,22 @@ class BackgroundTests(unittest.TestCase):
   transport=Transport(dict(transport='transport.exe'))
   with patch('subprocess.run',return_value=type('Result',(),dict(returncode=0,stdout='ok',stderr=''))()) as run:self.assertEqual(transport.command('probe'),'ok');self.assertEqual(run.call_args.kwargs['creationflags'],0x08000000 if os.name=='nt' else 0)
 if __name__=='__main__':unittest.main()
+import unittest
+from pc_helper_background import route_environment,Transport
+from unittest.mock import patch
+class PackagedRouteEnvironmentTests(unittest.TestCase):
+ def test_background_screen_is_explicit_and_off_by_default(self):
+  config=dict(route_review_pilot=True,contract='animal-route-replay-v3')
+  self.assertEqual(route_environment(config)['BLINK_MOTION_BACKGROUND_FILTER'],'0')
+  self.assertEqual(route_environment(dict(config,motion_background_filter=True))['BLINK_MOTION_BACKGROUND_FILTER'],'1')
+  with self.assertRaises(ValueError):route_environment(dict(config,motion_background_filter='yes'))
+ def test_route_flags_match_contract_and_keep_zoom_off(self):
+  env=route_environment(dict(route_review_pilot=True,contract='animal-route-replay-v3'))
+  self.assertEqual(env['BLINK_PORTABLE_SOURCE'],'1');self.assertEqual(env['BLINK_ANIMAL_REVIEW_ROUTES'],'1');self.assertEqual(env['BLINK_AI_THREADS'],'1');self.assertEqual(env['BLINK_AI_CV_THREADS'],'3');self.assertEqual(env['BLINK_POSSIBLE_ID_ZOOM'],'0')
+ def test_mismatched_route_contract_fails_closed(self):
+  with self.assertRaises(ValueError):route_environment(dict(route_review_pilot=True,contract='legacy'))
+ def test_legacy_environment_remains_default(self):self.assertEqual(route_environment({}),{})
+ def test_extended_timeout_is_only_for_portable_route_replay(self):
+  with patch('subprocess.run',return_value=type('Result',(),dict(returncode=0,stdout='ok'))()) as run:
+   Transport(dict(transport='test',route_review_pilot=True)).command('test');self.assertEqual(run.call_args.kwargs['timeout'],360)
+   Transport(dict(transport='test')).command('test');self.assertEqual(run.call_args.kwargs['timeout'],180)

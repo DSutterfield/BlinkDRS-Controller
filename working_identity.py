@@ -26,6 +26,19 @@ def accept(conn, did, proposal):
     if not proposal or proposal.get('suggestion_tier') != 'probable':
         return False
     iid = proposal.get('suggested_identity_id')
+    if not _accept_one(conn,did,iid):
+        return False
+    path = conn.execute("""SELECT d.catalog_id,p.path_key FROM clip_detections d
+        JOIN identity_path_members p USING(detection_id) WHERE d.detection_id=?""",(did,)).fetchone()
+    if path:
+        from identity_paths import members
+        for member in members(conn,path['catalog_id'],path['path_key']):
+            if member!=did:
+                _accept_one(conn,member,iid)
+    return True
+
+
+def _accept_one(conn,did,iid):
     changed = conn.execute(f"""UPDATE clip_detections AS d SET identity_id=?
         WHERE detection_id=? AND confirmed=0 AND NOT {resolved_sql()}
         AND EXISTS(SELECT 1 FROM identities i WHERE i.identity_id=? AND i.active=1 AND i.subject_type=d.subject_type)
