@@ -61,6 +61,14 @@ def ssd_configuration(environ=None):
     return (2, .29) if mode == '1' else (1, .001)
 
 
+def ssd_contiguous_configuration(environ=None):
+    env = os.environ if environ is None else environ
+    value = env.get('BLINK_SSD_CONTIGUOUS_INPUTS', '0')
+    if value not in ('0', '1'):
+        raise ValueError('BLINK_SSD_CONTIGUOUS_INPUTS must be 0 or 1')
+    return value == '1'
+
+
 class LocalModels:
     def __init__(self, folder):
         import torch
@@ -78,7 +86,13 @@ class LocalModels:
         from ssd_postprocess import EarlySsdPostprocess
         self.detector.ssd_filter = EarlySsdPostprocess(self.detector, enabled=floor == .29)
         self.detector.postprocess_detections = self.detector.ssd_filter
+        from ssd_compiled import optimize
+        self.ssd_inference_mode,self.ssd_compile_seconds=optimize(self.detector,torch)
+        from ssd_preprocess import install
+        self.ssd_owned_preprocess=install(self.detector,torch)
         self.detector_transform = SSDLite320_MobileNet_V3_Large_Weights.COCO_V1.transforms()
+        self.ssd_contiguous_inputs = ssd_contiguous_configuration()
+        self.ssd_input_stats = dict(copied=0, already_contiguous=0, unsupported=0)
         self.detector_version = 'ssdlite-coco:'+file_hash(detector_file)
         self.processor = AutoImageProcessor.from_pretrained(folder/'dinov2-small', local_files_only=True, trust_remote_code=False, use_fast=False)
         self.pet_model = AutoModel.from_pretrained(folder/'dinov2-small', local_files_only=True, trust_remote_code=False, use_safetensors=True).eval()

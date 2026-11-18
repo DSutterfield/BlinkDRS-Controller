@@ -34,6 +34,14 @@ class BackgroundTests(unittest.TestCase):
     def test_visible_unknown_foreground_is_preserved(self):
         self.background.frames[0][10:50,10:50]=120
         self.assertEqual(self.background.screen([self.track],[])[0],[self.track])
+    def test_dog_screen_requires_weak_type_zero_motion_and_no_independent_box(self):
+        track=dict(self.track,subject_type='Dog')
+        self.assertEqual(self.background.screen([track],[],lambda t:True)[0],[])
+        self.assertEqual(self.background.screen([track],[],lambda t:False)[0],[track])
+        independent=dict(subject_type='Dog',confidence=.8,box=track['review_crop_box'],frame=3)
+        self.assertEqual(self.background.screen([track],[independent],lambda t:True)[0],[track])
+        self.background.frames[0][10:50,10:50]=120
+        self.assertEqual(self.background.screen([track],[],lambda t:True)[0],[track])
     def test_cat_label_does_not_override_three_background_checks(self):
         track=dict(self.track,subject_type='Cat')
         same_frame=dict(subject_type='Cat',confidence=.8,box=track['review_crop_box'],frame=0)

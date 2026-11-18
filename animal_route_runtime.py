@@ -8,6 +8,14 @@ from pathlib import Path
 import numpy as np
 
 
+def search_grid(width,height):
+    """Full-size overlapping views include every camera-frame edge."""
+    tile_w,tile_h=min(640,width),min(704,height)
+    xs=sorted(set(range(0,max(1,width-tile_w+1),480))|{width-tile_w})
+    ys=sorted(set(range(0,max(1,height-tile_h+1),528))|{height-tile_h})
+    return [(x,y,tile_w,tile_h)for y in ys for x in xs]
+
+
 def presence_reader(models):
     from subject_type_check import rank_types
     base = getattr(models, 'models', models)
@@ -49,6 +57,16 @@ def collect(video, tracks, models, presence, checkpoint=lambda:None, background=
         for t in native:
             for at,box in sources(t,fps):
                 anchors.setdefault(at,[]).append(box)
+        from route_bridge_search import observed_guides
+        strong=[]
+        for t in native:
+            info=presence(t['crop_jpeg']);ranks=info.get('type_ranks',[])
+            if len(ranks)!=3:continue
+            top=ranks[0];support=top['independent_similarities']
+            if (t['subject_type']==top['subject_type']and top['subject_type']in('Cat','Dog')and
+                    top['score']>=.75 and top['score']-ranks[1]['score']>=.3 and len(support)>=2 and support[1]>=.55):strong.append(t)
+        intermediate=observed_guides(strong,getattr(base,'_route_observed_bodies',[]),fps)
+        coverage_times=set(anchors)|set(intermediate)
         indices=sorted(set(range(0,count,max(1,round(fps*.25))))|{i for i in anchors if 0<=i<count})
         fast_intervals=[]
         from cat_vector_tracker import center,diagonal
@@ -67,12 +85,14 @@ def collect(video, tracks, models, presence, checkpoint=lambda:None, background=
             gray=background.gray(image) if background is not None else None
             # During an uncovered interval, an animal can cross the entire
             # porch between two coarse discovery samples.
-            uncovered=not any(abs(at-i)<=fps*.75 for at in anchors) or any(a<=i<=b for a,b in fast_intervals)
+            fast=any(a<=i<=b for a,b in fast_intervals)
+            uncovered=(not any(abs(at-i)<=fps*.75 for at in coverage_times))or fast
             if i-last_grid>=fps*(.5 if uncovered else 2):
                 # Include the doorway as well as the floor. A floor-only tile
                 # can entirely miss an animal leaving the flap above it.
-                y=max(0,h-704)
-                grid=[(x,y,min(640,w-x),h-y) for x in range(0,w,480)]
+                from identity_motion_zones import search_view
+                grid=[window for window in search_grid(w,h)
+                      if search_view(models,[window[0],window[1],window[0]+window[2],window[1]+window[3]],image.shape)]
                 last_grid=i
             nearby = list(anchors.get(i,[]))
             # Original saved boxes guide WHERE to look between observations;
@@ -103,7 +123,11 @@ def collect(video, tracks, models, presence, checkpoint=lambda:None, background=
                 detected[window] = result
                 return result
             for window in grid:
-                if background is not None and i>0 and not background.changed(gray,window):
+                from cat_vector_tracker import coverage
+                x,y,ww,hh=window
+                contains_animal=any(coverage(box,[x,y,x+ww,y+hh])>=.8
+                                    for boxes in anchors.values()for box in boxes)
+                if background is not None and i>0 and not contains_animal and not background.changed(gray,window):
                     skipped+=1;continue
                 for d in detect(window):
                     proposals.append(d)
@@ -130,7 +154,8 @@ def collect(video, tracks, models, presence, checkpoint=lambda:None, background=
                     if match is not None:
                         match['box']=d['box']
                         if d['confidence']>=.35:match['frame']=i
-        return dict(fps=fps,count=count,proposals=proposals),dict(seconds=time.monotonic()-start,inference_calls=calls,unchanged_windows_skipped=skipped)
+        proposals.extend(r for r in getattr(base,'_route_observed_bodies',[])if 0<=r['frame']<count)
+        return dict(fps=fps,count=count,proposals=proposals),dict(seconds=time.monotonic()-start,inference_calls=calls,unchanged_windows_skipped=skipped,intermediate_observation_frames=len(intermediate))
     finally:
         reader.close()
 
@@ -140,6 +165,7 @@ def run(video, tracks, models, checkpoint=None):
     if os.environ.get(FLAG)!='1':return tracks
     base=getattr(models,'models',models)
     getattr(base,'__dict__',{}).pop('_animal_route_transfer',None)
+    base._route_proposal_rejections=[]
     from review_link_pilot import _check,CheckpointAborted
     check=lambda:_check(checkpoint)
     try:
@@ -156,12 +182,31 @@ def run(video, tracks, models, checkpoint=None):
                 base._animal_route_data=data;base._animal_route_audit=dict(motion_presence=audit)
                 base._animal_route_transfer=dict(native=native,data=data,presence=presence.evidence,model=base.pet_version)
                 return output
-        data,timing=collect(video,tracks,models,presence,check,**({'background':background}if background is not None else {}))
+        data,timing=collect(video,tracks,models,presence,check,background=background)
+        if os.environ.get('BLINK_PROPOSAL_PRESENCE_CHECK')=='1':
+            from route_proposal_presence import rejection
+            kept=[]
+            for track in tracks:
+                reason=rejection(track,models,presence,check)
+                if reason is None:kept.append(track)
+                else:rejected.append(reason)
+            tracks=kept
+            base._route_proposal_rejections=list(rejected)
         if background is not None:
             independent=list(getattr(base,'_route_native_proposals',[]))+[r for r in data['proposals']if not r.get('proposal_source')]
             from animal_track_cleanup import background_unknown
-            tracks,rejected=background.screen(tracks,independent,
-                background_rejected=lambda t:background_unknown(dict(t,subject_type='Unknown'),models))
+            def background_rejected(t):
+                if t.get('subject_type')!='Dog':
+                    return background_unknown(dict(t,subject_type='Unknown'),models)
+                info=presence(t['crop_jpeg']);ranks=info.get('type_ranks',[])
+                if info.get('quality_score',0)<.2 or len(ranks)!=3:return False
+                top=ranks[0];support=top['independent_similarities']
+                strong=(top['subject_type']in ('Cat','Dog') and top['score']>=.75 and
+                        top['score']-ranks[1]['score']>=.3 and len(support)>=2 and support[1]>=.55)
+                return not strong
+            tracks,background_rejected_rows=background.screen(tracks,independent,
+                background_rejected=background_rejected)
+            rejected.extend(background_rejected_rows)
             base._route_background_rejections=rejected
         timing['native_bridge'] = collect_native_bridge(video, tracks, models, presence, data, check)
         timing['occlusion_bridge'] = collect_occlusion_bridge(video, tracks, models, presence, data, check)
@@ -204,7 +249,7 @@ def collect_native_bridge(video, tracks, models, presence, data, checkpoint=lamb
         if not separated_sources([by_key[key] for key in group['keys']], data['fps'])
     ]
     fps = data['fps']
-    indices = set();centres={}
+    indices = set();centres={};expanded_frames=set()
     for first in native:
         for second in native:
             # A bridge supplies evidence across a gap. Overlapping source
@@ -216,8 +261,9 @@ def collect_native_bridge(video, tracks, models, presence, data, checkpoint=lamb
             peers = [track for track in native if track['key'] not in (first['key'],second['key'])
                      and abs(track['crop_seconds']-first['crop_seconds']) <= .25]
             elapsed = second['crop_seconds'] - first['crop_seconds']
-            if not 0 < elapsed <= 3.25:
-                continue
+            from route_bridge_search import extended_pair
+            extended=(3.25<elapsed<=6 and extended_pair(first,second,completed,by_key))
+            if not 0 < elapsed <= 3.25 and not extended:continue
             left, right = first['review_crop_box'], second['review_crop_box']
             # Bound speed rather than total distance: a fast animal can cross
             # several body lengths during a multi-second detector gap. This
@@ -229,9 +275,11 @@ def collect_native_bridge(video, tracks, models, presence, data, checkpoint=lamb
             period=.25 if speed>1 else .5
             selected=set(range(start,stop+1,max(1,round(fps*period))))|{start,stop}
             indices.update(selected)
+            if extended:expanded_frames.update(selected)
             for at in selected:
                 fraction=(at-start)/max(1,stop-start)
                 centres.setdefault(at,[]).append((1-fraction)*center(left)+fraction*center(right))
+                if extended:centres[at].append(center(right))
     if len(indices) > 48:
         return dict(inference_calls=0, abstained='too many bridge frames')
     reader = ExactFrameReader(video,models.cv2,checkpoint)
@@ -243,12 +291,12 @@ def collect_native_bridge(video, tracks, models, presence, data, checkpoint=lamb
             if time.monotonic()-started > 120:
                 return dict(inference_calls=0, abstained='native bridge budget')
             image = reader.read(at)
-            observations.extend(dict(item,frame=at,proposal_source='native-ssd')for item in detector(image,checkpoint=checkpoint)if item['subject_type']in('Cat','Dog'))
+            observations.extend(dict(item,frame=at,proposal_source='long-gap-ssd'if at in expanded_frames else'native-ssd')for item in detector(image,checkpoint=checkpoint)if item['subject_type']in('Cat','Dog'))
             context_detector=getattr(base,'animal_location_view',None)
             if callable(context_detector):
                 h,w=image.shape[:2];windows=[]
                 for centre in centres.get(at,[]):
-                  for requested in (384,512):
+                  for requested in ((256,384,512)if at in expanded_frames else(384,512)):
                     size=min(requested,h,w)
                     x=max(0,min(w-size,round(centre[0]-size/2)));y=max(0,min(h-size,round(centre[1]-size/2)))
                     window=(x,y,size,size)
@@ -256,7 +304,22 @@ def collect_native_bridge(video, tracks, models, presence, data, checkpoint=lamb
                     windows.append(window)
                 for window in windows[:4]:
                     checkpoint();context_calls+=1
-                    observations.extend(dict(item,frame=at,proposal_source='native-ssd-context')for item in context_detector(image,window,checkpoint))
+                    observations.extend(dict(item,frame=at,proposal_source='long-gap-ssd-context'if at in expanded_frames else'native-ssd-context')for item in context_detector(image,window,checkpoint))
+                    if at in expanded_frames:
+                        from identity_motion_zones import permits
+                        proposal_detector=getattr(base,'cat_proposal_detector',None)
+                        x,y,ww,hh=window
+                        if proposal_detector is not None:
+                            for item in proposal_detector.detect(image[y:y+hh,x:x+ww]):
+                                a,b,c,d=item['box'];mapped=dict(item,box=[a+x,b+y,c+x,d+y],frame=at,proposal_source='long-gap-yolo-context')
+                                if permits(models,mapped['box'],image.shape):observations.append(mapped)
+                if at in expanded_frames and windows:
+                    detail=getattr(models,'detail',None)
+                    if detail is not None:
+                        x,y,ww,hh=windows[min(3,len(windows)-1)]
+                        observations.extend(dict(item,frame=at,proposal_source='long-gap-detail-context')
+                                            for item in detail.detect(image,[x,y,x+ww,y+hh])
+                                            if permits(models,item['box'],image.shape))
 
     finally:
         reader.close()

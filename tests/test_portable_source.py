@@ -2,11 +2,16 @@ import os,unittest,hashlib
 from pathlib import Path
 from unittest.mock import patch
 
+def fixture_video():
+ video=Path(os.environ['BLINK_TEST_PORTABLE_VIDEO']) if os.environ.get('BLINK_TEST_PORTABLE_VIDEO') else Path(__file__).resolve().parents[3]/'path-transfer/archive/35249.mp4'
+ if not video.is_file():raise FileNotFoundError('Set BLINK_TEST_PORTABLE_VIDEO to the original 35249.mp4 fixture')
+ return video
+
 class PortableReaderTests(unittest.TestCase):
  def test_exact_frame_reuse_backward_read_and_closed_lifetime(self):
   import cv2
   from identity_video_decode import ExactFrameReader
-  video=Path(__file__).resolve().parents[3]/'path-transfer/archive/35249.mp4'
+  video=fixture_video()
   with patch.dict(os.environ,BLINK_PORTABLE_SOURCE='1'):
    reader=ExactFrameReader(video,cv2)
    try:
@@ -20,14 +25,14 @@ class PortableReaderTests(unittest.TestCase):
  def test_missing_renderer_fails_closed(self):
   import cv2
   from identity_video_decode import ExactFrameReader
-  video=Path(__file__).resolve().parents[3]/'path-transfer/archive/35249.mp4'
+  video=fixture_video()
   with patch.dict(os.environ,BLINK_PORTABLE_SOURCE='1'),patch('portable_video.shutil.which',return_value=None):
    with self.assertRaisesRegex(ValueError,'unavailable'):ExactFrameReader(video,cv2)
  def test_legacy_decoder_remains_default(self):
   import cv2
   from identity_video_decode import ExactFrameReader
   with patch.dict(os.environ,BLINK_PORTABLE_SOURCE='0'):
-   reader=ExactFrameReader(Path(__file__).resolve().parents[3]/'path-transfer/archive/35249.mp4',cv2)
+   reader=ExactFrameReader(fixture_video(),cv2)
    try:self.assertEqual(type(reader).__name__,'ExactFrameReader')
    finally:reader.close()
 

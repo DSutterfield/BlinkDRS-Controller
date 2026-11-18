@@ -34,9 +34,13 @@ class AnimalSceneModels:
   base=checked(self.models,im,self.checkpoint) if checked else self.models.detect(im)
   from identity_motion_zones import permits
   base=[d for d in base if permits(self,d["box"],getattr(im,"shape",()))]
+  base=[dict(d,source_subject_type=d.get('source_subject_type',d['subject_type']),
+             source_detector_model=d.get('source_detector_model',self.models.detector_version))for d in base]
   idx=self.index;self.index+=1
   proposals=self.grid(im,None,384,256)
   if idx%4==0:proposals+=self.grid(im,None,192,128)
+  proposals=[dict(d,source_subject_type=d['subject_type'],source_detector_model=self.models.detector_version)for d in proposals]
+  self.raw_animal_locations=base+proposals
   candidates=[d for d in base+proposals if d['subject_type'] in ('Cat','Dog') and d['confidence']>=.55]
   kept=[]
   for d in sorted(candidates,key=lambda d:d['confidence'],reverse=True):

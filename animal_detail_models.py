@@ -27,7 +27,7 @@ class DetailAnimalDetector:
    label=int(label);score=float(score)
    # This detector never supplies Person or Vehicle proposals.
    if label not in (17,18) or score<.30:continue
-   x,y,z,t=box.tolist();items.append(dict(subject_type='Cat' if label==17 else 'Dog',confidence=score,box=[x+a,y+b,z+a,t+b],detector_model=self.version))
+   x,y,z,t=box.tolist();items.append(dict(subject_type='Cat' if label==17 else 'Dog',source_subject_type='Cat' if label==17 else 'Dog',source_detector_model=self.detail.version if hasattr(self,'detail') else self.version,confidence=score,box=[x+a,y+b,z+a,t+b],detector_model=self.version))
   return items
 
 class DetailedAnimalSceneModels(AnimalSceneModels):

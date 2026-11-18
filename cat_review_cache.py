@@ -14,13 +14,24 @@ def ensure(conn):
 
 def store(conn,did,proposal):
     from working_identity import accept, resolved
-    if resolved(conn,did) or accept(conn,did,proposal):
-        return
+    # Matching can outlive the source row while a review/delete/reanalysis commits.
+    # Do not create a hint (or accept an ID) for a now-ineligible source.
+    if not conn.execute("SELECT 1 FROM clip_detections WHERE detection_id=? AND subject_type='Cat' AND confirmed=0 AND identity_id IS NULL",(did,)).fetchone():
+        return False
+    if resolved(conn,did):
+        return False
+    if accept(conn,did,proposal):
+        return True
     ensure(conn)
-    conn.execute('''INSERT INTO cat_review_cache(detection_id,proposal) VALUES(?,?)
+    changed=conn.execute('''INSERT INTO cat_review_cache(detection_id,proposal)
+        SELECT d.detection_id,? FROM clip_detections d
+        WHERE d.detection_id=? AND d.subject_type='Cat' AND d.confirmed=0 AND d.identity_id IS NULL
+        AND NOT EXISTS(SELECT 1 FROM subject_analysis_exclusions x WHERE x.detection_id=d.detection_id)
+        AND NOT EXISTS(SELECT 1 FROM clip_unknown_motion n WHERE n.catalog_id=d.catalog_id)
         ON CONFLICT(detection_id) DO UPDATE SET proposal=excluded.proposal,updated_at=CURRENT_TIMESTAMP
         WHERE cat_review_cache.proposal<>excluded.proposal''',
-        (did,json.dumps(proposal or {})))
+        (json.dumps(proposal or {}),did))
+    return bool(changed.rowcount)
 
 def attach(conn,rows):
     if not rows:return

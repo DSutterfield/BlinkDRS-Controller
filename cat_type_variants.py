@@ -4,6 +4,7 @@ import sqlite3
 import json
 import hashlib
 import numpy as np
+from contextlib import closing
 from identity_analysis import normalized
 
 REVIEW_MANIFEST_SHA256='5c45ee3eb9292f2620c40eeff1e2f4e02a759bcfe6bacac910c1dccd1741e875'
@@ -27,8 +28,8 @@ def load_variants(db_path, models, references, checkpoint=None, cache_path=None,
     for kind,limit in (('Cat',32),('Dog',16),('Person',16)):
         rows=[r for r in references if r['subject_type']==kind]
         selected+=rows[::max(1,len(rows)//limit)][:limit]
-    with sqlite3.connect(cache_path) as cache, sqlite3.connect(
-            f'file:{Path(db_path).resolve()}?mode=ro',uri=True) as source:
+    with closing(sqlite3.connect(cache_path)) as cache, closing(sqlite3.connect(
+            f'file:{Path(db_path).resolve()}?mode=ro',uri=True)) as source:
         cache.execute('CREATE TABLE IF NOT EXISTS variants (key TEXT PRIMARY KEY, vector TEXT, quality REAL)')
         from evaluation_holdout import excluded_ids
         excluded=excluded_ids(source)

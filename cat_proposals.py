@@ -1,10 +1,18 @@
 """Offline animal-location proposals; species is validated separately."""
 from pathlib import Path
 import hashlib
+import os
 import numpy as np
 
 MODEL_FILE = 'yolo11s-cat-v1.onnx'
 MODEL_SHA256 = '4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6'
+
+def proposal_threads(cv2,environ=None):
+    env=os.environ if environ is None else environ
+    value=env.get('BLINK_PROPOSAL_THREADS')
+    if value is None:return cv2.getNumThreads()
+    if value not in('1','2','3'):raise ValueError('Proposal threads must be 1 to 3')
+    return int(value)
 
 
 class CatProposalDetector:
@@ -13,9 +21,16 @@ class CatProposalDetector:
         path=Path(path)
         if hashlib.sha256(path.read_bytes()).hexdigest()!=MODEL_SHA256:
             raise ValueError('Cat proposal model fingerprint mismatch')
-        self.net=cv2.dnn.readNetFromONNX(str(path))
-        self.net.setPreferableBackend(cv2.dnn.DNN_BACKEND_OPENCV)
-        self.net.setPreferableTarget(cv2.dnn.DNN_TARGET_CPU)
+        backend=os.environ.get('BLINK_CAT_PROPOSAL_BACKEND','opencv')
+        if backend not in ('opencv','ort'):raise ValueError('Unknown proposal backend')
+        self.backend=backend
+        if backend=='ort':
+            from ort_proposals import CpuNet
+            self.net=CpuNet(path,proposal_threads(cv2))
+        else:
+            self.net=cv2.dnn.readNetFromONNX(str(path))
+            self.net.setPreferableBackend(cv2.dnn.DNN_BACKEND_OPENCV)
+            self.net.setPreferableTarget(cv2.dnn.DNN_TARGET_CPU)
         self.version='yolo11s-cat-onnx-v1:'+MODEL_SHA256
         self.people=[]
 

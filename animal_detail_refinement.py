@@ -26,7 +26,7 @@ class RefinedAnimalSceneModels(DetailedAnimalSceneModels):
    if label==1 and score>=.90:
     x,y,z,t=box.tolist();people.append(dict(subject_type='Person',confidence=score,box=[x+a,y+b,z+a,t+b],detector_model=self.detail.version))
    if label not in (17,18) or score<.10:continue
-   x,y,z,t=box.tolist();found.append(dict(subject_type='Cat' if label==17 else 'Dog',confidence=score,box=[x+a,y+b,z+a,t+b],detector_model=self.detail.version))
+   x,y,z,t=box.tolist();found.append(dict(subject_type='Cat' if label==17 else 'Dog',source_subject_type='Cat' if label==17 else 'Dog',source_detector_model=self.detail.version if hasattr(self,'detail') else self.version,confidence=score,box=[x+a,y+b,z+a,t+b],detector_model=self.detail.version))
   if region is None:
    self.detail_people=[p for p in people if p['confidence']>=.95]
    self.person_search_candidates=people

@@ -13,7 +13,8 @@ class CatVariantTests(unittest.TestCase):
             c=sqlite3.connect(db)
             c.executescript('''CREATE TABLE clip_detections(detection_id INTEGER,catalog_id INTEGER,
                 subject_type TEXT,confirmed INTEGER,model_version TEXT);
-                CREATE TABLE identity_evidence(detection_id INTEGER,crop_jpeg BLOB);''')
+                CREATE TABLE identity_evidence(detection_id INTEGER,crop_jpeg BLOB);
+                CREATE TABLE subject_analysis_exclusions(detection_id INTEGER,crop_sha256 TEXT);''')
             refs=[]
             for did,cid,confirmed in ((1,1,1),(2,2,1),(3,3,1),(4,1,0)):
                 ok,jpeg=cv2.imencode('.jpg',np.full((64,64,3),did*40,np.uint8));data=jpeg.tobytes()

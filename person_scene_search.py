@@ -22,4 +22,12 @@ class PersonConsensusModels(CatSearchModels):
                 for p in existing:p['person_model_consensus']=True
             else:
                 kept.append(dict(proposal,box=box,detail_person_candidate=True,person_model_consensus=True))
-        return kept
+        from person_animal_correction import correct
+        from detector_species import annotate
+        return annotate(self,frame,correct(self,frame,kept))
+
+    def resolve_track_type(self,track):
+        votes=track.get('detector_species_votes',[])
+        if votes and len(set(votes))==1:
+            return votes[0]
+        return super().resolve_track_type(track)

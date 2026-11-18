@@ -338,6 +338,21 @@ def recovery_view(observations,color,presence,cv2,checkpoint=lambda:None):
 
 
 def recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, budget=90., frame_observer=None):
+    flag=os.environ.get('BLINK_ROUTE_SERIAL_ASSOCIATION','0')
+    if flag not in('0','1'):raise ValueError('Serial association must be 0 or 1')
+    def run():return _recover(video,tracks,data,presence,cv2,checkpoint,budget=budget,frame_observer=frame_observer)
+    if flag=='0':return run()
+    previous=cv2.getNumThreads()
+    if previous==1:return run()
+    try:
+        cv2.setNumThreads(1)
+        from route_motion_points import stats
+        stats['association_scopes']+=1
+        return run()
+    finally:cv2.setNumThreads(previous)
+
+
+def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, budget=90., frame_observer=None):
     """Data are fresh class-neutral location proposals on ORIGINAL pixels.
 
     Presence returns only independent Type evidence, never a name/gallery ID.
@@ -346,6 +361,8 @@ def recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, budg
     if os.environ.get(FLAG) != '1':
         return tracks, dict(disabled=True)
     if type(budget) not in (int,float) or not math.isfinite(budget) or not 1<=budget<=240:raise ValueError('Invalid route association budget')
+    observed_bodies=[r for r in data['proposals']if r.get('proposal_source')=='observed-body']
+    data=dict(data,proposals=[r for r in data['proposals']if r.get('proposal_source')!='observed-body'])
     import numpy as np
     if len(tracks)>64 or len({t['key'] for t in tracks})!=len(tracks):
         return tracks, dict(abstained='unsupported source set')
@@ -354,7 +371,6 @@ def recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, budg
     from route_motion_points import trace, support
     from cat_vector_tracker import coverage, center, diagonal
     digest = hashlib.sha256(Path(video).read_bytes()).hexdigest()
-    started = time.monotonic()
     def check():
         checkpoint()
         if time.monotonic()-started>budget:
@@ -373,7 +389,7 @@ def recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, budg
         needed=defaultdict(list)
         weak_proposals=sorted((r for r in data['proposals']if .15<=r['confidence']<.35),key=lambda r:(-r['confidence'],r['frame'],tuple(r['box'])))[:64]
         weak_anchors={(r['frame'],tuple(r['box']))for r in weak_proposals}
-        for r in data['proposals']:
+        for r in data['proposals']+observed_bodies:
             if r['confidence']>=.35 or (r['frame'],tuple(r['box']))in weak_anchors:needed[int(r['frame'])].append(r)
         for i in range(count):
             checkpoint(); im = reader.read_view(i) if hasattr(reader,'read_view') else reader.read(i)
@@ -384,6 +400,10 @@ def recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, budg
                 color.remember(i,im,needed[i])
     finally:
         reader.close()
+    # Source inventory, geometry, decode and crop validation have their own
+    # bounds and cancellation checkpoints. Do not spend the association budget
+    # on that I/O before any trajectories can be compared.
+    started = time.monotonic()
     background = np.median(np.stack([frames[i] for i in range(0, count, max(1, round(fps*.5)))]), axis=0).astype(np.uint8)
     crop_motion={}
     for t in tracks:
@@ -598,6 +618,8 @@ def recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, budg
             if any(root(i)==component and r['frame'] in h and overlap(r['box'],h[r['frame']]['box'])>=.5 for i,(_,h) in enumerate(routes)):
                 observations.append(r)
         times = {r['frame'] for r in observations}
+        if observations and all(r.get('proposal_source','').startswith('long-gap-')for r in observations):
+            continue
         if len(times)<2 or max(times)-min(times)<fps*.4:
             continue
         # A largest view may be shadowed. Retry a bounded set of distinct
@@ -675,6 +697,18 @@ def recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, budg
     owners,reidentified=attach_endpoints(route_sources,owners,fps,presence)
     from route_fragment_attach import attach as attach_fragments
     owners,fragment_links=attach_fragments(route_sources,owners,fps,presence)
+    from route_body_partition import partition
+    source_by_key={t['key']:t for t in route_sources}
+    def body_support(t,at,box):
+        parent=source_by_key.get(t['key'].split('#view:')[0],t)
+        seed=round(parent['crop_seconds']*fps);original=list(map(round,parent['review_crop_box']))
+        return any(meta['seed']==seed and list(map(round,meta['box']))==original
+                   and support(history,at,box)[0]>=6 for meta,history in routes)
+    owners,body_partitions=partition(route_sources,owners,presence,data=dict(proposals=observed_bodies),jpeg_at=color.jpeg,body_support=body_support)
+    from route_motion_views import recover as recover_views
+    recovered_views,motion_view_audit=recover_views(video,native,owners,routes,frames,background,motion_frames,presence,cv2,fps,check)
+    output.extend(recovered_views)
+    added.extend(t['key']for t in recovered_views)
     from route_species import resolve as resolve_species
     species_audit=[]
     for component in set(v for v in owners.values() if v is not None):
@@ -695,7 +729,7 @@ def recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, budg
     return output, dict(video_sha256=digest,routes=len(routes),owners=owners,crop_motion=crop_motion,retained_source_crop_bytes=color.bytes,
                         owner_evidence={t['key']:evidence(t) for t in native},
                         shared_recovery_sources=shared_recovery_sources,
-                        part_links=part_links,endpoint_links=endpoint_links,motion_links=motion_links,moving_gap_links=moving_gap_links,moving_gap_search=moving_gap_search,
+                        motion_views=motion_view_audit,part_links=part_links,endpoint_links=endpoint_links,motion_links=motion_links,moving_gap_links=moving_gap_links,moving_gap_search=moving_gap_search,
                         bracket_links=bracket_links,endpoint_reassignments=endpoint_reassignments,
-                        vector_links=vector_links,resolved_reservations=association[1].get('resolved_reservations',[]),component_links=component_links,source_endpoint_links=source_endpoint_links,reidentified=reidentified,fragment_links=fragment_links,species=species_audit,added=added)
+                        vector_links=vector_links,resolved_reservations=association[1].get('resolved_reservations',[]),component_links=component_links,source_endpoint_links=source_endpoint_links,reidentified=reidentified,fragment_links=fragment_links,body_partitions=body_partitions,species=species_audit,added=added)
 

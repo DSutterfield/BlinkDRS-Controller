@@ -79,6 +79,34 @@ def _dog_refresh(conn,item,cid):
     return result if ok else None
 
 
+def _cat_refresh(conn,item,cid):
+    """Score without a writer; publish only the same still-current source."""
+    from dog_review_cache import signature
+    from pc_helper_revisions import identity_revision
+    from cat_review_cache import store
+    conn.commit()
+    did=item['detection_id'];token=signature(conn,did);epoch=identity_revision(conn)
+    row=conn.execute("""SELECT d.detection_id,d.catalog_id,d.subject_type,d.confirmed,d.identity_id,
+        e.embedding,e.embedding_model,e.quality_score FROM clip_detections d
+        JOIN identity_evidence e USING(detection_id) WHERE d.detection_id=? AND d.catalog_id=?
+        AND d.subject_type='Cat' AND d.confirmed=0 AND d.identity_id IS NULL
+        AND NOT EXISTS(SELECT 1 FROM subject_analysis_exclusions x WHERE x.detection_id=d.detection_id)
+        AND NOT EXISTS(SELECT 1 FROM clip_unknown_motion n WHERE n.catalog_id=d.catalog_id)""",(did,cid)).fetchone()
+    if row is None:return None
+    current=dict(row);current['views']=[dict(v)for v in conn.execute('SELECT seconds,crop_jpeg,embedding,embedding_model,quality_score FROM identity_track_views WHERE detection_id=? ORDER BY seconds',(did,))]
+    if signature(conn,did)!=token or identity_revision(conn)!=epoch:return None
+    result=suggest(conn,current,cid)
+    conn.execute('BEGIN IMMEDIATE')
+    try:
+        if signature(conn,did)!=token or identity_revision(conn)!=epoch:
+            conn.rollback();return None
+        store(conn,did,result)
+        conn.commit()
+        return result
+    except BaseException:
+        conn.rollback();raise
+
+
 def _review_in_process(db_path,catalog_id,dog_budget=2):
     from dog_review_config import enabled as dog_pilot
     with connect(db_path) as conn:
@@ -110,7 +138,7 @@ def _review_in_process(db_path,catalog_id,dog_budget=2):
                 dog_budget-=1;result=_dog_refresh(conn,item,catalog_id)
             else:
                 if cat_budget<=0:continue
-                cat_budget-=1;result=suggest(conn,item,catalog_id);store(conn,item['detection_id'],result);conn.commit()
+                cat_budget-=1;result=_cat_refresh(conn,item,catalog_id)
             if result:output.append(result)
             elif item['subject_type']=='Dog' and conn.execute("SELECT 1 FROM clip_detections WHERE detection_id=? AND subject_type='Dog' AND confirmed=0",(item['detection_id'],)).fetchone():
                 output.append(dict(detection_id=item['detection_id'],suggested_identity_id=None,suggested_name=None,suggestion_tier=None,review_required=True,confirmed=False))
@@ -166,8 +194,7 @@ def backfill_pending(db_path,limit=2):
                 'SELECT seconds,crop_jpeg,embedding,embedding_model,quality_score FROM identity_track_views WHERE detection_id=? ORDER BY seconds',(item['detection_id'],))]
             if item['subject_type']=='Dog':_dog_refresh(conn,item,cid)
             else:
-                from cat_review_cache import store
-                store(conn,item['detection_id'],suggest(conn,item,cid));conn.commit()
+                _cat_refresh(conn,item,cid)
 
 
 def review_suggestions(db_path,catalog_id):

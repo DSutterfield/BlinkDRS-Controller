@@ -97,6 +97,9 @@ def analyze_video(path, models, max_frames=16, checkpoint=None):
     reader = SampledFrameReader(path,cv2,checkpoint)
     capture = reader.capture
     tracks = []
+    base=getattr(models,'models',models)
+    if os.environ.get('BLINK_ANIMAL_REVIEW_ROUTES')=='1' and hasattr(base,'__dict__'):
+        base._route_observed_bodies=[]
     try:
         fps = capture.get(cv2.CAP_PROP_FPS)
         frames = capture.get(cv2.CAP_PROP_FRAME_COUNT)
@@ -117,6 +120,11 @@ def analyze_video(path, models, max_frames=16, checkpoint=None):
             raw = [] if zones is not None and not zones.active else models.detect(frame)
             detections = sorted((d for d in raw if permits(models,d['box'],frame.shape)),
                                 key=lambda item: item['subject_type'] != 'Person')
+            if os.environ.get('BLINK_ANIMAL_REVIEW_ROUTES')=='1' and hasattr(base,'__dict__'):
+                base._route_observed_bodies.extend(dict(subject_type=d['subject_type'],confidence=d['confidence'],
+                    box=list(d['box']),frame=frame_index,proposal_source='observed-body',
+                    detector_model=d.get('detector_model',models.detector_version))for d in detections
+                    if d['subject_type']in('Cat','Dog')and d['confidence']>=.35)
             for detection in detections:
                 height,width = frame.shape[:2]
                 box = detection['box']
@@ -136,13 +144,13 @@ def analyze_video(path, models, max_frames=16, checkpoint=None):
                             type_vector, type_version, type_quality = type_features(crop)
                 type_box = box
                 choose_context = getattr(models, 'choose_animal_type_features', None)
-                if detection['subject_type'] in ('Cat','Dog') and choose_context is not None:
+                if detection['subject_type'] in ('Cat','Dog') and choose_context is not None and not detection.get('species_consensus'):
                     type_vector,type_version,type_quality,type_box = choose_context(
                         frame,box,detection['subject_type'],type_vector,type_version,type_quality,
                         person_region=in_person_region(dict(detection,box=box),detections))
                 frame_type = detection['subject_type']
                 resolve_type = getattr(models, 'resolve_animal_type', None)
-                if detection['subject_type'] in ('Cat','Dog') and resolve_type is not None:
+                if detection['subject_type'] in ('Cat','Dog') and resolve_type is not None and not detection.get('species_consensus'):
                     kind = resolve_type(detection['subject_type'], type_vector, type_version,
                                         person_region=in_person_region(dict(detection, box=box), detections))
                     if kind is None:
@@ -233,6 +241,8 @@ def analyze_video(path, models, max_frames=16, checkpoint=None):
                         if type_quality > track.get('type_quality_score', -1):
                             track.update(type_embedding=type_vector,type_embedding_model=type_version,type_quality_score=type_quality,type_crop_box=type_box,type_crop_jpeg=type_jpeg,type_crop_seconds=seconds)
                 used.add(index)
+                if detection.get('species_consensus') in ('Cat','Dog'):
+                    track.setdefault('detector_species_votes',[]).append(detection['species_consensus'])
                 if detection['subject_type']=='Person':
                     track['detail_person_only'] = (track.get('detail_person_only',True)
                         and detection.get('detail_person_candidate',False)

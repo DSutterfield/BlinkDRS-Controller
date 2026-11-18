@@ -1,7 +1,7 @@
-"""BlinkDRS PC helper 1.0.19: two independent, supervised background slots."""
+"""BlinkDRS PC helper 1.0.38: two independent, supervised background slots."""
 import os,sys,json,time,uuid,subprocess,threading,logging,gc,re,shutil
 from pathlib import Path
-VERSION='1.0.19'
+VERSION='1.0.38'
 def atomic_json(path,data):
     path=Path(path);stage=path.with_name(path.name+'.'+uuid.uuid4().hex+'.partial');stage.write_text(json.dumps(data,indent=2));os.replace(stage,path)
 class Transport:
@@ -57,12 +57,47 @@ def route_environment(config):
     if type(background)is not bool:raise ValueError('Motion background filter must be boolean')
     discovery=config.get('motion_presence_discovery',False)
     if type(discovery)is not bool:raise ValueError('Motion presence discovery must be boolean')
-    return dict(BLINK_ANIMAL_REVIEW_ROUTES='1',BLINK_PORTABLE_SOURCE='1',
+    backend=config.get('cat_proposal_backend','opencv')
+    if backend not in ('opencv','ort'):raise ValueError('Unknown proposal backend')
+    compiled=config.get('ssd_compiled_core',False)
+    if type(compiled)is not bool:raise ValueError('SSD compiled-core setting must be boolean')
+    owned=config.get('ssd_owned_preprocess',False)
+    if type(owned)is not bool:raise ValueError('SSD owned-preprocess setting must be boolean')
+    contiguous=config.get('ssd_contiguous_inputs',False)
+    if type(contiguous)is not bool:raise ValueError('SSD contiguous-input setting must be boolean')
+    serial_flow=config.get('route_serial_flow',False)
+    if type(serial_flow)is not bool:raise ValueError('Serial motion-flow setting must be boolean')
+    pet_cache=config.get('pet_feature_cache_mb',8)
+    if type(pet_cache)is not int or not 8<=pet_cache<=64:raise ValueError('Pet feature cache must be 8 to 64 MiB')
+    proposal_check=config.get('proposal_presence_check',False)
+    if type(proposal_check)is not bool:raise ValueError('Proposal presence check must be boolean')
+    adaptive=config.get('route_adaptive_flow',False)
+    if type(adaptive)is not bool:raise ValueError('Adaptive motion-flow setting must be boolean')
+    proposal_threads=config.get('proposal_ai_threads',3)
+    if type(proposal_threads)is not int or not 1<=proposal_threads<=3:raise ValueError('Proposal threads must be 1 to 3')
+    serial_association=config.get('route_serial_association',False)
+    if type(serial_association)is not bool:raise ValueError('Serial association must be boolean')
+    threads=config.get('route_ai_threads',1)
+    if type(threads)is not int or not 1<=threads<=3:raise ValueError('Route inference threads must be 1 to 3')
+    passive=config.get('ai_passive_wait',False)
+    if type(passive)is not bool:raise ValueError('Passive-wait setting must be boolean')
+    environment=dict(BLINK_ANIMAL_REVIEW_ROUTES='1',BLINK_PORTABLE_SOURCE='1',
                 BLINK_MOTION_PRESENCE_DISCOVERY='1'if discovery else'0',
                 BLINK_MOTION_BACKGROUND_FILTER='1'if background else'0',
-                BLINK_AI_THREADS='1',BLINK_AI_CV_THREADS='3',
+                BLINK_AI_THREADS=str(threads),BLINK_AI_CV_THREADS='3',BLINK_CAT_PROPOSAL_BACKEND=backend,
+                BLINK_SSD_COMPILED='1'if compiled else'0',
+                BLINK_SSD_OWNED_PREPROCESS='1'if owned else'0',
+                BLINK_SSD_CONTIGUOUS_INPUTS='1'if contiguous else'0',
+                BLINK_ROUTE_SERIAL_FLOW='1'if serial_flow else'0',
+                BLINK_PET_FEATURE_CACHE_MB=str(pet_cache),
+                BLINK_PROPOSAL_PRESENCE_CHECK='1'if proposal_check else'0',
+                BLINK_ROUTE_ADAPTIVE_FLOW='1'if adaptive else'0',
+                BLINK_PROPOSAL_THREADS=str(proposal_threads),
+                BLINK_ROUTE_SERIAL_ASSOCIATION='1'if serial_association else'0',
                 BLINK_CROSSING_TRACKER='0',BLINK_POSSIBLE_ID_ZOOM='0',
                 BLINK_DOG_REVIEW_PILOT='1',BLINK_NAME_FIRST_PILOT='1',BLINK_SAVED_VIEW_REVIEW_PILOT='1')
+    if passive:environment.update(OMP_WAIT_POLICY='PASSIVE',KMP_BLOCKTIME='0')
+    return environment
 
 def slot(config_path,number):
     config=configured(config_path);data=Path(config['data']);log_setup(data,'slot-'+str(number));os.environ.update(BLINK_AI_THREADS='2',BLINK_AI_CV_THREADS='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1');sys.path[:0]=config['libraries']
@@ -148,3 +183,10 @@ def main():
             for child in children.values():child.join(timeout=5)
             atomic_json(data/'status.json',dict(version=VERSION,state='stopped',updated_at=time.time()));logging.info('Supervisor stopped')
 if __name__=='__main__':main()
+
+
+
+
+
+
+

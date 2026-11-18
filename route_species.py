@@ -13,6 +13,20 @@ def presence_result(ranks, quality):
                 type_ranks=ranks, quality_score=quality)
 
 
+def clear_reference_species(answers):
+    """Two distinct confirmed images can distinguish conflicting crop Types."""
+    kinds=set()
+    for answer in answers:
+        if answer.get('quality_score',0)<.2 or answer.get('person_veto'):continue
+        ranks={r['subject_type']:r for r in answer.get('type_ranks',[])}
+        if not all(k in ranks for k in ('Cat','Dog')):continue
+        for kind,other in (('Cat','Dog'),('Dog','Cat')):
+            support=ranks[kind]['independent_similarities'];alternative=ranks[other]['independent_similarities']
+            if (len(support)>=2 and alternative and support[0]>=.75 and support[1]>=.65
+                    and support[1]-alternative[0]>=.05):kinds.add(kind)
+    return next(iter(kinds))if len(kinds)==1 else None
+
+
 def resolve(members, presence, data=None):
     import re
     def area(t):
@@ -21,13 +35,24 @@ def resolve(members, presence, data=None):
     for member in members:
         claim=member['subject_type'] if member['subject_type'] in ('Cat','Dog') else None
         match=re.match(r'^\d+:(Cat|Dog):',member['key'])
-        if claim is None and match:claim=match[1]
+        # The resolver's own earlier guess must not become independent
+        # corroboration of that same guess. Preserve the detector's proposal.
+        if match:claim=match[1]
         for view in [member]+[dict(member,**dict(v,crop_seconds=v['seconds'],review_crop_box=v['box']))
                                for v in member.get('views',[]) if v.get('box')]:
             if view['crop_jpeg'] in seen:continue
             seen.add(view['crop_jpeg']);candidates.append(dict(view,_claim=claim))
     ordered=sorted(candidates, key=lambda t: (-area(t), t['crop_seconds'], t['key']))
     largest=area(ordered[0]); audit=[]
+    if len({t['subject_type']for t in members if t['subject_type']in('Cat','Dog')})>1:
+        supported=clear_reference_species(presence(t['crop_jpeg'])for t in ordered if area(t)>=largest*.25)
+        if supported is not None:
+            return supported,dict(independent_reference_species=True,evidence=audit)
+    known=[t for t in members if area(t)>=largest*.25 and t['subject_type'] in ('Cat','Dog')]
+    if (known and len(known)==len(members) and len({t['subject_type']for t in known})==1 and
+            not any((m:=re.match(r'^\d+:(Cat|Dog):',t['key'])) and m[1]!=t['subject_type']for t in known)):
+        source=max(known,key=area)
+        return source['subject_type'],dict(source=source['key'],retained_native_type=True,evidence=audit)
     from route_type_evidence import corroborate
     for t in ordered:
         # A tiny distant head must not overturn a useful full-body view.

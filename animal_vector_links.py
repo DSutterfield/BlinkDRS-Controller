@@ -75,6 +75,7 @@ def _groups(data, native, legacy=False,weak_supported=(),velocity_hints=None,sou
 
 
 def groups(data,native,weak_supported=(),velocity_hints=None,source_size=None,reservation_resolver=None):
+    data=dict(data,proposals=[r for r in data.get('proposals',[])if r.get('proposal_source')!='observed-body'])
     accepted,audit=_groups(data,native,weak_supported=weak_supported,velocity_hints=velocity_hints,source_size=source_size,reservation_resolver=reservation_resolver)
     originals=[t for t in native if t.get('detector_model')!='motion-animal-location-v1']
     prior,previous=_groups(data,originals,legacy=True)

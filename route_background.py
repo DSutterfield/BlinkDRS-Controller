@@ -29,8 +29,8 @@ class Background:
         from cat_vector_tracker import coverage
         kept=[];rejected=[]
         for t in tracks:
-            protected=(t.get('subject_type') not in ('Unknown','Cat') or t.get('confirmed')or t.get('analysis_excluded')or t.get('identity_id')is not None
-                       or t.get('subject_type')=='Cat' and not background_rejected(t))
+            protected=(t.get('subject_type') not in ('Unknown','Cat','Dog') or t.get('confirmed')or t.get('analysis_excluded')or t.get('identity_id')is not None
+                       or t.get('subject_type')in ('Cat','Dog') and not background_rejected(t))
             if protected or 'review_crop_box'not in t:kept.append(t);continue
             stats=self.stats(self.frames[round(t['crop_seconds']*self.fps)],t['review_crop_box'])
             corroborated=any(r['confidence']>=.25 and r['subject_type']in('Cat','Dog')
