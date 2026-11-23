@@ -47,6 +47,12 @@ def install_identity_api(app, controller):
             raise HTTPException(404, str(exc)) from exc
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
+        except sqlite3.OperationalError as exc:
+            from identity_analysis import is_database_busy
+            if not is_database_busy(exc):
+                raise
+            raise HTTPException(503, 'Local clip catalog is busy; retry shortly',
+                                headers={'Retry-After':'1'}) from exc
 
     from sightings_api import install_sightings_api
     install_sightings_api(app, run)

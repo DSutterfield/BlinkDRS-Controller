@@ -22,7 +22,7 @@ class CatExtraTests(unittest.TestCase):
     def scene(self):
         m=Mock();m.cv2=cv2;m.type_references=[];m.pet_version='model'
         m.animal_type_embedding.return_value=([1.]+[0.]*383,'model',1.)
-        detector=Mock();detector.detect.return_value=[dict(subject_type='Dog',confidence=.2,box=[50,50,90,100])]
+        detector=Mock();detector.detect.return_value=[dict(subject_type='Dog',confidence=.2,box=[50,50,90,100],detector_model='test-proposal')]
         teacher=dict(subject_type='Cat',catalog_id=1,support_excluded=True,quality_score=1.,
                      model_version='model',vector=[1.]+[0.]*383)
         return CatSearchModels(m,cat_references=[teacher],proposal_detector=detector,catalog_id=1)

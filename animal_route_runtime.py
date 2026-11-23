@@ -79,7 +79,7 @@ def collect(video, tracks, models, presence, checkpoint=lambda:None, background=
         last_grid=-1e9
         for i in indices:
             checkpoint()
-            if time.monotonic()-start>240:
+            if time.monotonic()-start>900:
                 raise TimeoutError('Offline animal-route search budget reached')
             image=reader.read(i);h,w=image.shape[:2];grid=[];windows=[]
             gray=background.gray(image) if background is not None else None
@@ -169,6 +169,9 @@ def run(video, tracks, models, checkpoint=None):
     from review_link_pilot import _check,CheckpointAborted
     check=lambda:_check(checkpoint)
     try:
+        from native_species_evidence import finalize_types
+        tracks, type_audit = finalize_types(video, tracks, models, check)
+        base._native_species_audit = type_audit
         background=None;rejected=[]
         if os.environ.get('BLINK_MOTION_BACKGROUND_FILTER')=='1':
             from route_background import Background
@@ -192,6 +195,12 @@ def run(video, tracks, models, checkpoint=None):
                 else:rejected.append(reason)
             tracks=kept
             base._route_proposal_rejections=list(rejected)
+        if os.environ.get('BLINK_ROUTE_STATIC_BACKGROUND')=='1' or os.environ.get('BLINK_ROUTE_UNKNOWN_BACKGROUND')=='1':
+            from route_static_background import screen as screen_stationary
+            tracks,stationary_rejections=screen_stationary(tracks,models,presence,check,video=video,
+                allow_unknown=os.environ.get('BLINK_ROUTE_UNKNOWN_BACKGROUND')=='1',allow_dogs=os.environ.get('BLINK_ROUTE_STATIC_BACKGROUND')=='1')
+            rejected.extend(stationary_rejections)
+            base._route_proposal_rejections=list(rejected)
         if background is not None:
             independent=list(getattr(base,'_route_native_proposals',[]))+[r for r in data['proposals']if not r.get('proposal_source')]
             from animal_track_cleanup import background_unknown
@@ -210,11 +219,13 @@ def run(video, tracks, models, checkpoint=None):
             base._route_background_rejections=rejected
         timing['native_bridge'] = collect_native_bridge(video, tracks, models, presence, data, check)
         timing['occlusion_bridge'] = collect_occlusion_bridge(video, tracks, models, presence, data, check)
-        output,audit=recover(video,tracks,data,presence,models.cv2,check)
+        output,audit=recover(video,tracks,data,presence,models.cv2,check,budget=240)
         if not tracks and not output and audit.get('moving_gap_search'):
             timing['moving_gap_search']=collect_moving_gap(video,models,data,audit['moving_gap_search'],check)
             if timing['moving_gap_search']['observations']:
-                output,audit=recover(video,tracks,data,presence,models.cv2,check)
+                output,audit=recover(video,tracks,data,presence,models.cv2,check,budget=240)
+        from person_animal_correction import correct_routes
+        tracks,data,output,audit=correct_routes(video,tracks,data,presence,models,check,output,audit)
         base=getattr(models,'models',models)
         base._animal_route_data=data;base._animal_route_audit=dict(audit,search=timing,background_rejections=rejected)
         if not audit.get('abstained') and not audit.get('disabled'):

@@ -28,6 +28,11 @@ class PersonConsensusModels(CatSearchModels):
 
     def resolve_track_type(self,track):
         votes=track.get('detector_species_votes',[])
-        if votes and len(set(votes))==1:
-            return votes[0]
+        if track['subject_type']=='Person':
+            if votes and len(set(votes))==1:return votes[0]
+            return super().resolve_track_type(track)
+        if votes and len(set(votes))==1 and track['subject_type'] in ('Cat','Dog'):
+            from detector_species import track_reference_conflict
+            if not track_reference_conflict(votes[0],track,getattr(self.models,'type_references',[])):
+                return votes[0]
         return super().resolve_track_type(track)

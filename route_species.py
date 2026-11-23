@@ -53,6 +53,23 @@ def resolve(members, presence, data=None):
             not any((m:=re.match(r'^\d+:(Cat|Dog):',t['key'])) and m[1]!=t['subject_type']for t in known)):
         source=max(known,key=area)
         return source['subject_type'],dict(source=source['key'],retained_native_type=True,evidence=audit)
+    # Unknown individual-review crops cannot erase an established native
+    # Type seen independently in two useful views. Earlier corrected guesses
+    # do not vote for themselves: the original per-frame claim must agree.
+    accepted={t['subject_type']for t in members if t['subject_type']in('Cat','Dog')}
+    if len(accepted)==1:
+        kind=next(iter(accepted));supported=[]
+        import math,hashlib
+        for t in known:
+            match=re.match(r'^\d+:(Cat|Dog):',t['key'])
+            at=t.get('crop_seconds')
+            if not match or match[1]!=kind or not isinstance(at,(int,float))or not math.isfinite(at):continue
+            supported.append((t,at,hashlib.sha256(t['crop_jpeg']).digest()))
+        from detector_species import reference_conflict
+        contrary=any(reference_conflict(kind,answer.get('type_ranks',[]),answer.get('quality_score',0))
+                     for answer in (presence(t['crop_jpeg'])for t in ordered if area(t)>=largest*.25))
+        if not contrary and any(abs(a[1]-b[1])>=.5 and a[2]!=b[2] for i,a in enumerate(supported)for b in supported[i+1:]):
+            return kind,dict(retained_multi_view_native_type=True,sources=[a[0]['key']for a in supported],evidence=audit)
     from route_type_evidence import corroborate
     for t in ordered:
         # A tiny distant head must not overturn a useful full-body view.

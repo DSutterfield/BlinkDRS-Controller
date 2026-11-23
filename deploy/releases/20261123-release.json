@@ -1,0 +1,38 @@
+{
+  "controller": "1.2.112",
+  "controller_updated": "2026-11-22",
+  "helper": "1.0.41",
+  "windows": "1.1.76",
+  "windows_updated": "2026-11-13",
+  "checkpoint_date": "2026-11-23",
+  "source_checkpoint_only_no_runtime_changes": true,
+  "paired_modules": 150,
+  "product_modules": 151,
+  "pc_helpers": 2,
+  "pi_local_analysis_enabled": true,
+  "environment": {
+    "BLINK_ANIMAL_REVIEW_ROUTES": "1",
+    "BLINK_PC_ROUTE_HELPER_ONLY": "0",
+    "BLINK_AI_THREADS": "1",
+    "BLINK_AI_CV_THREADS": "3",
+    "BLINK_PORTABLE_SOURCE": "1"
+  },
+  "validation": {
+    "regressions": 346,
+    "existing_pi_platform_skips": 2,
+    "exact_clip_comparisons": 6,
+    "controls": 8,
+    "corrected_production_type_errors": 6,
+    "original_production_crops_preserved": 39,
+    "person_and_identification_requirements_preserved": true,
+    "checkpoint_windows_regressions": 346,
+    "checkpoint_windows_skips": 0,
+    "isolated_index_checkout": true,
+    "all_product_source_hashes_verified": true
+  },
+  "pending_work_excluded": [
+    "pc_helper_queue.py Pi-first changes",
+    "tests/test_pi_first.py"
+  ],
+  "private_media_models_catalogs_credentials_excluded": true
+}

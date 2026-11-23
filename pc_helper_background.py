@@ -1,7 +1,7 @@
-"""BlinkDRS PC helper 1.0.38: two independent, supervised background slots."""
+"""BlinkDRS PC helper 1.0.39: two independent, supervised background slots."""
 import os,sys,json,time,uuid,subprocess,threading,logging,gc,re,shutil
 from pathlib import Path
-VERSION='1.0.38'
+VERSION='1.0.41'
 def atomic_json(path,data):
     path=Path(path);stage=path.with_name(path.name+'.'+uuid.uuid4().hex+'.partial');stage.write_text(json.dumps(data,indent=2));os.replace(stage,path)
 class Transport:
@@ -77,6 +77,12 @@ def route_environment(config):
     if type(proposal_threads)is not int or not 1<=proposal_threads<=3:raise ValueError('Proposal threads must be 1 to 3')
     serial_association=config.get('route_serial_association',False)
     if type(serial_association)is not bool:raise ValueError('Serial association must be boolean')
+    body_locations=config.get('route_body_locations',False)
+    if type(body_locations)is not bool:raise ValueError('Body locations must be boolean')
+    stationary_background=config.get('route_static_background',False)
+    if type(stationary_background)is not bool:raise ValueError('Stationary background check must be boolean')
+    unknown_background=config.get('route_unknown_background',False)
+    if type(unknown_background)is not bool:raise ValueError('Unknown background check must be boolean')
     threads=config.get('route_ai_threads',1)
     if type(threads)is not int or not 1<=threads<=3:raise ValueError('Route inference threads must be 1 to 3')
     passive=config.get('ai_passive_wait',False)
@@ -89,6 +95,9 @@ def route_environment(config):
                 BLINK_SSD_OWNED_PREPROCESS='1'if owned else'0',
                 BLINK_SSD_CONTIGUOUS_INPUTS='1'if contiguous else'0',
                 BLINK_ROUTE_SERIAL_FLOW='1'if serial_flow else'0',
+                BLINK_ROUTE_BODY_LOCATIONS='1'if body_locations else'0',
+                BLINK_ROUTE_STATIC_BACKGROUND='1'if stationary_background else'0',
+                BLINK_ROUTE_UNKNOWN_BACKGROUND='1'if unknown_background else'0',
                 BLINK_PET_FEATURE_CACHE_MB=str(pet_cache),
                 BLINK_PROPOSAL_PRESENCE_CHECK='1'if proposal_check else'0',
                 BLINK_ROUTE_ADAPTIVE_FLOW='1'if adaptive else'0',

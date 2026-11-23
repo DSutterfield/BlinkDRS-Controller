@@ -34,7 +34,7 @@ class TemporalAnimalTests(unittest.TestCase):
    for idx in range(len(rows)):out.write(np.full((64,96,3),idx*30,dtype=np.uint8))
    out.release();ds=iter(rows)
    later=[.8*a+.6*b for a,b in zip(vector(1),vector(3))]
-   m=SimpleNamespace(cv2=cv2,pet_version=MODEL,detector_version='test',detect=lambda f:next(ds),embedding=lambda c,k:(None,None,0),animal_type_embedding=lambda c:(later if c.mean()>10 else vector(1),MODEL,1),resolve_animal_type=lambda *a,**kw:'Cat',resolve_track_type=lambda t:resolve_track_type(gallery(),t))
+   m=SimpleNamespace(cv2=cv2,pet_version=MODEL,detector_version='test',detect=lambda f:next(ds),embedding=lambda c,k:(None,None,0),review_embedding=lambda c,k:(None,None,0),animal_type_embedding=lambda c:(later if c.mean()>10 else vector(1),MODEL,1),resolve_animal_type=lambda *a,**kw:'Cat',resolve_track_type=lambda t:resolve_track_type(gallery(),t))
    with patch('identity_worker.time.sleep'):return analyze_video(path,m)
  def cat(self,box,temporal=False):return dict(subject_type='Cat',confidence=.2,box=box,detail_temporal_candidate=temporal)
  def test_temporal_proposal_cannot_start_a_track(self):self.assertEqual(self.replay([[],[self.cat([35,0,65,30],True)]]),[])

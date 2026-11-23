@@ -1,3 +1,4 @@
+from types import SimpleNamespace
 import copy
 import os
 import pickle
@@ -65,13 +66,13 @@ class RouteCertificateTests(unittest.TestCase):
 
     def test_search_budget_failure_preserves_original_observations(self):
         with patch('animal_route_runtime.presence_reader',return_value=lambda _:{}),patch('animal_route_runtime.collect',side_effect=TimeoutError('budget')):
-            self.assertIs(run('unused',self.members,object()),self.members)
+            self.assertIs(run('unused',self.members,SimpleNamespace()),self.members)
 
     def test_worker_cancellation_is_not_swallowed_as_a_safe_abstention(self):
-        def collect(video,tracks,models,presence,check):check()
+        def collect(video,tracks,models,presence,check,**kwargs):check()
         def cancel():raise RuntimeError('cancelled')
         with patch('animal_route_runtime.presence_reader',return_value=lambda _:{}),patch('animal_route_runtime.collect',side_effect=collect):
-            with self.assertRaisesRegex(RuntimeError,'cancelled'):run('unused',self.members,object(),cancel)
+            with self.assertRaisesRegex(RuntimeError,'cancelled'):run('unused',self.members,SimpleNamespace(),cancel)
 
     def test_regular_publication_can_import_routes_without_numpy(self):
         import subprocess,sys

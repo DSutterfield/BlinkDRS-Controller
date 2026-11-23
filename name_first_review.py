@@ -19,7 +19,6 @@ def policy():
 def ensure(conn):
     conn.executescript('''
         CREATE TABLE IF NOT EXISTS name_first_epoch(id INTEGER PRIMARY KEY, revision INTEGER NOT NULL);
-        INSERT OR IGNORE INTO name_first_epoch VALUES(1,0);
         CREATE TABLE IF NOT EXISTS name_first_cache(
             detection_id INTEGER PRIMARY KEY REFERENCES clip_detections(detection_id) ON DELETE CASCADE,
             proposal TEXT NOT NULL, epoch INTEGER NOT NULL, signature TEXT NOT NULL, policy TEXT NOT NULL);
@@ -27,6 +26,10 @@ def ensure(conn):
             detection_id INTEGER PRIMARY KEY REFERENCES clip_detections(detection_id) ON DELETE CASCADE,
             requested_at REAL NOT NULL);
     ''')
+    # Existing metadata reads must not request a writer merely to ignore an
+    # already-present epoch row. Initialization still inserts it when needed.
+    if conn.execute('SELECT 1 FROM name_first_epoch WHERE id=1').fetchone() is None:
+        conn.execute('INSERT OR IGNORE INTO name_first_epoch VALUES(1,0)')
     # New unconfirmed recordings do not invalidate the reference gallery.
     for table in ('identity_samples','subject_type_samples','identities','evaluation_holdout_clips','subject_analysis_exclusions'):
         for event in ('INSERT','UPDATE','DELETE'):

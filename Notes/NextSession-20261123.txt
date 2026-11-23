@@ -1,0 +1,17 @@
+BlinkDRS checkpoint — November 23, 2026
+
+Committed source checkpoint through controller 1.2.112 (updated November 22), helper 1.0.41, and unchanged Windows 1.1.76 (November 13). This checkpoint does not install, restart, reanalyze or modify the running app, helper, services, settings, footage, catalog or reviews. Normal clip review continues.
+
+The controller checkout is reconciled with all 151 accepted product Python modules, including the Pi-specific SSD adapter; all 150 shared modules match the installed PC helper pins. The historical live_recording.before-errors.py backup is excluded. Model assets, media, private catalogs, reference snapshots and credentials remain outside Git.
+
+Through 1.2.109/110: preserve Levi's eight-view Cat result in 37746 and the five late Cat views in 37408, with source-bound tracing reducing repeated confirmations. Through 1.2.111/112: correct the reviewed Back Door Duke views mislabeled Person using original source Type evidence and guarded animal paths. Per-frame Person detection, face/Person-consensus vetoes, individual identification requirements and model weights are preserved.
+
+Validation: 346 regressions (two existing Windows-only skips on Pi), six exact published-crop comparisons, eight unchanged controls, 56 fresh real-Person negatives, a 640-crop screen, matched-source Pi acceptance, six independent controller packet replays, and isolated one-action confirmation of four Dog views without new identities or identity training. All six production retries finished successfully; all 39 crop images are byte-identical, only the six reviewed Type labels changed, the real Person crop is preserved, and all 29 existing confirmed/resolved detections plus profiles and learning samples are unchanged.
+
+Pending separate work: pc_helper_queue.py Pi-first reservation changes and untracked tests/test_pi_first.py are deliberately not included in this deployed-source checkpoint. Their original working-tree contents are preserved. The committed queue matches the installed queue. Do not deploy the pending queue experiment as part of this checkpoint.
+
+Next investigations: the early Unknown view around 0.96s in 37408, distant Cat 37416, climbing Cat 37254; partial/unlinked views in 37183 and 35289. Keep further individual-identification work separate from Type recognition. Let Dan review clips without service changes.
+
+Detailed records: Notes/TypeRecognition-37746-2026-11-22.md, Notes/TypeRecognition-37408-2026-11-22.md, and Notes/TypeRecognition-Duke-Person-2026-11-22.md. Accepted source and public receipts are in the local outputs/DukePerson artifact under the Codex investigation workspace.
+
+Checkpoint verification reran all 346 regressions successfully on Windows, with no skips, in an isolated copy of the Git index. All 151 product module hashes match the accepted live release. Initial sandbox temporary-folder/API-dependency errors were corrected in test setup only, using workspace-local fixtures and existing dependencies; product code was unchanged. No live review data or running helper was used as a fixture.

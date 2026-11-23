@@ -48,6 +48,8 @@ class CatProposalDetector:
         # Reuse this same full-scene inference for Person corroboration.
         # These proposals remain separate from the animal location list.
         scores=raw[0,4:,:]
+        # Weak pet evidence protects proposals in the opt-in review guard.
+        self.pet_support=float(np.max(scores[[15,16],:]))
         boxes=[];confidence=[]
         for i in np.where((scores.argmax(axis=0)==0)&(scores[0]>=.80))[0]:
             cx,cy,bw,bh=raw[0,:4,i]

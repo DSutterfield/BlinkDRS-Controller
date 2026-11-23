@@ -18,6 +18,28 @@ def agreement(box, proposals, minimum=.75):
     return answers[0] if len(answers)==1 else None
 
 
+
+def reference_conflict(kind, ranks, quality):
+    """Detector votes cannot erase an existing strong contrary Type check."""
+    if kind not in ('Cat','Dog') or quality<.2 or len(ranks)!=3:return False
+    top=ranks[0];support=top.get('independent_similarities',[])
+    original=next((r for r in ranks if r['subject_type']==kind),{})
+    alternatives=original.get('independent_similarities',[])
+    return (top['subject_type']!=kind and top['subject_type'] in ('Cat','Dog','Person')
+            and top['score']>=.75 and top['score']-ranks[1]['score']>=.3
+            and len(support)>=2 and support[1]>=.5 and bool(alternatives)
+            and support[1]-alternatives[0]>=.05)
+
+
+def track_reference_conflict(kind, track, references):
+    from subject_type_check import rank_types
+    model=track.get('type_embedding_model',track.get('embedding_model'))
+    views=[dict(embedding=track.get('type_embedding',track.get('embedding')),embedding_model=model,
+                quality_score=track.get('type_quality_score',track.get('quality_score',0)))]+track.get('type_views',track.get('views',[]))
+    return any(v.get('embedding_model')==model and reference_conflict(kind,
+        rank_types(references,v.get('embedding'),model),v.get('quality_score',0)) for v in views)
+
+
 def annotate(scene,frame,rows):
     import os
     if os.environ.get('BLINK_ANIMAL_REVIEW_ROUTES')!='1':return rows
@@ -33,7 +55,7 @@ def annotate(scene,frame,rows):
         a,b,c,d=map(int,row['box']);a,b,c,d=max(0,a),max(0,b),min(w,c),min(h,d)
         vector,model,quality=scene.animal_type_embedding(frame[b:d,a:c])
         ranks=rank_types(getattr(scene.models,'type_references',[]),vector,model)
-        if quality<.2 or len(ranks)!=3 or ranks[0]['subject_type']=='Person':
+        if quality<.2 or len(ranks)!=3 or ranks[0]['subject_type']=='Person' or reference_conflict(kind,ranks,quality):
             result.append(row);continue
         result.append(dict(row,subject_type=kind,species_consensus=kind))
     return context_corrections(scene,frame,result)

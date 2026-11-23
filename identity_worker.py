@@ -77,6 +77,12 @@ def retain_view(track, seconds, jpeg, vector, version, quality, type_result=None
     views.sort(key=lambda v:v['seconds'])
 
 
+def record_person_veto(track, detection, vector):
+    """Retain any face or Person consensus across all hits, without new features."""
+    track['person_type_veto']=bool(track.get('person_type_veto',False)
+        or detection.get('person_model_consensus',False) or vector is not None)
+
+
 def sampled_frame_indices(frames, max_frames=16):
     """Keep regular coverage and inspect two views of the previously skipped tail."""
     step = max(1, int(math.ceil(frames/max_frames)))
@@ -244,6 +250,7 @@ def analyze_video(path, models, max_frames=16, checkpoint=None):
                 if detection.get('species_consensus') in ('Cat','Dog'):
                     track.setdefault('detector_species_votes',[]).append(detection['species_consensus'])
                 if detection['subject_type']=='Person':
+                    record_person_veto(track,detection,vector)
                     track['detail_person_only'] = (track.get('detail_person_only',True)
                         and detection.get('detail_person_candidate',False)
                         and not detection.get('person_model_consensus',False))

@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 import identity_candidates
 from identity_store import connect, require_clip
-from identity_analysis import normalized
+from identity_analysis import normalized, defer_when_busy
 from identity_candidates import rank_candidates
 
 
@@ -170,6 +170,7 @@ def backfill_requested(db_path,limit=1):
         return name_done+attempted
 
 
+@defer_when_busy
 def backfill_pending(db_path,limit=2):
     requested=backfill_requested(db_path,min(limit,2))
     limit=max(0,min(limit,2)-len(requested))
