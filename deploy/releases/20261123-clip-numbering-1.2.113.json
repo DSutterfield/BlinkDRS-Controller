@@ -1,0 +1,88 @@
+{
+  "controller": {
+    "installed": true,
+    "about": {
+      "program_name": "Blink Controller",
+      "version": "1.2.113",
+      "date_updated": "2026-11-23",
+      "api_version": "1"
+    },
+    "assigned": 5594,
+    "catalog_count": 5594,
+    "controls": [
+      [
+        35992,
+        "263160287"
+      ],
+      [
+        37408,
+        "263240089"
+      ],
+      [
+        37746,
+        "263260048"
+      ]
+    ],
+    "original_catalog_data_protected_by_sqlite_authorizer": true,
+    "mutated_tables": [
+      "catalog_notifications",
+      "clip_numbers",
+      "clip_sync_changes",
+      "clip_sync_state",
+      "sqlite_master"
+    ],
+    "source_sha256": {
+      "clip_numbers.py": "41ac5005c7d7c96af204f900d6eefe9172aab5b1beb2c2f3b5eec4e8d103ce5a",
+      "catalog_store.py": "c612376db434fc2b7d503d80fc97c144ee27771d8b9639402c3b4bcefd998421",
+      "clip_sync.py": "267c84cd7b6534f5ee379b853bbca759aa8559d0a79ba54bbdf1a9319117ed30",
+      "import_catalog.py": "5106b834fa35606e19b96a8071f6035b3ea52137a4efd7cb241b903ec16c56e2",
+      "live_recording.py": "f80cff35f2f5a8ea0da23939fb12660506a8ae97536de0de2914088c0ba7aaba",
+      "release_info.py": "19741e6f279acb3a1d41d7bb6c65448fc007786935eaa741cac8c2e5be783a9c",
+      "sightings.py": "93eedca719251e8856109abdf8825787cce275cef64e840420f239789502e113",
+      "sightings.html": "8d61db49f84ef3b38fd3049bc5dd553875104bdbf33fe9621be6290a67743c8d"
+    },
+    "backup": "/home/dan/BlinkDRS-Controller/.clip-numbering-20261123/backup-installed",
+    "identity_service_not_restarted": true
+  },
+  "windows": {
+    "version": "1.1.77",
+    "date_updated": "2026-11-23",
+    "installed": true,
+    "backup": "C:\\Users\\DanSu\\Documents\\Codex\\2026-10-14\\g\\work\\clip-numbering\\backup-windows",
+    "dll_sha256": "eb6e345f822aead59a904f6d73e88791b10723cf53087c5bb899254924b9c8aa"
+  },
+  "verified": {
+    "verified": true,
+    "about": {
+      "program_name": "Blink Controller",
+      "version": "1.2.113",
+      "date_updated": "2026-11-23",
+      "api_version": "1"
+    },
+    "catalog_clips": 5593,
+    "all_clips_numbered": true,
+    "source_pins_verified": 151,
+    "services": {
+      "blink-dvr.service": "active",
+      "blink-identity.service": "active"
+    },
+    "analysis_jobs": [
+      [
+        "done",
+        5352
+      ],
+      [
+        "failed",
+        19
+      ],
+      [
+        "queued",
+        219
+      ],
+      [
+        "running",
+        2
+      ]
+    ]
+  }
+}

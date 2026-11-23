@@ -31,6 +31,8 @@ def sightings(db,start,end,camera=None,identity_id=None,status='all',limit=100,o
  if status not in ['all','confirmed','suggested','unknown','review','possible']:raise ValueError('Invalid sighting status.')
  where,args=scope(start,end,camera)
  with connect(db) as conn:
+  from clip_numbers import ensure_numbers
+  ensure_numbers(conn)
   cameras=[dict(r) for r in conn.execute("SELECT DISTINCT COALESCE(CAST(device_id AS TEXT),device_name_snapshot,'Unknown camera') AS camera,COALESCE(device_name_snapshot,'Unknown camera') AS name FROM clips WHERE local_present=1 ORDER BY name")]
   counts=[dict(r) for r in conn.execute(f'''SELECT i.identity_id,i.name,i.subject_type,
    COUNT(DISTINCT CASE WHEN d.confirmed=1 THEN c.id END) AS confirmed_clips,
@@ -47,7 +49,7 @@ def sightings(db,start,end,camera=None,identity_id=None,status='all',limit=100,o
   clauses+=({'confirmed':['d.confirmed=1'],'suggested':['d.confirmed=0','d.identity_id IS NOT NULL'],'unknown':['d.identity_id IS NULL'],'review':['d.confirmed=0',f'NOT {resolved_sql()}'],'possible':['d.confirmed=0',f'NOT {resolved_sql()}','EXISTS(SELECT 1 FROM identity_candidates p JOIN identities pi ON pi.identity_id=p.identity_id WHERE p.detection_id=d.detection_id AND pi.active=1 AND pi.subject_type=d.subject_type)']}.get(status,[]))
   where2=' AND '.join(clauses)
   total=conn.execute(f'SELECT COUNT(*) FROM clips c JOIN clip_detections d ON d.catalog_id=c.id WHERE {where2}',params).fetchone()[0]
-  rows=[dict(r) for r in conn.execute(f'''SELECT d.*,c.captured_at,c.filename,c.device_name_snapshot AS camera_name,
+  rows=[dict(r) for r in conn.execute(f'''SELECT d.*,c.captured_at,c.filename,(SELECT clip_number FROM clip_numbers n WHERE n.catalog_id=c.id) AS clip_number,c.device_name_snapshot AS camera_name,
    COALESCE(CAST(c.device_id AS TEXT),c.device_name_snapshot,'Unknown camera') AS camera,i.name,e.similarity,
    e.embedding,e.embedding_model,e.crop_jpeg,CASE WHEN e.crop_jpeg IS NOT NULL THEN1 ELSE0 END AS crop_available
    FROM clips c JOIN clip_detections d ON d.catalog_id=c.id LEFT JOIN identities i USING(identity_id)
@@ -71,7 +73,9 @@ def sightings(db,start,end,camera=None,identity_id=None,status='all',limit=100,o
 def review_groups(db,start,end,camera=None,limit=200):
  where,args=scope(start,end,camera)
  with connect(db) as conn:
-  rows=[dict(r) for r in conn.execute(f'''SELECT d.*,c.captured_at,c.filename,c.device_name_snapshot AS camera_name,
+  from clip_numbers import ensure_numbers
+  ensure_numbers(conn)
+  rows=[dict(r) for r in conn.execute(f'''SELECT d.*,c.captured_at,c.filename,(SELECT clip_number FROM clip_numbers n WHERE n.catalog_id=c.id) AS clip_number,c.device_name_snapshot AS camera_name,
    COALESCE(CAST(c.device_id AS TEXT),c.device_name_snapshot,'Unknown camera') AS camera,
    e.embedding,e.embedding_model,e.crop_jpeg,e.quality_score FROM clips c
    JOIN clip_detections d ON d.catalog_id=c.id JOIN identity_evidence e USING(detection_id)
@@ -95,7 +99,7 @@ def review_groups(db,start,end,camera=None,limit=200):
  for group in groups:
   members=[]
   for row in group:
-   members.append({**{k:row[k] for k in ['detection_id','catalog_id','subject_type','captured_at','camera_name','identity_id','filename']},'snapshot':token(row)})
+   members.append({**{k:row[k] for k in ['detection_id','catalog_id','clip_number','subject_type','captured_at','camera_name','identity_id','filename']},'snapshot':token(row)})
   public.append(dict(members=members,distinct_clips=len(members),description='Review pack: same camera, broadly similar appearance, within24hours. Review each selected thumbnail; similarity is not proof of identity.'))
  return dict(groups=public,reviewed_window=len(rows),limit=200,has_more=len(rows)==200)
 

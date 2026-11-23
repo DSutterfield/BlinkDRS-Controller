@@ -519,6 +519,9 @@ def main():
                 if number % 250 == 0:
                     print(f"Imported {number} clips...")
 
+            from clip_numbers import ensure_numbers
+            ensure_numbers(conn)
+
         from live_recording import catalog_recording
         for video in CLIPS_DIR.glob("live-*.mp4"):
             metadata = local_recording_metadata(video)

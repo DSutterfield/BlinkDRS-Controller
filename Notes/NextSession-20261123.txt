@@ -1,3 +1,7 @@
+Latest installed update: Windows 1.1.77 / controller 1.2.113 (2026-11-23). Daily nine-digit public clip numbers are active for existing and new clips; internal IDs, reviews, and bAI results preserved. Both PC helper slots resumed. See Notes/ClipNumbering-2026-11-23.md. The numbering source changes are recorded in this commit checkpoint. Pi-first queue work remains separate and undeployed.
+
+Previous committed checkpoint follows:
+
 BlinkDRS checkpoint — November 23, 2026
 
 Committed source checkpoint through controller 1.2.112 (updated November 22), helper 1.0.41, and unchanged Windows 1.1.76 (November 13). This checkpoint does not install, restart, reanalyze or modify the running app, helper, services, settings, footage, catalog or reviews. Normal clip review continues.

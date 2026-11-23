@@ -63,7 +63,9 @@ def sync_clips(db_path, token=None):
     if not conn.execute("SELECT 1 FROM sqlite_master WHERE name='clip_sync_state'").fetchone() or not conn.execute("SELECT 1 FROM sqlite_master WHERE name='clip_reviews'").fetchone() or not conn.execute("SELECT 1 FROM sqlite_master WHERE name='sync_clip_reviews_insert'").fetchone():
         conn.close()
         conn = open_catalog_notifications(db_path)
+    from clip_numbers import ensure_numbers
     with closing(conn):
+        ensure_numbers(conn)
         conn.row_factory = sqlite3.Row
         # No schema initialization/commits after this point: payload and cursor share one snapshot.
         conn.execute('BEGIN')

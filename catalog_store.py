@@ -425,6 +425,9 @@ def sync_clip(
                 ),
             )
 
+            from clip_numbers import ensure_numbers
+            ensure_numbers(conn)
+
     finally:
         conn.close()
 
@@ -438,6 +441,8 @@ def list_clips(db_path, limit=100, offset=0, include_damaged=False, *, _conn=Non
     try:
         from identity_store import ensure_identities, clip_identities
         if _conn is None:
+            from clip_numbers import ensure_numbers
+            ensure_numbers(conn)
             ensure_clip_validation(conn)
             ensure_identities(conn)
             from clip_review_state import ensure as ensure_reviews
@@ -468,6 +473,7 @@ def list_clips(db_path, limit=100, offset=0, include_damaged=False, *, _conn=Non
             SELECT
                 id,
                 blink_media_id,
+                (SELECT clip_number FROM clip_numbers n WHERE n.catalog_id=clips.id) AS clip_number,
                 filename,
                 device_name_snapshot,
                 system_name_snapshot,
@@ -509,6 +515,7 @@ def list_clips(db_path, limit=100, offset=0, include_damaged=False, *, _conn=Non
             clips.append(
                 {
                     "catalog_id": row["id"],
+                    "clip_number": row["clip_number"],
                     "identities": clip_identities(conn, row["id"]),
                     "analysis_state": row["analysis_state"],
                     "analysis_started_at": (row["analysis_started_at"].replace(" ", "T") + "Z") if row["analysis_started_at"] else None,
@@ -722,4 +729,6 @@ def open_catalog_notifications(db_path):
     conn.commit()
     from clip_sync import ensure_clip_sync
     ensure_clip_sync(conn)
+    from clip_numbers import ensure_numbers
+    ensure_numbers(conn)
     return conn

@@ -45,7 +45,7 @@ def catalog_recording(db, root, path, meta):
     """Idempotent local-only insertion; never create a Blink media identifier."""
     root, path = Path(root), Path(path)
     identity = meta['identity']
-    with sqlite3.connect(db, timeout=15) as conn:
+    with contextlib.closing(sqlite3.connect(db, timeout=15)) as conn, conn:
         conn.execute('PRAGMA foreign_keys=ON')
         system = upsert_system(conn, identity, meta['created_at'])
         device = upsert_device(conn, identity, system, meta['created_at'])
@@ -61,6 +61,9 @@ def catalog_recording(db, root, path, meta):
              str(path.relative_to(root)),str(path.with_suffix('.json').relative_to(root)),
              str(thumb.relative_to(root)) if thumb.is_file() else None,
              path.stat().st_size,meta['created_at'],int(bool(meta.get('watched',False))),meta['duration_ms']))
+
+        from clip_numbers import ensure_numbers
+        ensure_numbers(conn)
 
 
 async def ensure_recording_thumbnail(video, thumb):
