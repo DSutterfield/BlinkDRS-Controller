@@ -434,7 +434,8 @@ def main():
                         set_worker_status(args.db,'analyzing',parallel.message())
                         time.sleep(1)
                         continue
-                set_worker_status(args.db,'ready','Local AI worker ready')
+                message = 'Pi reference maintenance ready; clip analysis assigned to PC' if os.environ.get('BLINK_PC_ROUTE_HELPER_ONLY')=='1' else 'Local AI worker ready'
+                set_worker_status(args.db,'ready',message)
                 for correction in pending_type_corrections(args.db):
                     checkpoint()
                     import numpy as np

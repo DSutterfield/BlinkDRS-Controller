@@ -1,13 +1,18 @@
-"""BlinkDRS PC helper 1.0.39: two independent, supervised background slots."""
+"""BlinkDRS PC helper 1.0.42: two independent, supervised background slots."""
 import os,sys,json,time,uuid,subprocess,threading,logging,gc,re,shutil
 from pathlib import Path
-VERSION='1.0.41'
+VERSION='1.0.42'
 def atomic_json(path,data):
     path=Path(path);stage=path.with_name(path.name+'.'+uuid.uuid4().hex+'.partial');stage.write_text(json.dumps(data,indent=2));os.replace(stage,path)
 class Transport:
     def __init__(self,config):self.config=config
-    def command(self,*args):
-        r=subprocess.run([self.config['transport'],*map(str,args)],capture_output=True,text=True,timeout=360 if self.config.get('route_review_pilot') is True else 180,creationflags=0x08000000 if os.name=='nt' else 0)
+    def command(self,*args,timeout=None):
+        budget=timeout if timeout is not None else (360 if self.config.get('route_review_pilot') is True else 180)
+        try:
+            r=subprocess.run([self.config['transport'],*map(str,args)],capture_output=True,text=True,timeout=budget,creationflags=0x08000000 if os.name=='nt' else 0)
+        except subprocess.TimeoutExpired as exc:
+            # run_one retries the same packet/token on ambiguous transport timeouts.
+            raise TimeoutError(f'Pi transport timed out after {budget} seconds') from exc
         if r.returncode:raise ConnectionError((r.stderr or 'Pi connection failed')[-1000:])
         return r.stdout
     def rpc(self,request):
@@ -19,7 +24,10 @@ class Transport:
             limits='systemd-run --user --scope --quiet -p MemoryMax=1536M -p MemorySwapMax=0 -p CPUQuota=150% /usr/bin/nice -n 19 /usr/bin/ionice -c 3 /usr/bin/env '
         command='export XDG_RUNTIME_DIR=/run/user/$(id -u)\ncd '+shlex.quote(config['remote_source'])+'\n'+limits+'OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 '+environment+' '+shlex.quote(config['remote_python'])+' pc_helper_bridge.py --root '+shlex.quote(config['remote_root'])+" <<'REQUEST'\n"+json.dumps(request)+"\nREQUEST\n"
         try:
-            script.write_text(command,newline='\n');response=json.loads(self.command(script))
+            script.write_text(command,newline='\n')
+            # Heartbeats continue independently while the Pi verifies completed evidence.
+            budget=900 if config.get('route_review_pilot') is True and request.get('action')=='commit' else None
+            response=json.loads(self.command(script,timeout=budget))
         finally:
             try:script.unlink()
             except FileNotFoundError:pass

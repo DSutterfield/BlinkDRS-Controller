@@ -40,6 +40,8 @@ def dispatch(root,request):
     elif config.get('test_only') is not True:raise ValueError('Explicit test sandbox required')
     for name,digest in config.get('source_sha256',{}).items():
         if Path(name).name!=name or sha(Path(__file__).with_name(name).read_bytes())!=digest:raise ValueError('Controller helper source changed')
+    # Pause new leases for updates without cancelling inference or commit.
+    if request.get('action')=='claim' and (root/'claims-paused').exists():return None
     db=Path(config['db']) if live else path_in(root,config['db']);archive=Path(config['archive']) if live else path_in(root,config['archive'])
     def ready():
         if not live:return json.loads(path_in(root,'ready.json').read_text()).get('ready') is True

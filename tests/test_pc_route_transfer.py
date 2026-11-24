@@ -38,12 +38,12 @@ class RouteWireTests(unittest.TestCase):
   from pc_helper_route_transfer import replay
   packet,rows=decode(self.packet())
   with patch.dict(os.environ,BLINK_ANIMAL_REVIEW_ROUTES='0'),self.assertRaisesRegex(ValueError,'disabled'):replay(packet,rows,self.manifest,'unused','unused')
- def test_abstained_job_cannot_reuse_an_earlier_route_proof(self):
+ def test_incomplete_job_drops_an_earlier_route_proof(self):
   from animal_route_runtime import run
   from types import SimpleNamespace
   model=SimpleNamespace(_animal_route_transfer={'stale':True})
   with patch.dict(os.environ,BLINK_ANIMAL_REVIEW_ROUTES='1'),patch('animal_route_runtime.presence_reader',return_value=lambda _:{}),patch('animal_route_runtime.collect',side_effect=TimeoutError('budget')):
-   self.assertIs(run('unused',self.native,model),self.native)
+   with self.assertRaisesRegex(TimeoutError,'Animal analysis incomplete'):run('unused',self.native,model)
   self.assertFalse(hasattr(model,'_animal_route_transfer'))
  def test_abstention_preserves_independent_crops_without_authorizing_links(self):
   packet,rows=decode(encode(self.manifest,self.native))

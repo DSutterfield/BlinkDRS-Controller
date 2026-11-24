@@ -64,9 +64,9 @@ class RouteCertificateTests(unittest.TestCase):
             out,audit=recover('not-a-video',self.members,{},None,None)
             self.assertIs(out,self.members);self.assertTrue(audit['disabled'])
 
-    def test_search_budget_failure_preserves_original_observations(self):
+    def test_search_budget_failure_defers_publication(self):
         with patch('animal_route_runtime.presence_reader',return_value=lambda _:{}),patch('animal_route_runtime.collect',side_effect=TimeoutError('budget')):
-            self.assertIs(run('unused',self.members,SimpleNamespace()),self.members)
+            with self.assertRaisesRegex(TimeoutError,'Animal analysis incomplete'):run('unused',self.members,SimpleNamespace())
 
     def test_worker_cancellation_is_not_swallowed_as_a_safe_abstention(self):
         def collect(video,tracks,models,presence,check,**kwargs):check()

@@ -8,6 +8,11 @@ from pathlib import Path
 import numpy as np
 
 
+class IncompleteAnimalAnalysis(TimeoutError):
+    """Never publish intermediate labels after an animal-analysis deadline."""
+    analysis_incomplete = True
+
+
 def search_grid(width,height):
     """Full-size overlapping views include every camera-frame edge."""
     tile_w,tile_h=min(640,width),min(704,height)
@@ -164,7 +169,8 @@ def run(video, tracks, models, checkpoint=None):
     from animal_review_routes import FLAG,recover
     if os.environ.get(FLAG)!='1':return tracks
     base=getattr(models,'models',models)
-    getattr(base,'__dict__',{}).pop('_animal_route_transfer',None)
+    for name in ('_animal_route_transfer','_animal_route_audit','_animal_route_data'):
+        getattr(base,'__dict__',{}).pop(name,None)
     base._route_proposal_rejections=[]
     from review_link_pilot import _check,CheckpointAborted
     check=lambda:_check(checkpoint)
@@ -233,7 +239,9 @@ def run(video, tracks, models, checkpoint=None):
         return output
     except CheckpointAborted as exc:
         raise exc.original
-    except (ValueError,OSError,TimeoutError) as exc:
+    except TimeoutError as exc:
+        raise IncompleteAnimalAnalysis('Animal analysis incomplete; existing labels retained: '+str(exc)) from exc
+    except (ValueError,OSError) as exc:
         logging.info('Animal review routes abstained: %s',exc)
         return tracks
 
@@ -300,7 +308,7 @@ def collect_native_bridge(video, tracks, models, presence, data, checkpoint=lamb
         for at in sorted(indices):
             checkpoint()
             if time.monotonic()-started > 120:
-                return dict(inference_calls=0, abstained='native bridge budget')
+                raise TimeoutError('Offline native animal bridge budget reached')
             image = reader.read(at)
             observations.extend(dict(item,frame=at,proposal_source='long-gap-ssd'if at in expanded_frames else'native-ssd')for item in detector(image,checkpoint=checkpoint)if item['subject_type']in('Cat','Dog'))
             context_detector=getattr(base,'animal_location_view',None)
@@ -367,7 +375,8 @@ def collect_moving_gap(video,models,data,gaps,checkpoint=lambda:None):
     try:
         for at,centres in sorted(selected.items())[:6]:
             checkpoint()
-            if time.monotonic()-started>30:break
+            if time.monotonic()-started>30:
+                raise TimeoutError('Offline moving animal gap budget reached')
             image=reader.read(at);height,width=image.shape[:2];windows=set()
             for cx,cy in centres[:2]:
                 for requested in(384,512):

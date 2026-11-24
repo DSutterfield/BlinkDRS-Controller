@@ -420,15 +420,19 @@ def rebuild_reference(db_path, correction, vector, model, quality):
 
 
 def record_job_error(db_path,catalog_id,exc):
-    """Transient SQLite contention gets bounded retries; damaged inputs still fail."""
+    """Incomplete animal analysis and SQLite contention get bounded retries; saved evidence stays intact."""
     from pc_helper_queue import transaction
     with transaction(db_path) as c:
         row=c.execute('SELECT state FROM identity_analysis_jobs WHERE catalog_id=?',(catalog_id,)).fetchone()
         if row is None or row[0]!='running':return
-        if is_database_busy(exc):
+        incomplete = isinstance(exc,TimeoutError) and getattr(exc,'analysis_incomplete',False)
+        if is_database_busy(exc) or incomplete:
             c.execute('INSERT INTO analysis_transient_retries VALUES(?,1) ON CONFLICT(catalog_id) DO UPDATE SET attempts=attempts+1',(catalog_id,))
             n=c.execute('SELECT attempts FROM analysis_transient_retries WHERE catalog_id=?',(catalog_id,)).fetchone()[0]
             state='queued' if n<=3 else 'failed'
-            message=f'Temporary database contention; retry {n}/3' if n<=3 else 'Database remained busy after three automatic retries'
+            if incomplete:
+                message=('Animal analysis incomplete; retry '+str(n)+'/3: '+str(exc)) if n<=3 else 'Animal analysis incomplete after three automatic retries; existing labels retained'
+            else:
+                message=f'Temporary database contention; retry {n}/3' if n<=3 else 'Database remained busy after three automatic retries'
         else:state,message='failed',str(exc)
         c.execute('UPDATE identity_analysis_jobs SET state=?,message=?,updated_at=CURRENT_TIMESTAMP WHERE catalog_id=?',(state,message[:1000],catalog_id))

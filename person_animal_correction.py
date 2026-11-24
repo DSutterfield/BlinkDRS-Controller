@@ -336,5 +336,7 @@ def correct_routes(video, tracks, data, presence, models, checkpoint, output, au
         if new_audit.get('abstained')or not route_trial_valid(output,recovered,selected,fingerprint):return original
         changes=[dict(key=k,before='Person',after=p['kind'],anchors=list(p['keys']))for k,p in selected.items()]
         return trial,trial_data,recovered,dict(new_audit,person_type_corrections=changes)
-    except (ValueError,OSError,TimeoutError)as exc:
+    except TimeoutError:
+        raise
+    except (ValueError,OSError)as exc:
         return tracks,data,output,dict(audit,person_type_correction_abstained=str(exc))
