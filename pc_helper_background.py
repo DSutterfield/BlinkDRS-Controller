@@ -1,7 +1,7 @@
-"""BlinkDRS PC helper 1.0.42: two independent, supervised background slots."""
+"""BlinkDRS PC helper 1.0.43: up to three independent, supervised background slots."""
 import os,sys,json,time,uuid,subprocess,threading,logging,gc,re,shutil
 from pathlib import Path
-VERSION='1.0.42'
+VERSION='1.0.44'
 def atomic_json(path,data):
     path=Path(path);stage=path.with_name(path.name+'.'+uuid.uuid4().hex+'.partial');stage.write_text(json.dumps(data,indent=2));os.replace(stage,path)
 class Transport:
@@ -39,6 +39,11 @@ class Transport:
     def download(self,name,path):self.command('download',self.config['remote_root']+'/'+name,path)
     def upload(self,path,name):self.command('upload',path,self.config['remote_root']+'/'+name)
 def configured(path):return json.loads(Path(path).read_text())
+
+def configured_slots(config):
+    slots=config.get('max_slots',2)
+    if type(slots) is not int or not 1<=slots<=3:raise ValueError('Helper slots must be 1 to 3')
+    return range(1,slots+1)
 def cleanup_completed(workspace):
     root=Path(workspace).resolve()
     for folder in root.iterdir():
@@ -181,7 +186,7 @@ def main():
         jobs=WindowsJobs();children={};restart_at={};ctx=multiprocessing.get_context('spawn');logging.info('BlinkDRS PC helper %s started',VERSION)
         try:
             while configured(path).get('enabled') is True:
-                for number in [1,2]:
+                for number in configured_slots(config):
                     child=children.get(number)
                     if child and child.is_alive():continue
                     if child:

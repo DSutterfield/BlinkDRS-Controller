@@ -81,7 +81,16 @@ class SystemArmRequest(BaseModel):
 class LiveViewStartRequest(BaseModel):
     name: str
 
-async def delete_blink_cloud_media(controller, media_id):
+async def cloud_alias_for_clip(controller, clip):
+    if clip is None or not (controller.archive_root / '.cloud-media.sqlite3').exists():
+        return None
+    from cloud_media import MediaIndex
+    from archive_io import archive_io
+    index = await archive_io(MediaIndex, controller.archive_root)
+    relative = clip.get('video_path') or str(Path('clips') / clip['filename'])
+    return await archive_io(index.remote_for, controller.archive_root / relative, controller.blink.account_id)
+
+async def delete_blink_cloud_media(controller, media_id, clip=None, resolved_alias=...):
     """
     Send one media-delete request to Blink.
 
@@ -91,6 +100,9 @@ async def delete_blink_cloud_media(controller, media_id):
 
     blink = controller.blink
     auth = blink.auth
+    cloud_alias = await cloud_alias_for_clip(controller, clip) if resolved_alias is ... else resolved_alias
+    if cloud_alias is not None:
+        media_id = cloud_alias[0]
 
     # Match BlinkPy's normal token-refresh behavior before making
     # the request directly through the authenticated session.
@@ -126,7 +138,17 @@ async def delete_blink_cloud_media(controller, media_id):
     ) as response:
 
         response_text = await response.text()
-
+        if cloud_alias is not None and 200 <= response.status < 300:
+            from cloud_media import confirm_deleted
+            try:
+                receipt = json.loads(response_text) if response_text else {}
+                accepted = response.status == 204 or isinstance(receipt, dict) and receipt.get('code') == 711
+                confirmed = accepted and await asyncio.wait_for(
+                    confirm_deleted(blink, cloud_alias[0], cloud_alias[1]), timeout=20)
+            except Exception:
+                confirmed = False
+            if not confirmed:
+                return 502, 'Cloud deletion was not confirmed by the current recording list; local files retained'
         return response.status, response_text
 
 async def coordinate_clip_delete(controller, catalog_id):
@@ -171,6 +193,9 @@ async def coordinate_clip_delete(controller, catalog_id):
         if controller.blink is None:
             raise RuntimeError("Blink controller is not connected")
 
+        # Verify the canonical bytes while the original is still in place.
+        # Both archive/playback locks remain held through quarantine and RPC.
+        cloud_alias = await cloud_alias_for_clip(controller, clip)
         stage = stage_clip_for_delete(
             controller.archive_root,
             clip,
@@ -192,6 +217,8 @@ async def coordinate_clip_delete(controller, catalog_id):
                 await delete_blink_cloud_media(
                     controller,
                     blink_media_id,
+                    clip,
+                    resolved_alias=cloud_alias,
                 )
             )
 

@@ -100,13 +100,22 @@ def build_recovery_maps():
 
         prefix, _, _ = parse_archive_name(sidecar_path)
 
-        match = DEVICE_RE.search(data.get("thumbnail", ""))
-        if not match:
-            raise ValueError(
-                f"Cannot extract device identity from {sidecar_path.name}"
-            )
-
-        url_network_id, url_device_type, blink_device_id = match.groups()
+        if data.get('cloud_api') == 4:
+            from cloud_media import sidecar_identity, digest
+            identity = sidecar_identity(data)
+            video = sidecar_path.with_suffix('.mp4')
+            if video.exists() and digest(video) != data.get('video_sha256'):
+                raise ValueError('Cloud recording bytes do not match sidecar provenance')
+            url_network_id = identity['blink_system_id']
+            url_device_type = identity['device_type']
+            blink_device_id = identity['blink_device_id']
+        else:
+            match = DEVICE_RE.search(data.get("thumbnail", ""))
+            if not match:
+                raise ValueError(
+                    f"Cannot extract device identity from {sidecar_path.name}"
+                )
+            url_network_id, url_device_type, blink_device_id = match.groups()
 
         if url_network_id != str(data["network_id"]):
             raise ValueError(

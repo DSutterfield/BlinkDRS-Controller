@@ -179,12 +179,12 @@ async def download_new_clips(blink):
         match_event_to_file,
     )
 
-    since = (datetime.now(timezone.utc) - timedelta(hours=24)).strftime(
-        "%Y/%m/%d %H:%M:%S"
-    )
+    from cloud_media import MediaIndex
+    cloud_index = await archive_io(MediaIndex, ARCHIVE_ROOT)
+    since = await archive_io(cloud_index.begin_since, datetime.now(timezone.utc))
     log.info(f"Polling for clips since {since} UTC")
 
-    events = await blink.get_videos_metadata(since=since, stop=10)
+    events = await blink.get_videos_metadata(since=since, stop=31)
 
     # 2026-08-10 - Dan/Sage:
     # Refresh mutable Blink review status in existing sidecars.
@@ -299,29 +299,21 @@ async def download_new_clips(blink):
         path=str(OUTPUT_DIR),
         since=since,
         camera="all",
-        stop=10,
+        stop=31,
         delay=1,
     )
 
     after = await archive_io(lambda: set(OUTPUT_DIR.rglob("*.mp4")))
     new_files = list(after - before)
+    catalog_refresh.update(new_files)
+    catalog_refresh.update(getattr(blink, '_cloud_catalog_candidates', set()))
 
     # If we got new clips, fetch their metadata and write sidecars
     if new_files:
         log.info(f"Downloaded {len(new_files)} new clip(s); fetching metadata")
         try:
-            api_since = (datetime.now(timezone.utc) - timedelta(hours=24)).strftime(
-                "%Y-%m-%dT%H:%M:%S+0000"
-            )
-            url = (
-                f"{blink.urls.base_url}/api/v1/accounts/{blink.account_id}"
-                f"/media/changed?since={api_since}&page=1"
-            )
-            resp = await blink.auth.query(
-                url=url, headers=blink.auth.header, reqtype="get", json_resp=True
-            )
-            events = resp.get("media", []) if isinstance(resp, dict) else []
-
+            # The exact v4 events used for download carry their validated
+            # provenance; never consult the obsolete list to write sidecars.
             sidecar_count = 0
             for event in events:
                 matched = match_event_to_file(event, new_files)
@@ -375,17 +367,23 @@ async def download_new_clips(blink):
     # must never prevent Blink clips from being downloaded and archived.
     if catalog_refresh:
         catalog_synced = 0
+        catalog_failed = 0
 
         for mp4 in sorted(catalog_refresh):
             if await archive_io(sync_catalog_clip, mp4):
                 catalog_synced += 1
+            else:
+                catalog_failed += 1
 
         if catalog_synced:
             log.info(
                 f"Refreshed SQLite catalog for "
                 f"{catalog_synced} clip(s)"
             )
+        if catalog_failed:
+            raise RuntimeError('Cloud recordings saved but catalog publication needs retry')
 
+    await archive_io(cloud_index.complete_poll)
     return len(new_files)
 
 def cleanup_old_clips(mutation_guard=None):
@@ -399,6 +397,17 @@ class EmbeddedUvicornServer(uvicorn.Server):
     def capture_signals(self):
         # systemd owns SIGTERM/SIGINT handling for the controller process.
         yield
+
+async def wait_api_started(controller, api_task, timeout=90):
+    """Finish archive recovery and bind the API before the first backfill."""
+    deadline = asyncio.get_running_loop().time() + timeout
+    while controller.api_server is None or not controller.api_server.started:
+        if api_task.done():
+            await api_task
+            raise RuntimeError('Controller API exited before startup completed')
+        if asyncio.get_running_loop().time() >= deadline:
+            raise TimeoutError('Controller API startup timed out before polling')
+        await asyncio.sleep(.05)
 
 class BlinkController:
     """Long-lived Blink controller shared by DVR and API services."""
@@ -571,6 +580,7 @@ class BlinkController:
         api_task = asyncio.create_task(self.run_api())
 
         try:
+            await wait_api_started(self, api_task)
             while True:
                 try:
                     revision = self.blink_errors.revision

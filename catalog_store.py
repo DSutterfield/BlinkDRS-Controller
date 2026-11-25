@@ -85,6 +85,9 @@ def trigger_type(metadata):
 
 
 def identity_from_metadata(metadata):
+    if metadata.get('cloud_api') == 4:
+        from cloud_media import sidecar_identity
+        return sidecar_identity(metadata)
     match = DEVICE_RE.search(metadata.get("thumbnail", ""))
     if not match:
         raise ValueError(
@@ -270,6 +273,10 @@ def sync_clip(
     )
 
     if trusted_metadata:
+        if metadata.get('cloud_api') == 4:
+            from cloud_media import digest
+            if metadata.get('video_sha256') != digest(mp4_path):
+                raise ValueError('Cloud recording bytes do not match sidecar provenance')
         identity = identity_from_metadata(metadata)
 
         metadata_status = "matched"

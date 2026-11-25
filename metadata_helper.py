@@ -31,7 +31,7 @@ def detection_summary(metadata_str: str) -> dict:
 def event_to_sidecar(event: dict) -> dict:
     """Convert a raw Blink media event into the data we want to store."""
     meta = detection_summary(event.get("metadata", ""))
-    return {
+    sidecar = {
         "id": event.get("id"),
         "device_name": event.get("device_name"),
         "device_type": event.get("device"),
@@ -52,6 +52,12 @@ def event_to_sidecar(event: dict) -> dict:
         "duration_ms": meta["pts_length_ms"],
         "time_zone": event.get("time_zone"),
     }
+    if event.get('cloud_api') == 4:
+        for name in ('cloud_api', 'account_id', 'device_id', 'media', 'inventory_identity'):
+            sidecar[name] = event[name]
+        if sidecar['duration_ms'] is None:
+            sidecar['duration_ms'] = event.get('clip_length_ms')
+    return sidecar
 
 
 def filename_to_timestamp(filename: str) -> Optional[datetime]:

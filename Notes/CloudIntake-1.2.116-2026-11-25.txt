@@ -1,0 +1,55 @@
+BlinkDRS checkpoint - November 25, 2026
+
+Cloud intake restored and controlled deployment verified.
+Controller 1.2.116 (2026-11-25); PC helper 1.0.44; unchanged Windows 1.1.77.
+Keep THREE PC analysis slots running. Keep automatic zoom, shadow adjustment,
+and the 35931 motion-presence recovery fallback OFF. Direct capture is on hold.
+
+BlinkPy 0.25.9's legacy media/changed endpoint returned successful but stale
+lists. The controller now uses the v4 POST media list with bounded cursors,
+inventory-bound EVM provenance and complete atomic video downloads. Installed
+BlinkPy and dependencies are unchanged. SDK motion polling is adapted in RAM.
+Upstream reference: https://github.com/fronzbot/blinkpy/pull/1339
+
+Full byte hashes reconcile old/new remote IDs without replacing canonical
+recordings, clip numbers, identity profiles or human reviews. A separate alias
+index and persistent pending watermark protect retries and outage backfill.
+Uncertain Cloud deletion restores the local staged files; deletion safety was
+tested with mocked Cloud responses, not real Cloud deletions.
+
+API startup now completes recording recovery before the first download poll,
+avoiding an archive-lock startup wait during a large backfill. Initial cutover
+hit that wait and rolled back safely; the corrected deployment passed.
+
+Deployment evidence at completion: 346 new catalog clips, seven existing clips
+reused by exact SHA, and continued natural post-cutover imports. The missing
+5:57 PM Front Door walk is 263280338, identical to the phone export. All three
+PC slots completed accepted work. Backlog was NOT cleared: final deployment
+snapshot had four new jobs done, three running, 339 queued, no new failures.
+Counts will change as normal analysis, reviews and retention continue.
+
+Validation: 20 isolated import/provenance tests, nine deletion/recovery safety
+tests, four startup-order tests, real SDK startup with 13 cameras and no legacy
+list requests. The unchanged Windows app played three copied recovered videos
+to completion; playback preserved review pending, explicit review cleared only
+its selected copy. Eight copied path controls: 15 animals, 15 confirmations,
+other animals unchanged, confirmation did not restart scoring. Installed About
+and all 158 paired source/policy pins verified. Models, vendor libraries,
+renderer and other analysis/settings pins remain unchanged.
+
+Authoritative tested package and detailed evidence:
+C:/Users/DanSu/Documents/Codex/2026-11-03/good-morning-sage-can-x20/work/cloud-v4-integration-20261125
+Pi release/evidence: /home/dan/BlinkDRS-offline/cloud-v4-deploy-20261125
+Fresh catalog backup: /home/dan/BlinkDVR/.deployment-backups/cloud-v4-20261125/catalog.sqlite
+NEVER restore a backup over subsequent human reviews. Source/config rollback
+backups are retained on both machines. No private test servers/tunnels remain.
+
+Resume: first check intake, backlog progression, Cat-cache/database errors and
+all three helper receipts while Dan continues reviewing. Then tighten identity
+and Dog/Cat/Person typing against fresh examples using nine-digit clip numbers.
+Whole-clip CPU cost and the isolated tracking timeout in 263280033 remain
+follow-up work. Keep recovery fallback/zoom/shadow features off unless Dan asks
+otherwise. No new slot changes, Pi inference worker, or direct-capture trial.
+
+Unrelated pending pc_helper_queue.py and tests/test_pi_first.py work is excluded
+from this checkpoint commit and remains in the worktree.
