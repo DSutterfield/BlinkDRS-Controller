@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "utc": 1795804969.5907495,
+  "controller": {
+    "program_name": "Blink Controller",
+    "version": "1.2.123",
+    "date_updated": "2026-11-27",
+    "api_version": "1"
+  },
+  "helper": "1.0.51",
+  "pins": 162,
+  "pc_slots": 3,
+  "excluded_features_off": true,
+  "standby_idle": true,
+  "cloud_poll": "2026-11-27T18:41:15.745848+00:00",
+  "no_settings_changes": true
+}

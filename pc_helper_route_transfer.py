@@ -164,20 +164,25 @@ def source_crop_validator(tracks,fps,count,cv2):
     for t in tracks:
         if t['subject_type'] not in ('Cat','Dog','Unknown'):continue
         if 'crop_seconds' not in t or 'review_crop_box' not in t:raise ValueError('Missing route crop geometry')
-        images=[(t['crop_seconds'],t['review_crop_box'],t['crop_jpeg'],t['key'])]
+        # Motion-generated review pictures are retained at source resolution
+        # by SourceCrops/route_motion_views; native detector previews are 256px.
+        # Select the producer's exact format, never accept either opportunistically.
+        original=(t.get('detector_model')=='motion-animal-location-v1' and
+                  t['key'].startswith(('motion-animal:','motion-path-view:')))
+        images=[(t['crop_seconds'],t['review_crop_box'],t['crop_jpeg'],t['key'],original)]
         for v in t.get('views',[]):
             if 'box' not in v:raise ValueError('Missing source view geometry')
-            images.append((v['seconds'],v['box'],v['crop_jpeg'],t['key']+':view'))
-        for at,coordinates,jpeg_bytes,key in images:
+            images.append((v['seconds'],v['box'],v['crop_jpeg'],t['key']+':view',False))
+        for at,coordinates,jpeg_bytes,key,original in images:
             index=round(at*fps)
             if not 0<=index<count:raise ValueError('Source crop time outside recording')
-            pending.setdefault(index,[]).append((coordinates,jpeg_bytes,key))
+            pending.setdefault(index,[]).append((coordinates,jpeg_bytes,key,original))
     def verify(index,image):
-        for coordinates,jpeg_bytes,key in pending.get(index,[]):
+        for coordinates,jpeg_bytes,key,original in pending.get(index,[]):
             a,b,c,d=coordinates
             if any(type(n) is not int for n in (a,b,c,d)) or not 0<=a<c<=image.shape[1] or not 0<=b<d<=image.shape[0]:raise ValueError('Source crop outside recording')
             from portable_video import preview as source_preview
-            crop=image[b:d,a:c];preview=source_preview(cv2,crop)
+            crop=image[b:d,a:c];preview=crop if original else source_preview(cv2,crop)
             ok,jpeg=cv2.imencode('.jpg',preview,[cv2.IMWRITE_JPEG_QUALITY,85])
             if not ok or jpeg.tobytes()!=jpeg_bytes:raise ValueError('Source crop differs from recording: '+key)
         pending.pop(index,None)

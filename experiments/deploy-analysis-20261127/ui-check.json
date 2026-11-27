@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "actual_installed_windows_app": true,
+  "about_windows": "1.1.77",
+  "about_windows_date": "2026-11-23",
+  "about_controller": "1.2.123",
+  "about_controller_date": "2026-11-27",
+  "clip_number": "263310051",
+  "label_before_during_after_playback": "Duke (Dog)",
+  "playback_finished_seconds": 30,
+  "animal_crops": 6,
+  "paths": 1,
+  "reviewed_paths": 0,
+  "review_pending_preserved": true,
+  "identity_confirmations_on_real_clip": 0,
+  "returned_to_recorded_clips": true,
+  "new_recording_clip_number": "263310136",
+  "new_recording_camera": "Water Bowl",
+  "new_recording_playback_finished_seconds": 4,
+  "new_recording_review_pending_preserved": true,
+  "new_recording_analysis_state": "queued",
+  "new_recording_identity_confirmations": 0
+}

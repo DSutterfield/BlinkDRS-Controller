@@ -474,7 +474,12 @@ def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, bud
     # every candidate within this bounded experimental resource allowance;
     # exclusive joins and all-pairs separation vetoes below are unchanged.
     route_limit=64 if portable_source() else 48
-    if not routes or len(routes) > route_limit:
+    if not routes:
+        # A completed source scan with no motion routes is a valid result,
+        # including stationary animals and empty clips. Retain native crops;
+        # the controller repeats this scan and may run the bounded detail pass.
+        return tracks, dict(no_motion_routes=True,route_count=0)
+    if len(routes) > route_limit:
         return tracks, dict(abstained='unsupported route count',route_count=len(routes),route_limit=route_limit)
     # Extrapolated point boxes can drift onto background during occlusion.
     # A separation veto must use TWO independently observed animals at the

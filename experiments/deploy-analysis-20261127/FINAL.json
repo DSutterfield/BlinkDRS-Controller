@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "utc": 1795802639.2681108,
+  "controller": {
+    "program_name": "Blink Controller",
+    "version": "1.2.123",
+    "date_updated": "2026-11-27",
+    "api_version": "1"
+  },
+  "helper": "1.0.51",
+  "source_pins": 162,
+  "pc_slots": 3,
+  "all_three_slots_completed": true,
+  "accepted_live_jobs": [
+    [
+      "263310108",
+      "DRS0003-slot-2",
+      1795801877.031887
+    ],
+    [
+      "263310106",
+      "DRS0003-slot-3",
+      1795801987.7077043
+    ],
+    [
+      "263310109",
+      "DRS0003-slot-2",
+      1795802393.7746975
+    ],
+    [
+      "263310110",
+      "DRS0003-slot-3",
+      1795802422.8232698
+    ],
+    [
+      "263310107",
+      "DRS0003-slot-1",
+      1795802537.151761
+    ]
+  ],
+  "new_failures": [],
+  "jobs": {
+    "done": 5625,
+    "failed": 56,
+    "queued": 29,
+    "running": 3
+  },
+  "new_recording": "263310136",
+  "recording_playback_passed": true,
+  "review_checks_passed": true,
+  "post_deploy_animal_confirmations": 4,
+  "crops_on_confirmed_paths": 11,
+  "animals_kept_separate": true,
+  "no_rescoring": true,
+  "protected_human_data_unchanged_during_cutover": true,
+  "rollback_verified": true,
+  "standby": {
+    "version": "1.0.1",
+    "date_updated": "2026-11-26",
+    "state": "standby",
+    "updated_at": 1795802636.0890484,
+    "model_process_started": false
+  },
+  "excluded_features_off": true,
+  "performance_followup": "263310107 completed successfully; ~20 minutes whole-clip time"
+}

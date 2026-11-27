@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "pins": 162,
+  "helper": "1.0.51",
+  "models_and_renderer_verified": true,
+  "three_slots": 3,
+  "status": {
+    "version": "1.0.51",
+    "state": "running",
+    "pid": 8796,
+    "updated_at": 1795801577.2364182,
+    "slots": {
+      "1": {
+        "pid": 5416,
+        "alive": true
+      },
+      "2": {
+        "pid": 4820,
+        "alive": true
+      },
+      "3": {
+        "pid": 19536,
+        "alive": true
+      }
+    }
+  },
+  "excluded_features_off": true,
+  "windows_app_unchanged": "1.1.77"
+}
