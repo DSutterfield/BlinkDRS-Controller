@@ -8,6 +8,7 @@ class Conflict(RuntimeError):pass
 class Paused(RuntimeError):pass
 class ReferenceChanged(Conflict):pass
 class ReviewChanged(ReferenceChanged):pass
+class ScoringDeferred(RuntimeError):pass
 from pc_helper_inputs import context,context_parts,publication_context
 from pc_helper_revisions import inference_revision,identity_revision
 def path_in(root,relative):
@@ -36,7 +37,9 @@ def recover_local_jobs(db):
         conn.execute("""UPDATE identity_analysis_jobs SET state='failed',message='Worker interrupted; retry analysis',updated_at=CURRENT_TIMESTAMP
             WHERE state='running' AND NOT EXISTS(SELECT 1 FROM pc_helper_leases h WHERE h.catalog_id=identity_analysis_jobs.catalog_id AND h.status='leased')""")
 class Coordinator:
-    def __init__(self,db,archive,contract,zones,ready=lambda:False,clock=time.time,transfer_root=None):
+    def __init__(self,db,archive,contract,zones,ready=lambda:False,clock=time.time,transfer_root=None,max_slots=2):
+        if type(max_slots) is not int or not 1<=max_slots<=3:raise ValueError('Helper slots must be 1 to 3')
+        self.max_slots=max_slots
         self.db=Path(db);self.archive=Path(archive);self.contract=contract;self.zones=zones;self.ready=ready;self.clock=clock
         self.transfer_root=Path(transfer_root) if transfer_root is not None else None
         if not self.db.is_file() or not self.archive.is_dir():raise ValueError('Existing catalog and archive required')
@@ -49,7 +52,7 @@ class Coordinator:
         # Slow fingerprints and recording reads must never reserve the writer.
         with closing(sqlite3.connect(self.db,timeout=30)) as conn:
             conn.row_factory=sqlite3.Row
-            if conn.execute("SELECT COUNT(*) FROM pc_helper_leases WHERE status='leased'").fetchone()[0]>=2 or conn.execute("SELECT 1 FROM pc_helper_leases WHERE status='leased' AND owner=?",(owner,)).fetchone():return None
+            if conn.execute("SELECT COUNT(*) FROM pc_helper_leases WHERE status='leased'").fetchone()[0]>=self.max_slots or conn.execute("SELECT 1 FROM pc_helper_leases WHERE status='leased' AND owner=?",(owner,)).fetchone():return None
             row=conn.execute("SELECT j.catalog_id,c.video_path FROM identity_analysis_jobs j JOIN clips c ON c.id=j.catalog_id WHERE j.state='queued' AND c.local_present=1 ORDER BY j.updated_at,j.catalog_id LIMIT 1").fetchone()
             if row is None:return None
             cid=row['catalog_id'];relative=row['video_path'];epoch=inference_revision(conn,cid)
@@ -61,7 +64,7 @@ class Coordinator:
             if inference_revision(conn,cid)!=epoch:return None
         if not self.ready():raise Paused('Controller is busy or unavailable')
         with transaction(self.db) as conn:
-            if conn.execute("SELECT COUNT(*) FROM pc_helper_leases WHERE status='leased'").fetchone()[0]>=2 or conn.execute("SELECT 1 FROM pc_helper_leases WHERE status='leased' AND owner=?",(owner,)).fetchone():return None
+            if conn.execute("SELECT COUNT(*) FROM pc_helper_leases WHERE status='leased'").fetchone()[0]>=self.max_slots or conn.execute("SELECT 1 FROM pc_helper_leases WHERE status='leased' AND owner=?",(owner,)).fetchone():return None
             head=conn.execute("SELECT j.catalog_id FROM identity_analysis_jobs j JOIN clips c ON c.id=j.catalog_id WHERE j.state='queued' AND c.local_present=1 ORDER BY j.updated_at,j.catalog_id LIMIT 1").fetchone()
             if head is None or head[0]!=cid or inference_revision(conn,cid)!=epoch:return None
             zones=self.zones(cid)
@@ -81,12 +84,42 @@ class Coordinator:
         with transaction(self.db) as conn:
             row,manifest=self._lease(conn,token);conn.execute('UPDATE pc_helper_leases SET expires=? WHERE token=?',(self.clock()+ttl,token));return dict(status='leased',expires=self.clock()+ttl)
     def release(self,token,terminal=False,reason=None):
+        # A helper message alone cannot declare footage unusable. Reproduce only
+        # deterministic source failures against the same recording on the Pi,
+        # outside the writer lock. Timeouts and model/transport failures retry.
+        source_failure=self._validated_source_failure(token,reason)
         with transaction(self.db) as conn:
             existing=conn.execute('SELECT status FROM pc_helper_leases WHERE token=?',(token,)).fetchone()
             if existing and existing[0]=='reference_changed':return  # Client cleanup is idempotent.
             row,manifest=self._lease(conn,token);conn.execute("UPDATE pc_helper_leases SET status='released' WHERE token=?",(token,));attempts=conn.execute("SELECT COUNT(*) FROM pc_helper_leases WHERE catalog_id=? AND status IN ('leased','expired','released')",(row['catalog_id'],)).fetchone()[0]
+            if source_failure:
+                path,fingerprint=source_failure
+                current_path=path_in(self.archive,conn.execute('SELECT video_path FROM clips WHERE id=?',(row['catalog_id'],)).fetchone()[0])
+                source_failure=current_path==path and sha(current_path.read_bytes())==fingerprint
             message='PC helper returned job'+(': '+reason[:500] if reason else '')
-            conn.execute("UPDATE identity_analysis_jobs SET state=?,message=?,updated_at=CURRENT_TIMESTAMP WHERE catalog_id=?",('failed' if terminal or attempts>=3 else 'queued',message,row['catalog_id']))
+            if source_failure:message='Source validation failed on helper and controller; original retained: '+reason[:500]
+            conn.execute("UPDATE identity_analysis_jobs SET state=?,message=?,updated_at=CURRENT_TIMESTAMP WHERE catalog_id=?",('failed' if terminal or source_failure or attempts>=3 else 'queued',message,row['catalog_id']))
+    def _validated_source_failure(self,token,reason):
+        prefixes=('ValueError: Unsupported portable source duration:',
+                  'ValueError: Unsupported portable source dimensions',
+                  'ValueError: Source packet inventory could not be verified')
+        if not isinstance(reason,str)or not reason.startswith(prefixes):return None
+        with closing(sqlite3.connect(self.db,timeout=30))as conn:
+            conn.row_factory=sqlite3.Row
+            row,manifest=self._lease(conn,token)
+            from pc_helper_route_transfer import CONTRACT
+            if manifest['contract']!=CONTRACT:return None
+            path=path_in(self.archive,conn.execute('SELECT video_path FROM clips WHERE id=?',(row['catalog_id'],)).fetchone()[0])
+        if sha(path.read_bytes())!=manifest['video_sha256']:return None
+        try:
+            import cv2
+            from portable_video import Reader
+            reader=Reader(path,cv2)
+            reader.close()
+        except ValueError as exc:
+            if ('ValueError: '+str(exc))==reason:return path,manifest['video_sha256']
+        except (OSError,ImportError):pass
+        return None
     def retry_reference_change(self,token,reason):
         # Only controller-detected input conflicts take this path; callers cannot
         # excuse arbitrary inference failures by supplying a release flag.
@@ -186,7 +219,7 @@ class Coordinator:
                         from pc_helper_route_transfer import replay
                         video=path_in(self.archive,conn.execute('SELECT video_path FROM clips WHERE id=?',(cid,)).fetchone()[0])
                         refs=path_in(self.transfer_root,'outgoing/'+packet['token']+'/references.sqlite')
-                        replayed=replay(packet,observations,manifest,video,refs)
+                        replayed=replay(packet,observations,manifest,video,refs,identity_db=self.db)
                     observations=replayed
                 scoring_revision=identity_revision(conn)
                 from identity_analysis import prepare_detections,publish_prepared
@@ -205,4 +238,6 @@ class Coordinator:
                 publish_prepared(conn,cid,manifest['video_sha256'],observations,prepared)
                 conn.execute("UPDATE pc_helper_leases SET status='accepted',result_sha256=?,accepted_at=? WHERE token=?",(digest,self.clock(),packet['token']))
                 return dict(status='accepted',duplicate=False)
-        raise ReferenceChanged('Identity references kept changing during Pi scoring; retry with fresh inputs')
+        # Keep this lease and the exact evidence packet. Own-clip edits, Type
+        # corrections, zones and source bytes are revalidated on every commit.
+        raise ScoringDeferred('Identity scoring changed; retry the saved evidence')

@@ -1,0 +1,60 @@
+diff --git a/pc_helper_queue.py b/pc_helper_queue.py
+index 2c368bd..3482c5f 100644
+--- a/pc_helper_queue.py
++++ b/pc_helper_queue.py
+@@ -1,5 +1,5 @@
+ """Controller-owned helper leases, retryable input changes and fenced publication."""
+-import json,sqlite3,time,uuid,shutil
++import json,sqlite3,time,uuid,shutil,os
+ from contextlib import contextmanager,closing
+ from pathlib import Path
+ from pc_helper_wire import canonical,sha,decode
+@@ -41,6 +41,20 @@ class Coordinator:
+         self.transfer_root=Path(transfer_root) if transfer_root is not None else None
+         if not self.db.is_file() or not self.archive.is_dir():raise ValueError('Existing catalog and archive required')
+         with connect(db):pass
++
++    def _next_helper_clip(self, conn):
++        """When enabled, give a healthy local worker first claim on one clip."""
++        reserve = 0
++        if os.environ.get('BLINK_PI_FIRST') == '1' and os.environ.get('BLINK_PC_ROUTE_HELPER_ONLY') != '1':
++            local = conn.execute("""SELECT 1 FROM identity_worker_status
++                WHERE id=1 AND state IN ('ready','analyzing')
++                AND updated_at >= datetime('now','-90 seconds')""").fetchone()
++            reserve = int(local is not None)
++        return conn.execute("""SELECT j.catalog_id,c.video_path
++            FROM identity_analysis_jobs j JOIN clips c ON c.id=j.catalog_id
++            WHERE j.state='queued' AND c.local_present=1
++            ORDER BY j.updated_at,j.catalog_id LIMIT 1 OFFSET ?""", (reserve,)).fetchone()
++
+     def claim(self,owner,contract,ttl=900):
+         if not self.ready():raise Paused('Controller is busy or unavailable')
+         if contract!=self.contract:raise Conflict('Analysis contract mismatch')
+@@ -50,20 +64,23 @@ class Coordinator:
+         with closing(sqlite3.connect(self.db,timeout=30)) as conn:
+             conn.row_factory=sqlite3.Row
+             if conn.execute("SELECT COUNT(*) FROM pc_helper_leases WHERE status='leased'").fetchone()[0]>=2 or conn.execute("SELECT 1 FROM pc_helper_leases WHERE status='leased' AND owner=?",(owner,)).fetchone():return None
+-            row=conn.execute("SELECT j.catalog_id,c.video_path FROM identity_analysis_jobs j JOIN clips c ON c.id=j.catalog_id WHERE j.state='queued' AND c.local_present=1 ORDER BY j.updated_at,j.catalog_id LIMIT 1").fetchone()
++            row=self._next_helper_clip(conn)
+             if row is None:return None
+             cid=row['catalog_id'];relative=row['video_path'];epoch=inference_revision(conn,cid)
+             try:path=path_in(self.archive,relative);data=path.read_bytes()
+             except (FileNotFoundError,ValueError):
+-                with transaction(self.db) as writer:writer.execute("UPDATE identity_analysis_jobs SET state='failed',message='PC helper input is missing or outside archive',updated_at=CURRENT_TIMESTAMP WHERE catalog_id=? AND state='queued'",(cid,))
++                with transaction(self.db) as writer:
++                    eligible=self._next_helper_clip(writer)
++                    if eligible and tuple(eligible)==(cid,relative):
++                        writer.execute("UPDATE identity_analysis_jobs SET state='failed',message='PC helper input is missing or outside archive',updated_at=CURRENT_TIMESTAMP WHERE catalog_id=? AND state='queued'",(cid,))
+                 return None
+             parts=context_parts(conn,cid)
+             if inference_revision(conn,cid)!=epoch:return None
+         if not self.ready():raise Paused('Controller is busy or unavailable')
+         with transaction(self.db) as conn:
+             if conn.execute("SELECT COUNT(*) FROM pc_helper_leases WHERE status='leased'").fetchone()[0]>=2 or conn.execute("SELECT 1 FROM pc_helper_leases WHERE status='leased' AND owner=?",(owner,)).fetchone():return None
+-            head=conn.execute("SELECT j.catalog_id FROM identity_analysis_jobs j JOIN clips c ON c.id=j.catalog_id WHERE j.state='queued' AND c.local_present=1 ORDER BY j.updated_at,j.catalog_id LIMIT 1").fetchone()
+-            if head is None or head[0]!=cid or inference_revision(conn,cid)!=epoch:return None
++            eligible=self._next_helper_clip(conn)
++            if eligible is None or tuple(eligible)!=(cid,relative) or inference_revision(conn,cid)!=epoch:return None
+             zones=self.zones(cid)
+             from identity_motion_zones import MotionZones
+             MotionZones(zones)

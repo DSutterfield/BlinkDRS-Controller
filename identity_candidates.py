@@ -24,7 +24,9 @@ def rank_candidates(conn,kind,model,vector,exclude_clip=None,*,prepared_head=Fal
   from collections import Counter
   counts=Counter((r['identity_id'],r['catalog_id'] if r['catalog_id'] is not None else 'photo:'+str(r['sample_id'])) for r,v in rows)
   sources={n:len({source for identity,source in counts if identity==n}) for n in names};w=np.array([1/(sources[r['identity_id']]*counts[(r['identity_id'],r['catalog_id'] if r['catalog_id'] is not None else 'photo:'+str(r['sample_id']))]) for r,v in rows]);w*=len(w)/w.sum()
-  x=np.array([v for r,v in rows]);y=np.array([[float(r['identity_id']==n) for n in names] for r,v in rows]);xm=np.average(x,axis=0,weights=w);ym=np.average(y,axis=0,weights=w);a=(x-xm)*np.sqrt(w[:,None]);b=(y-ym)*np.sqrt(w[:,None]);coef=a.T@np.linalg.solve(a@a.T+np.eye(len(a)),b)
+  x=np.array([v for r,v in rows]);y=np.array([[float(r['identity_id']==n) for n in names] for r,v in rows]);xm=np.average(x,axis=0,weights=w);ym=np.average(y,axis=0,weights=w);a=(x-xm)*np.sqrt(w[:,None]);b=(y-ym)*np.sqrt(w[:,None])
+  from ridge_solver import coefficients
+  coef=coefficients(a,b)
   head=(names,xm,ym,coef,rows)
   if len(_CACHE)>=16:_CACHE.clear()
   _CACHE[cachekey]=head

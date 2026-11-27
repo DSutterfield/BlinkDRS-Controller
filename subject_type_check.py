@@ -75,7 +75,8 @@ def rank_types(references, vector, model):
         means = np.average(y, axis=0, weights=weights)
         a = (x-center)*np.sqrt(weights[:,None])
         b = (y-means)*np.sqrt(weights[:,None])
-        coefficients = a.T@np.linalg.solve(a@a.T+np.eye(len(a)),b)
+        from ridge_solver import coefficients as solve_coefficients
+        coefficients = solve_coefficients(a,b)
         if len(_CACHE) >= 8:
             _CACHE.clear()
         _CACHE[key] = center, means, coefficients

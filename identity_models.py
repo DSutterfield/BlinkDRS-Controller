@@ -78,6 +78,7 @@ class LocalModels:
         self.torch, self.cv2 = torch, cv2
         configure_cpu_threads(torch, cv2)
         folder = Path(folder)
+        self.model_dir = folder
         detector_file = folder/'ssdlite320_mobilenet_v3_large_coco-a79551df.pth'
         self.ssd_batch_size, floor = ssd_configuration()
         self.detector = ssdlite320_mobilenet_v3_large(

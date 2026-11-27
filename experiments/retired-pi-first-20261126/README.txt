@@ -1,0 +1,1 @@
+Retired undeployed Pi-first/two-slot prototype preserved before reconciling repository to deployed C1.2.122/H1.0.50. Not runtime policy; active configuration is three PC slots plus Pi standby. The test targets this archived prototype, not current production source.

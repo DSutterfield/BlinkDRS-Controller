@@ -88,7 +88,11 @@ def inspect_source(path, source_frames, executable, checkpoint=None):
         return result
     # Audio is never analyzed here. Disable layout guessing at the input rather
     # than filtering stderr: all video warnings must remain integrity failures.
-    packet_result = run(['-copyts','-guess_layout_max','0','-an','-i',str(path),'-map','0:v:0','-an','-c:v','copy','-f','framehash','-hash','sha256','-'])
+    # Container/encoded-packet inventory must not decode the whole short video
+    # merely to estimate stream metadata. The strict pass below still decodes
+    # every frame, rejects interior damage, and proves any omitted final frame.
+    packet_probe = ['-analyzeduration','1','-probesize','32','-fpsprobesize','0']
+    packet_result = run(['-copyts','-guess_layout_max','0','-an',*packet_probe,'-i',str(path),'-map','0:v:0','-an','-c:v','copy','-f','framehash','-hash','sha256','-'])
     timebase,packets = timeline(packet_result.stdout)
     if packet_result.stderr.strip():raise ValueError('Source packet inventory could not be verified')
     strict = run(['-cpuflags','0','-threads','1','-flags','+bitexact','-err_detect','explode','-fflags','+discardcorrupt',
@@ -114,10 +118,10 @@ def inspect_source(path, source_frames, executable, checkpoint=None):
         muxer=(shutil.which('ffmpeg') or renderer) if os.name!='nt' else renderer
         with tempfile.TemporaryDirectory(prefix='blink-verified-prefix-')as folder:
             prefix=Path(folder)/'prefix.mp4'
-            remux=run(['-copyts','-guess_layout_max','0','-an','-i',str(path),'-map','0:v:0','-an',
+            remux=run(['-copyts','-guess_layout_max','0','-an',*packet_probe,'-i',str(path),'-map','0:v:0','-an',
                 '-c:v','copy','-frames:v',str(source_frames-1),'-video_track_timescale',str(int(timescale)),str(prefix)],program=muxer)
             if remux.stderr.strip():raise ValueError('Source prefix copy failed integrity verification')
-            inventory=run(['-copyts','-guess_layout_max','0','-an','-i',str(prefix),'-map','0:v:0','-an','-c:v','copy','-f','framehash','-hash','sha256','-'])
+            inventory=run(['-copyts','-guess_layout_max','0','-an',*packet_probe,'-i',str(prefix),'-map','0:v:0','-an','-c:v','copy','-f','framehash','-hash','sha256','-'])
             if inventory.stderr.strip() or packet_identity(inventory.stdout)!=original_packets[:-1]:
                 raise ValueError('Source prefix packet bytes or timestamps changed')
             verified=run(['-cpuflags','0','-threads','1','-flags','+bitexact','-err_detect','explode','-fflags','+discardcorrupt',

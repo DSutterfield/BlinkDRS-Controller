@@ -1,3 +1,4 @@
+import os
 """Transactional analysis queue and model-specific, human-confirmed reference gallery."""
 import hashlib
 import json
@@ -262,6 +263,25 @@ def prepare_detections(conn, catalog_id, observations, fingerprint=None, *, zoom
                 item['_dog_review_revision']=revision
             prepared.append((item,None,None,[]))
             continue
+        if os.environ.get('BLINK_CAT_PRESENCE_PATHS')=='1':
+            from cat_path_runtime import qualified
+            initial_id=qualified(conn,source,review_observations,fingerprint)
+            if initial_id is not None:
+                from dog_review_config import enabled as dog_pilot
+                if item['subject_type']=='Dog' and dog_pilot():
+                    # Publication deliberately rejects bare model Dog assignments.
+                    # Carry this qualified decision through the normal revision-
+                    # checked working-ID acceptance, without scoring it again.
+                    from dog_review_revision import revision as dog_revision
+                    epoch=dog_revision(conn,catalog_id)
+                    proposal=dict(suggested_identity_id=initial_id,suggestion_tier='probable')
+                    item=dict(item,_dog_review=proposal,_dog_review_revision=epoch)
+                    prepared.append((item,None,None,[]))
+                    if group:path_decisions[group]=('_dog_review',proposal,epoch)
+                else:
+                    prepared.append((item,initial_id,None,[]))
+                    if group:path_decisions[group]=(None,initial_id,None)
+                continue
         if item['subject_type'] == 'Unknown':
             iid, similarity = None, None
         elif item['subject_type'] == 'Dog':

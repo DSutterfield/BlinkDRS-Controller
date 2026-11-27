@@ -1,5 +1,29 @@
 """Opt-in, exact cross-platform source rendering. Never accepts pixel tolerances."""
 import os,subprocess,shutil,tempfile,math,re
+from contextvars import ContextVar
+from functools import wraps
+from pathlib import Path
+
+_endpoints=ContextVar('portable_endpoint_frames',default=None)
+
+def endpoint_frames(function):
+    """Reuse only two exact immutable frames within one helper analysis."""
+    @wraps(function)
+    def wrapped(manifest,video,*args,**kwargs):
+        if os.environ.get('BLINK_CAT_PRESENCE_PATHS')!='1':return function(manifest,video,*args,**kwargs)
+        scope=dict(path=str(Path(video).resolve()),key=None,frames={},bytes=0)
+        token=_endpoints.set(scope)
+        try:return function(manifest,video,*args,**kwargs)
+        finally:scope['frames'].clear();_endpoints.reset(token)
+    return wrapped
+
+def endpoint_scope(reader):
+    scope=_endpoints.get()
+    if scope is None or scope['path']!=str(Path(reader.path).resolve()):return None
+    stamp=Path(reader.executable).stat();h=reader.health
+    key=(h.source_sha256,h.source_frames,h.usable_frames,str(Path(reader.executable).resolve()),stamp.st_size,stamp.st_mtime_ns,reader.width,reader.height,reader.capture.get(reader.cv2.CAP_PROP_FPS))
+    if scope['key']is None:scope['key']=key
+    return scope if scope['key']==key else None
 from pathlib import Path
 
 RENDERING='ffmpeg-bitexact-bgr24-linear-exact-v1'
@@ -69,6 +93,10 @@ class Reader:
     def _read(self,index):
         if type(index) is not int or index<0:raise ValueError('Invalid portable frame index')
         if index>=self.health.usable_frames:raise ValueError('Frame is outside the verified source prefix')
+        scope=endpoint_scope(self)
+        if scope is not None and index in scope['frames']:
+            import numpy as np
+            return np.frombuffer(scope['frames'][index],dtype=np.uint8).reshape(self.height,self.width,3)
         if self.last_frame is not None and index==self.next_index-1:return self.last_frame
         if self.process is None:self._start()
         elif index<self.next_index:self._stop();self._start()
@@ -80,7 +108,10 @@ class Reader:
                 chunk=self.process.stdout.read(remaining)
                 if not chunk:raise ValueError('Portable source frame could not be decoded')
                 chunks.append(chunk);remaining-=len(chunk)
-            pixels=b''.join(chunks);self.next_index+=1
+            pixels=b''.join(chunks)
+            if scope is not None and self.next_index in(0,min(self.health.usable_frames-1,round(self.capture.get(self.cv2.CAP_PROP_FPS)*8)))and self.next_index not in scope['frames']and scope['bytes']+len(pixels)<=64*1024**2:
+                scope['frames'][self.next_index]=pixels;scope['bytes']+=len(pixels)
+            self.next_index+=1
         import numpy as np
         self.last_frame=np.frombuffer(pixels,dtype=np.uint8).reshape(self.height,self.width,3)
         return self.last_frame

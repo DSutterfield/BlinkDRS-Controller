@@ -1,0 +1,193 @@
+"""Pi standby helper 1.0.0 (2026-11-26); same pinned helper contract as PC."""
+import argparse
+from contextlib import closing
+import gc
+import hashlib
+import json
+import logging
+import os
+from pathlib import Path
+import shutil
+import signal
+import sqlite3
+import time
+
+VERSION = '1.0.0'
+UPDATED = '2026-11-26'
+OWNER = 'PI-fallback-slot-1'
+GRACE = 180
+
+def connection(db):
+    c = sqlite3.connect(Path(db).resolve().as_uri() + '?mode=ro', uri=True, timeout=3)
+    c.row_factory = sqlite3.Row
+    return c
+
+def pc_present(conn, now):
+    return conn.execute('''SELECT 1 FROM pc_helper_leases WHERE owner<>?
+        AND ((status='leased' AND expires>?) OR (status='accepted' AND accepted_at>?))
+        LIMIT 1''', (OWNER, now, now-GRACE)).fetchone() is not None
+
+def eligible(db, now=None):
+    """Fail closed on uncertainty; wait for PC leases and a queue-age grace."""
+    now = time.time() if now is None else now
+    with closing(connection(db)) as c:
+        c.execute('BEGIN')
+        if pc_present(c, now):
+            return False
+        return c.execute('''SELECT 1 FROM identity_analysis_jobs j JOIN clips c
+            ON c.id=j.catalog_id WHERE c.local_present=1
+            AND julianday(j.updated_at)<=julianday(?,'unixepoch')
+            AND (j.state='queued' OR (j.state='running' AND EXISTS
+              (SELECT 1 FROM pc_helper_leases h WHERE h.catalog_id=j.catalog_id
+               AND h.status='leased' AND h.owner<>? AND h.expires<=?))) LIMIT 1''',
+            (now-GRACE, OWNER, now)).fetchone() is not None
+
+def return_to_pc(db, token, now=None):
+    """Fence unfinished Pi evidence and requeue atomically, without retry debt."""
+    now = time.time() if now is None else now
+    with closing(sqlite3.connect(db, timeout=30)) as c, c:
+        c.execute('BEGIN IMMEDIATE')
+        row = c.execute("SELECT catalog_id,status,owner FROM pc_helper_leases WHERE token=?", (token,)).fetchone()
+        if row is None or row[2] != OWNER:
+            raise ValueError('Fallback does not own this attempt')
+        if row[1] != 'leased' or not pc_present(c, now):
+            return False
+        c.execute("UPDATE pc_helper_leases SET status='retired' WHERE token=? AND status='leased'", (token,))
+        c.execute("""UPDATE identity_analysis_jobs SET state='queued',
+            message='Pi standby yielded unfinished work to returning PC helpers',
+            updated_at=CURRENT_TIMESTAMP WHERE catalog_id=? AND state='running'""", (row[0],))
+        return True
+
+def digest(p):
+    h = hashlib.sha256()
+    with Path(p).open('rb') as f:
+        for b in iter(lambda: f.read(1024*1024), b''):
+            h.update(b)
+    return h.hexdigest()
+
+def verify(source, cfg, expected):
+    assert digest(__file__) == expected, 'Fallback source fingerprint mismatch'
+    assert cfg['enabled'] and cfg['production'] and cfg['max_slots'] == 3
+    assert cfg['motion_presence_discovery'] is False
+    for name, h in cfg['source_sha256'].items():
+        assert Path(name).name == name and digest(source/name) == h, name
+    for name, h in cfg['asset_sha256'].items():
+        asset = (Path(cfg['models'])/name).resolve()
+        assert asset.is_relative_to(Path(cfg['models']).resolve()) and digest(asset) == h, name
+    assert digest(cfg['source_ffmpeg']) == cfg['renderer_sha256']
+    for name, h in cfg['route_asset_sha256'].items():
+        assert Path(name).name == name and digest(source/'ai-models'/name) == h, name
+
+class LocalTransport:
+    def __init__(self, root, cfg):
+        self.root, self.cfg, self.token = Path(root), cfg, None
+    def rpc(self, request):
+        from pc_helper_bridge import dispatch
+        action = request['action']
+        if action == 'claim' and not eligible(self.cfg['db']):
+            return None
+        if action in ('heartbeat', 'commit') and self.token and return_to_pc(self.cfg['db'], self.token):
+            raise RuntimeError('Pi standby yielded to PC')
+        result = dispatch(self.root, request)
+        if action == 'claim' and result:
+            self.token = result['token']
+            if return_to_pc(self.cfg['db'], self.token):
+                return None
+        return result
+    def download(self, relative, target):
+        from pc_helper_queue import path_in
+        shutil.copyfile(path_in(self.root, relative), target)
+    def upload(self, source, relative):
+        from pc_helper_queue import path_in
+        target = path_in(self.root, relative)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        stage = target.with_suffix('.pi-copy.partial')
+        shutil.copyfile(source, stage)
+        os.replace(stage, target)
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, required=True)
+    parser.add_argument('--source', type=Path, required=True)
+    parser.add_argument('--self-sha', required=True)
+    parser.add_argument('--policy', type=Path, required=True)
+    parser.add_argument('--policy-sha', required=True)
+    parser.add_argument('--once', action='store_true')
+    args = parser.parse_args()
+    import sys
+    sys.path.insert(0, str(args.source))
+    logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
+    root = args.root.resolve(); workspace = root/'pi-fallback';workspace.mkdir(exist_ok=True)
+    import fcntl
+    lock = (workspace/'worker.lock').open('a+b');fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    stopping = False
+    def stop(*unused):
+        nonlocal stopping
+        stopping = True
+    signal.signal(signal.SIGTERM, stop);signal.signal(signal.SIGINT, stop)
+    def load_cfg():
+        assert digest(args.policy) == args.policy_sha, 'Fallback policy fingerprint mismatch'
+        base = json.loads((root/'config.json').read_text())
+        policy = json.loads(args.policy.read_text())
+        assert base['source_sha256'] == policy['source_sha256'], 'Paired source release changed; update fallback policy'
+        for k,v in policy.items():
+            if k not in ('enabled','production','db','archive','controller_url','max_slots'):
+                base[k] = v
+        return base
+    cfg = load_cfg()
+    verify(args.source, cfg, args.self_sha)
+    from pc_helper_background import route_environment, review_pilot_environment, cleanup_completed
+    os.environ.update(route_environment(cfg));os.environ.update(review_pilot_environment(cfg))
+    os.environ.update(BLINK_AI_THREADS='1', BLINK_AI_CV_THREADS='1', BLINK_PROPOSAL_THREADS='1',
+        OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1',
+        BLINK_SOURCE_FFMPEG=cfg['source_ffmpeg'], BLINK_POSSIBLE_ID_ZOOM='0', BLINK_SHADOW_ADJUSTMENT='0',
+        BLINK_MOTION_PRESENCE_DISCOVERY='0')
+    models = None
+    def status(state, **fields):
+        p = workspace/'status.json';t = p.with_suffix('.partial')
+        t.write_text(json.dumps(dict(version=VERSION,date_updated=UPDATED,state=state,updated_at=time.time(),**fields)))
+        os.replace(t,p)
+    logging.info('Pi standby %s: one slot, %ss grace, source checks enabled', VERSION, GRACE)
+    try:
+        while not stopping:
+            try:
+                cfg = load_cfg()
+                if not cfg.get('enabled') or (root/'claims-paused').exists() or not eligible(cfg['db']):
+                    status('standby');models = None;gc.collect()
+                    if args.once:break
+                    time.sleep(10);continue
+                verify(args.source, cfg, args.self_sha)
+                if models is None:
+                    status('loading')
+                    from identity_models import LocalModels
+                    from cat_proposals import CatProposalDetector, MODEL_FILE
+                    models = LocalModels(cfg['models'])
+                    models.cat_proposal_detector = CatProposalDetector(models.cv2,args.source/'ai-models'/MODEL_FILE)
+                from pc_helper_client import run_one
+                from identity_worker import wait_for_controller
+                transport = LocalTransport(root,cfg);last_check = 0.0
+                def checkpoint():
+                    nonlocal last_check
+                    if stopping:return True
+                    if time.monotonic()-last_check < 5:return False
+                    last_check = time.monotonic()
+                    if transport.token and return_to_pc(cfg['db'],transport.token):return True
+                    wait_for_controller(True,cfg.get('controller_url','http://127.0.0.1:8000'))
+                    return stopping
+                status('analyzing')
+                result = run_one(transport,models,workspace,cfg['contract'],OWNER,stop_check=checkpoint)
+                if result:
+                    safe = {k:v for k,v in result.items()if k!='token'}
+                    (workspace/'last-result.json').write_text(json.dumps(safe));logging.info('Accepted standby clip %s',result['catalog_id'])
+                cleanup_completed(workspace)
+                if args.once:break
+            except Exception:
+                logging.exception('Pi standby deferred; PC slots unchanged')
+                status('deferred')
+                if args.once:raise
+                time.sleep(15)
+    finally:
+        status('stopped')
+
+if __name__ == '__main__':
+    main()

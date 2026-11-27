@@ -1,0 +1,19 @@
+LATEST 2026-11-26: Packaged review/controller check PASSED for 263300050 and 263300005: four confirmations cover eleven crops, no mixing. Live backlog clear, three PC slots unchanged, excluded features OFF, standby idle. No deployment or commit. Authoritative tested source/160-file manifest and evidence: work/packaged-cats-20261126 in Codex workspace; source patch/checkpoint: experiments/packaged-cats-20261126. Older crossing and added-cost controls remain before release.
+
+BlinkDRS checkpoint 2026-11-26, 11:34 AM Central
+
+Live: three PC slots unchanged, accepted results from each. Automatic zoom, shadow adjustment and recovery fallback all OFF. Cloud healthy, newest natural recording 263300090 at 11:30:23 Central. Queue 11 queued + 3 running, down from 24 + 3 this morning. Existing 45 failed rows, no newly established failure in this session. Recording and review services not restarted.
+
+Pi standby: new blink-pi-standby.service enabled, supervisor 1.0.1 / worker 1.0.0. Idle watcher uses no model process while PC leases or recent accepted receipts are present. One worker only after PC absent, waiting for outstanding leases (up to ~15 minutes) plus 180-second quiet/queue grace. Pauses for Live View/recording. Original 158 paired-module pins, model pins, renderer pins and publication fences retained. PC return retires only own attempt; late Pi publication rejected. No changes to existing PC config, controller or identity service.
+
+Resource protection: one CPU core quota, nice19, idle I/O. This Pi kernel has no memory cgroup, so MemoryMax is NOT an enforced hard limit. Supervisor checks child+descendant RSS every two seconds; terminates own worker at 1536MiB RSS or below 512MiB system available, startup requires 1536MiB available. Soft guard can overshoot between polls. No boot settings changed. Memory guard fixture tests passed; four isolated supervisor lifecycle tests passed; fourteen worker policy tests passed. Full actual one-Cat private analysis accepted in 1364 seconds; one confirmation finished path/clip without rescoring or affecting others. This demonstrates continuity, not faster backlog processing.
+
+Offline identification, authoritative corrected truth:
+263300050: Jiminy (Cat), Kushka (Cat), Lola (Cat on rack). Unknown trailing crop belongs to Jiminy. All prototype changes stayed offline.
+263300005: ONLY Bella (Cat). Prior three-cat annotation withdrawn.
+
+Qualified cross-type initial-path probe identifies Jiminy and Kushka correctly using pre-clip gallery and existing thresholds/reference support. Scoring stops at first qualifying path name. Location-proposal chain reconnects Jiminy trailing crop using 6 reverse optical points and a unique reachable physical seed; Kushka not reachable. Geometry does not use names/species. This remains a proposal, NOT a packaged card/confirmation pass.
+
+Lola location found by detail detector but typed Dog at t0 and Person at t8. Existing type head prefers Cat, yet no qualified name. Several background patches also score Cat, so Cat score alone is insufficient for recovery. Low-threshold raw diagnostic scan even finds a false Duke match in Bella control; DO NOT enable raw-proposal recovery or lower thresholds based on this probe. Bella real path remains Cat but unnamed in pre-clip gallery; false gate-latch Cat card still unresolved. Existing foreground veto does not reject it. Need presence/temporal evidence that removes latch without removing stationary Lola.
+
+Next: finish automatic Lola presence/type recovery and Bella background rejection, then integrate private path grouping and verify real one-confirmation behavior with source certificates intact. No identification deployment authorized until offline tests pass. No new dependencies or model training performed. No commit requested this turn.

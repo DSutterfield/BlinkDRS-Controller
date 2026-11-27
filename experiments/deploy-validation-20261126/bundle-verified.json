@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "source_pins": 162,
+  "payload_files": 491,
+  "backup_changed_files": 15,
+  "windows_files_identical": 18,
+  "unchanged_model_assets_verified": 12,
+  "renderer_verified": true,
+  "vendor_runtime_included": true,
+  "three_slots": 3,
+  "excluded_features_off": true,
+  "release_sha256": "03601f2ad51d3b74a488cd064319f7baab297fa88f37a09608a71fbd73abf6ea",
+  "rollback_files_verified": true
+}

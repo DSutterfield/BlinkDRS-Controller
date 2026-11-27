@@ -697,6 +697,9 @@ def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, bud
     owners,reidentified=attach_endpoints(route_sources,owners,fps,presence)
     from route_fragment_attach import attach as attach_fragments
     owners,fragment_links=attach_fragments(route_sources,owners,fps,presence)
+    from route_contained_handoff import attach as attach_contained
+    owners,contained_links=attach_contained(route_sources,owners,routes,data)
+    fragment_links.extend(contained_links)
     from route_body_partition import partition
     source_by_key={t['key']:t for t in route_sources}
     def body_support(t,at,box):

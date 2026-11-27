@@ -1,7 +1,7 @@
-"""BlinkDRS PC helper 1.0.43: up to three independent, supervised background slots."""
+"""BlinkDRS PC helper 1.0.50, 2026-11-26: up to three independent, supervised background slots."""
 import os,sys,json,time,uuid,subprocess,threading,logging,gc,re,shutil
 from pathlib import Path
-VERSION='1.0.44'
+VERSION='1.0.50'
 def atomic_json(path,data):
     path=Path(path);stage=path.with_name(path.name+'.'+uuid.uuid4().hex+'.partial');stage.write_text(json.dumps(data,indent=2));os.replace(stage,path)
 class Transport:
@@ -118,16 +118,24 @@ def route_environment(config):
                 BLINK_ROUTE_SERIAL_ASSOCIATION='1'if serial_association else'0',
                 BLINK_CROSSING_TRACKER='0',BLINK_POSSIBLE_ID_ZOOM='0',
                 BLINK_DOG_REVIEW_PILOT='1',BLINK_NAME_FIRST_PILOT='1',BLINK_SAVED_VIEW_REVIEW_PILOT='1')
+    environment['BLINK_CAT_PRESENCE_PATHS']='1'if config.get('cat_presence_paths')is True else'0'
     if passive:environment.update(OMP_WAIT_POLICY='PASSIVE',KMP_BLOCKTIME='0')
     return environment
+
+def background_priority():
+    import ctypes as c
+    from ctypes import wintypes as w
+    k=c.WinDLL('kernel32',use_last_error=True)
+    k.GetCurrentProcess.argtypes=[];k.GetCurrentProcess.restype=w.HANDLE
+    k.SetPriorityClass.argtypes=[w.HANDLE,w.DWORD];k.SetPriorityClass.restype=w.BOOL
+    if not k.SetPriorityClass(k.GetCurrentProcess(),0x4000):raise c.WinError(c.get_last_error())
 
 def slot(config_path,number):
     config=configured(config_path);data=Path(config['data']);log_setup(data,'slot-'+str(number));os.environ.update(BLINK_AI_THREADS='2',BLINK_AI_CV_THREADS='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1');sys.path[:0]=config['libraries']
     os.environ.update(review_pilot_environment(config));os.environ.update(route_environment(config))
     logging.info('Saved-view review pilot configured: %s; all suggestions require review',config.get('saved_view_review_pilot') is True)
     if os.name=='nt':
-        import ctypes
-        ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(),0x4000)
+        background_priority()
     from pc_helper_wire import sha
     from pc_helper_client import run_one
     from identity_models import LocalModels

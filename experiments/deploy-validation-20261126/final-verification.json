@@ -1,0 +1,98 @@
+{
+  "passed": true,
+  "utc": 1795750467.594566,
+  "controller": {
+    "program_name": "Blink Controller",
+    "version": "1.2.122",
+    "date_updated": "2026-11-26",
+    "api_version": "1"
+  },
+  "helper_version": "1.0.50",
+  "source_pins": 162,
+  "pc_slots": 3,
+  "target": {
+    "clip_number": "263300166",
+    "state": "done",
+    "crops": 2,
+    "paths": 1,
+    "type": "Dog",
+    "one_confirmation_ready": true,
+    "labels_stable": true,
+    "original_unchanged": true,
+    "live_crops_visually_checked": true,
+    "labels": [
+      {
+        "detection_id": 47995,
+        "catalog_id": 39452,
+        "identity_id": 5,
+        "subject_type": "Dog",
+        "confidence": 0.6076334118843079,
+        "first_seen_seconds": 0.0,
+        "last_seen_seconds": 0.23085714285714287,
+        "confirmed": false,
+        "confirmed_at": null,
+        "model_version": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "created_at": "2026-11-27 03:32:24",
+        "name": "Duke",
+        "similarity": null,
+        "crop_available": true,
+        "analysis_excluded": false,
+        "review_required": false,
+        "path_key": "be9341658eb1e60dcc98d5b8eb738c798ff7d84cd65b5d5fcf9a61448e1bf179",
+        "path_size": 2
+      },
+      {
+        "detection_id": 47996,
+        "catalog_id": 39452,
+        "identity_id": 5,
+        "subject_type": "Dog",
+        "confidence": 0.43911978602409363,
+        "first_seen_seconds": 0.05771428571428572,
+        "last_seen_seconds": 0.23085714285714287,
+        "confirmed": false,
+        "confirmed_at": null,
+        "model_version": "fasterrcnn-mobilenet-v3-large-fpn:fb6a3cc702b1df54c18a44b26708cd083614211062d0c36d2ca7bf9270df3533",
+        "created_at": "2026-11-27 03:32:24",
+        "name": "Duke",
+        "similarity": null,
+        "crop_available": true,
+        "analysis_excluded": false,
+        "review_required": false,
+        "path_key": "be9341658eb1e60dcc98d5b8eb738c798ff7d84cd65b5d5fcf9a61448e1bf179",
+        "path_size": 2
+      }
+    ]
+  },
+  "jobs": {
+    "done": 5692,
+    "failed": 45,
+    "running": 3
+  },
+  "new_completions": [
+    [
+      "263300175",
+      "done"
+    ],
+    [
+      "263300176",
+      "done"
+    ],
+    [
+      "263300177",
+      "done"
+    ],
+    [
+      "263300178",
+      "done"
+    ]
+  ],
+  "standby": {
+    "version": "1.0.1",
+    "date_updated": "2026-11-26",
+    "state": "standby",
+    "updated_at": 1795750464.5148408,
+    "model_process_started": false
+  },
+  "new_recording_verified": "263300181",
+  "rollback_verified": true
+}

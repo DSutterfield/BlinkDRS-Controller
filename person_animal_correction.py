@@ -207,6 +207,32 @@ def route_parent(t, tracks, output, presence, fingerprint):
                 and hashlib.sha256(a['crop_jpeg']).digest()!=hashlib.sha256(b['crop_jpeg']).digest()
                 for i,a in enumerate(anchors)for b in anchors[i+1:]):
             parents.append(dict(keys=keys,kind=kind))
+    # Nearby paths can overlap spatially without sharing an individual. A
+    # bracketed source may choose between them only through two independent,
+    # strongly matching original views and a clear margin over every rival.
+    from animal_review_routes import cosine
+    features=getattr(presence,'evidence',{})
+    if parents and features:
+        presence(t['crop_jpeg'])
+        target=features.get(hashlib.sha256(t['crop_jpeg']).hexdigest(),{})
+        ranked=[]
+        for parent in parents:
+            anchors=[native[k]for k in parent['keys']if k in native]
+            matching=[]
+            for a in anchors:
+                feature=features.get(hashlib.sha256(a['crop_jpeg']).hexdigest(),{})
+                if target.get('embedding_model') and feature.get('embedding_model')==target['embedding_model']:
+                    matching.append((cosine(target.get('embedding'),feature.get('embedding')),a))
+            scores=sorted((score for score,a in matching),reverse=True)
+            close=[a for score,a in matching if score>=.75 and overlap(a['review_crop_box'],t['review_crop_box'])>=.6]
+            bracketed=(close and min(a['crop_seconds']for a in close)<t['crop_seconds']<max(a['crop_seconds']for a in close))
+            strong=len(scores)>=2 and scores[0]>=.8 and scores[1]>=.75 and bracketed
+            ranked.append((scores[0]if scores else -1.,strong,parent))
+        strong=[r for r in ranked if r[1]]
+        if len(strong)==1:
+            best=strong[0];rivals=[r[0]for r in ranked if r is not best]
+            if not rivals or best[0]-max(rivals)>=.2:
+                return dict(best[2],appearance_supported=True)
     return parents[0]if len(parents)==1 else None
 
 
@@ -233,7 +259,7 @@ def route_context_animal(scene, frame, box, kind, checkpoint, *, strong_referenc
     return None
 
 
-def route_source_candidate(video, t, kind, data, models, checkpoint):
+def route_source_candidate(video, t, kind, data, models, checkpoint, *, anchor_supported=False):
     """Check every sampled source view; preserve all identification features."""
     from identity_video_decode import ExactFrameReader
     from identity_worker import sampled_frame_indices
@@ -257,9 +283,15 @@ def route_source_candidate(video, t, kind, data, models, checkpoint):
             rivals=by_type['Person']+by_type['Dog'if kind=='Cat'else'Cat']
             if not matches or not rivals or matches[0]<=max(rivals):return None
             if index==at:
-                if route_reference_kind(ranks,quality)!=kind:return None
+                anchored=False
+                if anchor_supported:
+                    support=by_type[kind]
+                    anchored=(ranks[0]['subject_type']==kind and ranks[0]['score']>=.55
+                              and ranks[0]['score']-next(r['score']for r in ranks if r['subject_type']=='Person')>=.3
+                              and len(support)>=2 and support[1]>=.5 and support[1]-max(rivals)>=.15)
+                if route_reference_kind(ranks,quality)!=kind and not anchored:return None
                 top=ranks[0];support=top['independent_similarities']
-                strong=(supported_kind(ranks,quality)==kind or(top['subject_type']==kind and top['score']>=.6
+                strong=(anchored or supported_kind(ranks,quality)==kind or(top['subject_type']==kind and top['score']>=.6
                         and top['score']-ranks[1]['score']>=.3 and len(support)>=2 and support[0]>=.8 and support[1]>=.55))
                 proposal=route_context_animal(models,frame,box,kind,checkpoint,strong_reference=strong,reference_score=top['score'])
                 if proposal is None:return None
@@ -324,7 +356,8 @@ def correct_routes(video, tracks, data, presence, models, checkpoint, output, au
         for t in candidates:
             checkpoint();parent=route_parent(t,tracks,output,presence,fingerprint)
             if parent is None or presence(t['crop_jpeg']).get('person_veto'):continue
-            proposal=route_source_candidate(video,t,parent['kind'],data,models,checkpoint)
+            proposal=route_source_candidate(video,t,parent['kind'],data,models,checkpoint,
+                                            anchor_supported=parent.get('appearance_supported',False))
             if proposal is not None:
                 selected[t['key']]=dict(parent,allow_unlinked_type=proposal.pop('_allow_unlinked_type',False));proposals.append(proposal)
         if not selected or len(data['proposals'])+len(proposals)>4096:return original

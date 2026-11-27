@@ -1,0 +1,52 @@
+Direct-motion capture lessons for future identification work
+November 25, 2026 - saved at Dan's request
+
+These are experimental findings and proposed applications, not deployed changes
+or proof of improved individual-ID accuracy.
+
+1. Preserve an established animal path through pauses, weak detections, shadows
+and frame-edge visibility loss. Loss of motion/confidence is not evidence of
+physical departure. Water Bowl's candidate foreground gate ended one visit
+while the animal was still near the edge; retain originals as a fallback.
+
+2. Examine brief movement intervals. A ten-second overview skipped Stubby's
+short pet-door passage; detailed frames found it. Test movement-guided frame
+selection and clearer crops along a path without requiring identity consensus
+from every weak crop.
+
+3. Use temporal foreground evidence to reject background activity. Repeated,
+overlapping detections reduced five Water Bowl baseline events to two while
+retaining the beginnings of both visible animal visits. This is event-filter
+performance, not individual-ID validation or proof that complete visits survive.
+The fast SSDlite gate missed a small cat and accepted empty shadows. The
+stronger gate still sometimes typed cats as dogs and was too costly at its
+experimental cadence (260.13 seconds inference for about 241.6 seconds video).
+Do not deploy that gate or let it discard original footage.
+
+4. Use video/media time for trajectories and buffering. Bursty delivery shrank
+an arrival-time buffer to 4.8 seconds; the media-time revision retained about
+8.2 seconds before later triggers. Back Door delivery stalls occurred upstream
+of local processing; their camera/network/Blink cause remains unresolved.
+A delivery gap does not establish an animal's disappearance.
+
+5. Separate episode continuity from identity continuity. The doorbell test
+retained a stationary pause while keeping separate visits separate. That joined
+recording windows, not identity paths. Do not join animals merely because they
+share a recording or a nearby position.
+
+Resume when Dan returns: check Cloud intake, backlog progress, database/Cat-cache
+errors and all three helper slots first; then test these ideas offline against
+annotated dog/cat crossings, pauses, shadows, brief passages and frame edges.
+Measure correct types, missed animals, mixed paths, confirmations per animal,
+and whole-clip CPU cost. Preserve raw frames and human reviews.
+
+Keep THREE PC slots running. Automatic zoom, shadow adjustment, and the 35931
+recovery fallback remain OFF. Direct capture remains on hold; it still relies
+on Blink authentication and streaming. No setting or service changes made while
+saving this note.
+
+Evidence (workspace work/):
+- direct-backdoor-20261125/REPORT.md
+- direct-motion-porch-20261125/fresh2-local/REPORT.md
+- water-bowl-20261125/STATUS.txt
+- cloud-v4-integration-20261125/STATUS.txt (deployed Cloud fix, commit 192e998)

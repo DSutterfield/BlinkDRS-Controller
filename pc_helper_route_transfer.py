@@ -8,15 +8,30 @@ from pathlib import Path
 from pc_helper_wire import canonical,sha,number,text,vector,box,geometry,encode_rows,decode
 from source_frame_health import scoped_decode
 
-CONTRACT='animal-route-replay-v3'
+CONTRACT='animal-route-replay-v4'
 
 def pack_evidence(proof):
     from portable_video import RENDERING
-    return dict(native=encode_rows(proof['native'],True),data=proof['data'],presence=proof['presence'],model=proof['model'],rendering=RENDERING)
+    result=dict(native=encode_rows(proof['native'],True),data=proof['data'],presence=proof['presence'],model=proof['model'],rendering=RENDERING)
+    result['details']=encode_rows(proof.get('details',[]),True)
+    return result
 
 def validate_evidence(proof):
     from portable_video import RENDERING
-    if not isinstance(proof,dict) or set(proof)!= {'native','data','presence','model','rendering'} or proof['rendering']!=RENDERING:raise ValueError('Missing/unsupported route evidence rendering')
+    if not isinstance(proof,dict) or set(proof)!= {'native','data','presence','model','rendering','details'} or proof['rendering']!=RENDERING:raise ValueError('Missing/unsupported route evidence rendering')
+    details=proof['details']
+    if not isinstance(details,list)or len(details)>64 or any('_review_link_keys'in t for t in details):raise ValueError('Invalid detail path evidence')
+    decode(canonical(dict(schema=1,token='detail',manifest_sha256='detail',video_sha256='detail',contract='detail',observations=details)))
+    _,detail_rows=decode(canonical(dict(schema=1,token='detail',manifest_sha256='detail',video_sha256='detail',contract='detail',observations=details)))
+    MODEL_SHA256='fb6a3cc702b1df54c18a44b26708cd083614211062d0c36d2ca7bf9270df3533'
+    for source,target in zip(details,detail_rows):
+        geometry(source,target,target['first_seen_seconds'],target['last_seen_seconds'])
+        if (target['detector_model']!='fasterrcnn-mobilenet-v3-large-fpn:'+MODEL_SHA256 or
+                target['subject_type']not in('Cat','Dog','Person')or target['confidence']<.3 or target['views']or
+                target['first_seen_seconds']!=target['last_seen_seconds']or
+                target['crop_seconds']!=target['first_seen_seconds']or
+                target.get('embedding')is not None and(target['embedding_model']!=proof['model']or len(target['embedding'])!=384)):
+            raise ValueError('Unsupported detail path evidence')
     model=text(proof['model'])
     if not model.startswith('dinov2-small-cls-v1:'):raise ValueError('Unsupported route feature model')
     native=proof['native']
@@ -54,7 +69,8 @@ def validate_evidence(proof):
     return tracks
 
 @scoped_decode
-def replay(packet,observations,manifest,video,references):
+@scoped_decode
+def replay(packet,observations,manifest,video,references,*,identity_db=None):
     """Return controller-created groups, after replay on pinned ORIGINAL pixels."""
     if os.environ.get('BLINK_ANIMAL_REVIEW_ROUTES')!='1' or manifest['contract']!=CONTRACT:raise ValueError('Route replay is disabled')
     from portable_video import enabled
@@ -111,6 +127,13 @@ def replay(packet,observations,manifest,video,references):
     if audit.get('abstained') or audit.get('disabled'):raise ValueError('Controller route replay abstained')
     if canonical(encode_rows(expected,True))!=canonical(encode_rows(observations,True)):raise ValueError('Controller route membership/evidence mismatch')
     if sha(Path(video).read_bytes())!=manifest['video_sha256']:raise ValueError('Recording changed during route replay')
+    if proof['details']:
+        if identity_db is None:raise ValueError('Cat path reference catalog unavailable')
+        stub=dict(schema=1,token='detail',manifest_sha256='detail',video_sha256='detail',contract='detail',observations=proof['details'])
+        _,details=decode(canonical(stub))
+        for source,target in zip(proof['details'],details):geometry(source,target,target['first_seen_seconds'],target['last_seen_seconds'])
+        from cat_path_runtime import replay as cat_replay
+        expected=cat_replay(video,expected,proof['data'],details,identity_db,manifest['catalog_id'],manifest['video_sha256'])
     return expected
 
 @scoped_decode

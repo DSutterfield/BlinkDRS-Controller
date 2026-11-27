@@ -1,7 +1,7 @@
 """Fingerprint-pinned SSH queue RPC for test sandboxes and configured production."""
 import argparse,json,sys,re,os,shutil
 from pathlib import Path
-from pc_helper_queue import Coordinator,path_in,ReferenceChanged
+from pc_helper_queue import Coordinator,path_in,ReferenceChanged,ScoringDeferred
 from pc_helper_wire import MAX_PACKET,sha,decode
 def cleanup_transfers(root,db,limit=16):
     """Remove only known inactive lease transport copies; never catalog evidence."""
@@ -74,7 +74,7 @@ def dispatch(root,request):
             with closing(sqlite3.connect(str(db))) as c:
                 mapping=c.execute('SELECT d.blink_device_id,s.blink_system_id FROM clips c JOIN devices d ON d.id=c.device_id JOIN systems s ON s.id=d.system_id WHERE c.id=?',(row[0],)).fetchone()
             cached=json.loads(cache_path(db,*mapping).read_text());policies[row[0]]=cached['zones']
-    queue=Coordinator(db,archive,config['contract'],zones,ready,transfer_root=root);action=request.get('action')
+    queue=Coordinator(db,archive,config['contract'],zones,ready,transfer_root=root,max_slots=config.get('max_slots',2));action=request.get('action')
     if action=='claim':
         cleanup_transfers(root,db)
         manifest=queue.claim(request['owner'],request['contract'])
@@ -99,6 +99,8 @@ def dispatch(root,request):
         if sha(data)!=request['sha256']:raise ValueError('Incomplete evidence transfer')
         if decode(data)[0]['token']!=token:raise ValueError('Attempt token does not match packet')
         try:result=queue.commit(data)
+        except ScoringDeferred:
+            return dict(status='retry_scoring',retry_after=1)
         except ReferenceChanged as exc:
             queue.retry_reference_change(token,exc);cleanup_transfers(root,db);raise
         # Only redundant transport copies are removed, never archive files or
