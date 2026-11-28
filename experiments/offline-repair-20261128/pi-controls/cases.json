@@ -1,0 +1,27 @@
+[
+  {
+    "catalog_id": 34446,
+    "clip_number": "263120406",
+    "video_sha256": "e3f5101ad7adf9a9ffe5a209820a24d0592e1e4952629b4670cf1a969047957b"
+  },
+  {
+    "catalog_id": 34610,
+    "clip_number": "263120407",
+    "video_sha256": "72446e684008f968c19430de34b95266090b170d31464f1d887b322a4d8bf848"
+  },
+  {
+    "catalog_id": 35249,
+    "clip_number": "263140319",
+    "video_sha256": "5f7b993f8403fc6c02b3499d1e6f2b6aec868187a34caef89506250869e112c4"
+  },
+  {
+    "catalog_id": 39291,
+    "clip_number": "263300005",
+    "video_sha256": "8a94695dcd4c1ce5efb92c48e08b0aa2118ae60382e7f31440253b05438ec4e4"
+  },
+  {
+    "catalog_id": 39336,
+    "clip_number": "263300050",
+    "video_sha256": "b28380d21a6ac0e60ddebd122a183cc1c4135d2d405d52fac94d4b4d58cd2af7"
+  }
+]

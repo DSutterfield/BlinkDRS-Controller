@@ -1,0 +1,23 @@
+{
+  "clip_number": "263320020",
+  "passed_transfer": true,
+  "seconds": 25.405999999959022,
+  "receipt": {
+    "status": "accepted",
+    "duplicate": false
+  },
+  "crops": 1,
+  "cards": 1,
+  "groups": [
+    {
+      "path_key": "48621",
+      "members": [
+        {
+          "detection_id": 48621,
+          "key": "120:Dog:[800, 740, 864, 849]",
+          "subject_type": "Unknown"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "config_unchanged": true,
+  "source_pins": 162,
+  "live_slots": 3,
+  "version": "1.0.51",
+  "supervisor_pid": 8796,
+  "slots": {
+    "1": {
+      "pid": 5416,
+      "alive": true
+    },
+    "2": {
+      "pid": 4820,
+      "alive": true
+    },
+    "3": {
+      "pid": 19536,
+      "alive": true
+    }
+  }
+}

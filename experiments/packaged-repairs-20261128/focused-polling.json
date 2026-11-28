@@ -1,0 +1,151 @@
+{
+  "passed": true,
+  "samples": [
+    {
+      "iteration": 0,
+      "seconds": 0.43030174099840224,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 1,
+      "seconds": 0.3078805680270307,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 2,
+      "seconds": 0.4342703089932911,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 3,
+      "seconds": 0.23875922500155866,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 4,
+      "seconds": 0.23877055797493085,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 5,
+      "seconds": 0.23713437496917322,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 6,
+      "seconds": 0.2681348850019276,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 7,
+      "seconds": 0.23013588500907645,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 8,
+      "seconds": 0.31492516899015754,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 9,
+      "seconds": 0.26847964397165924,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 10,
+      "seconds": 0.23897285404382274,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 11,
+      "seconds": 0.27786801900947466,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 12,
+      "seconds": 0.3157143529970199,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 13,
+      "seconds": 0.2869343390339054,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 14,
+      "seconds": 0.2561865510069765,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 15,
+      "seconds": 0.27825925895012915,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 16,
+      "seconds": 0.3356577309896238,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 17,
+      "seconds": 0.27732129802461714,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 18,
+      "seconds": 0.32841072301380336,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 19,
+      "seconds": 0.4673984079854563,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 20,
+      "seconds": 0.2741139510180801,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 21,
+      "seconds": 0.29461416095728055,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 22,
+      "seconds": 0.464117320952937,
+      "under_load": true,
+      "passed": true
+    },
+    {
+      "iteration": 23,
+      "seconds": 0.4341911610099487,
+      "under_load": true,
+      "passed": true
+    }
+  ],
+  "under_load_samples": 24,
+  "max_seconds": 0.4673984079854563
+}

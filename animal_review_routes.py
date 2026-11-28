@@ -412,8 +412,9 @@ def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, bud
         residual=cv2.absdiff(frames[at],background)[b:d,a:c]
         crop_motion[t['key']]=dict(fraction=float(np.mean(residual>20)),mean=float(np.mean(residual)),p95=float(np.percentile(residual,95)))
     type_info = {t['key']: presence(t['crop_jpeg']) for t in tracks if eligible(t)}
-    if type_info and all(v.get('unavailable') for v in type_info.values()):
-        return tracks, dict(abstained='independent Type evidence unavailable')
+    # Missing Type features are uncertainty, not an incomplete source scan.
+    # Continue location tracking; unavailable evidence still cannot authorize
+    # new animal discovery, a Person veto, or a positive species decision.
     native = [t for t in tracks if eligible(t) and not type_info[t['key']]['person_veto']]
     proposals = sorted((r for r in data['proposals'] if r['confidence'] >= .35), key=lambda r:(r['frame'], -r['confidence']))
     seeds = []
@@ -442,15 +443,29 @@ def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, bud
     # masks and published crop bytes all use the original frames.
     contrast = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
     motion_frames = {i: contrast.apply(frame) for i, frame in frames.items()}
+    route_limit=64 if portable_source() else 48
     routes = []
+    skipped_auxiliary = 0
+    represented = {}
+    selected_seeds = []
     for r in seeds+extra:
+        # Only under resource pressure, reuse a full native body at the SAME
+        # original frame instead of tracing a nearly identical second box.
+        # Keep every detector observation in data and all native observations.
+        matches = [t for t in native if round(t['crop_seconds']*fps)==r['frame']
+                   and overlap(t['review_crop_box'],r['box'])>=.8]
+        if len(seeds+extra)+len(native)>route_limit and len(matches)==1:
+            represented[matches[0]['key']] = represented.get(matches[0]['key'],False) or r['confidence']>=.35
+        else:
+            selected_seeds.append(r)
+    for r in selected_seeds:
         check()
         history = trace(motion_frames, r['frame'], r['box'], cv2, checkpoint=check)
         if history:
             routes.append((dict(seed=r['frame'], box=r['box'], detector=r['confidence'] >= .35), history))
     # Foreground components only refine an existing animal-proposal crop. They
     # cannot create a new published animal or prove presence on their own.
-    for t in native:
+    for native_index,t in enumerate(native):
         check()
         at = round(t['crop_seconds']*fps)
         mask = (cv2.absdiff(frames[at], background) > 35).astype(np.uint8)*255
@@ -459,6 +474,11 @@ def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, bud
         original = t['review_crop_box']
         previous_count = len(routes)
         for x,y,w,h,pixels in stats[1:]:
+            # Reserve one full-body anchor for every remaining native crop.
+            # Optional foreground body-part clouds cannot exhaust that budget.
+            if len(routes) + len(native) - native_index >= route_limit:
+                skipped_auxiliary += 1
+                continue
             box = [int(2*x),int(2*y),int(2*(x+w)),int(2*(y+h))]
             if pixels < 60 or coverage(original, box) < .25 or coverage(box, original) < .02:
                 continue
@@ -469,11 +489,10 @@ def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, bud
         # animal anchor. Seed each original animal crop independently.
         history = trace(motion_frames, at, original, cv2, checkpoint=check)
         if history:
-            routes.append((dict(seed=at, box=original, detector=False, refinement=True), history))
+            routes.append((dict(seed=at, box=original, detector=represented.get(t['key'],False), refinement=True), history))
     # Canonical rendering can retain additional point-track candidates. Keep
     # every candidate within this bounded experimental resource allowance;
     # exclusive joins and all-pairs separation vetoes below are unchanged.
-    route_limit=64 if portable_source() else 48
     if not routes:
         # A completed source scan with no motion routes is a valid result,
         # including stationary animals and empty clips. Retain native crops;
@@ -734,7 +753,7 @@ def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, bud
             t['_animal_route_certificate']=certificate;t['_review_link_keys']=keys
     if hashlib.sha256(Path(video).read_bytes()).hexdigest()!=digest:
         return tracks, dict(abstained='video changed')
-    return output, dict(video_sha256=digest,routes=len(routes),owners=owners,crop_motion=crop_motion,retained_source_crop_bytes=color.bytes,
+    return output, dict(video_sha256=digest,routes=len(routes),skipped_auxiliary=skipped_auxiliary,reused_native_anchors=sorted(represented),owners=owners,crop_motion=crop_motion,retained_source_crop_bytes=color.bytes,
                         owner_evidence={t['key']:evidence(t) for t in native},
                         shared_recovery_sources=shared_recovery_sources,
                         motion_views=motion_view_audit,part_links=part_links,endpoint_links=endpoint_links,motion_links=motion_links,moving_gap_links=moving_gap_links,moving_gap_search=moving_gap_search,

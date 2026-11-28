@@ -258,8 +258,6 @@ def collect_native_bridge(video, tracks, models, presence, data, checkpoint=lamb
         return dict(inference_calls=0)
     native = [track for track in tracks if eligible(track)
               and not presence(track['crop_jpeg'])['person_veto']]
-    if len(native) > 16:
-        return dict(inference_calls=0, abstained='too many crop endpoints')
     from animal_vector_links import groups, separated_sources
     by_key = {track['key']: track for track in native}
     observed_groups, _ = groups(data, native)
@@ -267,6 +265,20 @@ def collect_native_bridge(video, tracks, models, presence, data, checkpoint=lamb
         set(group['keys']) for group in observed_groups
         if not separated_sources([by_key[key] for key in group['keys']], data['fps'])
     ]
+    all_native = native
+    # Many crops on a few established paths are not many independent animals.
+    # Search only each path's outer endpoints; retain every native crop for
+    # competing-endpoint checks and the subsequent association/source replay.
+    frontier = {t['key'] for t in native}
+    for keys in completed:
+        members = [by_key[key] for key in keys]
+        if len(members) < 2:continue
+        first = min(members,key=lambda t:(t['first_seen_seconds'],t['key']))
+        last = max(members,key=lambda t:(t['last_seen_seconds'],t['key']))
+        frontier.difference_update(keys - {first['key'],last['key']})
+    native = [t for t in native if t['key'] in frontier]
+    if len(native) > 16:
+        return dict(inference_calls=0, abstained='too many crop endpoints')
     fps = data['fps']
     indices = set();centres={};expanded_frames=set()
     for first in native:

@@ -1,0 +1,15 @@
+# BlinkDRS checkpoint — November 28, 2026
+
+Committed deployment baseline: Controller C1.2.124 / PC helper H1.0.52 / Windows W1.1.77. Dan will continue reviewing and let BlinkDRS run for a day. Leave three PC slots running, with Pi standby active and idle. Automatic zoom, shadow adjustment and the 35931 recovery fallback remain OFF. No settings changed while committing.
+
+Deployed repairs: bounded SQLite BUSY/LOCKED deferral for Type learning; completed uncertain-Type source scans; native-anchor reservation and reuse with bounded frontier bridge search; two independent clear source views can correct path Type with opposing-evidence vetoes. Source/tamper checks, route bounds and human-review precedence remain intact. All 162 committed runtime hashes match the deployed bundle. Prior verification passed 83 Windows regressions, five Pi Type-learning tests and full-schema lock contention/recovery.
+
+Packaged and installed-source checks passed seven copied controls: 263310261, 263140319, 263320020, 263120406, 263120407, 263300005 and 263300050. 47 original animal/uncertain crops require 14 confirmations, saving 33; four extra real dark-cat views bring final crops to 51 without extra cards. One confirmation finishes each intended animal path without mixing, rescoring or JPEG changes. Separate Person crops remain separate. Type in 263320020 is still uncertain. This is not a claim that all individual names are correct or a new seven-clip fresh-inference benchmark.
+
+Rollback source/configuration and a consistent 1.435 GB catalog snapshot verified; human data unchanged through cutover. Never restore the snapshot over later reviews. Three updated models reached Ready. Normal 263320213 and 263320214 completed successfully; no new failures during the deployment check. Natural Back Door 263320215 arrived after cutover, played fully for four seconds, and stayed review-pending. Live About, list refresh and stable reviewed labels passed. Private test APIs stopped. No historical failed clips were requeued; old failed 263310261 remains for a guarded retry when requested.
+
+Next session: check Cloud intake, backlog, new failures, all three PC helpers, Pi standby and linked path cards after Dan's reviews. Inspect the completed analysis of 263320215 and newer clips. If healthy, resume offline whole-clip CPU work on 263310107 and 263310105 using full reference galleries. Preserve later human reviews; avoid casual bulk requeueing.
+
+Back Door live-view troubleshooting remains deferred at Dan's request. Natural motion completed recording verification; the optional Front Door walk request is superseded. No walk is pending.
+
+Evidence and reports: Deployment-2026-11-28.md, OfflineRepair-2026-11-28.md, PackagedCheck-2026-11-28.md and experiments/{offline-repair,packaged-repairs,deploy-repairs}-20261128. Initial packaged test tunnel loss and excessive GET auditing were corrected in the test harness; the focused retest passed 24 polls under validation load, worst combined 0.467 seconds, with no new client faults. No sustained throughput claim from that short retest. Older unrelated research remains untracked and preserved.

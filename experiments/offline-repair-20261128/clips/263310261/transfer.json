@@ -1,0 +1,138 @@
+{
+  "clip_number": "263310261",
+  "passed_transfer": true,
+  "seconds": 49.46899999980815,
+  "receipt": {
+    "status": "accepted",
+    "duplicate": false
+  },
+  "crops": 23,
+  "cards": 2,
+  "groups": [
+    {
+      "path_key": "05f766dca26ccc9ad21fa88b11a1a2b17827e42b91970012e9d91e937aee2677",
+      "members": [
+        {
+          "detection_id": 48621,
+          "key": "0:Dog:[1601, 792, 1660, 909]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48622,
+          "key": "58:Dog:[1548, 772, 1660, 892]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48623,
+          "key": "87:Dog:[1436, 740, 1589, 831]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48624,
+          "key": "116:Dog:[1362, 691, 1471, 798]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48625,
+          "key": "174:Dog:[1173, 626, 1310, 711]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48626,
+          "key": "203:Dog:[1070, 618, 1188, 687]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48627,
+          "key": "232:Dog:[997, 625, 1088, 702]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48628,
+          "key": "261:Dog:[865, 634, 1035, 725]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48629,
+          "key": "290:Dog:[741, 642, 895, 737]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48630,
+          "key": "348:Dog:[566, 626, 728, 720]",
+          "subject_type": "Cat"
+        }
+      ]
+    },
+    {
+      "path_key": "08ac6936c229167e011180d97680409c1d7a11c3f6c00d5c37e28f409cfb37d5",
+      "members": [
+        {
+          "detection_id": 48631,
+          "key": "0:Dog:[528, 871, 867, 983]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48632,
+          "key": "58:Cat:[848, 883, 1152, 1019]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48633,
+          "key": "87:Cat:[1026, 884, 1291, 1019]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48634,
+          "key": "116:Cat:[1146, 863, 1392, 990]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48635,
+          "key": "145:Dog:[1290, 865, 1501, 981]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48636,
+          "key": "174:Dog:[1409, 854, 1596, 965]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48637,
+          "key": "203:Dog:[1536, 861, 1664, 949]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48638,
+          "key": "319:Dog:[1756, 825, 1839, 894]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48639,
+          "key": "348:Dog:[1781, 781, 1881, 889]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48640,
+          "key": "motion-animal:232:[1596, 854, 1723, 935]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48641,
+          "key": "motion-animal:131:[1241, 861, 1462, 985]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48642,
+          "key": "motion-animal:191:[1469, 866, 1647, 957]",
+          "subject_type": "Cat"
+        },
+        {
+          "detection_id": 48643,
+          "key": "motion-animal:216:[1545, 855, 1702, 949]",
+          "subject_type": "Cat"
+        }
+      ]
+    }
+  ]
+}

@@ -1,11 +1,13 @@
 """Human-confirmed Type references; no detector weight training or self-learning."""
 import hashlib
 import json
+import sqlite3
+import logging
 from identity_store import connect
 from identity_analysis import normalized
 
 
-def pending(db_path, model):
+def _pending(db_path, model):
     with connect(db_path) as conn:
         return [dict(row) for row in conn.execute("""SELECT d.detection_id,d.subject_type,e.crop_jpeg
             FROM clip_detections d JOIN identity_evidence e USING(detection_id)
@@ -15,8 +17,10 @@ def pending(db_path, model):
                 OR t.model_version<>?) ORDER BY d.detection_id LIMIT 4""", (model,))]
 
 
-def save_reference(db_path, item, vector, model, quality):
+def _save_reference(db_path, item, vector, model, quality):
     with connect(db_path) as conn:
+        # Reserve the writer before checking the current human decision.
+        if not conn.in_transaction:conn.execute('BEGIN IMMEDIATE')
         from subject_exclusions import blocked
         if blocked(conn,item['detection_id']):return
         row = conn.execute("""SELECT d.catalog_id,d.subject_type,d.confirmed,e.crop_jpeg
@@ -35,6 +39,35 @@ def save_reference(db_path, item, vector, model, quality):
              model,quality,hashlib.sha256(item['crop_jpeg']).hexdigest()))
 
 
+def busy(error):
+    # Extended SQLITE_BUSY / SQLITE_LOCKED codes retain the primary low byte.
+    code = getattr(error, 'sqlite_errorcode', None)
+    return (code is not None and code & 255 in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED)
+            or code is None and str(error).lower() in ('database is locked', 'database table is locked', 'database is busy'))
+
+
+def pending(db_path, model):
+    try:
+        return _pending(db_path, model)
+    except sqlite3.OperationalError as error:
+        if not busy(error):raise
+        logging.warning('Type reference scan deferred: catalog is busy')
+        return []
+
+
+def save_reference(db_path, item, vector, model, quality):
+    # connect already waits up to five seconds. Defer instead of multiplying
+    # that stall with retries. A later worker pass opens a fresh transaction,
+    # rechecks human edits/exclusions, and recomputes the still-pending sample.
+    try:
+        _save_reference(db_path, item, vector, model, quality)
+        return True
+    except sqlite3.OperationalError as error:
+        if not busy(error):raise
+        logging.warning('Type reference save deferred: catalog is busy')
+        return False
+
+
 def learn_pending(db_path, models, checkpoint):
     import numpy as np
     for item in pending(db_path, models.pet_version):
@@ -42,7 +75,8 @@ def learn_pending(db_path, models, checkpoint):
         crop = models.cv2.imdecode(np.frombuffer(item['crop_jpeg'], dtype=np.uint8), models.cv2.IMREAD_COLOR)
         vector, model, quality = (None, models.pet_version, 0) if crop is None else models.type_embedding(crop)
         # Record unusable images too, so they cannot monopolize the work queue.
-        save_reference(db_path, item, vector, models.pet_version, quality)
+        if not save_reference(db_path, item, vector, models.pet_version, quality):
+            break  # Do not repeatedly contend with an active human review.
 
 
 def diverse_cat_references(rows, limit=128):

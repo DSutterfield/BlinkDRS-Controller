@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "windows": {
+    "passed": true,
+    "config_unchanged": true,
+    "source_pins": 162,
+    "live_slots": 3,
+    "version": "1.0.51",
+    "supervisor_pid": 8796,
+    "slots": {
+      "1": {
+        "pid": 5416,
+        "alive": true
+      },
+      "2": {
+        "pid": 4820,
+        "alive": true
+      },
+      "3": {
+        "pid": 19536,
+        "alive": true
+      }
+    }
+  },
+  "pi": {
+    "passed": true,
+    "live_source_pins": 162,
+    "pc_slots": 3,
+    "excluded_features_off": true,
+    "services": {
+      "blink-dvr.service": "MainPID=490641\nNRestarts=0\nActiveState=active\n",
+      "blink-identity.service": "MainPID=535886\nNRestarts=1\nActiveState=active\n",
+      "blink-pi-standby.service": "MainPID=491066\nNRestarts=0\nActiveState=active\n"
+    },
+    "cloud": {
+      "blink_cloud_reachable": true,
+      "last_poll_success_at": "2026-11-28T20:02:05.643613+00:00",
+      "archive_available": true,
+      "catalog_available": true
+    }
+  }
+}

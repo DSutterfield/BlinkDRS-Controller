@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "clip_number": "263310261",
+  "native_crops": 19,
+  "total_crops": 23,
+  "confirmations": 2,
+  "native_confirmations_saved": 17,
+  "confirmed": [
+    {
+      "actor": "light_cat",
+      "members": 10,
+      "path_key": "05f766dca26ccc9ad21fa88b11a1a2b17827e42b91970012e9d91e937aee2677",
+      "confirmation_count": 1
+    },
+    {
+      "actor": "dark_cat",
+      "members": 13,
+      "path_key": "08ac6936c229167e011180d97680409c1d7a11c3f6c00d5c37e28f409cfb37d5",
+      "confirmation_count": 1
+    }
+  ],
+  "all_typed_cat": true,
+  "other_animals_unchanged": true,
+  "no_rescoring": true,
+  "review_finished": true
+}

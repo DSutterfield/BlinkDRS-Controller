@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "utc": 1795902530.8648503,
+  "controller": {
+    "program_name": "Blink Controller",
+    "version": "1.2.124",
+    "date_updated": "2026-11-28",
+    "api_version": "1"
+  },
+  "helper": "1.0.52",
+  "source_pins": 162,
+  "pc_slots": 3,
+  "all_three_slots_started": true,
+  "accepted_live_jobs": [
+    [
+      "263320213",
+      "DRS0003-slot-1",
+      1795902346.9560463
+    ],
+    [
+      "263320214",
+      "DRS0003-slot-3",
+      1795902354.950241
+    ]
+  ],
+  "new_failures": [],
+  "jobs": {
+    "done": 5880,
+    "failed": 49,
+    "running": 1
+  },
+  "new_recording": "263320215",
+  "recording_playback_passed": true,
+  "review_checks_passed": true,
+  "post_deploy_animal_confirmations": 14,
+  "crops_on_confirmed_paths": 51,
+  "animals_kept_separate": true,
+  "no_rescoring": true,
+  "protected_human_data_unchanged_during_cutover": true,
+  "rollback_verified": true,
+  "standby": {
+    "version": "1.0.1",
+    "date_updated": "2026-11-26",
+    "state": "standby",
+    "updated_at": 1795902524.5030124,
+    "model_process_started": false
+  },
+  "excluded_features_off": true,
+  "performance_followup": "Resume offline 263310107/263310105 CPU work separately"
+}

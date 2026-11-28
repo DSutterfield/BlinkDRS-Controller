@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "observed_at": 1795902116.228352,
+  "live_app": true,
+  "windows_version": "1.1.77",
+  "windows_updated": "2026-11-23",
+  "controller_version": "1.2.124",
+  "controller_updated": "2026-11-28",
+  "review_list_refresh_passed": true,
+  "about_verified": true,
+  "review_changes": 0,
+  "notes": "Existing failed 263310261 remains failed in live catalog; no historical requeue performed. Its two Cat paths passed on copies. Initial list timeout during controller restart cleared with Refresh.",
+  "new_recording": "263320215",
+  "full_playback_seconds": 4,
+  "playback_finished": true,
+  "review_pending_preserved": true,
+  "finished_at": 1795902617.2837396
+}

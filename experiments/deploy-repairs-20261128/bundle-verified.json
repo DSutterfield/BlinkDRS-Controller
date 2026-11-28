@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "pins": 162,
+  "changed_files": 6,
+  "helper": "1.0.52",
+  "controller": "1.2.124",
+  "windows_app_unchanged": "1.1.77",
+  "model_renderer_vendor_verified": true,
+  "rollback_files_verified": true,
+  "release_sha256": "e2383d6ad2a843bfc5430705481c5ac6108ee0344860f083aa775f21beb23850",
+  "three_slots": 3,
+  "excluded_features_off": true
+}

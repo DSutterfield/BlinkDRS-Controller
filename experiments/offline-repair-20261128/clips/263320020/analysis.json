@@ -1,0 +1,157 @@
+{
+  "passed": true,
+  "clip_number": "263320020",
+  "seconds": 214.0470000000205,
+  "calls": [
+    {
+      "seconds": 8.312000000150874,
+      "audit": {
+        "video_sha256": "00ca7a9dd229b90c66c8db15ebffef484cfd9d82dc64c6485ed6256a93f3c427",
+        "routes": 17,
+        "skipped_auxiliary": 0,
+        "reused_native_anchors": [],
+        "owners": {
+          "120:Dog:[800, 740, 864, 849]": 0
+        },
+        "crop_motion": {
+          "120:Dog:[800, 740, 864, 849]": {
+            "fraction": 0.08854166666666667,
+            "mean": 8.412037037037036,
+            "p95": 24.0
+          }
+        },
+        "retained_source_crop_bytes": 39521,
+        "owner_evidence": {
+          "120:Dog:[800, 740, 864, 849]": {
+            "0": 16
+          }
+        },
+        "shared_recovery_sources": [],
+        "motion_views": [],
+        "part_links": [],
+        "endpoint_links": [],
+        "motion_links": [],
+        "moving_gap_links": [],
+        "moving_gap_search": [],
+        "bracket_links": {},
+        "endpoint_reassignments": [],
+        "vector_links": {
+          "groups": [],
+          "reservations": [],
+          "source_paths": {
+            "120:Dog:[800, 740, 864, 849]": [
+              0
+            ]
+          }
+        },
+        "resolved_reservations": [],
+        "component_links": [],
+        "source_endpoint_links": [],
+        "reidentified": [],
+        "fragment_links": [],
+        "body_partitions": [],
+        "species": [
+          {
+            "component": 0,
+            "subject_type": "Unknown",
+            "reason": "no clear supported species view",
+            "evidence": []
+          }
+        ],
+        "added": []
+      },
+      "tracks": 1,
+      "output": 1,
+      "fps": 15.064038755060057,
+      "frames": 227,
+      "proposals": 34,
+      "type_evidence": [
+        {
+          "key": "120:Dog:[800, 740, 864, 849]",
+          "kind": "Unknown",
+          "shape": [
+            109,
+            64,
+            3
+          ],
+          "quality": 0.04867633964385099,
+          "unavailable": true,
+          "ranks": 0
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "video_sha256": "00ca7a9dd229b90c66c8db15ebffef484cfd9d82dc64c6485ed6256a93f3c427",
+    "routes": 17,
+    "skipped_auxiliary": 0,
+    "reused_native_anchors": [],
+    "owners": {
+      "120:Dog:[800, 740, 864, 849]": 0
+    },
+    "crop_motion": {
+      "120:Dog:[800, 740, 864, 849]": {
+        "fraction": 0.08854166666666667,
+        "mean": 8.412037037037036,
+        "p95": 24.0
+      }
+    },
+    "retained_source_crop_bytes": 39521,
+    "owner_evidence": {
+      "120:Dog:[800, 740, 864, 849]": {
+        "0": 16
+      }
+    },
+    "shared_recovery_sources": [],
+    "motion_views": [],
+    "part_links": [],
+    "endpoint_links": [],
+    "motion_links": [],
+    "moving_gap_links": [],
+    "moving_gap_search": [],
+    "bracket_links": {},
+    "endpoint_reassignments": [],
+    "vector_links": {
+      "groups": [],
+      "reservations": [],
+      "source_paths": {
+        "120:Dog:[800, 740, 864, 849]": [
+          0
+        ]
+      }
+    },
+    "resolved_reservations": [],
+    "component_links": [],
+    "source_endpoint_links": [],
+    "reidentified": [],
+    "fragment_links": [],
+    "body_partitions": [],
+    "species": [
+      {
+        "component": 0,
+        "subject_type": "Unknown",
+        "reason": "no clear supported species view",
+        "evidence": []
+      }
+    ],
+    "added": [],
+    "search": {
+      "seconds": 27.983999999938533,
+      "inference_calls": 63,
+      "unchanged_windows_skipped": 200,
+      "intermediate_observation_frames": 0,
+      "native_bridge": {
+        "inference_calls": 0,
+        "context_calls": 0,
+        "observations": 0,
+        "seconds": 0.0
+      },
+      "occlusion_bridge": {
+        "frames": 0,
+        "observations": 0
+      }
+    },
+    "background_rejections": []
+  },
+  "proof_present": true
+}

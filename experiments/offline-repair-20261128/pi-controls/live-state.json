@@ -1,0 +1,10 @@
+{
+  "slots": 3,
+  "live_pins_match": true,
+  "blink-dvr.service": "MainPID=490641\nNRestarts=0\n",
+  "blink-identity.service": "MainPID=535886\nNRestarts=1\n",
+  "control_outgoing": [
+    "34446"
+  ],
+  "excluded_features_off": true
+}

@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "units": {
+    "blink-offline-packaged-repairs-20261128-api.service": "inactive",
+    "blink-offline-packaged-repairs-20261128-replay.service": "inactive",
+    "blink-offline-packaged-repairs-20261128-focused-api.service": "inactive",
+    "blink-offline-packaged-repairs-20261128-focused-load.service": "inactive"
+  }
+}

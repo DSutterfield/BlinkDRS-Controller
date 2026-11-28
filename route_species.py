@@ -27,6 +27,33 @@ def clear_reference_species(answers):
     return next(iter(kinds))if len(kinds)==1 else None
 
 
+def clear_path_species(candidates, presence, largest):
+    """Two clear source times may correct repeated broad-detector mistakes."""
+    import hashlib
+    answers=[]
+    for t in candidates:
+        a,b,c,d=t['review_crop_box']
+        if (c-a)*(d-b)<largest*.25:continue
+        answer=presence(t['crop_jpeg']);ranks=answer.get('type_ranks',[])
+        if len(ranks)!=3 or answer.get('quality_score',0)<.2 or answer.get('person_veto'):continue
+        top=ranks[0];support=top['independent_similarities']
+        if top['subject_type']not in('Cat','Dog') or len(support)<2:continue
+        answers.append((t,top,ranks[1]['score'],support[1]))
+    kinds=set();sources=[]
+    for t,top,other,second in answers:
+        if top['score']<.75 or top['score']-other<.3 or second<.55:continue
+        kind=top['subject_type']
+        if any(r['subject_type']!=kind and r['score']>=.65 and r['score']-alt>=.2 and support>=.45
+               for _,r,alt,support in answers):continue
+        matches=[u for u,r,alt,support in answers if r['subject_type']==kind and
+                 r['score']>=.75 and r['score']-alt>=.3 and support>=.55 and
+                 abs(u['crop_seconds']-t['crop_seconds'])>=.5 and
+                 hashlib.sha256(u['crop_jpeg']).digest()!=hashlib.sha256(t['crop_jpeg']).digest()]
+        if matches:
+            kinds.add(kind);sources.extend([t['key'],matches[0]['key']])
+    return (next(iter(kinds)),dict(clear_path_type=True,sources=sorted(set(sources))))if len(kinds)==1 else None
+
+
 def resolve(members, presence, data=None):
     import re
     def area(t):
@@ -44,6 +71,11 @@ def resolve(members, presence, data=None):
             seen.add(view['crop_jpeg']);candidates.append(dict(view,_claim=claim))
     ordered=sorted(candidates, key=lambda t: (-area(t), t['crop_seconds'], t['key']))
     largest=area(ordered[0]); audit=[]
+    if len(members)>=2:
+        clear=clear_path_species(ordered,presence,largest)
+        if clear is not None:
+            kind,proof=clear
+            return kind,dict(**proof,evidence=audit)
     if len({t['subject_type']for t in members if t['subject_type']in('Cat','Dog')})>1:
         supported=clear_reference_species(presence(t['crop_jpeg'])for t in ordered if area(t)>=largest*.25)
         if supported is not None:
