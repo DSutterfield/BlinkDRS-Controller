@@ -77,6 +77,32 @@ def _groups(data, native, legacy=False,weak_supported=(),velocity_hints=None,sou
 def groups(data,native,weak_supported=(),velocity_hints=None,source_size=None,reservation_resolver=None):
     data=dict(data,proposals=[r for r in data.get('proposals',[])if r.get('proposal_source')!='observed-body'])
     accepted,audit=_groups(data,native,weak_supported=weak_supported,velocity_hints=velocity_hints,source_size=source_size,reservation_resolver=reservation_resolver)
+    # A noisy point-flow hint must not strand a native crop when repeated
+    # fresh body observations independently establish its trajectory. Keep
+    # all primary separation constraints and whole established groups.
+    if velocity_hints and any(not audit.get('source_paths',{}).get(t['key']) for t in native):
+        direct,body_audit=_groups(data,native,source_size=source_size,
+                                  reservation_resolver=reservation_resolver)
+        fallback=[]
+        for link in direct:
+            keys=set(link['keys'])
+            if not any(not audit.get('source_paths',{}).get(k)for k in keys):continue
+            overlapping=[g for g in accepted if keys.intersection(g['keys'])]
+            if any(keys<=set(g['keys'])for g in overlapping):continue
+            if any(set(g['keys'])-keys for g in overlapping):continue
+            members=[t for t in native if t['key']in keys]
+            if separated_sources(members,data['fps']):continue
+            primary={pid for k in keys for pid in audit.get('source_paths',{}).get(k,[])}
+            if any(not observed_compatible([a],b,audit)for a in primary for b in primary if a!=b):continue
+            path_id=max(audit.get('observed_paths',{}),default=-1)+1
+            observed=body_audit.get('observed_paths',{}).get(link['path_id'])
+            if not observed:continue
+            audit.setdefault('observed_paths',{})[path_id]=observed
+            for key in keys:audit['source_paths'][key]=[path_id]
+            accepted=[g for g in accepted if g not in overlapping]
+            accepted.append(dict(link,path_id=path_id,method='fresh_body_observations'))
+            fallback.append(sorted(keys))
+        audit['fresh_body_fallback_groups']=fallback
     originals=[t for t in native if t.get('detector_model')!='motion-animal-location-v1']
     prior,previous=_groups(data,originals,legacy=True)
     def contradictory(group):

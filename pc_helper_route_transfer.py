@@ -100,12 +100,16 @@ def replay(packet,observations,manifest,video,references,*,identity_db=None):
     if not 1<=threads<=3:raise ValueError('Invalid controller route thread budget')
     cv2.setNumThreads(threads)
     refs=prepare_references(load_references(references,proof['model'],manifest['catalog_id'],read_only=True))
+    presence_cache={}
     def presence(jpeg):
-        item=proof['presence'].get(sha(jpeg))
-        if item is None:raise ValueError('Missing source-bound presence feature')
-        ranks=rank_types(refs,item['embedding'],item['embedding_model'])
-        from route_species import presence_result
-        return presence_result(ranks, item['quality_score'])
+        key=sha(jpeg)
+        if key not in presence_cache:
+            item=proof['presence'].get(key)
+            if item is None:raise ValueError('Missing source-bound presence feature')
+            ranks=rank_types(refs,item['embedding'],item['embedding_model'])
+            from route_species import presence_result
+            presence_cache[key]=presence_result(ranks,item['quality_score'])
+        return presence_cache[key]
     presence.evidence=proof['presence']
     from motion_presence_discovery import MODEL,discover
     if any(t.get('detector_model')==MODEL or t['key'].startswith('motion-presence:')for t in tracks):
@@ -148,6 +152,8 @@ def verify_source_crops(video,tracks):
         number(fps,.01,120);count=int(reader.capture.get(cv2.CAP_PROP_FRAME_COUNT))
         if not 1<=count<=45*fps:raise ValueError('Unsupported source recording duration')
         validator=source_crop_validator(tracks,fps,count,cv2)
+        from portable_video import plan_frames
+        plan_frames(reader,sorted(validator.pending))
         for index in sorted(validator.pending):validator(index,reader.read(index))
         if validator.pending:raise ValueError('Source crops were not all verified')
     finally:reader.close()

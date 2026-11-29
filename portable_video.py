@@ -51,6 +51,47 @@ def preview(cv2,image):
     scale=min(1.,256/max(image.shape[:2]))
     return cv2.resize(image,(max(1,int(image.shape[1]*scale)),max(1,int(image.shape[0]*scale))),interpolation=cv2.INTER_LINEAR_EXACT if enabled() else cv2.INTER_LINEAR)
 
+
+from functools import lru_cache
+
+
+def selection_available(executable):
+    """Older pinned renderers may omit select; keep their exact linear path."""
+    try:
+        path=Path(executable).resolve();stamp=path.stat()
+        return _selection_available(str(path),stamp.st_size,stamp.st_mtime_ns)
+    except OSError:return False
+
+
+@lru_cache(maxsize=8)
+def _selection_available(executable,size,mtime):
+    try:
+        result=subprocess.run([executable,'-filters'],stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=5,
+                              creationflags=0x08000000 if os.name=='nt'else 0)
+    except (OSError,subprocess.TimeoutExpired):return False
+    return result.returncode==0 and re.search(r'^\s*\S+\s+select\s+V->',result.stdout,re.M)is not None
+
+
+def plan_frames(reader, indices):
+    """Offer a complete caller-derived schedule; legacy readers stay exact."""
+    plan=getattr(reader,'plan_frames',None)
+    return plan(indices) if callable(plan) else False
+
+
+def frame_selector(indices):
+    """Bound both filter size and parser depth, including sparse schedules."""
+    groups=[]
+    for i in indices:
+        if groups and i==groups[-1][-1]+1:groups[-1].append(i)
+        else:groups.append([i])
+    if len(groups)>128:return None
+    terms=[('between(n\\,'+str(g[0])+'\\,'+str(g[-1])+')')if len(g)>1 else('eq(n\\,'+str(g[0])+')')for g in groups]
+    while len(terms)>1:
+        terms=['('+terms[i]+'+'+terms[i+1]+')'if i+1<len(terms)else terms[i]for i in range(0,len(terms),2)]
+    result=terms[0]if terms else None
+    return result if result is not None and len(result)<=8192 else None
+
+
 class Reader:
     def __init__(self,path,cv2,checkpoint=None):
         self.path=str(path);self.cv2=cv2;self.checkpoint=checkpoint
@@ -70,12 +111,50 @@ class Reader:
             self.capture.release();raise
         self.capture=SourceCapture(self.capture,cv2.CAP_PROP_FRAME_COUNT,self.health.usable_frames)
         self.process=None;self.errors=None;self.next_index=0;self.last_frame=None
+        self._plan=None;self._plan_set=None;self._selector=None;self._reading_started=False;self._plan_pos=0;self._last_requested=None
+    def plan_frames(self,indices):
+        if self._reading_started:raise ValueError('Frame schedule must precede source reads')
+        self._plan=None;self._plan_set=None;self._selector=None
+        from itertools import islice
+        values=list(islice(iter(indices),self.health.usable_frames+1))
+        if len(values)>self.health.usable_frames or any(type(i)is not int or not 0<=i<self.health.usable_frames for i in values):
+            raise ValueError('Frame schedule outside verified source prefix')
+        endpoint=min(self.health.usable_frames-1,round(self.capture.get(self.cv2.CAP_PROP_FPS)*8))
+        values=tuple(sorted(set(values)|{0,endpoint}))
+        selector=frame_selector(values)
+        if len(values)==self.health.usable_frames or selector is None or not selection_available(self.executable):return False
+        self._plan=values;self._plan_set=frozenset(values);self._selector=selector
+        return True
     def _start(self):
         self.errors=tempfile.TemporaryFile()
-        command=[self.executable,'-v','error','-nostdin','-cpuflags','0','-threads','1','-flags','+bitexact','-err_detect','explode','-fflags','+discardcorrupt','-guess_layout_max','0','-an','-i',self.path,'-map','0:v:0','-vf','scale=iw:ih:flags=accurate_rnd+bitexact','-fps_mode','passthrough','-pix_fmt','bgr24','-f','rawvideo','-']
-        self.process=subprocess.Popen(command,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=self.errors,creationflags=0x08000000 if os.name=='nt' else 0)
-        self.next_index=0
-        self.last_frame=None
+        filtering='scale=iw:ih:flags=accurate_rnd+bitexact'
+        if self._plan is not None:filtering='select='+self._selector+','+filtering
+        command=[self.executable,'-v','error','-nostdin','-cpuflags','0','-threads','1','-flags','+bitexact','-err_detect','explode','-fflags','+discardcorrupt','-guess_layout_max','0','-an','-i',self.path,'-map','0:v:0','-vf',filtering,'-fps_mode','passthrough','-pix_fmt','bgr24','-f','rawvideo','-']
+        try:self.process=subprocess.Popen(command,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=self.errors,creationflags=0x08000000 if os.name=='nt' else 0)
+        except BaseException:self.errors.close();self.errors=None;raise
+        self.next_index=0;self.last_frame=None;self._plan_pos=0;self._last_requested=None
+    def _planned_read(self,index,scope):
+        if self.last_frame is not None and index==self._last_requested:return self.last_frame
+        if self.process is None:self._start()
+        elif self._last_requested is not None and index<self._last_requested:self._stop();self._start()
+        size=self.width*self.height*3
+        endpoint=min(self.health.usable_frames-1,round(self.capture.get(self.cv2.CAP_PROP_FPS)*8))
+        while self._plan_pos<len(self._plan)and self._plan[self._plan_pos]<=index:
+            if self.checkpoint:self.checkpoint()
+            at=self._plan[self._plan_pos];parts=[];remaining=size
+            while remaining:
+                chunk=self.process.stdout.read(remaining)
+                if not chunk:
+                    self._stop();raise ValueError('Planned source frame could not be decoded')
+                parts.append(chunk);remaining-=len(chunk)
+            pixels=b''.join(parts)
+            if scope is not None and at in(0,endpoint)and at not in scope['frames']and scope['bytes']+len(pixels)<=64*1024**2:
+                scope['frames'][at]=pixels;scope['bytes']+=len(pixels)
+            self._plan_pos+=1
+        import numpy as np
+        self._last_requested=index;self.next_index=index+1
+        self.last_frame=np.frombuffer(pixels,dtype=np.uint8).reshape(self.height,self.width,3)
+        return self.last_frame
     def _stop(self):
         if self.process:
             self.process.stdout.close()
@@ -93,10 +172,16 @@ class Reader:
     def _read(self,index):
         if type(index) is not int or index<0:raise ValueError('Invalid portable frame index')
         if index>=self.health.usable_frames:raise ValueError('Frame is outside the verified source prefix')
+        self._reading_started=True
+        if self._plan is not None and index not in self._plan_set:
+            # A dynamic caller may ask for more; restart the original renderer.
+            self._stop();self._plan=None;self._plan_set=None;self._selector=None
+            self.next_index=0;self.last_frame=None
         scope=endpoint_scope(self)
         if scope is not None and index in scope['frames']:
             import numpy as np
             return np.frombuffer(scope['frames'][index],dtype=np.uint8).reshape(self.height,self.width,3)
+        if self._plan is not None:return self._planned_read(index,scope)
         if self.last_frame is not None and index==self.next_index-1:return self.last_frame
         if self.process is None:self._start()
         elif index<self.next_index:self._stop();self._start()

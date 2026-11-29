@@ -1,0 +1,179 @@
+{
+  "passed": true,
+  "clips": [
+    {
+      "clip_number": "263320183",
+      "animal_crops": 15,
+      "confirmations": 3,
+      "actions": [
+        {
+          "actor": "black_white_cat",
+          "kind": "Cat",
+          "crops": 4,
+          "confirmations": 1,
+          "other_paths_unchanged": true,
+          "jpegs_unchanged": true,
+          "rescoring": 0
+        },
+        {
+          "actor": "light_dog",
+          "kind": "Dog",
+          "crops": 5,
+          "confirmations": 1,
+          "other_paths_unchanged": true,
+          "jpegs_unchanged": true,
+          "rescoring": 0
+        },
+        {
+          "actor": "dark_dog",
+          "kind": "Dog",
+          "crops": 6,
+          "confirmations": 1,
+          "other_paths_unchanged": true,
+          "jpegs_unchanged": true,
+          "rescoring": 0
+        }
+      ]
+    },
+    {
+      "clip_number": "263300005",
+      "animal_crops": 3,
+      "confirmations": 1,
+      "actions": [
+        {
+          "actor": "Bella",
+          "kind": "Cat",
+          "crops": 3,
+          "confirmations": 1,
+          "other_paths_unchanged": true,
+          "jpegs_unchanged": true,
+          "rescoring": 0
+        }
+      ]
+    },
+    {
+      "clip_number": "263300050",
+      "animal_crops": 6,
+      "confirmations": 3,
+      "actions": [
+        {
+          "actor": "Lola",
+          "kind": "Cat",
+          "crops": 1,
+          "confirmations": 1,
+          "other_paths_unchanged": true,
+          "jpegs_unchanged": true,
+          "rescoring": 0
+        },
+        {
+          "actor": "Kushka",
+          "kind": "Cat",
+          "crops": 2,
+          "confirmations": 1,
+          "other_paths_unchanged": true,
+          "jpegs_unchanged": true,
+          "rescoring": 0
+        },
+        {
+          "actor": "Jiminy",
+          "kind": "Cat",
+          "crops": 3,
+          "confirmations": 1,
+          "other_paths_unchanged": true,
+          "jpegs_unchanged": true,
+          "rescoring": 0
+        }
+      ]
+    },
+    {
+      "clip_number": "263120406",
+      "animal_crops": 3,
+      "confirmations": 2,
+      "actions": [
+        {
+          "actor": "tabby_cat",
+          "kind": "Cat",
+          "crops": 2,
+          "confirmations": 1,
+          "other_paths_unchanged": true,
+          "jpegs_unchanged": true,
+          "rescoring": 0
+        },
+        {
+          "actor": "black_white_cat",
+          "kind": "Cat",
+          "crops": 1,
+          "confirmations": 1,
+          "other_paths_unchanged": true,
+          "jpegs_unchanged": true,
+          "rescoring": 0
+        }
+      ]
+    },
+    {
+      "clip_number": "263120407",
+      "animal_crops": 5,
+      "confirmations": 3,
+      "actions": [
+        {
+          "actor": "edge_dog",
+          "kind": "Dog",
+          "crops": 1,
+          "confirmations": 1,
+          "other_paths_unchanged": true,
+          "jpegs_unchanged": true,
+          "rescoring": 0
+        },
+        {
+          "actor": "tabby_cat",
+          "kind": "Cat",
+          "crops": 2,
+          "confirmations": 1,
+          "other_paths_unchanged": true,
+          "jpegs_unchanged": true,
+          "rescoring": 0
+        },
+        {
+          "actor": "black_white_cat",
+          "kind": "Cat",
+          "crops": 2,
+          "confirmations": 1,
+          "other_paths_unchanged": true,
+          "jpegs_unchanged": true,
+          "rescoring": 0
+        }
+      ]
+    },
+    {
+      "clip_number": "263140319",
+      "animal_crops": 8,
+      "confirmations": 2,
+      "actions": [
+        {
+          "actor": "tan_dog",
+          "kind": "Dog",
+          "crops": 5,
+          "confirmations": 1,
+          "other_paths_unchanged": true,
+          "jpegs_unchanged": true,
+          "rescoring": 0
+        },
+        {
+          "actor": "black_dog",
+          "kind": "Dog",
+          "crops": 3,
+          "confirmations": 1,
+          "other_paths_unchanged": true,
+          "jpegs_unchanged": true,
+          "rescoring": 0
+        }
+      ]
+    }
+  ],
+  "animal_crops": 40,
+  "confirmations": 14,
+  "saved_confirmations": 26,
+  "mixed_paths": 0,
+  "rescoring": 0,
+  "other_rows_and_jpegs_unchanged": true
+}

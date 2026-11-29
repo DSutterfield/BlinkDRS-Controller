@@ -71,6 +71,47 @@ def overlap(a, b):
     return min(coverage(a, b), coverage(b, a))
 
 
+
+def bounded_supplemental_seeds(seeds, native, fps, limit):
+    """Reserve every native anchor; diversify optional point traces only.
+
+    Original detector proposals remain in the source inventory and separation
+    vetoes. Selecting a point-trace seed neither removes an observation nor
+    establishes that two crops belong to the same animal.
+    """
+    capacity = max(0, limit-len(native))
+    if len(seeds) <= capacity:
+        return seeds
+    if capacity == 0:
+        return []
+    anchors = [(round(t['crop_seconds']*fps), t['review_crop_box']) for t in native]
+    pending = list(seeds)
+    selected = []
+    def distance(r, anchor):
+        at, box = anchor
+        b = r['box']
+        scale = max(1., math.hypot(box[2]-box[0], box[3]-box[1]),
+                    math.hypot(b[2]-b[0], b[3]-b[1]))
+        spatial = math.hypot((b[0]+b[2]-box[0]-box[2])/2,
+                             (b[1]+b[3]-box[1]-box[3])/2)/scale
+        return min(2., abs(r['frame']-at)/max(1., fps*.8)) + min(2., spatial) + 1-overlap(b, box)
+    # Each candidate's nearest existing anchor can only get closer after a
+    # new seed is selected. Reuse those exact distances instead of comparing
+    # every old anchor again on every greedy-selection round.
+    pending = [(row,min((distance(row,a) for a in anchors),default=math.inf)) for row in pending]
+    while pending and len(selected) < capacity:
+        def priority(item):
+            row,novelty = item
+            if novelty == math.inf:novelty = 0.
+            return (row['confidence']>=.35, novelty, row['confidence'], -row['frame'], tuple(row['box']))
+        pick = max(range(len(pending)), key=lambda i: priority(pending[i]))
+        row,_ = pending.pop(pick)
+        selected.append(row)
+        anchor = (row['frame'],row['box'])
+        pending = [(r,min(novelty,distance(r,anchor))) for r,novelty in pending]
+    return selected
+
+
 def separated(a, b):
     # A contour is a possible body PART, not independent proof of a second
     # animal. Detector-seeded routes supply the separation constraint.
@@ -458,6 +499,11 @@ def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, bud
             represented[matches[0]['key']] = represented.get(matches[0]['key'],False) or r['confidence']>=.35
         else:
             selected_seeds.append(r)
+    seed_candidates = len(selected_seeds)
+    selected_seeds = bounded_supplemental_seeds(selected_seeds, native, fps, route_limit)
+    allocation = dict(limit=route_limit, native_anchors=len(native),
+                      supplemental_candidates=seed_candidates, supplemental_selected=len(selected_seeds),
+                      supplemental_skipped=seed_candidates-len(selected_seeds))
     for r in selected_seeds:
         check()
         history = trace(motion_frames, r['frame'], r['box'], cv2, checkpoint=check)
@@ -490,16 +536,16 @@ def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, bud
         history = trace(motion_frames, at, original, cv2, checkpoint=check)
         if history:
             routes.append((dict(seed=at, box=original, detector=represented.get(t['key'],False), refinement=True), history))
-    # Canonical rendering can retain additional point-track candidates. Keep
-    # every candidate within this bounded experimental resource allowance;
-    # exclusive joins and all-pairs separation vetoes below are unchanged.
+    # All original observations remain available below. Only optional point
+    # traces are budgeted; exclusive joins and all-pairs separation vetoes are
+    # unchanged, including observations whose supplemental seed was not traced.
     if not routes:
         # A completed source scan with no motion routes is a valid result,
         # including stationary animals and empty clips. Retain native crops;
         # the controller repeats this scan and may run the bounded detail pass.
-        return tracks, dict(no_motion_routes=True,route_count=0)
+        return tracks, dict(no_motion_routes=True,route_count=0,allocation=allocation)
     if len(routes) > route_limit:
-        return tracks, dict(abstained='unsupported route count',route_count=len(routes),route_limit=route_limit)
+        return tracks, dict(abstained='unsupported route count',route_count=len(routes),route_limit=route_limit,allocation=allocation)
     # Extrapolated point boxes can drift onto background during occlusion.
     # A separation veto must use TWO independently observed animals at the
     # same time, never a ghost box propagated from a later detector seed.
@@ -724,6 +770,8 @@ def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, bud
     from route_contained_handoff import attach as attach_contained
     owners,contained_links=attach_contained(route_sources,owners,routes,data)
     fragment_links.extend(contained_links)
+    from route_fragment_attach import reconnect_edges
+    owners,edge_reentries=reconnect_edges(route_sources,owners,fps,presence,source_size,data)
     from route_body_partition import partition
     source_by_key={t['key']:t for t in route_sources}
     def body_support(t,at,box):
@@ -753,10 +801,10 @@ def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, bud
             t['_animal_route_certificate']=certificate;t['_review_link_keys']=keys
     if hashlib.sha256(Path(video).read_bytes()).hexdigest()!=digest:
         return tracks, dict(abstained='video changed')
-    return output, dict(video_sha256=digest,routes=len(routes),skipped_auxiliary=skipped_auxiliary,reused_native_anchors=sorted(represented),owners=owners,crop_motion=crop_motion,retained_source_crop_bytes=color.bytes,
+    return output, dict(video_sha256=digest,routes=len(routes),allocation=allocation,skipped_auxiliary=skipped_auxiliary,reused_native_anchors=sorted(represented),owners=owners,crop_motion=crop_motion,retained_source_crop_bytes=color.bytes,
                         owner_evidence={t['key']:evidence(t) for t in native},
                         shared_recovery_sources=shared_recovery_sources,
                         motion_views=motion_view_audit,part_links=part_links,endpoint_links=endpoint_links,motion_links=motion_links,moving_gap_links=moving_gap_links,moving_gap_search=moving_gap_search,
                         bracket_links=bracket_links,endpoint_reassignments=endpoint_reassignments,
-                        vector_links=vector_links,resolved_reservations=association[1].get('resolved_reservations',[]),component_links=component_links,source_endpoint_links=source_endpoint_links,reidentified=reidentified,fragment_links=fragment_links,body_partitions=body_partitions,species=species_audit,added=added)
+                        vector_links=vector_links,resolved_reservations=association[1].get('resolved_reservations',[]),component_links=component_links,source_endpoint_links=source_endpoint_links,reidentified=reidentified,fragment_links=fragment_links,edge_reentries=edge_reentries,body_partitions=body_partitions,species=species_audit,added=added)
 

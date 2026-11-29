@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "private_api_pids": {
+    "blink-offline-packaged-renderer-api.service": 0,
+    "blink-offline-packaged-renderer-api2.service": 0,
+    "blink-offline-packaged-renderer-api3.service": 0,
+    "blink-offline-packaged-renderer-api4.service": 0
+  },
+  "live_units_untouched": true
+}

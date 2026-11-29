@@ -1,0 +1,214 @@
+[
+  {
+    "round": "0-baseline",
+    "role": "baseline",
+    "jobs": 3,
+    "seconds": 442.09319734573364,
+    "total_cpu_seconds": 1971.8125,
+    "parent_cpu_seconds": 1507.15625,
+    "pixel_renderer_cpu_seconds": 447.1875,
+    "pixel_pipe_bytes": 38382336000,
+    "planned_starts": 0,
+    "linear_starts": 18,
+    "unplanned_fallbacks": 0,
+    "startup_seconds": 20.08936071395874,
+    "slots": [
+      {
+        "passed": true,
+        "role": "baseline",
+        "slot": 1,
+        "seconds": 440.71899999980815,
+        "cpu_seconds": 608.96875,
+        "results": [
+          {
+            "catalog_id": 40019,
+            "index": 0,
+            "slot": 1,
+            "started": 1795957931.2534134,
+            "finished": 1795958371.8563077,
+            "seconds": 440.56948519987054,
+            "cpu_seconds": 608.84375,
+            "packet": "C:\\Users\\DanSu\\Documents\\Codex\\2026-11-03\\good-morning-sage-can-x20\\work\\renderer-full-20261129\\rounds\\0-baseline\\1\\0-40019-packet.json",
+            "packet_sha256": "4a4a0f5338ebd10c6c1b14407727c4e5c7f1e5b28c48ff1d461bdd010ee1a885",
+            "receipt": {
+              "status": "accepted",
+              "local_only": true,
+              "source_validation_pending": true
+            }
+          }
+        ],
+        "preprocess_stats": {
+          "owned": 1364,
+          "original": 0,
+          "scalar": 1364
+        }
+      },
+      {
+        "passed": true,
+        "role": "baseline",
+        "slot": 2,
+        "seconds": 275.1720000000205,
+        "cpu_seconds": 339.6875,
+        "results": [
+          {
+            "catalog_id": 39291,
+            "index": 0,
+            "slot": 2,
+            "started": 1795957931.2029178,
+            "finished": 1795958206.1317754,
+            "seconds": 274.84484759997576,
+            "cpu_seconds": 339.453125,
+            "packet": "C:\\Users\\DanSu\\Documents\\Codex\\2026-11-03\\good-morning-sage-can-x20\\work\\renderer-full-20261129\\rounds\\0-baseline\\2\\0-39291-packet.json",
+            "packet_sha256": "cc314ef484f979ac2344c9bc224fc70c9e48fb30dcbbdb68ee9c552ec473ef5e",
+            "receipt": {
+              "status": "accepted",
+              "local_only": true,
+              "source_validation_pending": true
+            }
+          }
+        ],
+        "preprocess_stats": {
+          "owned": 1072,
+          "original": 0,
+          "scalar": 1072
+        }
+      },
+      {
+        "passed": true,
+        "role": "baseline",
+        "slot": 3,
+        "seconds": 422.0470000000205,
+        "cpu_seconds": 558.5,
+        "results": [
+          {
+            "catalog_id": 39336,
+            "index": 0,
+            "slot": 3,
+            "started": 1795957931.2197587,
+            "finished": 1795958353.121849,
+            "seconds": 421.8338074001949,
+            "cpu_seconds": 558.359375,
+            "packet": "C:\\Users\\DanSu\\Documents\\Codex\\2026-11-03\\good-morning-sage-can-x20\\work\\renderer-full-20261129\\rounds\\0-baseline\\3\\0-39336-packet.json",
+            "packet_sha256": "1aaf14591bbd3f85feccc4899743fa4de953604b4b50185af23f2735dc709749",
+            "receipt": {
+              "status": "accepted",
+              "local_only": true,
+              "source_validation_pending": true
+            }
+          }
+        ],
+        "preprocess_stats": {
+          "owned": 1252,
+          "original": 0,
+          "scalar": 1252
+        }
+      }
+    ]
+  },
+  {
+    "round": "1-candidate",
+    "role": "candidate",
+    "jobs": 3,
+    "seconds": 478.14696621894836,
+    "total_cpu_seconds": 1841.84375,
+    "parent_cpu_seconds": 1585.734375,
+    "pixel_renderer_cpu_seconds": 239.234375,
+    "pixel_pipe_bytes": 16180300800,
+    "planned_starts": 12,
+    "linear_starts": 6,
+    "unplanned_fallbacks": 0,
+    "startup_seconds": 15.075369358062744,
+    "slots": [
+      {
+        "passed": true,
+        "role": "candidate",
+        "slot": 1,
+        "seconds": 476.48400000017136,
+        "cpu_seconds": 653.34375,
+        "results": [
+          {
+            "catalog_id": 40019,
+            "index": 0,
+            "slot": 1,
+            "started": 1795958388.4680824,
+            "finished": 1795958864.8447886,
+            "seconds": 476.36168139986694,
+            "cpu_seconds": 653.21875,
+            "packet": "C:\\Users\\DanSu\\Documents\\Codex\\2026-11-03\\good-morning-sage-can-x20\\work\\renderer-full-20261129\\rounds\\1-candidate\\1\\0-40019-packet.json",
+            "packet_sha256": "d38a2ef8f6bab4e43520c51a8e6e8d87195709b8abfce89a5d156d793024588d",
+            "receipt": {
+              "status": "accepted",
+              "local_only": true,
+              "source_validation_pending": true
+            }
+          }
+        ],
+        "preprocess_stats": {
+          "owned": 1364,
+          "original": 0,
+          "scalar": 1364
+        }
+      },
+      {
+        "passed": true,
+        "role": "candidate",
+        "slot": 2,
+        "seconds": 271.34399999980815,
+        "cpu_seconds": 343.3125,
+        "results": [
+          {
+            "catalog_id": 39291,
+            "index": 0,
+            "slot": 2,
+            "started": 1795958388.376272,
+            "finished": 1795958659.3907084,
+            "seconds": 270.92131439992227,
+            "cpu_seconds": 343.15625,
+            "packet": "C:\\Users\\DanSu\\Documents\\Codex\\2026-11-03\\good-morning-sage-can-x20\\work\\renderer-full-20261129\\rounds\\1-candidate\\2\\0-39291-packet.json",
+            "packet_sha256": "4058104dea886e4c9d39c3e52dbafef74cf47ddcf8e3aab0d7cd482c7447fbf2",
+            "receipt": {
+              "status": "accepted",
+              "local_only": true,
+              "source_validation_pending": true
+            }
+          }
+        ],
+        "preprocess_stats": {
+          "owned": 1072,
+          "original": 0,
+          "scalar": 1072
+        }
+      },
+      {
+        "passed": true,
+        "role": "candidate",
+        "slot": 3,
+        "seconds": 454.219000000041,
+        "cpu_seconds": 589.078125,
+        "results": [
+          {
+            "catalog_id": 39336,
+            "index": 0,
+            "slot": 3,
+            "started": 1795958388.4592943,
+            "finished": 1795958842.2692606,
+            "seconds": 453.7938050001394,
+            "cpu_seconds": 588.890625,
+            "packet": "C:\\Users\\DanSu\\Documents\\Codex\\2026-11-03\\good-morning-sage-can-x20\\work\\renderer-full-20261129\\rounds\\1-candidate\\3\\0-39336-packet.json",
+            "packet_sha256": "675ef8095baea09c057aca42c88ff1526cb597998f437520135f86af5395f6be",
+            "receipt": {
+              "status": "accepted",
+              "local_only": true,
+              "source_validation_pending": true
+            }
+          }
+        ],
+        "preprocess_stats": {
+          "owned": 1252,
+          "original": 0,
+          "scalar": 1252
+        }
+      }
+    ]
+  }
+]

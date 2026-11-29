@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "application": "copied W1.1.77 on deployed C1.2.128 handlers and isolated copies",
+ "live_review_window_left_open": true,
+ "main_clip":"263320183",
+ "full_playback_seconds":15,
+ "finished":true,
+ "playback_kept_review_pending":true,
+ "actual_windows_confirmations":3,
+ "paths":[{"type":"Dog","crops":5},{"type":"Dog","crops":6},{"type":"Cat","crops":4}],
+ "person_entries_left_unconfirmed":true,
+ "confirmed_labels_stable_after_closing_identity_dialog":true,
+ "list_order_stable_and_pending_flags_cleared_after_completed_copy_reviews":true,
+ "about":{"windows":"1.1.77","windows_date":"2026-11-23","controller":"1.2.128","controller_date":"2026-11-29"},
+ "private_app_closed":true
+}

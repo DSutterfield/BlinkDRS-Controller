@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "name": "older-0-34446-packet",
+  "catalog_id": 34446,
+  "commit_seconds": 92.36740062700119,
+  "paths": 2,
+  "animal_crops": 3,
+  "confirmations": 2,
+  "person_crops": 4,
+  "actions": [
+    {
+      "actor": "tabby_cat",
+      "kind": "Cat",
+      "crops": 2,
+      "confirmations": 1,
+      "other_paths_unchanged": true,
+      "jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "actor": "black_white_cat",
+      "kind": "Cat",
+      "crops": 1,
+      "confirmations": 1,
+      "other_paths_unchanged": true,
+      "jpegs_unchanged": true,
+      "rescoring": 0
+    }
+  ],
+  "live_writes": 0
+}

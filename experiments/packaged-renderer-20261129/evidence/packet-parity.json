@@ -1,0 +1,32 @@
+[
+  {
+    "role": "baseline",
+    "catalog_id": 40019,
+    "identical_to_previous_final_inference": true
+  },
+  {
+    "role": "baseline",
+    "catalog_id": 39291,
+    "identical_to_previous_final_inference": true
+  },
+  {
+    "role": "baseline",
+    "catalog_id": 39336,
+    "identical_to_previous_final_inference": true
+  },
+  {
+    "role": "candidate",
+    "catalog_id": 40019,
+    "identical_to_previous_final_inference": true
+  },
+  {
+    "role": "candidate",
+    "catalog_id": 39291,
+    "identical_to_previous_final_inference": true
+  },
+  {
+    "role": "candidate",
+    "catalog_id": 39336,
+    "identical_to_previous_final_inference": true
+  }
+]

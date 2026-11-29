@@ -206,6 +206,7 @@ def follow(data,tracks,*,native=None,allow_parts=False,max_gap=1.,saved_anchors=
                 uncertain.update(k for k,(a,b)in enumerate(zip(order,other))if a!=b)
             for k,(p,j)in enumerate(zip(missing,order)):
                 if k not in uncertain and j is not None:observe(p,low[j],index,seconds)
+        newborn = []
         for j,d in enumerate(detections):
             if j in used or j in reserved:continue
             if saved_anchors and not d.get('fresh',True):
@@ -223,11 +224,14 @@ def follow(data,tracks,*,native=None,allow_parts=False,max_gap=1.,saved_anchors=
             seeds=[key for key,anchors in source_map.items() if any(
                 corroborated_seed(d,index,at,box,fps,allow_parts,max_gap) for at,box in anchors)]
             if not seeds:continue
-            if any(coverage(p['box'],d['box'])>=.5 and seconds-p['seen']<=1 for p in active):continue
+            if any(coverage(p['box'],d['box'])>=.5 and seconds-p['seen']<=1 for p in active+newborn):continue
             hint=initial_velocity(index,d['box'])if initial_velocity is not None else None
             paths.append(dict(id=len(paths),box=d['box'],velocity=np.asarray(hint)if hint is not None else np.zeros(2),seen=seconds,samples=1,conservation=weak_locations,
                               native_times={index}if any(min(coverage(d['box'],b),coverage(b,d['box']))>=.5 for b in photos.get(index,[]))else set(),
                               history={index:dict(box=d['box'],confidence=d['confidence'],observed=True,ambiguous=False)}))
+            # Alternate detector views at this frame cannot create a second
+            # conserved animal for the same observed footprint.
+            newborn.append(paths[-1])
         if blocked:audit.append(dict(frame=index,reserved=[active[k]['id'] for k in blocked]))
     return paths,dict(reservations=audit)
 

@@ -54,6 +54,51 @@ def clear_path_species(candidates, presence, largest):
     return (next(iter(kinds)),dict(clear_path_type=True,sources=sorted(set(sources))))if len(kinds)==1 else None
 
 
+def clear_detector_endpoint_species(candidates, presence, largest):
+    """A clear endpoint needs a separate useful native view of that Type.
+
+    Membership is already established by motion. Small partial views cannot
+    decide alone, and a strong opposite reference result still vetoes them.
+    """
+    import hashlib,re
+    from detector_species import reference_conflict
+    context_largest=largest
+    native=[t for t in candidates if t.get('_native') and re.match(r'^\d+:(Cat|Dog):',t['key'])]
+    if len(native)<2:return None
+    largest=max(area_for_endpoint(t)for t in native)
+    useful=[t for t in native if area_for_endpoint(t)>=largest*.2 and
+            min(t['review_crop_box'][2]-t['review_crop_box'][0],
+                t['review_crop_box'][3]-t['review_crop_box'][1])>=24]
+    times=[t['crop_seconds']for t in native]
+    if not useful or max(times)-min(times)<.5:return None
+    answers=[(t,presence(t['crop_jpeg']))for t in useful]
+    for t,answer in answers:
+        kind=t['_claim'];ranks=answer.get('type_ranks',[])
+        if (kind not in('Cat','Dog')or t.get('confidence',0)<.6 or
+                t['crop_seconds']not in(min(times),max(times))or
+                answer.get('quality_score',0)<.2 or answer.get('person_veto')or len(ranks)!=3):continue
+        top=ranks[0];support=top['independent_similarities']
+        if (top['subject_type']!=kind or top['score']<.8 or
+                top['score']-ranks[1]['score']<.3 or len(support)<2 or support[1]<.45):continue
+        veto_answers=[presence(v['crop_jpeg'])for v in candidates if area_for_endpoint(v)>=context_largest*.25]
+        if any(reference_conflict(kind,a.get('type_ranks',[]),a.get('quality_score',0))for a in veto_answers+[a for _,a in answers]):continue
+        for u,a in answers:
+            if (u['_claim']!=kind or u.get('confidence',0)<.6 or area_for_endpoint(u)<largest*.5 or
+                    abs(u['crop_seconds']-t['crop_seconds'])<.5 or u['crop_jpeg']==t['crop_jpeg']or
+                    a.get('quality_score',0)<.2 or a.get('person_veto')):continue
+            ranks_by_kind={r['subject_type']:r for r in a.get('type_ranks',[])}
+            if not all(k in ranks_by_kind for k in(kind,'Person')):continue
+            chosen=ranks_by_kind[kind];matches=chosen['independent_similarities']
+            if (chosen['score']>=.3 and chosen['score']-ranks_by_kind['Person']['score']>=.2 and
+                    len(matches)>=2 and matches[1]>=.5):
+                return kind,dict(clear_native_endpoint_type=True,sources=[u['key'],t['key']])
+    return None
+
+
+def area_for_endpoint(t):
+    a,b,c,d=t['review_crop_box'];return(c-a)*(d-b)
+
+
 def resolve(members, presence, data=None):
     import re
     def area(t):
@@ -68,10 +113,14 @@ def resolve(members, presence, data=None):
         for view in [member]+[dict(member,**dict(v,crop_seconds=v['seconds'],review_crop_box=v['box']))
                                for v in member.get('views',[]) if v.get('box')]:
             if view['crop_jpeg'] in seen:continue
-            seen.add(view['crop_jpeg']);candidates.append(dict(view,_claim=claim))
+            seen.add(view['crop_jpeg']);candidates.append(dict(view,_claim=claim,_native=view is member))
     ordered=sorted(candidates, key=lambda t: (-area(t), t['crop_seconds'], t['key']))
     largest=area(ordered[0]); audit=[]
     if len(members)>=2:
+        endpoint=clear_detector_endpoint_species(ordered,presence,largest)
+        if endpoint is not None:
+            kind,proof=endpoint
+            return kind,dict(**proof,evidence=audit)
         clear=clear_path_species(ordered,presence,largest)
         if clear is not None:
             kind,proof=clear
@@ -135,3 +184,5 @@ def resolve(members, presence, data=None):
         kind,proof=supported
         return kind,dict(**proof,evidence=audit)
     return 'Unknown', dict(reason='no clear supported species view', evidence=audit)
+
+

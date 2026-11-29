@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "controller": "1.2.128",
+  "helper": "1.0.56",
+  "source_pins": 162,
+  "regressions": 164,
+  "final_fresh_jobs": 12,
+  "additional_development_jobs": 3,
+  "clips": 6,
+  "animal_crops": 40,
+  "confirmations": 14,
+  "saved_confirmations": 26,
+  "private_tests_stopped": true,
+  "live_pc_slots_unchanged": 3,
+  "excluded_features_off": true,
+  "deployed": false
+}

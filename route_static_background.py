@@ -4,6 +4,7 @@ Identity similarity alone does not prove that a location contains an animal.
 Cats, accepted decisions, strong detections and observed paths are protected.
 """
 import numpy as np
+import math
 
 
 def screen(tracks, models, presence, checkpoint=lambda: None, video=None, *, allow_unknown=False, allow_dogs=True):
@@ -48,6 +49,22 @@ def screen(tracks, models, presence, checkpoint=lambda: None, video=None, *, all
                     reader = ExactFrameReader(video, models.cv2, checkpoint)
                 fps = reader.capture.get(models.cv2.CAP_PROP_FPS)
                 count = round(reader.capture.get(models.cv2.CAP_PROP_FRAME_COUNT))
+                from portable_video import plan_frames
+                if not getattr(reader,'_reading_started',False):
+                    selected=set()
+                    for candidate in tracks:
+                        uncertain=allow_unknown and candidate.get('subject_type')=='Unknown'and ':Cat:'in candidate.get('key','')
+                        if (not(allow_dogs and candidate.get('subject_type')=='Dog'or uncertain)or
+                                candidate.get('confirmed')or candidate.get('identity_id')is not None or
+                                candidate.get('analysis_excluded')or candidate.get('_review_link_keys')or
+                                candidate.get('confidence',1)>=.75 or
+                                candidate.get('first_seen_seconds')!=candidate.get('last_seen_seconds')):continue
+                        times=[candidate.get('crop_seconds')]+[v.get('seconds')for v in candidate.get('views',[])]
+                        for seconds in times:
+                            if not isinstance(seconds,(int,float))or not math.isfinite(seconds):continue
+                            seed=round(seconds*fps)
+                            selected.update(max(0,min(count-1,seed+round(delta*fps)))for delta in(-.75,.75,1.5))
+                    plan_frames(reader,sorted(selected))
                 at = round(views[0]['seconds'] * fps)
                 indices = sorted({max(0, min(count - 1, at + round(delta * fps))) for delta in (-.75, .75, 1.5)} - {at})
                 for index in indices:

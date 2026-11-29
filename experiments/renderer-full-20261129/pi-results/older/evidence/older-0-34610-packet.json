@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "name": "older-0-34610-packet",
+  "catalog_id": 34610,
+  "commit_seconds": 128.12090674199862,
+  "paths": 3,
+  "animal_crops": 5,
+  "confirmations": 3,
+  "person_crops": 0,
+  "actions": [
+    {
+      "actor": "edge_dog",
+      "kind": "Dog",
+      "crops": 1,
+      "confirmations": 1,
+      "other_paths_unchanged": true,
+      "jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "actor": "tabby_cat",
+      "kind": "Cat",
+      "crops": 2,
+      "confirmations": 1,
+      "other_paths_unchanged": true,
+      "jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "actor": "black_white_cat",
+      "kind": "Cat",
+      "crops": 2,
+      "confirmations": 1,
+      "other_paths_unchanged": true,
+      "jpegs_unchanged": true,
+      "rescoring": 0
+    }
+  ],
+  "live_writes": 0
+}

@@ -1,7 +1,7 @@
-"""BlinkDRS PC helper 1.0.51, 2026-11-27: up to three independent, supervised background slots."""
+"""BlinkDRS PC helper 1.0.56, 2026-11-29: up to three independent, supervised background slots."""
 import os,sys,json,time,uuid,subprocess,threading,logging,gc,re,shutil
 from pathlib import Path
-VERSION='1.0.52'
+VERSION='1.0.56'
 def atomic_json(path,data):
     path=Path(path);stage=path.with_name(path.name+'.'+uuid.uuid4().hex+'.partial');stage.write_text(json.dumps(data,indent=2));os.replace(stage,path)
 class Transport:

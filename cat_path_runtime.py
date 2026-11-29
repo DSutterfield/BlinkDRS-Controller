@@ -33,6 +33,8 @@ def collect(video,models,checkpoint=lambda:None):
  reader=Reader(video,cv2,checkpoint);saved=[];started=time.monotonic()
  try:
   fps=reader.capture.get(cv2.CAP_PROP_FPS);count=int(reader.capture.get(cv2.CAP_PROP_FRAME_COUNT))
+  from portable_video import plan_frames
+  plan_frames(reader,sorted({0,min(count-1,round(fps*8))}))
   for at in sorted({0,min(count-1,round(fps*8))}):
    checkpoint();image=reader.read(at);h,w=image.shape[:2];size=512;items=[]
    xs=sorted(set(range(0,max(1,w-size+1),384))|{max(0,w-size)});ys=sorted(set(range(0,max(1,h-size+1),384))|{max(0,h-size)})
@@ -96,6 +98,8 @@ def replay(video,tracks,data,candidates,db,cid,fingerprint,checkpoint=lambda:Non
   if carriers:flow_frames.update(at for at in legacy if min(q['frame']for q in carriers)<=at<=end)
  wanted=sorted(patch_frames|set(validator.pending)|flow_frames);reader=Reader(video,cv2,checkpoint)
  try:
+  from portable_video import plan_frames
+  plan_frames(reader,wanted)
   for at in wanted:
    checkpoint();image=reader.read(at);validator(at,image)
    if at not in patch_frames and at not in flow_frames:continue
@@ -144,6 +148,8 @@ def replay(video,tracks,data,candidates,db,cid,fingerprint,checkpoint=lambda:Non
   if missing:
    reader=Reader(video,cv2,checkpoint)
    try:
+    from portable_video import plan_frames
+    plan_frames(reader,missing)
     for i in missing:
      checkpoint();im=reader.read(i);grays[i]=cv2.cvtColor(cv2.resize(im,(im.shape[1]//2,im.shape[0]//2)),cv2.COLOR_BGR2GRAY)
    finally:reader.close()

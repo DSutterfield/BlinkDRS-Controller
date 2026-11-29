@@ -83,3 +83,81 @@ def attach(tracks, owners, fps, presence):
         audit.append(dict(key=target['key'], component=component, method=method,
                           similarity=score, competitor_margin=margin, gap_seconds=gap))
     return updated, audit
+
+
+def reconnect_edges(tracks, owners, fps, presence, source_size, data=None):
+    """Rejoin established paths across a short absence at one image edge.
+
+    One clear returning photograph must match two independent earlier views
+    and beat every other observed animal. Names never enter the decision.
+    """
+    from animal_review_routes import cosine, eligible, MAX_MEMBERS
+    from animal_vector_links import separated_sources
+    from cat_vector_tracker import sources, area
+    from route_species import resolve
+    from pc_helper_wire import sha
+    width,height=source_size
+    features=getattr(presence,'evidence',{})
+    groups=defaultdict(list)
+    for t in tracks:
+        if owners.get(t['key']) is not None:groups[owners[t['key']]].append(t)
+    photos={};kinds={};limits={}
+    for component,members in groups.items():
+        native=[t for t in members if not t['key'].startswith(('motion-animal:','motion-path-view:'))]
+        if not all(eligible(t) for t in members) or len({t['crop_seconds']for t in native})<2:continue
+        kinds[component]=resolve(members,presence,data)[0]
+        photos[component]=native
+        observed=[(at,box)for t in members for at,box in sources(t,fps)]
+        limits[component]=(min(observed,key=lambda v:v[0]),max(observed,key=lambda v:v[0]))
+    def edges(box):
+        if area(box)>.1*width*height:return set()
+        return {name for name,yes in (('left',box[0]<=.01*width),('right',box[2]>=.99*width),
+                                      ('top',box[1]<=.01*height),('bottom',box[3]>=.99*height)) if yes}
+    def descriptor(t):
+        answer=presence(t['crop_jpeg']);item=features.get(sha(t['crop_jpeg']),{})
+        if answer.get('person_veto') or item.get('quality_score',0)<.2:return None,None
+        return item.get('embedding'),item.get('embedding_model')
+    proposals=[]
+    for a,earlier in photos.items():
+        for b,later in photos.items():
+            if a==b or kinds[a] not in ('Cat','Dog') or kinds[a]!=kinds[b]:continue
+            end,exit_box=limits[a][1];start,entry_box=limits[b][0];gap=(start-end)/fps
+            boundary=edges(exit_box)&edges(entry_box)
+            if not 2.25<gap<=10 or not boundary or len(groups[a])+len(groups[b])>MAX_MEMBERS:continue
+            if separated_sources(groups[a]+groups[b],fps):continue
+            for t in later:
+                vector,model=descriptor(t)
+                if vector is None or not (model or '').startswith('dinov2-small-cls-v1:'):continue
+                scores=[]
+                for u in earlier:
+                    other,version=descriptor(u)
+                    if version==model and sha(u['crop_jpeg'])!=sha(t['crop_jpeg']):scores.append((cosine(vector,other),u))
+                scores.sort(key=lambda v:v[0],reverse=True)
+                if not scores or scores[0][0]<.75:continue
+                second=next((v for v in scores[1:] if v[0]>=.5 and
+                             abs(v[1]['crop_seconds']-scores[0][1]['crop_seconds'])>=.5 and
+                             sha(v[1]['crop_jpeg'])!=sha(scores[0][1]['crop_jpeg'])),None)
+                if second is None:continue
+                competitors=[]
+                for component,members in groups.items():
+                    if component in(a,b):continue
+                    for u in members:
+                        other,version=descriptor(u)
+                        if version==model:competitors.append(cosine(vector,other))
+                if not competitors or scores[0][0]-max(competitors)<.2:continue
+                proposals.append(dict(left=a,right=b,score=scores[0][0],secondary=second[0],
+                                      competitor_margin=scores[0][0]-max(competitors),gap_seconds=gap,
+                                      boundary=sorted(boundary),source=t['key'],
+                                      prototypes=[scores[0][1]['key'],second[1]['key']]))
+    best={}
+    for p in proposals:
+        pair=(p['left'],p['right'])
+        if pair not in best or p['score']>best[pair]['score']:best[pair]=p
+    updated=dict(owners);used=set();audit=[]
+    for p in sorted(best.values(),key=lambda v:(-v['score'],v['gap_seconds'],v['left'],v['right'])):
+        a,b=p['left'],p['right']
+        if a in used or b in used:continue
+        if any(q is not p and ({a,b}&{q['left'],q['right']}) and p['score']-q['score']<.15 for q in best.values()):continue
+        for t in groups[b]:updated[t['key']]=a
+        used.update((a,b));audit.append(dict(p,method='same_edge_reentry',keys=sorted(t['key']for t in groups[a]+groups[b])))
+    return updated,audit

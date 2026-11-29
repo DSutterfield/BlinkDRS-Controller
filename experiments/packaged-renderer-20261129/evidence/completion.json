@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "source_pins": 162,
+  "regressions": 164,
+  "animal_crops": 40,
+  "confirmations": 14,
+  "saved_confirmations": 26,
+  "pc_cpu_reduction_percent": 20.631695155831075,
+  "elapsed_reduction_percent": 26.352166845944325,
+  "single_load_pair": true,
+  "not_deployed": true,
+  "live_slots_unchanged": 3,
+  "excluded_features_off": true,
+  "private_processes_stopped": true
+}

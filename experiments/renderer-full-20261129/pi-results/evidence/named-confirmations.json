@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "clip_number": "263300050",
+  "actions": [
+    {
+      "name": "Jiminy",
+      "type": "Cat",
+      "crops": 3,
+      "confirmations": 1,
+      "other_animals_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "name": "Kushka",
+      "type": "Cat",
+      "crops": 2,
+      "confirmations": 1,
+      "other_animals_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "name": "Lola",
+      "type": "Cat",
+      "crops": 1,
+      "confirmations": 1,
+      "other_animals_unchanged": true,
+      "rescoring": 0
+    }
+  ],
+  "confirmations": 3,
+  "animal_crops": 6
+}

@@ -1,0 +1,20 @@
+{
+  "BlinkDRS.deps.json": "5108105be188b5d182f86a4c64a5dde5efd29f0c37c4d569b592bed67c998a03",
+  "BlinkDRS.dll": "c1e9f2fe5c614ff6775647974c6ccbfce54b06dc9e83b3e01587c71da46789c8",
+  "BlinkDRS.exe": "028f831fd903734f6163d4d06aba61b92041dcce91f04ff6a94b5b454b372b46",
+  "BlinkDRS.pdb": "ef36676fb10fd22617ff6e8af54be35591f2ac2073e49ed876b0885308776c27",
+  "BlinkDRS.runtimeconfig.json": "96bc2946dff8790400d652ec7f8de7bb043e954980d59470c112788b68a1fbd3",
+  "BouncyCastle.Cryptography.dll": "ef92fc661e8d7ba8ec4d39a7cdfcdba41f14cb327f0d24fe79d0b5bb428899b5",
+  "Microsoft.Extensions.DependencyInjection.Abstractions.dll": "67fa4325000db017dc0c35829b416f024f042d24efb868bcf17a895ee6500a93",
+  "Microsoft.Extensions.Logging.Abstractions.dll": "bb853130f5afaf335be7858d661f8212ec653835100f5a4e3aa2c66a4d4f685d",
+  "NAudio.Asio.dll": "ed082a276ac3eb29544d57c09867ff8e4bfafea44810dd90aafde2a57b1e9e5f",
+  "NAudio.Core.dll": "f99115e0db4a39f8081ad1848b4a2e91af788048603ea6ca38af0bc3e467953d",
+  "NAudio.dll": "1328de88d39f3a8060daff5004b17c3e90fd9608cb8738f4750412a93a3a6784",
+  "NAudio.Dmo.dll": "084dea04449b3203fcc65fc1ac9b1144cc728ae2e7c1bdf4f339e267f4918db0",
+  "NAudio.Midi.dll": "fbe61c6aa1af8312b9e33ff242ec1d21a0473f7f4121a6c2ce9777712dac46e1",
+  "NAudio.Wasapi.dll": "58a48000cfb0bfb8bed678e2d60f90d50caa0029b5615e2ff3b39dca1c6c804d",
+  "NAudio.WinForms.dll": "87fea330bc46ed3abebcbcd3c068700b41f32a233e5fe73678cedb980250297c",
+  "NAudio.WinMM.dll": "cbc4cee7a4ac665c588e59b6937eb1f27eefe529bc1f0932c11cc35496c158ea",
+  "Renci.SshNet.dll": "1eea433e249e328d60512b72a134961074e059c22cfdf5427d03a893ca46ff1e",
+  "System.Numerics.Tensors.dll": "9d96dc759fdb54cbc3c26ee65cfd78ff32e3745f418119cc0811e63d3f29ecb9"
+}

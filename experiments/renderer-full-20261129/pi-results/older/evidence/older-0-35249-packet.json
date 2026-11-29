@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "name": "older-0-35249-packet",
+  "catalog_id": 35249,
+  "commit_seconds": 97.56251202401472,
+  "paths": 2,
+  "animal_crops": 8,
+  "confirmations": 2,
+  "person_crops": 0,
+  "actions": [
+    {
+      "actor": "tan_dog",
+      "kind": "Dog",
+      "crops": 5,
+      "confirmations": 1,
+      "other_paths_unchanged": true,
+      "jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "actor": "black_dog",
+      "kind": "Dog",
+      "crops": 3,
+      "confirmations": 1,
+      "other_paths_unchanged": true,
+      "jpegs_unchanged": true,
+      "rescoring": 0
+    }
+  ],
+  "live_writes": 0
+}

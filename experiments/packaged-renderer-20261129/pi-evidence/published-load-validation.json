@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "identical_published_membership_types_pixels": true,
+  "results": [
+    {
+      "role": "baseline",
+      "catalog_id": 40019,
+      "passed": true,
+      "animals": 3,
+      "animal_crops": 15,
+      "confirmation_actions_executed": false,
+      "expected_confirmations": 3
+    },
+    {
+      "role": "baseline",
+      "catalog_id": 39291,
+      "passed": true,
+      "animals": 1,
+      "animal_crops": 3,
+      "confirmation_actions_executed": false,
+      "expected_confirmations": 1
+    },
+    {
+      "role": "baseline",
+      "catalog_id": 39336,
+      "passed": true,
+      "animals": 3,
+      "animal_crops": 6,
+      "confirmation_actions_executed": false,
+      "expected_confirmations": 3
+    },
+    {
+      "role": "candidate",
+      "catalog_id": 40019,
+      "passed": true,
+      "animals": 3,
+      "animal_crops": 15,
+      "other_animals_unchanged": true,
+      "rescoring": 0,
+      "confirmation_actions_executed": true,
+      "expected_confirmations": 3
+    },
+    {
+      "role": "candidate",
+      "catalog_id": 39291,
+      "passed": true,
+      "animals": 1,
+      "animal_crops": 3,
+      "other_animals_unchanged": true,
+      "rescoring": 0,
+      "confirmation_actions_executed": true,
+      "expected_confirmations": 1
+    },
+    {
+      "role": "candidate",
+      "catalog_id": 39336,
+      "passed": true,
+      "animals": 3,
+      "animal_crops": 6,
+      "other_animals_unchanged": true,
+      "rescoring": 0,
+      "confirmation_actions_executed": true,
+      "expected_confirmations": 3
+    }
+  ],
+  "candidate_confirmations_executed": 7
+}

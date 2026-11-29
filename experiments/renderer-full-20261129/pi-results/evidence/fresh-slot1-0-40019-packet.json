@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "name": "fresh-slot1-0-40019-packet",
+  "catalog_id": 40019,
+  "commit_seconds": 119.83702693798114,
+  "paths": 3,
+  "animal_crops": 15,
+  "confirmations": 3,
+  "person_crops": 3,
+  "actions": [
+    {
+      "actor": "black_white_cat",
+      "kind": "Cat",
+      "crops": 4,
+      "confirmations": 1,
+      "other_paths_unchanged": true,
+      "jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "actor": "light_dog",
+      "kind": "Dog",
+      "crops": 5,
+      "confirmations": 1,
+      "other_paths_unchanged": true,
+      "jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "actor": "dark_dog",
+      "kind": "Dog",
+      "crops": 6,
+      "confirmations": 1,
+      "other_paths_unchanged": true,
+      "jpegs_unchanged": true,
+      "rescoring": 0
+    }
+  ],
+  "live_writes": 0
+}

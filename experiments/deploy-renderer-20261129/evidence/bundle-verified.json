@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "pins": 162,
+  "changed_files": 13,
+  "changed": [
+    "helper/source/animal_review_routes.py",
+    "helper/source/animal_route_runtime.py",
+    "helper/source/cat_path_runtime.py",
+    "helper/source/identity_worker.py",
+    "helper/source/pc_helper_background.py",
+    "helper/source/pc_helper_route_transfer.py",
+    "helper/source/portable_video.py",
+    "helper/source/release_info.py",
+    "helper/source/route_background.py",
+    "helper/source/route_occlusion_locations.py",
+    "helper/source/route_species.py",
+    "helper/source/route_static_background.py",
+    "helper/source/ssd_preprocess.py"
+  ],
+  "helper": "1.0.56",
+  "controller": "1.2.128",
+  "windows_app_unchanged": "1.1.77",
+  "model_renderer_verified": true,
+  "rollback_files_verified": true,
+  "release_sha256": "bf3ce056cfb4ac45f3e6aa797fcfbdcd4278e79a2c7b45f1bce0a2c7bd7afde5",
+  "three_slots": 3,
+  "excluded_features_off": true
+}

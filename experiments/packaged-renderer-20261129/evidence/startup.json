@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "seconds": 39.165597438812256,
+  "models": 3,
+  "claims_paused": true,
+  "status": {
+    "version": "1.0.56",
+    "state": "running",
+    "pid": 15168,
+    "updated_at": 1795961521.464538,
+    "slots": {
+      "1": {
+        "pid": 9372,
+        "alive": true
+      },
+      "2": {
+        "pid": 4332,
+        "alive": true
+      },
+      "3": {
+        "pid": 15216,
+        "alive": true
+      }
+    }
+  }
+}

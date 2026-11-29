@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "source_pins": 162,
+  "changed": [
+    "animal_route_runtime.py",
+    "cat_path_runtime.py",
+    "identity_worker.py",
+    "pc_helper_background.py",
+    "pc_helper_route_transfer.py",
+    "portable_video.py",
+    "release_info.py",
+    "route_background.py",
+    "route_occlusion_locations.py",
+    "route_static_background.py"
+  ],
+  "controller": "1.2.128",
+  "helper": "1.0.56",
+  "date": "2026-11-29",
+  "deployed": false
+}

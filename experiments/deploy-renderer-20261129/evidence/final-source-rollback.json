@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "pins": 162,
+  "rollback_files": 13,
+  "installed_source_matches_tested_repository": true,
+  "models_and_renderer_unchanged": true,
+  "backup_helper": "1.0.53",
+  "live_helper": "1.0.56"
+}

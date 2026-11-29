@@ -112,6 +112,8 @@ def analyze_video(path, models, max_frames=16, checkpoint=None):
         if not capture.isOpened() or not math.isfinite(fps) or fps <= 0 or not math.isfinite(frames) or frames < 1:
             raise ValueError('Video duration/frame rate could not be read.')
         frame_indices, step = sampled_frame_indices(frames, max_frames)
+        from portable_video import plan_frames
+        plan_frames(reader,frame_indices)
         sampled = 0
         for frame_index in frame_indices:
             if checkpoint:

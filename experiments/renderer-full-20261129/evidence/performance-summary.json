@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "scope": "Fresh complete PC helper analysis and packet creation; includes all owned child CPU, excludes live jobs and independent Pi commit latency",
+  "rows": [
+    {
+      "round": "0-baseline",
+      "role": "baseline",
+      "jobs": 3,
+      "seconds": 442.09319734573364,
+      "total_cpu_seconds": 1971.8125,
+      "parent_cpu_seconds": 1507.15625,
+      "pixel_renderer_cpu_seconds": 447.1875,
+      "pixel_pipe_bytes": 38382336000,
+      "planned_starts": 0,
+      "linear_starts": 18,
+      "unplanned_fallbacks": 0,
+      "startup_seconds": 20.08936071395874
+    },
+    {
+      "round": "2-candidate",
+      "role": "candidate",
+      "jobs": 3,
+      "seconds": 396.0855076313019,
+      "total_cpu_seconds": 1646.078125,
+      "parent_cpu_seconds": 1461.375,
+      "pixel_renderer_cpu_seconds": 168.0,
+      "pixel_pipe_bytes": 9835084800,
+      "planned_starts": 15,
+      "linear_starts": 3,
+      "unplanned_fallbacks": 0,
+      "startup_seconds": 12.031163692474365
+    },
+    {
+      "round": "3-baseline",
+      "role": "baseline",
+      "jobs": 3,
+      "seconds": 434.09059286117554,
+      "total_cpu_seconds": 1938.984375,
+      "parent_cpu_seconds": 1480.0625,
+      "pixel_renderer_cpu_seconds": 442.03125,
+      "pixel_pipe_bytes": 38382336000,
+      "planned_starts": 0,
+      "linear_starts": 18,
+      "unplanned_fallbacks": 0,
+      "startup_seconds": 15.083443880081177
+    },
+    {
+      "round": "4-candidate",
+      "role": "candidate",
+      "jobs": 3,
+      "seconds": 440.103049993515,
+      "total_cpu_seconds": 1724.453125,
+      "parent_cpu_seconds": 1533.734375,
+      "pixel_renderer_cpu_seconds": 171.859375,
+      "pixel_pipe_bytes": 9835084800,
+      "planned_starts": 15,
+      "linear_starts": 3,
+      "unplanned_fallbacks": 0,
+      "startup_seconds": 19.04891324043274
+    }
+  ],
+  "elapsed_change_percent": -4.564708115936211,
+  "cpu_change_percent": -13.814719666308417,
+  "pixel_cpu_change_percent": -61.78000351432086,
+  "pipe_byte_change_percent": -74.37601296596435,
+  "throughput_change_percent": 4.783039927704613,
+  "pairs": [
+    {
+      "baseline": "0-baseline",
+      "candidate": "2-candidate",
+      "elapsed_change_percent": -10.406785263979534,
+      "cpu_change_percent": -16.519541031411457
+    },
+    {
+      "baseline": "3-baseline",
+      "candidate": "4-candidate",
+      "elapsed_change_percent": 1.385069667764549,
+      "cpu_change_percent": -11.06410411378379
+    }
+  ]
+}

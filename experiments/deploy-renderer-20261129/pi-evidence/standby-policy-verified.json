@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "pins": 162,
+  "model_renderer_hashes_verified": true,
+  "source_policy_v4_compatible": true,
+  "standby_only_preserved": true,
+  "dry_run": {
+    "version": "1.0.1",
+    "eligible": false,
+    "model_process_started": false
+  },
+  "existing_standby_code_unchanged": true
+}

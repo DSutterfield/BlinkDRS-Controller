@@ -1,0 +1,124 @@
+{
+  "passed": true,
+  "utc": 1795964801.1921318,
+  "health": {
+    "status": "ok",
+    "controller": "blink-controller",
+    "api_version": "1",
+    "blink_connected": true,
+    "internet_reachable": true,
+    "network_recovery": {
+      "state": "healthy",
+      "message": "The Pi is connected to the internet.",
+      "internet_reachable": true,
+      "updated_at": 1795964792.7670288
+    },
+    "blink_cloud_reachable": true,
+    "last_poll_success_at": "2026-11-29T15:05:40.738869+00:00",
+    "last_poll_error": null,
+    "archive_available": true,
+    "archive_mount_present": true,
+    "archive_path": "/home/dan/BlinkDVR",
+    "disk_total_bytes": 3936786309120,
+    "disk_used_bytes": 127298953216,
+    "disk_free_bytes": 3609433055232,
+    "catalog_available": true,
+    "camera_count": 13
+  },
+  "about": {
+    "program_name": "Blink Controller",
+    "version": "1.2.128",
+    "date_updated": "2026-11-29",
+    "api_version": "1"
+  },
+  "jobs": {
+    "done": 6010,
+    "failed": 49,
+    "queued": 4,
+    "running": 1
+  },
+  "latest": [
+    {
+      "clip_number": "263330051",
+      "captured_at": "2026-11-29T15:03:56+00:00",
+      "analysis_state": "queued"
+    },
+    {
+      "clip_number": "263330050",
+      "captured_at": "2026-11-29T15:02:26+00:00",
+      "analysis_state": "queued"
+    },
+    {
+      "clip_number": "263330049",
+      "captured_at": "2026-11-29T15:00:24+00:00",
+      "analysis_state": "queued"
+    },
+    {
+      "clip_number": "263330048",
+      "captured_at": "2026-11-29T15:00:46+00:00",
+      "analysis_state": "queued"
+    },
+    {
+      "clip_number": "263330047",
+      "captured_at": "2026-11-29T15:01:26+00:00",
+      "analysis_state": "running"
+    },
+    {
+      "clip_number": "263330046",
+      "captured_at": "2026-11-29T14:52:24+00:00",
+      "analysis_state": "done"
+    },
+    {
+      "clip_number": "263330045",
+      "captured_at": "2026-11-29T14:24:50+00:00",
+      "analysis_state": "done"
+    },
+    {
+      "clip_number": "263330044",
+      "captured_at": "2026-11-29T14:20:54+00:00",
+      "analysis_state": "done"
+    },
+    {
+      "clip_number": "263330043",
+      "captured_at": "2026-11-29T14:16:49+00:00",
+      "analysis_state": "done"
+    },
+    {
+      "clip_number": "263330042",
+      "captured_at": "2026-11-29T14:12:50+00:00",
+      "analysis_state": "done"
+    }
+  ],
+  "leases": [
+    {
+      "catalog_id": 40190,
+      "owner": "DRS0003-slot-1",
+      "status": "leased"
+    }
+  ],
+  "reviews": [
+    {
+      "clip_number": "263300044",
+      "stable": true
+    },
+    {
+      "clip_number": "263300043",
+      "stable": true
+    }
+  ],
+  "services": {
+    "blink-dvr.service": "MainPID=975330\nNRestarts=0\nActiveState=active\n",
+    "blink-identity.service": "MainPID=975416\nNRestarts=0\nActiveState=active\n"
+  },
+  "standby_unit": "active",
+  "standby": {
+    "version": "1.0.1",
+    "date_updated": "2026-11-26",
+    "state": "standby",
+    "updated_at": 1795964800.5763962,
+    "model_process_started": false
+  },
+  "pc_slots": 3,
+  "source_pins": 162,
+  "excluded_features_off": true
+}

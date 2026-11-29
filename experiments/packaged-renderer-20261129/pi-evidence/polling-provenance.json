@@ -1,0 +1,7 @@
+{
+  "baseline_polls_passed": 24,
+  "candidate_polls_passed": 24,
+  "baseline_timing_not_retained": true,
+  "reason": "Harness filename substitution did not match combined path; second successful run overwrote first timing file",
+  "live_writes": 0
+}

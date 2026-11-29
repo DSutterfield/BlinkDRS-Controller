@@ -1,0 +1,13 @@
+{
+ "passed": true,
+ "application": "copied installed Windows W1.1.77",
+ "isolated_settings": true,
+ "production_window_operated": false,
+ "playbacks": [
+  {"clip_number":"263320183","seconds":15,"playing_then_finished":true,"review_pending_preserved_on_playback":true,"actual_ui_confirmations":3,"animal_crops_confirmed":15,"dogs":2,"cats":1,"person_entries_left_pending":true},
+  {"clip_number":"263300050","seconds":15,"playing_then_finished":true,"during_candidate_load":true,"labels_stable_after_reopening":true,"cards":[{"name":"Kushka","type":"Cat","crops":2,"reviewed":true},{"name":"Jiminy","type":"Cat","crops":3,"reviewed":true},{"name":"Lola","type":"Cat","crops":1,"reviewed":true}]}
+ ],
+ "about":{"windows":"1.1.77","windows_date":"2026-11-23","controller":"1.2.128","controller_date":"2026-11-29"},
+ "recordings_list_after_all_reviews":{"six_clips":true,"pending_indicators_cleared":true,"labels_and_order_stable":true},
+ "evidence_kind":"observed sky accessibility trees and screenshots; remaining 11 confirmations verified separately through native review API"
+}

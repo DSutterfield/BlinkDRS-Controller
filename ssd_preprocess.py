@@ -27,9 +27,17 @@ def install(detector,torch,environ=None):
     def normalize(image):
         if (not detector.training and not torch.is_grad_enabled()and image.device.type=='cpu'and image.dtype==torch.float32
             and any(image is value for value in detector.__dict__.get('_ssd_owned_inputs',()))):
+            stats['owned']+=1
+            # The pinned SSD uses exactly 0.5 for all three means/stds.
+            # Scalar kernels preserve subtract-then-divide FP32 values while
+            # avoiding a strided channel broadcast on HWC-backed view tensors.
+            if (image.ndim==3 and image.shape[0]==3 and
+                    tuple(transform.image_mean)==(.5,.5,.5) and
+                    tuple(transform.image_std)==(.5,.5,.5)):
+                stats['scalar']=stats.get('scalar',0)+1
+                return image.sub_(.5).div_(.5)
             mean=torch.as_tensor(transform.image_mean,dtype=image.dtype,device=image.device)
             std=torch.as_tensor(transform.image_std,dtype=image.dtype,device=image.device)
-            stats['owned']+=1
             return image.sub_(mean[:,None,None]).div_(std[:,None,None])
         stats['original']+=1;return original(image)
     transform.normalize=normalize;detector._ssd_owned_normalize=True

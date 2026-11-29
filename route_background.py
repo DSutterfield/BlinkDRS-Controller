@@ -11,6 +11,8 @@ class Background:
             count=int(reader.capture.get(cv2.CAP_PROP_FRAME_COUNT))
             uniform=set(range(0,count,max(1,round(self.fps*.5))))
             anchors={round(t['crop_seconds']*self.fps)for t in tracks if 'crop_seconds'in t}
+            from portable_video import plan_frames
+            plan_frames(reader,sorted(uniform|anchors))
             for at in sorted(uniform|anchors):
                 checkpoint();self.frames[at]=self.gray(reader.read_view(at))
             self.median=np.median(np.stack([self.frames[at]for at in sorted(uniform)]),axis=0).astype(np.uint8)

@@ -81,6 +81,8 @@ def collect(video, tracks, models, presence, checkpoint=lambda:None, background=
                 if not 0<elapsed<=3.25:continue
                 speed=np.linalg.norm(center(first['review_crop_box'])-center(second['review_crop_box']))/max(1.,elapsed*max(diagonal(first['review_crop_box']),diagonal(second['review_crop_box'])))
                 if speed>1:fast_intervals.append((round(first['crop_seconds']*fps),round(second['crop_seconds']*fps)))
+        from portable_video import plan_frames
+        plan_frames(reader,indices)
         last_grid=-1e9
         for i in indices:
             checkpoint()
@@ -317,6 +319,8 @@ def collect_native_bridge(video, tracks, models, presence, data, checkpoint=lamb
     started = time.monotonic()
     observations = [];context_calls=0
     try:
+        from portable_video import plan_frames
+        plan_frames(reader,sorted(indices))
         for at in sorted(indices):
             checkpoint()
             if time.monotonic()-started > 120:
@@ -385,6 +389,8 @@ def collect_moving_gap(video,models,data,gaps,checkpoint=lambda:None):
             selected.setdefault(at,[]).append(centre)
     reader=ExactFrameReader(video,models.cv2,checkpoint);observations=[];calls=0;started=time.monotonic()
     try:
+        from portable_video import plan_frames
+        plan_frames(reader,sorted(selected)[:6])
         for at,centres in sorted(selected.items())[:6]:
             checkpoint()
             if time.monotonic()-started>30:

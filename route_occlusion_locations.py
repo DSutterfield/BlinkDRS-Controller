@@ -54,6 +54,12 @@ def collect(video,tracks,models,presence,data,checkpoint=lambda:None):
     cv2=models.cv2;fps=data['fps'];started=time.monotonic();observations=[];frames=0
     reader=ExactFrameReader(video,cv2,checkpoint)
     try:
+        from portable_video import plan_frames
+        selected=set()
+        for first,second in pairs:
+            start,stop=round(first['crop_seconds']*fps),round(second['crop_seconds']*fps)
+            selected.update(range(start,stop+1,max(1,round(fps*.5))));selected.update((start,stop))
+        plan_frames(reader,sorted(selected))
         for first,second in pairs:
             checkpoint()
             start,stop=round(first['crop_seconds']*fps),round(second['crop_seconds']*fps)

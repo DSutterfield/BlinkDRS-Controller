@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "utc": 1795965288.463201,
+  "controller": {
+    "program_name": "Blink Controller",
+    "version": "1.2.128",
+    "date_updated": "2026-11-29",
+    "api_version": "1"
+  },
+  "helper": "1.0.56",
+  "source_pins": 162,
+  "pc_slots": 3,
+  "accepted_live_jobs": [
+    [
+      "263330048",
+      "DRS0003-slot-2",
+      1795965226.850725
+    ]
+  ],
+  "new_failures": [],
+  "jobs": {
+    "done": 6011,
+    "failed": 49,
+    "queued": 5,
+    "running": 3
+  },
+  "new_recording": "263330053",
+  "recording_captured_after_cutover": true,
+  "recording_range_playback_passed": true,
+  "recording_review_pending_preserved": true,
+  "review_checks_passed": true,
+  "post_deploy_animal_confirmations": 14,
+  "crops_on_confirmed_paths": 40,
+  "animals_kept_separate": true,
+  "no_rescoring": true,
+  "protected_human_data_unchanged_during_cutover": true,
+  "rollback_verified": true,
+  "standby": {
+    "version": "1.0.1",
+    "date_updated": "2026-11-26",
+    "state": "standby",
+    "updated_at": 1795965282.023601,
+    "model_process_started": false
+  },
+  "services": {
+    "blink-dvr.service": "MainPID=975330\nNRestarts=0\nActiveState=active\n",
+    "blink-identity.service": "MainPID=975416\nNRestarts=0\nActiveState=active\n",
+    "blink-pi-standby.service": "MainPID=975739\nNRestarts=0\nActiveState=active\n"
+  },
+  "excluded_features_off": true
+}

@@ -1,0 +1,20 @@
+{
+  "version": "1.0.56",
+  "state": "running",
+  "pid": 15576,
+  "updated_at": 1795964753.8528926,
+  "slots": {
+    "1": {
+      "pid": 8208,
+      "alive": true
+    },
+    "2": {
+      "pid": 4060,
+      "alive": true
+    },
+    "3": {
+      "pid": 8644,
+      "alive": true
+    }
+  }
+}

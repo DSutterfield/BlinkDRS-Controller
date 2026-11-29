@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "runs": [
+    {
+      "role": "baseline",
+      "seconds": 1006.5426168441772,
+      "total_pc_cpu_seconds": 2575.90625,
+      "stages": [
+        {
+          "clip_number": "263320183",
+          "helper_seconds": 955.8433391000144,
+          "input_download_seconds": 8.847505331039429,
+          "analysis_seconds": 794.1828813552856,
+          "submit_validate_seconds": 152.83414459228516
+        },
+        {
+          "clip_number": "263300005",
+          "helper_seconds": 536.3196111000143,
+          "input_download_seconds": 8.84654188156128,
+          "analysis_seconds": 446.19898986816406,
+          "submit_validate_seconds": 81.28934597969055
+        },
+        {
+          "clip_number": "263300050",
+          "helper_seconds": 904.3784439000301,
+          "input_download_seconds": 7.757613658905029,
+          "analysis_seconds": 736.6020174026489,
+          "submit_validate_seconds": 160.0300576686859
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "seconds": 741.2968270778656,
+      "total_pc_cpu_seconds": 2044.453125,
+      "stages": [
+        {
+          "clip_number": "263320183",
+          "helper_seconds": 708.4627199000679,
+          "input_download_seconds": 8.943116188049316,
+          "analysis_seconds": 558.9236795902252,
+          "submit_validate_seconds": 140.60716080665588
+        },
+        {
+          "clip_number": "263300005",
+          "helper_seconds": 434.4179581999779,
+          "input_download_seconds": 7.770436525344849,
+          "analysis_seconds": 359.2843859195709,
+          "submit_validate_seconds": 67.36916303634644
+        },
+        {
+          "clip_number": "263300050",
+          "helper_seconds": 675.4074395000935,
+          "input_download_seconds": 7.931430101394653,
+          "analysis_seconds": 520.3158025741577,
+          "submit_validate_seconds": 147.16891407966614
+        }
+      ]
+    }
+  ],
+  "elapsed_reduction_percent": 26.352166845944325,
+  "pc_cpu_reduction_percent": 20.631695155831075,
+  "single_pair": true,
+  "pi_cpu_not_in_pc_job_accounting": true
+}
