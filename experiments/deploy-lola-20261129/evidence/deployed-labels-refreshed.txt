@@ -1,0 +1,86 @@
+Window: "Blink DRS", App: BlinkDRS.exe.
+	0 window Blink DRS Secondary Actions: Raise
+		183 window Recorded Clip #263320242 - Water Bowl - 11/28/2026 5:13:26 PM Secondary Actions: Raise
+			184 title bar (settable, string) Value: Recorded Clip #263320242 - Water Bowl - 11/28/2026 5:13:26 PM
+				185 menu bar System ID: MenuBar
+					186 menu item System
+				187 button (disabled) Minimize
+				188 button Restore
+				189 button Close
+			190 text Clip #263320242 — Water Bowl - 11/28/2026 5:13:26 PM ID: ClipTitleText
+			191 text List position 1 of 7 ID: ClipReferenceText
+			192 button Unknown (Person) — requires review • Unknown (Dog) • Unknown (Cat) • Lola (Cat) Description: Unknown (Person) — requires review: 1 crop(s), 1 path(s); 0 reviewed. Unknown (Dog): 11 crop(s), 3 path(s); 3 reviewed. Unknown (Cat): 12 crop(s), 2 path(s); 2 reviewed. Lola (Cat): 1 crop(s), 1 path(s); 1 reviewed. ID: ClipIdentityButton
+				193 text Unknown (Person) — requires review • Unknown (Dog) • Unknown (Cat) • Lola (Cat)
+			194 text Outback ID: ClipSystemText
+			195 text person ID: ClipTriggerText
+			196 custom ID: PlaybackZoom
+				197 custom ID: ClipMedia
+				198 text Zoom
+				199 button (disabled) − Description: Zoom out
+					200 text (disabled) −
+				201 text 1×
+				202 button + Description: Zoom in
+					203 text +
+				204 button Reset Description: Show the full picture
+					205 text Reset
+			206 button (disabled) Back Step Description: Back one frame; hold to keep stepping backward ID: FrameBack
+				207 text (disabled) ←
+			208 progress bar Value: 0 ID: ClipProgress
+			209 button (disabled) Forward Step Description: Forward one frame; hold to keep stepping forward ID: FrameNext
+				210 text (disabled) →
+			211 text Playback elapsed and total time ID: PlaybackTimeText
+			212 text Playing ID: PlayerStatusText
+			213 text Vol
+			214 slider (settable, float) Value: 100 ID: VolumeSlider
+				215 button ID: DecreaseLarge
+				216 button ID: IncreaseLarge
+				217 thumb ID: Thumb
+			218 button Mute audio Description: Mute ID: MuteButton
+			219 button Play ID: PlayButton
+				220 text Play
+			221 button Pause ID: PauseButton
+				222 text Pause
+			223 button << Description: Last ID: LastClipButton
+				224 text <<
+			225 button < Description: Previous ID: PreviousClipButton
+				226 text <
+			227 button (disabled) > Description: Next ID: NextClipButton
+				228 text (disabled) >
+			229 button (disabled) >> Description: First ID: FirstClipButton
+				230 text (disabled) >>
+			231 button  Description: Delete this Clip ID: DeleteClipButton
+				232 text 
+			233 button (disabled) Review this Clip Description: Clip already reviewed ID: ReviewClipButton
+			234 button Close ID: CloseButton
+				235 text Close
+		1 image
+		2 text Blink DRS
+		3 text Pi/LAN: --
+		4 text Blink Cloud: --
+		5 button — Description: Minimize
+			6 text —
+		7 button X Description: Exit
+			8 text X
+		9 menu ID: NavigationMenu
+			10 menu item Home
+				11 text _Home
+			12 menu item Recordings ID: RecordingsMenuItem
+				13 text _Recordings
+			14 menu item Live View ID: LiveViewMenuItem
+				15 text _Live View
+			16 menu item AI Helps
+				17 text _AI Helps
+			18 menu item Settings
+				19 text _Settings
+			20 menu item Help
+				21 text _Help
+		22 tab ID: MainTabs
+		23 text Recorded Clips ID: WorkspaceStatus
+
+Document text: ```
+Zoom
+−
+1×
++
+Reset
+```

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "source_pins": 170,
+  "fresh_job_done": true,
+  "features": {
+    "automatic_zoom": false,
+    "shadow_adjustment": false,
+    "recovery_fallback": false
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "offline": true,
+  "deployed": false,
+  "committed": false,
+  "source_pins": 170,
+  "source_manifest_sha256": "e10db7826d9fda342662b66d6576b4b7b2c2bc2d12213006f2def29bf5233a97",
+  "tests": 278,
+  "cases": [
+    {
+      "clip_number": "263320091",
+      "crops": 13,
+      "cards": 4,
+      "confirmations": 4,
+      "physical_membership_matches": true,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0,
+      "commit_seconds": 143.71966192597756
+    },
+    {
+      "clip_number": "263320110",
+      "crops": 16,
+      "cards": 3,
+      "confirmations": 3,
+      "physical_membership_matches": true,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0,
+      "commit_seconds": 150.80057965300512
+    },
+    {
+      "clip_number": "263320242",
+      "crops": 24,
+      "cards": 6,
+      "confirmations": 6,
+      "physical_membership_matches": true,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0,
+      "commit_seconds": 139.84147911600303
+    },
+    {
+      "clip_number": "263300005",
+      "crops": 3,
+      "cards": 1,
+      "confirmations": 1,
+      "physical_membership_matches": true,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0,
+      "commit_seconds": 78.11464840197004
+    }
+  ],
+  "animal_crops": 56,
+  "confirmations": 14,
+  "saved_vs_each_crop": 42,
+  "physical_memberships_checked": true,
+  "live_slots_unchanged": 3,
+  "pi_standby_unchanged": true,
+  "excluded_features_off": true,
+  "accepted_path_rescoring": 0,
+  "utc": "2026-11-29T19:47:37.214366+00:00"
+}

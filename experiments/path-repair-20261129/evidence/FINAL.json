@@ -1,0 +1,53 @@
+{
+  "captured_membership_and_confirmations_passed": true,
+  "complete_animal_coverage": false,
+  "deployment_ready": false,
+  "remaining": "Lola on the rack in 263320242 has no qualifying automatic detector source",
+  "candidate_controller": "1.2.129",
+  "candidate_helper": "1.0.57",
+  "contract": "animal-route-replay-v5",
+  "source_pins": 168,
+  "source_manifest_sha256": "dffcd84199934eeb64dbd923de2bc2f05af1e62155f90abe724117a85523d00f",
+  "regressions": 186,
+  "cases": [
+    {
+      "clip_number": "263320091",
+      "crops": 13,
+      "confirmations": 4,
+      "correct_captured_memberships": true,
+      "other_animals_and_jpegs_unchanged": true,
+      "rescoring": 0,
+      "complete_animal_census": true,
+      "missing_animals": []
+    },
+    {
+      "clip_number": "263320110",
+      "crops": 16,
+      "confirmations": 3,
+      "correct_captured_memberships": true,
+      "other_animals_and_jpegs_unchanged": true,
+      "rescoring": 0,
+      "complete_animal_census": true,
+      "missing_animals": []
+    },
+    {
+      "clip_number": "263320242",
+      "crops": 23,
+      "confirmations": 5,
+      "correct_captured_memberships": true,
+      "other_animals_and_jpegs_unchanged": true,
+      "rescoring": 0,
+      "complete_animal_census": false,
+      "missing_animals": [
+        "Lola (Cat) on left rack"
+      ]
+    }
+  ],
+  "total_captured_crops": 52,
+  "total_animal_confirmations": 12,
+  "source_omission_tamper_rejected": true,
+  "deployed": false,
+  "requeued": false,
+  "committed": false,
+  "live_writes": 0
+}

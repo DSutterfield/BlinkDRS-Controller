@@ -63,7 +63,7 @@ def cost(path,detection,seconds,allow_parts=False,max_gap=1.):
     if allow_parts and not (max_gap>1 and path.get("samples",2)==1 and elapsed>=.2) and not contained and distance>max(.15,min(.65,1.5*elapsed)):return None
     return distance+.12*abs(math.log(ratio))
 
-def assignments(paths,detections,seconds,allow_parts=False,max_gap=1.):
+def _assignments(paths,detections,seconds,allow_parts=False,max_gap=1.):
     """Enumerate bounded joint associations; each box can serve one path only."""
     proposals=[]
     costs=[[cost(p,d,seconds,allow_parts,max_gap)for d in detections]for p in paths]
@@ -81,6 +81,13 @@ def assignments(paths,detections,seconds,allow_parts=False,max_gap=1.):
         proposals.append((value,order))
     proposals.sort(key=lambda p:p[0])
     return proposals
+
+
+def assignments(paths,detections,seconds,allow_parts=False,max_gap=1.):
+    if len(paths)<=4 and len(detections)<=8:
+        return _assignments(paths,detections,seconds,allow_parts,max_gap)
+    from route_joint_assignment import factored
+    return factored(paths,detections,seconds,allow_parts,max_gap,cost,_assignments)
 
 
 def same_observation_order(first,second,detections):
@@ -155,7 +162,7 @@ def follow(data,tracks,*,native=None,allow_parts=False,max_gap=1.,saved_anchors=
     for index,raw in sorted((int(i),v) for i,v in data['rows'].items()):
         seconds=index/fps
         active=[p for p in paths if seconds-p['seen']<=p.get('gap_limit',max_gap)+1e-6]
-        if len(active)>4 or len(raw)>8:return [],dict(abstained='too many competing Cat paths')
+        if len(active)>8 or len(raw)>16:return [],dict(abstained='too many animal locations')
         detections=[d for d in raw if d['subject_type']=='Cat' and (d['confidence']>=.35 or saved_anchors and not d.get('fresh',True))]
         weak=[d for d in raw if weak_locations and d.get('fresh')and .15<=d['confidence']<.35]
         blocked=set();reserved=set();discard=set()
@@ -175,6 +182,7 @@ def follow(data,tracks,*,native=None,allow_parts=False,max_gap=1.,saved_anchors=
             reserved={n for n,j in enumerate(kept) if j in reserved}
             detections=[detections[j] for j in kept]
         options=assignments(active,detections,seconds,allow_parts,max_gap)
+        if options is None:return [],dict(abstained='too many mutually competing animal paths')
         best=options[0][1] if options else ()
         # Keep both hypotheses during an unresolved crossing; never pick an
         # arbitrary permutation merely because it appears first in a list.

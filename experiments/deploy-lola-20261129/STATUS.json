@@ -1,0 +1,15 @@
+{
+  "phase": "Deployed and verified",
+  "controller": "1.2.129",
+  "helper": "1.0.57",
+  "source_pins": 170,
+  "three_pc_slots": true,
+  "pi_standby": true,
+  "excluded_features_off": true,
+  "retry": "263320242",
+  "retry_done": true,
+  "animal_cards": 6,
+  "confirmation_copy_passed": true,
+  "committed": false,
+  "next": "Normal reviews and overnight monitoring"
+}

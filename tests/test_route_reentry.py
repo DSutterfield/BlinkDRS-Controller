@@ -22,12 +22,12 @@ class BirthFootprints(unittest.TestCase):
         self.assertNotIn('abstained',audit)
         self.assertEqual(len(paths),3)
 
-    def test_five_distinct_animals_still_exceed_joint_budget(self):
+    def test_five_distinct_animals_use_independent_joint_budgets(self):
         native=[track(str(x),0,x,'Cat')for x in (0,200,400,600,800)]
         detections=[dict(subject_type='Cat',box=t['box'],confidence=.9,fresh=True)for t in native]
         paths,audit=follow(dict(fps=10,rows={0:detections,1:detections}),native,native=native,allow_parts=True,max_gap=2.25,saved_anchors=True,weak_locations=True)
-        self.assertEqual(paths,[])
-        self.assertEqual(audit['abstained'],'too many competing Cat paths')
+        self.assertEqual(len(paths),5)
+        self.assertNotIn('abstained',audit)
 
 
 class EdgeReentry(unittest.TestCase):

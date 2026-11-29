@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "clip_number": "263300005",
+  "catalog_id": 39291,
+  "commit_seconds": 78.11464840197004,
+  "publication": "accepted",
+  "animal_or_uncertain_crops": 3,
+  "animal_or_uncertain_cards": 1,
+  "person_crops": 0,
+  "actions": [
+    {
+      "type": "Cat",
+      "members": [
+        49692,
+        49693,
+        49694
+      ],
+      "crops": 3,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    }
+  ],
+  "physical_membership_visual_check_pending": true,
+  "types_known": true,
+  "omitted_sources": [],
+  "tamper": [],
+  "live_writes": 0
+}

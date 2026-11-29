@@ -6,7 +6,7 @@ are retained for display without supplying identity features.
 import numpy as np
 
 
-def recover(video,native,owners,routes,frames,background,motion_frames,presence,cv2,fps,checkpoint):
+def recover(video,native,owners,routes,frames,background,motion_frames,presence,cv2,fps,checkpoint,blocked_sources=()):
     from route_motion_points import trace,support
     from cat_vector_tracker import diagonal,center
     from identity_video_decode import ExactFrameReader
@@ -19,6 +19,7 @@ def recover(video,native,owners,routes,frames,background,motion_frames,presence,
     reader=None
     try:
         for t in native:
+            if t['key']in blocked_sources:continue
             component=owners.get(t['key']);history=histories.get(t['key'])
             if (component is None or component in completed or not history or
                     t['subject_type']not in ('Cat','Dog') or
@@ -59,7 +60,7 @@ def recover(video,native,owners,routes,frames,background,motion_frames,presence,
                 # allow a review picture to bridge two existing owners.
                 competing=False
                 for other in native:
-                    if owners.get(other['key'])in(None,component):continue
+                    if owners.get(other['key'])in(None,component)and other['key']not in blocked_sources:continue
                     other_at=round(other['crop_seconds']*fps)
                     n,_=support(points,other_at,other['review_crop_box'])
                     if n>=3:competing=True;break

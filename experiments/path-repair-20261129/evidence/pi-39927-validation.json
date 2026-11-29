@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "clip_number": "263320091",
+  "catalog_id": 39927,
+  "commit_seconds": 141.8377624269924,
+  "publication": "accepted",
+  "animal_or_uncertain_crops": 13,
+  "animal_or_uncertain_cards": 4,
+  "person_crops": 2,
+  "actions": [
+    {
+      "type": "Dog",
+      "members": [
+        48622
+      ],
+      "crops": 1,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "type": "Cat",
+      "members": [
+        48623,
+        48624
+      ],
+      "crops": 2,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "type": "Cat",
+      "members": [
+        48625,
+        48626,
+        48627,
+        48628
+      ],
+      "crops": 4,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "type": "Cat",
+      "members": [
+        48630,
+        48631,
+        48632,
+        48633,
+        48634,
+        48635
+      ],
+      "crops": 6,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    }
+  ],
+  "physical_membership_visual_check_pending": true,
+  "types_known": true,
+  "omitted_sources": [
+    "58:Dog:[1318, 631, 1407, 755]"
+  ],
+  "tamper": [
+    {
+      "test": "declared omission of a whole real animal",
+      "rejected": true,
+      "reason": "Controller ambiguous source omission mismatch"
+    }
+  ],
+  "live_writes": 0
+}

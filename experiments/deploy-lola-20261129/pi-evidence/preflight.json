@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "about": {
+    "program_name": "Blink Controller",
+    "version": "1.2.128",
+    "date_updated": "2026-11-29",
+    "api_version": "1"
+  },
+  "health": {
+    "status": "ok",
+    "controller": "blink-controller",
+    "api_version": "1",
+    "blink_connected": true,
+    "internet_reachable": true,
+    "network_recovery": {
+      "state": "recovered",
+      "message": "The Pi's internet connection is restored.",
+      "internet_reachable": true,
+      "updated_at": 1795984563.0155504
+    },
+    "blink_cloud_reachable": true,
+    "last_poll_success_at": "2026-11-29T20:35:58.036882+00:00",
+    "last_poll_error": null,
+    "archive_available": true,
+    "archive_mount_present": true,
+    "archive_path": "/home/dan/BlinkDVR",
+    "disk_total_bytes": 3936786309120,
+    "disk_used_bytes": 142301872128,
+    "disk_free_bytes": 3594430136320,
+    "catalog_available": true,
+    "camera_count": 13
+  },
+  "jobs": {
+    "done": 6115,
+    "failed": 49,
+    "queued": 96,
+    "running": 3
+  },
+  "leases": [
+    [
+      40300,
+      "DRS0003-slot-3"
+    ],
+    [
+      40299,
+      "DRS0003-slot-2"
+    ],
+    [
+      40293,
+      "DRS0003-slot-1"
+    ]
+  ],
+  "latest_id": 40396,
+  "source_pins": 162,
+  "idle": true,
+  "pc_slots": 3,
+  "standby_state": {
+    "version": "1.0.1",
+    "date_updated": "2026-11-26",
+    "state": "standby",
+    "updated_at": 1795984561.9492586,
+    "model_process_started": false
+  },
+  "utc": 1795984569.168612
+}

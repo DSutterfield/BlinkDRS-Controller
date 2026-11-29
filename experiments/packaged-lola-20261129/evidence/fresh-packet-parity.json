@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "identical_after_token_manifest": true,
+  "differing_fields": [],
+  "animal_crops": 24,
+  "animal_cards": 6,
+  "kinds": [
+    "Dog",
+    "Cat",
+    "Cat",
+    "Dog",
+    "Dog",
+    "Cat"
+  ],
+  "packet_path": "work\\packaged-lola-20261129\\helper-data\\slot-2\\63e8590736da4e6ab5ac7c87235c6ec5\\pending-result.json",
+  "packet_sha256": "016a659dcd1f03c7e099d58c06d32bbe9e5bf9aff0a7f9c60d8d78b29acee2ab"
+}

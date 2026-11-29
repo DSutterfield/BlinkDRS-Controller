@@ -1,0 +1,14 @@
+{
+  "utc": 1795987529.7564468,
+  "response": {
+    "worker_available": true,
+    "state": "done",
+    "message": "Analyzed sampled frames; 25 subject appearances. Sampling can miss brief activity.",
+    "worker": {
+      "id": 1,
+      "state": "ready",
+      "message": "Pi reference maintenance ready; clip analysis assigned to PC",
+      "updated_at": "2026-11-29 21:25:27"
+    }
+  }
+}

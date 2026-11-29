@@ -1,0 +1,9 @@
+{
+  "changed_files": 19,
+  "passed": true,
+  "helper": "1.0.57",
+  "source_pins": 170,
+  "runtime_files_verified": 170,
+  "three_slots": 3,
+  "enabled": false
+}

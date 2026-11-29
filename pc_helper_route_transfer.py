@@ -8,17 +8,17 @@ from pathlib import Path
 from pc_helper_wire import canonical,sha,number,text,vector,box,geometry,encode_rows,decode
 from source_frame_health import scoped_decode
 
-CONTRACT='animal-route-replay-v4'
+CONTRACT='animal-route-replay-v5'
 
 def pack_evidence(proof):
     from portable_video import RENDERING
-    result=dict(native=encode_rows(proof['native'],True),data=proof['data'],presence=proof['presence'],model=proof['model'],rendering=RENDERING)
+    result=dict(native=encode_rows(proof['native'],True),data=proof['data'],presence=proof['presence'],model=proof['model'],rendering=RENDERING,omitted=sorted(proof.get('omitted',[])))
     result['details']=encode_rows(proof.get('details',[]),True)
     return result
 
 def validate_evidence(proof):
     from portable_video import RENDERING
-    if not isinstance(proof,dict) or set(proof)!= {'native','data','presence','model','rendering','details'} or proof['rendering']!=RENDERING:raise ValueError('Missing/unsupported route evidence rendering')
+    if not isinstance(proof,dict) or set(proof)!= {'native','data','presence','model','rendering','details','omitted'} or proof['rendering']!=RENDERING:raise ValueError('Missing/unsupported route evidence rendering')
     details=proof['details']
     if not isinstance(details,list)or len(details)>64 or any('_review_link_keys'in t for t in details):raise ValueError('Invalid detail path evidence')
     decode(canonical(dict(schema=1,token='detail',manifest_sha256='detail',video_sha256='detail',contract='detail',observations=details)))
@@ -41,6 +41,9 @@ def validate_evidence(proof):
     # separately validated; native inputs cannot carry a serialized certificate.
     stub=dict(schema=1,token='source',manifest_sha256='source',video_sha256='source',contract='source',observations=native)
     _,tracks=decode(canonical(stub))
+    omitted=proof['omitted'];keys={t['key']for t in tracks}
+    if (not isinstance(omitted,list)or len(omitted)>16 or any(not isinstance(k,str)or k not in keys for k in omitted)
+            or omitted!=sorted(set(omitted))):raise ValueError('Invalid ambiguous source omissions')
     for source,target in zip(native,tracks):
         geometry(source,target,target['first_seen_seconds'],target['last_seen_seconds'])
         for a,b in zip(source.get('views',[]),target['views']):
@@ -87,7 +90,10 @@ def replay(packet,observations,manifest,video,references,*,identity_db=None):
     by_key={t['key']:t for t in observations}
     for source in tracks:
         target=by_key.get(source['key'])
-        if target is None:raise ValueError('Missing native source observation')
+        if target is None:
+            if source['key']not in proof['omitted']:raise ValueError('Missing native source observation')
+            continue # Original source pixels are still verified below.
+        if source['key']in proof['omitted']:raise ValueError('Ambiguous source is still published')
         left=encode_rows([source],True)[0];right=encode_rows([target],True)[0]
         if right['subject_type']!=left['subject_type'] and not (right['subject_type'] in ('Cat','Dog','Unknown') and left['subject_type'] in ('Cat','Dog','Unknown')):raise ValueError('Altered native source type')
         for row in (left,right):row.pop('subject_type',None);row.pop('_review_link_keys',None)
@@ -129,6 +135,7 @@ def replay(packet,observations,manifest,video,references,*,identity_db=None):
     expected,audit=recover(video,tracks,proof['data'],presence,cv2,budget=budget,frame_observer=validator)
     if validator.pending:raise ValueError('Source crops were not all verified')
     if audit.get('abstained') or audit.get('disabled'):raise ValueError('Controller route replay abstained')
+    if sorted(r['key']for r in audit.get('ambiguous_sources',[]))!=proof['omitted']:raise ValueError('Controller ambiguous source omission mismatch')
     if canonical(encode_rows(expected,True))!=canonical(encode_rows(observations,True)):raise ValueError('Controller route membership/evidence mismatch')
     if sha(Path(video).read_bytes())!=manifest['video_sha256']:raise ValueError('Recording changed during route replay')
     if proof['details']:

@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "clip_number": "263320242",
+  "catalog_id": 40078,
+  "commit_seconds": 112.8099867599667,
+  "publication": "accepted",
+  "animal_or_uncertain_crops": 23,
+  "animal_or_uncertain_cards": 5,
+  "person_crops": 1,
+  "actions": [
+    {
+      "type": "Dog",
+      "members": [
+        49693,
+        49694,
+        49695,
+        49696
+      ],
+      "crops": 4,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "type": "Cat",
+      "members": [
+        49697,
+        49698,
+        49699,
+        49700,
+        49701,
+        49702,
+        49703,
+        49704
+      ],
+      "crops": 8,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "type": "Cat",
+      "members": [
+        49705,
+        49706,
+        49707,
+        49708
+      ],
+      "crops": 4,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "type": "Dog",
+      "members": [
+        49709,
+        49710,
+        49711,
+        49712
+      ],
+      "crops": 4,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "type": "Dog",
+      "members": [
+        49713,
+        49714,
+        49715
+      ],
+      "crops": 3,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    }
+  ],
+  "physical_membership_visual_check_pending": true,
+  "types_known": true,
+  "omitted_sources": [],
+  "tamper": [],
+  "live_writes": 0
+}

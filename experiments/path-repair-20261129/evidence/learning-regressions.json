@@ -1,0 +1,1 @@
+{"passed": true, "tests": 5, "fixture": "unchanged original SQLite setUp extracted to omit unrelated HTTP imports", "http_tests_run": false}

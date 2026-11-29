@@ -1,4 +1,36 @@
+## Committed deployed Lola/path baseline — latest checkpoint
+
+Deployed and verified C1.2.129 / H1.0.57 (2026-11-29), Windows W1.1.77 unchanged. All170 tested source pins match installed PC/Pi/repository. Fresh source/configuration rollback plus consistent1,499,971,584-byte SQLite snapshot verified; never restore it over later reviews. Three live PC slots and Pi standby running; automatic zoom, shadow adjustment and35931 recovery fallback OFF. The separate tested route_oriented_locations setting is ON in PC/Pi standby policy and controller environment. This commit marks the tested and deployed baseline; committing changes no running settings, recordings or reviews.
+
+New natural Water Bowl263330260 captured after cutover, imported and range-playback verified without clearing review pending. Deployed handlers passed72 copied animal crops /21 confirmations (51 saved), with no mixing/JPEG changes/rescoring. Two actual Windows path confirmations and19 native API confirmations; reviewed Lola label stable after reopening. Private test app/tunnel/API stopped; user review app left open. These older controls are handler checks using validated recorded evidence, not a fresh seven-clip inference run.
+
+Authorized live retry263320242 completed successfully after those gates:24 animal crops, six exact inspected physical paths, three Dogs/three Cats including Lola on rack. Six independent named confirmations on a compact copy of the actual result each finished their own path, without touching other animals/original pixels or rescoring. Person separate. No live identity assignments; Dan can review the original. Final live service checks passed with zero restarts, source pins/flags preserved and idle standby; normal helper submissions accepted, no new failed jobs. Historical failures besides the explicitly authorized target left untouched. Remaining queue is normal backlog, not claimed cleared.
+
+Next: continue normal reviewing, then check Cloud intake, backlog, failures, actual linked-card quality and CPU/throughput. Leave three PC slots and Pi standby running and three excluded features OFF. Next session, check the overnight results after Dan’s continued reviews and a day of normal running. See [LolaDeployment-2026-11-29.md](LolaDeployment-2026-11-29.md) and experiments/deploy-lola-20261129. Earlier offline/not-deployed notes below are historical.
+
+## Packaged Lola check — latest offline checkpoint
+
+Packaged W1.1.77 + private C1.2.129/H1.0.57 check passed. 170 source pins verified. Fresh helper/SSH/Coordinator run of 263320242 accepted once and matches the validated six-animal packet exactly apart from token/manifest SHA. Its newly stored catalog also passed six distinct named confirmations, one per animal, without mixing or rescoring. Seven copied controls: 72 animal crops / 21 confirmations, saving 51 versus per-crop review. Five Windows confirmation clicks plus sixteen native review API actions; Lola's reviewed Cat label stable after reopening. Full playbacks of main and three Back Door controls finished. Other controls retain recorded analyses; no fresh inference claim for them.
+
+Three private models started normally; only one fresh copied analysis was released. Live three PC slots, Pi standby, installed source/config hashes and service PIDs unchanged; three excluded features off. Private helpers disabled and exited, copied app/tunnel exited, private API inactive. No deployment, commit or live requeue. See [PackagedLola-2026-11-29.md](PackagedLola-2026-11-29.md) and experiments/packaged-lola-20261129/evidence. Next, if deployment is authorized: final bundle/source verification and fresh rollback backup, carrying the tested optional detector setting to PC and Pi standby. Earlier pending packaged-check notes below are historical.
+
+## Lola rack recovery — latest offline checkpoint
+
+263320242 now has six separate animal cards: three Dogs and three Cats, including Lola on the rack. Fresh Bella-only 263300005 has one Cat card and no false background card. Older 263320091/263320110 retain four/three separate paths. All four accepted by private native Pi controller; exact crop memberships checked, one confirmation per animal, other rows/JPEGs unchanged, rescoring zero; whole-animal omission tamper rejected. 278 regression tests pass. 56 crops / 14 confirmations (42 saved versus per-crop review).
+
+Offline C1.2.129/H1.0.57, contract v5, 170 source pins. New optional route_oriented_locations remains enabled only in test configuration; source default off. No commit, deployment, requeue, or live review changes. Three live PC slots and Pi standby unchanged; automatic zoom, shadow adjustment, 35931 fallback off. Next: packaged Windows/controller check of this exact candidate before considering deployment. See [LolaRecovery-2026-11-29.md](LolaRecovery-2026-11-29.md) and experiments/lola-rack-20261129/evidence. Previous pending-Lola notes below are historical.
+
 # BlinkDRS checkpoint — November 29, 2026
+
+## Latest offline work — path repairs (not committed or deployed)
+
+Candidate C1.2.129/H1.0.57, contract animal-route-replay-v5, 168 pins, is saved in the working tree. 186 relevant regressions and the final independent copied Windows-inference/Pi native replay pass for the captured source memberships: 263320091 has 13 animal crops/4 confirmations; 263320110 has 16/3; 263320242 has 23/5. One named confirmation finishes each captured animal path without touching other animals/JPEGs or rescoring. Native whole-animal omission tampering was rejected. The final handoff restores original observed-body evidence so Stubby and the black Dog stay separate; the white Dog and bucket tabby fragments reconnect correctly.
+
+**Coverage blocker:**263320242 actually has six animals. Lola/Cat on the left rack is still missed by the ordinary detector, so five clean paths are not a complete six-animal pass. Do not deploy this candidate yet or claim all animals recovered. Final4 uses fresh full-b neural evidence plus the final source-stage replay; a final fresh packaged Windows/Pi UI/load check and older crossing controls remain pending. Next work is a genuine automatic Lola detection, followed by that packaged gate. Do not insert the diagnostic hand box or lower thresholds to manufacture a pass.
+
+Live remains the deployed C128/H56/W77 baseline below. Three PC slots and Pi standby are unchanged; automatic zoom, shadow adjustment and the 35931 recovery fallback remain OFF. No live clips were requeued and no live service/helper restarted. Original failed clips/recordings/reviews are preserved. Private final4 validation finished and its unit is inactive. Details: [PathRepairs-2026-11-29.md](PathRepairs-2026-11-29.md); bounded evidence in experiments/path-repair-20261129/evidence; full private artifacts in the Codex workspace work/path-repair-20261129/final4.
+
+## Deployed baseline checkpoint (b5c6e80)
 
 This commit marks the deployed **Controller C1.2.128 / PC helper H1.0.56 / Windows W1.1.77** baseline. Leave **three PC slots running and Pi standby enabled**. Automatic zoom, shadow adjustment and the 35931 recovery fallback remain **OFF**. Committing does not change source on the live machines, running processes, settings, recordings or human reviews.
 

@@ -1,0 +1,190 @@
+{
+  "retry_confirmations": {
+    "passed": true,
+    "clip_number": "263320242",
+    "actual_deployed_retry": true,
+    "job": {
+      "catalog_id": 40078,
+      "state": "done",
+      "message": "Analyzed sampled frames; 25 subject appearances. Sampling can miss brief activity.",
+      "updated_at": "2026-11-29 21:25:20"
+    },
+    "animal_crops": 24,
+    "animal_cards": 6,
+    "confirmations": 6,
+    "dogs": 3,
+    "cats": 3,
+    "lola_rack_recovered": true,
+    "physical_memberships_match": true,
+    "actions": [
+      {
+        "kind": "Dog",
+        "members": [
+          50339,
+          50340,
+          50341,
+          50342
+        ],
+        "crops": 4,
+        "confirmations": 1,
+        "other_rows_and_jpegs_unchanged": true,
+        "rescoring": 0
+      },
+      {
+        "kind": "Cat",
+        "members": [
+          50343,
+          50344,
+          50345,
+          50346,
+          50347,
+          50348,
+          50349,
+          50350
+        ],
+        "crops": 8,
+        "confirmations": 1,
+        "other_rows_and_jpegs_unchanged": true,
+        "rescoring": 0
+      },
+      {
+        "kind": "Cat",
+        "members": [
+          50351,
+          50352,
+          50353,
+          50354
+        ],
+        "crops": 4,
+        "confirmations": 1,
+        "other_rows_and_jpegs_unchanged": true,
+        "rescoring": 0
+      },
+      {
+        "kind": "Dog",
+        "members": [
+          50355,
+          50356,
+          50357,
+          50358
+        ],
+        "crops": 4,
+        "confirmations": 1,
+        "other_rows_and_jpegs_unchanged": true,
+        "rescoring": 0
+      },
+      {
+        "kind": "Dog",
+        "members": [
+          50359,
+          50360,
+          50361
+        ],
+        "crops": 3,
+        "confirmations": 1,
+        "other_rows_and_jpegs_unchanged": true,
+        "rescoring": 0
+      },
+      {
+        "kind": "Cat",
+        "members": [
+          50362
+        ],
+        "crops": 1,
+        "confirmations": 1,
+        "other_rows_and_jpegs_unchanged": true,
+        "rescoring": 0
+      }
+    ],
+    "confirmation_live_writes": 0
+  },
+  "passed": true,
+  "utc": 1795987637.209096,
+  "controller": {
+    "program_name": "Blink Controller",
+    "version": "1.2.129",
+    "date_updated": "2026-11-29",
+    "api_version": "1"
+  },
+  "helper": "1.0.57",
+  "source_pins": 170,
+  "pc_slots": 3,
+  "accepted_live_jobs": [
+    [
+      "263330161",
+      "DRS0003-slot-2",
+      1795986104.8518493
+    ],
+    [
+      "263330163",
+      "DRS0003-slot-1",
+      1795986210.1681678
+    ],
+    [
+      "263330162",
+      "DRS0003-slot-3",
+      1795986392.075208
+    ],
+    [
+      "263330164",
+      "DRS0003-slot-2",
+      1795986505.814626
+    ],
+    [
+      "263330165",
+      "DRS0003-slot-1",
+      1795986509.803397
+    ],
+    [
+      "263330166",
+      "DRS0003-slot-2",
+      1795987116.9062154
+    ],
+    [
+      "263330167",
+      "DRS0003-slot-1",
+      1795987228.590991
+    ],
+    [
+      "263320242",
+      "DRS0003-slot-3",
+      1795987520.115042
+    ],
+    [
+      "263330168",
+      "DRS0003-slot-2",
+      1795987542.2784383
+    ]
+  ],
+  "new_failures": [],
+  "jobs": {
+    "done": 6127,
+    "failed": 48,
+    "queued": 96,
+    "running": 3
+  },
+  "new_recording": "263330260",
+  "recording_captured_after_cutover": true,
+  "recording_range_playback_passed": true,
+  "recording_review_pending_preserved": true,
+  "review_checks_passed": true,
+  "post_deploy_animal_confirmations": 21,
+  "crops_on_confirmed_paths": 72,
+  "animals_kept_separate": true,
+  "no_rescoring": true,
+  "protected_human_data_unchanged_during_cutover": true,
+  "rollback_verified": true,
+  "standby": {
+    "version": "1.0.1",
+    "date_updated": "2026-11-26",
+    "state": "standby",
+    "updated_at": 1795987536.6460571,
+    "model_process_started": false
+  },
+  "services": {
+    "blink-dvr.service": "MainPID=1039968\nNRestarts=0\nActiveState=active\n",
+    "blink-identity.service": "MainPID=1039994\nNRestarts=0\nActiveState=active\n",
+    "blink-pi-standby.service": "MainPID=1040473\nNRestarts=0\nActiveState=active\n"
+  },
+  "excluded_features_off": true
+}

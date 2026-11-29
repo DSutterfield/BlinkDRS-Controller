@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "source_pins": 168,
+  "contract": "animal-route-replay-v5",
+  "live_slots": 3,
+  "live_config_sha256": "33c6266ffbaebf448eaf134bcae935d560bb126b6492fad6817fa33c08d555c0",
+  "live_writes": 0
+}

@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "catalog_id": "40078",
+      "passed": true,
+      "animal_cards": 6,
+      "animal_crops": 24
+    },
+    {
+      "catalog_id": "39291",
+      "passed": true,
+      "animal_cards": 1,
+      "animal_crops": 3
+    },
+    {
+      "catalog_id": "39927",
+      "passed": true,
+      "animal_cards": 4,
+      "animal_crops": 13
+    },
+    {
+      "catalog_id": "39946",
+      "passed": true,
+      "animal_cards": 3,
+      "animal_crops": 16
+    }
+  ],
+  "all_final_source_crops_checked": true
+}

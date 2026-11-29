@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "clip_number": "263320242",
+  "actual_deployed_retry": true,
+  "job": {
+    "catalog_id": 40078,
+    "state": "done",
+    "message": "Analyzed sampled frames; 25 subject appearances. Sampling can miss brief activity.",
+    "updated_at": "2026-11-29 21:25:20"
+  },
+  "animal_crops": 24,
+  "animal_cards": 6,
+  "confirmations": 6,
+  "dogs": 3,
+  "cats": 3,
+  "lola_rack_recovered": true,
+  "physical_memberships_match": true,
+  "actions": [
+    {
+      "kind": "Dog",
+      "members": [
+        50339,
+        50340,
+        50341,
+        50342
+      ],
+      "crops": 4,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "kind": "Cat",
+      "members": [
+        50343,
+        50344,
+        50345,
+        50346,
+        50347,
+        50348,
+        50349,
+        50350
+      ],
+      "crops": 8,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "kind": "Cat",
+      "members": [
+        50351,
+        50352,
+        50353,
+        50354
+      ],
+      "crops": 4,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "kind": "Dog",
+      "members": [
+        50355,
+        50356,
+        50357,
+        50358
+      ],
+      "crops": 4,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "kind": "Dog",
+      "members": [
+        50359,
+        50360,
+        50361
+      ],
+      "crops": 3,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "kind": "Cat",
+      "members": [
+        50362
+      ],
+      "crops": 1,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    }
+  ],
+  "confirmation_live_writes": 0
+}

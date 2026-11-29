@@ -26,15 +26,16 @@ class BackgroundTests(unittest.TestCase):
 if __name__=='__main__':unittest.main()
 import unittest
 from pc_helper_background import route_environment,Transport
+from pc_helper_route_transfer import CONTRACT
 from unittest.mock import patch
 class PackagedRouteEnvironmentTests(unittest.TestCase):
  def test_background_screen_is_explicit_and_off_by_default(self):
-  config=dict(route_review_pilot=True,contract='animal-route-replay-v3')
+  config=dict(route_review_pilot=True,contract=CONTRACT)
   self.assertEqual(route_environment(config)['BLINK_MOTION_BACKGROUND_FILTER'],'0')
   self.assertEqual(route_environment(dict(config,motion_background_filter=True))['BLINK_MOTION_BACKGROUND_FILTER'],'1')
   with self.assertRaises(ValueError):route_environment(dict(config,motion_background_filter='yes'))
  def test_route_flags_match_contract_and_keep_zoom_off(self):
-  env=route_environment(dict(route_review_pilot=True,contract='animal-route-replay-v3'))
+  env=route_environment(dict(route_review_pilot=True,contract=CONTRACT))
   self.assertEqual(env['BLINK_PORTABLE_SOURCE'],'1');self.assertEqual(env['BLINK_ANIMAL_REVIEW_ROUTES'],'1');self.assertEqual(env['BLINK_AI_THREADS'],'1');self.assertEqual(env['BLINK_AI_CV_THREADS'],'3');self.assertEqual(env['BLINK_POSSIBLE_ID_ZOOM'],'0')
  def test_mismatched_route_contract_fails_closed(self):
   with self.assertRaises(ValueError):route_environment(dict(route_review_pilot=True,contract='legacy'))

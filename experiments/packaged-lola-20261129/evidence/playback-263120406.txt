@@ -1,0 +1,92 @@
+Window: "Blink DRS", App: BlinkDRS.exe.
+	0 window Blink DRS Secondary Actions: Raise
+		398 window Recorded Clip #263120406 - Back Door - 11/8/2026 1:38:44 PM Secondary Actions: Raise
+			399 title bar (settable, string) Value: Recorded Clip #263120406 - Back Door - 11/8/2026 1:38:44 PM
+				400 menu bar System ID: MenuBar
+					401 menu item System
+				402 button (disabled) Minimize
+				403 button Restore
+				404 button Close
+			405 text Clip #263120406 — Back Door - 11/8/2026 1:38:44 PM ID: ClipTitleText
+			406 text List position 7 of 7 ID: ClipReferenceText
+			407 button Unknown (Cat) • Unknown (Person) — requires review Description: Unknown (Cat): 3 crop(s), 2 path(s); 2 reviewed. Unknown (Person) — requires review: 4 crop(s), 4 path(s); 0 reviewed. ID: ClipIdentityButton
+				408 text Unknown (Cat) • Unknown (Person) — requires review
+			409 text Outdoor ID: ClipSystemText
+			410 text person ID: ClipTriggerText
+			411 custom ID: PlaybackZoom
+				412 custom ID: ClipMedia
+				413 text Zoom
+				414 button (disabled) − Description: Zoom out
+					415 text (disabled) −
+				416 text 1×
+				417 button + Description: Zoom in
+					418 text +
+				419 button Reset Description: Show the full picture
+					420 text Reset
+			421 button Back Step Description: Back one frame; hold to keep stepping backward ID: FrameBack
+				422 text ←
+			423 progress bar Value: 12 ID: ClipProgress
+			424 button Forward Step Description: Forward one frame; hold to keep stepping forward ID: FrameNext
+				425 text →
+			449 text Playback elapsed and total time ID: PlaybackTimeText
+			457 button Crop Description: Draw a subject crop on the paused frame ID: ManualCropButton
+				458 text Crop
+			459 button (disabled) Save Crop ID: SaveInlineCrop
+				460 text (disabled) Save Crop
+			461 button (disabled) Exit Crop ID: ExitCropButton
+				462 text (disabled) Exit Crop
+			426 text Finished ID: PlayerStatusText
+			427 text Vol
+			428 slider (settable, float) Value: 100 ID: VolumeSlider
+				429 button ID: DecreaseLarge
+				430 button ID: IncreaseLarge
+				431 thumb ID: Thumb
+			432 button Mute audio Description: Mute ID: MuteButton
+			433 button Play ID: PlayButton
+				434 text Play
+			435 button Pause ID: PauseButton
+				436 text Pause
+			437 button (disabled) << Description: Last ID: LastClipButton
+				438 text (disabled) <<
+			439 button (disabled) < Description: Previous ID: PreviousClipButton
+				440 text (disabled) <
+			441 button > Description: Next ID: NextClipButton
+				442 text >
+			443 button >> Description: First ID: FirstClipButton
+				444 text >>
+			445 button  Description: Delete this Clip ID: DeleteClipButton
+				446 text 
+			456 button (disabled) Review this Clip Description: Clip already reviewed ID: ReviewClipButton
+			447 button Close ID: CloseButton
+				448 text Close
+		1 image
+		2 text Blink DRS
+		3 text Pi/LAN: --
+		4 text Blink Cloud: --
+		5 button — Description: Minimize
+			6 text —
+		7 button X Description: Exit
+			8 text X
+		9 menu ID: NavigationMenu
+			10 menu item Home
+				11 text _Home
+			12 menu item Recordings ID: RecordingsMenuItem
+				13 text _Recordings
+			14 menu item Live View ID: LiveViewMenuItem
+				15 text _Live View
+			16 menu item AI Helps
+				17 text _AI Helps
+			18 menu item Settings
+				19 text _Settings
+			20 menu item Help
+				21 text _Help
+		22 tab ID: MainTabs
+		23 text Recorded Clips ID: WorkspaceStatus
+
+Document text: ```
+Zoom
+−
+1×
++
+Reset
+```

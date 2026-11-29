@@ -7,6 +7,12 @@ from identity_store import connect
 from identity_analysis import normalized
 
 
+class ReferencePool(list):
+    """Bounded fitting set with separate, human-confirmed support examples."""
+    def __init__(self):
+        super().__init__();self.support_rows=[]
+
+
 def _pending(db_path, model):
     with connect(db_path) as conn:
         return [dict(row) for row in conn.execute("""SELECT d.detection_id,d.subject_type,e.crop_jpeg
@@ -100,7 +106,7 @@ def diverse_cat_references(rows, limit=128):
 
 
 def load_references(db_path, model, exclude_clip, *, read_only=False):
-    references = []
+    references = ReferencePool()
     if read_only:
         import sqlite3
         from pathlib import Path
@@ -110,6 +116,7 @@ def load_references(db_path, model, exclude_clip, *, read_only=False):
         connection=closing(connection)
     else:connection=connect(db_path)
     with connection as conn:
+        excluded_hashes={row[0]for row in conn.execute('SELECT crop_sha256 FROM subject_analysis_exclusions WHERE crop_sha256 IS NOT NULL')}
         for kind in ('Person','Cat','Dog','Vehicle'):
             rows = conn.execute("""SELECT t.*,d.catalog_id FROM subject_type_samples t
                 JOIN clip_detections d USING(detection_id)
@@ -127,6 +134,7 @@ def load_references(db_path, model, exclude_clip, *, read_only=False):
                     usable.append(item)
                 except (ValueError, TypeError):
                     continue
+            references.support_rows.extend(r for r in usable if r['crop_hash']not in excluded_hashes)
             references.extend(diverse_cat_references(usable) if kind=='Cat' else usable)
     return references
 

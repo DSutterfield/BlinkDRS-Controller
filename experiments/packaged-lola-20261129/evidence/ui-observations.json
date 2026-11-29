@@ -1,0 +1,19 @@
+{
+  "windows": "1.1.77",
+  "windows_date": "2026-11-23",
+  "controller": "1.2.129",
+  "controller_date": "2026-11-29",
+  "copied_app_only": true,
+  "windows_confirm_clicks": 5,
+  "windows_confirmed_crops": 23,
+  "main_playback_finished_seconds": 15,
+  "older_playbacks_finished": {
+    "263120406": 12,
+    "263120407": 13,
+    "263140319": 15
+  },
+  "reopened_lola_label": "Lola (Cat)",
+  "three_dog_paths_reviewed": true,
+  "three_cat_paths_separate": true,
+  "automatic_zoom_used": false
+}

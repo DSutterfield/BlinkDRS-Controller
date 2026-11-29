@@ -1,0 +1,28 @@
+[
+  {
+    "clip_number": "263320091",
+    "physical_membership_passed": true,
+    "captured_animal_crops": 13,
+    "captured_animal_paths": 4,
+    "missing_visible_animals": [],
+    "complete_animal_census": true
+  },
+  {
+    "clip_number": "263320110",
+    "physical_membership_passed": true,
+    "captured_animal_crops": 16,
+    "captured_animal_paths": 3,
+    "missing_visible_animals": [],
+    "complete_animal_census": true
+  },
+  {
+    "clip_number": "263320242",
+    "physical_membership_passed": true,
+    "captured_animal_crops": 23,
+    "captured_animal_paths": 5,
+    "missing_visible_animals": [
+      "Lola (Cat) on left rack"
+    ],
+    "complete_animal_census": false
+  }
+]

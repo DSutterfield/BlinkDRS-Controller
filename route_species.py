@@ -24,6 +24,8 @@ def clear_reference_species(answers):
             support=ranks[kind]['independent_similarities'];alternative=ranks[other]['independent_similarities']
             if (len(support)>=2 and alternative and support[0]>=.75 and support[1]>=.65
                     and support[1]-alternative[0]>=.05):kinds.add(kind)
+            if (len(support)>=3 and alternative and support[0]>=.70 and support[2]>=.65
+                    and support[2]-alternative[0]>=.10):kinds.add(kind)
     return next(iter(kinds))if len(kinds)==1 else None
 
 
@@ -116,7 +118,22 @@ def resolve(members, presence, data=None):
             seen.add(view['crop_jpeg']);candidates.append(dict(view,_claim=claim,_native=view is member))
     ordered=sorted(candidates, key=lambda t: (-area(t), t['crop_seconds'], t['key']))
     largest=area(ordered[0]); audit=[]
+    if len(members)==1:
+        answers=[presence(t['crop_jpeg'])for t in ordered if area(t)>=largest*.25]
+        kinds=set()
+        for answer in answers:
+            if answer.get('quality_score',0)<.2 or answer.get('person_veto'):continue
+            ranks={r['subject_type']:r for r in answer.get('type_ranks',[])}
+            for kind,other in (('Cat','Dog'),('Dog','Cat')):
+                if kind not in ranks or other not in ranks:continue
+                support=ranks[kind]['independent_similarities'];alternative=ranks[other]['independent_similarities']
+                if (len(support)>=3 and alternative and support[0]>=.70 and support[2]>=.65
+                        and support[2]-alternative[0]>=.10):kinds.add(kind)
+        if len(kinds)==1:return next(iter(kinds)),dict(independent_three_reference_species=True,evidence=audit)
     if len(members)>=2:
+        supported=clear_reference_species(presence(t['crop_jpeg'])for t in ordered if area(t)>=largest*.25)
+        if supported is not None:
+            return supported,dict(independent_reference_species=True,evidence=audit)
         endpoint=clear_detector_endpoint_species(ordered,presence,largest)
         if endpoint is not None:
             kind,proof=endpoint

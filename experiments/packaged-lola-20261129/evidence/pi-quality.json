@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "clips": [
+    {
+      "catalog_id": 40078,
+      "clip_number": "263320242",
+      "animal_crops": 24,
+      "animal_cards": 6
+    },
+    {
+      "catalog_id": 39291,
+      "clip_number": "263300005",
+      "animal_crops": 3,
+      "animal_cards": 1
+    },
+    {
+      "catalog_id": 39927,
+      "clip_number": "263320091",
+      "animal_crops": 13,
+      "animal_cards": 4
+    },
+    {
+      "catalog_id": 39946,
+      "clip_number": "263320110",
+      "animal_crops": 16,
+      "animal_cards": 3
+    },
+    {
+      "catalog_id": 35249,
+      "clip_number": "263140319",
+      "animal_crops": 8,
+      "animal_cards": 2
+    },
+    {
+      "catalog_id": 34446,
+      "clip_number": "263120406",
+      "animal_crops": 3,
+      "animal_cards": 2
+    },
+    {
+      "catalog_id": 34610,
+      "clip_number": "263120407",
+      "animal_crops": 5,
+      "animal_cards": 3
+    }
+  ],
+  "animal_confirmations": 21,
+  "cropped_animal_total": 72,
+  "extra_explicit_reviews": [
+    40078,
+    39927,
+    39946,
+    34446
+  ]
+}

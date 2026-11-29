@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "source_pins": 162,
+  "helper": "1.0.56",
+  "three_pc_slots": 3,
+  "supervisor": 15576,
+  "worker_pids": [
+    4060,
+    8208,
+    8644
+  ],
+  "config_sha256": "4aa065bb235f6d0b83aaf33b6d2f3aad84f50728554f844cd84bbd22b1e57ffb",
+  "installed_source_unchanged": true,
+  "excluded_features_off": true,
+  "live_writes": 0
+}

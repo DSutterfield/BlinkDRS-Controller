@@ -780,8 +780,20 @@ def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, bud
         return any(meta['seed']==seed and list(map(round,meta['box']))==original
                    and support(history,at,box)[0]>=6 for meta,history in routes)
     owners,body_partitions=partition(route_sources,owners,presence,data=dict(proposals=observed_bodies),jpeg_at=color.jpeg,body_support=body_support)
+    from route_source_reconcile import reconcile as reconcile_sources
+    # Native body observations are excluded from supplemental point seeding,
+    # but remain real source evidence for the final body-to-source handoff.
+    # Do not make that handoff depend on a later resolved Type or on an
+    # accidental second copy of the proposal inventory in a test harness.
+    source_data=dict(data,proposals=data['proposals']+observed_bodies)
+    owners,source_corrections=reconcile_sources(route_sources,owners,fps,presence,source_data,weak_supported=weak_supported,velocity_hints=velocity_hints)
+    from route_ambiguous_sources import quarantine
+    ambiguous_sources=quarantine(route_sources,owners,association,fps,presence)
+    omitted={r['key']for r in ambiguous_sources}
+    output=[t for t in output if t['key']not in omitted]
     from route_motion_views import recover as recover_views
-    recovered_views,motion_view_audit=recover_views(video,native,owners,routes,frames,background,motion_frames,presence,cv2,fps,check)
+    recovered_views,motion_view_audit=recover_views(video,native,owners,routes,frames,background,motion_frames,presence,cv2,fps,check,blocked_sources=omitted)
+    for key in omitted:owners.pop(key,None)
     output.extend(recovered_views)
     added.extend(t['key']for t in recovered_views)
     from route_species import resolve as resolve_species
@@ -802,7 +814,7 @@ def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, bud
     if hashlib.sha256(Path(video).read_bytes()).hexdigest()!=digest:
         return tracks, dict(abstained='video changed')
     return output, dict(video_sha256=digest,routes=len(routes),allocation=allocation,skipped_auxiliary=skipped_auxiliary,reused_native_anchors=sorted(represented),owners=owners,crop_motion=crop_motion,retained_source_crop_bytes=color.bytes,
-                        owner_evidence={t['key']:evidence(t) for t in native},
+                        owner_evidence={t['key']:evidence(t) for t in native},source_corrections=source_corrections,ambiguous_sources=ambiguous_sources,
                         shared_recovery_sources=shared_recovery_sources,
                         motion_views=motion_view_audit,part_links=part_links,endpoint_links=endpoint_links,motion_links=motion_links,moving_gap_links=moving_gap_links,moving_gap_search=moving_gap_search,
                         bracket_links=bracket_links,endpoint_reassignments=endpoint_reassignments,

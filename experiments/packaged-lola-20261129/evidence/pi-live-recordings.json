@@ -1,0 +1,70 @@
+{
+  "checked_utc": 1795983638.1393657,
+  "latest": [
+    {
+      "clip_number": "263330250",
+      "device_name_snapshot": "Back Door",
+      "imported_at": "2026-11-29 20:19:13",
+      "captured_at": "2026-11-29T20:16:25+00:00",
+      "local_present": 1,
+      "state": "queued"
+    },
+    {
+      "clip_number": "263330249",
+      "device_name_snapshot": "Pergola",
+      "imported_at": "2026-11-29 20:17:36",
+      "captured_at": "2026-11-29T20:17:03+00:00",
+      "local_present": 1,
+      "state": "queued"
+    },
+    {
+      "clip_number": "263330248",
+      "device_name_snapshot": "Pergola",
+      "imported_at": "2026-11-29 20:16:00",
+      "captured_at": "2026-11-29T20:13:57+00:00",
+      "local_present": 1,
+      "state": "queued"
+    },
+    {
+      "clip_number": "263330247",
+      "device_name_snapshot": "Pergola",
+      "imported_at": "2026-11-29 20:14:18",
+      "captured_at": "2026-11-29T20:12:31+00:00",
+      "local_present": 1,
+      "state": "queued"
+    },
+    {
+      "clip_number": "263330245",
+      "device_name_snapshot": "Back Door",
+      "imported_at": "2026-11-29 20:12:37",
+      "captured_at": "2026-11-29T20:10:00+00:00",
+      "local_present": 1,
+      "state": "queued"
+    },
+    {
+      "clip_number": "263330246",
+      "device_name_snapshot": "Pergola",
+      "imported_at": "2026-11-29 20:12:37",
+      "captured_at": "2026-11-29T20:10:25+00:00",
+      "local_present": 1,
+      "state": "queued"
+    },
+    {
+      "clip_number": "263330244",
+      "device_name_snapshot": "Back Door",
+      "imported_at": "2026-11-29 20:10:52",
+      "captured_at": "2026-11-29T20:07:52+00:00",
+      "local_present": 1,
+      "state": "queued"
+    },
+    {
+      "clip_number": "263330243",
+      "device_name_snapshot": "Back Door",
+      "imported_at": "2026-11-29 20:07:39",
+      "captured_at": "2026-11-29T20:05:22+00:00",
+      "local_present": 1,
+      "state": "queued"
+    }
+  ],
+  "read_only": true
+}

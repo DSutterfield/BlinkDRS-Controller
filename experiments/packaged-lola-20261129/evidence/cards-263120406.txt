@@ -1,0 +1,147 @@
+Window: "Blink DRS", App: BlinkDRS.exe.
+	0 window Blink DRS Secondary Actions: Raise
+		398 window Recorded Clip #263120406 - Back Door - 11/8/2026 1:38:44 PM Secondary Actions: Raise
+			463 window Clip Identities Secondary Actions: Raise
+				464 title bar (settable, string) Value: Clip Identities
+					465 menu bar System ID: MenuBar
+						466 menu item System
+					467 button (disabled) Minimize
+					468 button Maximize
+					469 button Close
+				470 pane
+					471 text People, cats, dogs, and vehicles in this recording
+					472 text Select a label to confirm or correct it. Add each subject separately.
+					473 button Analyze Clip
+						474 text Analyze Clip
+					475 text Analysis: done — Analyzed sampled frames; 7 subject appearances. Sampling can miss brief activity.
+					476 list (list view)
+						477 list item (selectable) Unknown (Cat) Description: Unknown (Cat) — Reviewed. 2 crop(s) on this path.
+							478 text Unknown (Cat)
+						479 list item (selectable) Unknown (Cat) Description: Unknown (Cat) — Reviewed. 1 crop(s) on this path.
+							480 text Unknown (Cat)
+						481 list item (selectable) Unknown (Person) — requires review Description: Unknown (Person) — requires review — Requires review. 1 crop(s) on this path.
+							482 text Unknown (Person) — requires review
+						483 list item (selectable) Unknown (Person) — requires review Description: Unknown (Person) — requires review — Requires review. 1 crop(s) on this path.
+							484 text Unknown (Person) — requires review
+						485 list item (selectable) Unknown (Person) — requires review Description: Unknown (Person) — requires review — Requires review. 1 crop(s) on this path.
+							486 text Unknown (Person) — requires review
+					487 button Next Crop on Path
+						488 text Next Crop on Path
+					489 image
+					490 checkbox (check box) Brighten crop (view only) Description: Only changes this preview. Recognition and saved images use the original.
+						491 text Brighten crop (view only)
+					492 text Appearance samples: 0.0–4.2 seconds
+					493 text Subject type
+					494 combo box
+					495 text Known identity (or Unknown)
+					496 text Confirm Unknown Cat or Dog when the animal is visible but cannot be identified. Remove crops with no animal.
+					497 combo box
+					498 button Manage Identities…
+						499 text Manage Identities…
+					500 button Add to Clip
+						501 text Add to Clip
+					502 button Confirm / Change
+						503 text Confirm / Change
+					504 button Remove Label
+						505 text Remove Label
+					506 button Mark No Visible Subject
+						507 text Mark No Visible Subject
+					508 button Mark No Identifiable Subject
+						509 text Mark No Identifiable Subject
+					510 text Ready
+					511 text Confirm a detected subject image to teach future recognition. Only unresolved identities require review. Named working IDs can be verified or corrected here. Use No Identifiable Subject to keep an unusable crop without teaching.
+					512 scroll bar (settable, float) Value: 0 ID: VerticalScrollBar
+						513 button (disabled) ID: PART_LineUpButton
+						514 button (disabled) ID: PageUp
+						515 button (disabled) ID: PageDown
+						516 thumb (disabled)
+						517 button (disabled) ID: PART_LineDownButton
+			399 title bar (settable, string) Value: Recorded Clip #263120406 - Back Door - 11/8/2026 1:38:44 PM
+				400 menu bar System ID: MenuBar
+					401 menu item System
+				402 button (disabled) Minimize
+				403 button Restore
+				404 button Close
+			405 text Clip #263120406 — Back Door - 11/8/2026 1:38:44 PM ID: ClipTitleText
+			406 text List position 7 of 7 ID: ClipReferenceText
+			407 button Unknown (Cat) • Unknown (Person) — requires review Description: Unknown (Cat): 3 crop(s), 2 path(s); 2 reviewed. Unknown (Person) — requires review: 4 crop(s), 4 path(s); 0 reviewed. ID: ClipIdentityButton
+				408 text Unknown (Cat) • Unknown (Person) — requires review
+			409 text Outdoor ID: ClipSystemText
+			410 text person ID: ClipTriggerText
+			411 custom ID: PlaybackZoom
+				412 custom ID: ClipMedia
+				413 text Zoom
+				414 button (disabled) − Description: Zoom out
+					415 text (disabled) −
+				416 text 1×
+				417 button + Description: Zoom in
+					418 text +
+				419 button Reset Description: Show the full picture
+					420 text Reset
+			421 button Back Step Description: Back one frame; hold to keep stepping backward ID: FrameBack
+				422 text ←
+			423 progress bar Value: 12 ID: ClipProgress
+			424 button Forward Step Description: Forward one frame; hold to keep stepping forward ID: FrameNext
+				425 text →
+			449 text Playback elapsed and total time ID: PlaybackTimeText
+			457 button Crop Description: Draw a subject crop on the paused frame ID: ManualCropButton
+				458 text Crop
+			459 button (disabled) Save Crop ID: SaveInlineCrop
+				460 text (disabled) Save Crop
+			461 button (disabled) Exit Crop ID: ExitCropButton
+				462 text (disabled) Exit Crop
+			426 text Finished ID: PlayerStatusText
+			427 text Vol
+			428 slider (settable, float) Value: 100 ID: VolumeSlider
+				429 button ID: DecreaseLarge
+				430 button ID: IncreaseLarge
+				431 thumb ID: Thumb
+			432 button Mute audio Description: Mute ID: MuteButton
+			433 button Play ID: PlayButton
+				434 text Play
+			435 button Pause ID: PauseButton
+				436 text Pause
+			437 button (disabled) << Description: Last ID: LastClipButton
+				438 text (disabled) <<
+			439 button (disabled) < Description: Previous ID: PreviousClipButton
+				440 text (disabled) <
+			441 button > Description: Next ID: NextClipButton
+				442 text >
+			443 button >> Description: First ID: FirstClipButton
+				444 text >>
+			445 button  Description: Delete this Clip ID: DeleteClipButton
+				446 text 
+			456 button (disabled) Review this Clip Description: Clip already reviewed ID: ReviewClipButton
+			447 button Close ID: CloseButton
+				448 text Close
+		1 image
+		2 text Blink DRS
+		3 text Pi/LAN: --
+		4 text Blink Cloud: --
+		5 button — Description: Minimize
+			6 text —
+		7 button X Description: Exit
+			8 text X
+		9 menu ID: NavigationMenu
+			10 menu item Home
+				11 text _Home
+			12 menu item Recordings ID: RecordingsMenuItem
+				13 text _Recordings
+			14 menu item Live View ID: LiveViewMenuItem
+				15 text _Live View
+			16 menu item AI Helps
+				17 text _AI Helps
+			18 menu item Settings
+				19 text _Settings
+			20 menu item Help
+				21 text _Help
+		22 tab ID: MainTabs
+		23 text Recorded Clips ID: WorkspaceStatus
+
+Document text: ```
+Zoom
+−
+1×
++
+Reset
+```

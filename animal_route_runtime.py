@@ -194,6 +194,11 @@ def run(video, tracks, models, checkpoint=None):
                 base._animal_route_transfer=dict(native=native,data=data,presence=presence.evidence,model=base.pet_version)
                 return output
         data,timing=collect(video,tracks,models,presence,check,background=background)
+        from route_weak_singletons import screen as screen_weak_singletons
+        tracks,weak_singletons=screen_weak_singletons(tracks,data,background)
+        rejected.extend(weak_singletons)
+        from route_oriented_locations import collect as collect_oriented_locations
+        timing['oriented_locations']=collect_oriented_locations(video,tracks,models,data,check,presence=presence)
         if os.environ.get('BLINK_PROPOSAL_PRESENCE_CHECK')=='1':
             from route_proposal_presence import rejection
             kept=[]
@@ -237,7 +242,8 @@ def run(video, tracks, models, checkpoint=None):
         base=getattr(models,'models',models)
         base._animal_route_data=data;base._animal_route_audit=dict(audit,search=timing,background_rejections=rejected)
         if not audit.get('abstained') and not audit.get('disabled'):
-            base._animal_route_transfer=dict(native=tracks,data=data,presence=presence.evidence,model=base.pet_version)
+            base._animal_route_transfer=dict(native=tracks,data=data,presence=presence.evidence,model=base.pet_version,
+                                             omitted=sorted(r['key']for r in audit.get('ambiguous_sources',[])))
         return output
     except CheckpointAborted as exc:
         raise exc.original

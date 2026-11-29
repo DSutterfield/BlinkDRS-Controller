@@ -19,6 +19,13 @@ class PreparedReferences(tuple):
             rows.append(MappingProxyType(copy))
         result = super().__new__(cls, rows)
         result.rank_inputs = {}
+        support=[]
+        for row in getattr(references,'support_rows',references):
+            copy=dict(row)
+            if isinstance(copy.get('vector'),(list,tuple)):copy['vector']=tuple(copy['vector'])
+            support.append(MappingProxyType(copy))
+        result.support_rows=tuple(support);result.support_inputs={}
+        result.has_support_pool=hasattr(references,'support_rows')
         return result
 
 
@@ -82,9 +89,22 @@ def rank_types(references, vector, model):
         _CACHE[key] = center, means, coefficients
     query = np.array(query)
     scores = (query-center)@coefficients+means
+    support_rows=rows;similarities=None
+    if isinstance(references,PreparedReferences)and references.has_support_pool:
+        if model not in references.support_inputs:
+            useful=[]
+            for r in references.support_rows:
+                if r['subject_type']not in KINDS or r['model_version']!=model or r.get('quality_score',0)<.2:continue
+                try:v=normalized(r['vector'])
+                except(ValueError,TypeError):continue
+                if len(v)==384:useful.append((r,v))
+            references.support_inputs[model]=(useful,np.array([v for r,v in useful]))
+        support_rows,matrix=references.support_inputs[model]
+        similarities=matrix@query if len(support_rows)else []
     result = []
     for kind,score in zip(KINDS,scores):
-        matches = sorted([(float(query@array),r['catalog_id'],r['crop_hash']) for (r,v),array in zip(rows,arrays)
+        values=zip(support_rows,similarities)if similarities is not None else zip(rows,(query@array for array in arrays))
+        matches = sorted([(float(similarity),r['catalog_id'],r['crop_hash']) for (r,v),similarity in values
                           if r['subject_type']==kind and not r.get('support_excluded',False)],reverse=True)
         distinct = []
         clips,images = set(),set()

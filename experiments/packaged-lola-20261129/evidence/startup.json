@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "source_pins": 170,
+  "three_models_ready": true,
+  "claims_paused": true,
+  "seconds": 26.030999999959022,
+  "status": {
+    "version": "1.0.57",
+    "state": "running",
+    "pid": 16936,
+    "updated_at": 1795983052.9008982,
+    "slots": {
+      "1": {
+        "pid": 9452,
+        "alive": true
+      },
+      "2": {
+        "pid": 17480,
+        "alive": true
+      },
+      "3": {
+        "pid": 18844,
+        "alive": true
+      }
+    }
+  }
+}

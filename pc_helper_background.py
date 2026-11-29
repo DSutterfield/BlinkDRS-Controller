@@ -1,7 +1,7 @@
-"""BlinkDRS PC helper 1.0.56, 2026-11-29: up to three independent, supervised background slots."""
+"""BlinkDRS PC helper 1.0.57, 2026-11-29: up to three independent, supervised background slots."""
 import os,sys,json,time,uuid,subprocess,threading,logging,gc,re,shutil
 from pathlib import Path
-VERSION='1.0.56'
+VERSION='1.0.57'
 def atomic_json(path,data):
     path=Path(path);stage=path.with_name(path.name+'.'+uuid.uuid4().hex+'.partial');stage.write_text(json.dumps(data,indent=2));os.replace(stage,path)
 class Transport:
@@ -96,11 +96,14 @@ def route_environment(config):
     if type(stationary_background)is not bool:raise ValueError('Stationary background check must be boolean')
     unknown_background=config.get('route_unknown_background',False)
     if type(unknown_background)is not bool:raise ValueError('Unknown background check must be boolean')
+    oriented_locations=config.get('route_oriented_locations',False)
+    if type(oriented_locations)is not bool:raise ValueError('Oriented location search must be boolean')
     threads=config.get('route_ai_threads',1)
     if type(threads)is not int or not 1<=threads<=3:raise ValueError('Route inference threads must be 1 to 3')
     passive=config.get('ai_passive_wait',False)
     if type(passive)is not bool:raise ValueError('Passive-wait setting must be boolean')
     environment=dict(BLINK_ANIMAL_REVIEW_ROUTES='1',BLINK_PORTABLE_SOURCE='1',
+                BLINK_ROUTE_ORIENTED_LOCATIONS='1'if oriented_locations else'0',
                 BLINK_MOTION_PRESENCE_DISCOVERY='1'if discovery else'0',
                 BLINK_MOTION_BACKGROUND_FILTER='1'if background else'0',
                 BLINK_AI_THREADS=str(threads),BLINK_AI_CV_THREADS='3',BLINK_CAT_PROPOSAL_BACKEND=backend,

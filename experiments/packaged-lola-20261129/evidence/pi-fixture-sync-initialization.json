@@ -1,0 +1,1 @@
+{"copied_catalogs": [40078, 39291, 39927, 39946], "reason": "Original replay fixtures had sync triggers but no UI singleton; initialized isolated catalogs only", "live_writes": 0}

@@ -77,12 +77,15 @@ def _groups(data, native, legacy=False,weak_supported=(),velocity_hints=None,sou
 def groups(data,native,weak_supported=(),velocity_hints=None,source_size=None,reservation_resolver=None):
     data=dict(data,proposals=[r for r in data.get('proposals',[])if r.get('proposal_source')!='observed-body'])
     accepted,audit=_groups(data,native,weak_supported=weak_supported,velocity_hints=velocity_hints,source_size=source_size,reservation_resolver=reservation_resolver)
+    audit['source_crossings']=source_crossings(audit,native,data['fps'])
     # A noisy point-flow hint must not strand a native crop when repeated
     # fresh body observations independently establish its trajectory. Keep
     # all primary separation constraints and whole established groups.
     if velocity_hints and any(not audit.get('source_paths',{}).get(t['key']) for t in native):
         direct,body_audit=_groups(data,native,source_size=source_size,
                                   reservation_resolver=reservation_resolver)
+        for key,events in source_crossings(body_audit,native,data['fps']).items():
+            audit['source_crossings'].setdefault(key,[]).extend(e for e in events if e not in audit['source_crossings'].get(key,[]))
         fallback=[]
         for link in direct:
             keys=set(link['keys'])
@@ -105,6 +108,8 @@ def groups(data,native,weak_supported=(),velocity_hints=None,source_size=None,re
         audit['fresh_body_fallback_groups']=fallback
     originals=[t for t in native if t.get('detector_model')!='motion-animal-location-v1']
     prior,previous=_groups(data,originals,legacy=True)
+    for key,events in source_crossings(previous,originals,data['fps']).items():
+        audit['source_crossings'].setdefault(key,[]).extend(e for e in events if e not in audit['source_crossings'].get(key,[]))
     def contradictory(group):
         old=[g for g in prior if set(g['keys']).intersection(group['keys'])]
         return any(not observed_compatible([a['path_id']],b['path_id'],previous)for i,a in enumerate(old)for b in old[:i]) or separated_sources([t for t in native if t['key']in group['keys']],data['fps'])
@@ -132,6 +137,16 @@ def groups(data,native,weak_supported=(),velocity_hints=None,source_size=None,re
         preserved.append(sorted(keys))
     audit['preserved_original_groups']=preserved
     return accepted,audit
+
+
+def source_crossings(audit,tracks,fps):
+    """Bind crossing uncertainty before later path aliases change track IDs."""
+    result={}
+    for t in tracks:
+        at=round(t['crop_seconds']*fps);paths=audit.get('source_paths',{}).get(t['key'],[])
+        events=[dict(e)for e in audit.get('reservations',[])if abs(e['frame']-at)<=max(1,round(fps*.1))and set(paths).intersection(e['reserved'])]
+        if events:result[t['key']]=events
+    return result
 
 
 def separated_sources(tracks, fps):
@@ -177,7 +192,7 @@ def refine(data, native, owners, *, association=None):
         keys.update(key for key, component in updated.items()
                     if component is not None and component in components
                     and audit.get('source_paths',{}).get(key)
-                    and (audit['source_paths'][key]==[link['path_id']] or observed_compatible(audit['source_paths'][key],link['path_id'],audit)))
+                    and audit['source_paths'][key]==[link['path_id']])
         if separated_sources([by_key[key] for key in keys if key in by_key], data['fps']):
             continue
         for key in keys:
