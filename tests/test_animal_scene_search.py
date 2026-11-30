@@ -3,12 +3,12 @@ from unittest.mock import Mock,patch
 from animal_scene_search import AnimalSceneModels
 
 class SearchTests(unittest.TestCase):
- def test_original_people_and_vehicles_and_sample_schedule(self):
-  people=[dict(subject_type='Person',confidence=.75,box=[0,0,100,200]),dict(subject_type='Vehicle',confidence=.9,box=[200,0,300,100])]
+ def test_original_people_and_sample_schedule(self):
+  people=[dict(subject_type='Person',confidence=.75,box=[0,0,100,200])]
   base=Mock();base.detect.return_value=people
   search=AnimalSceneModels(base);search.grid=Mock(return_value=[])
   for i in range(8):
-   self.assertEqual(search.detect(None),people)
+   self.assertEqual([{k:d[k]for k in ('subject_type','confidence','box')}for d in search.detect(None)],people)
   sizes=[c.args[2] for c in search.grid.call_args_list]
   self.assertEqual(sizes,[384,192,384,384,384,384,192,384,384,384])
  def test_all_scene_runs_despite_existing_animal(self):

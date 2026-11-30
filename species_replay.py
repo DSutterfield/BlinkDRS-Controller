@@ -3,7 +3,7 @@ import argparse,hashlib,json,sqlite3,time,math,os
 from pathlib import Path
 from datetime import datetime,timezone
 
-KINDS=('Person','Cat','Dog','Vehicle','Unknown')
+KINDS=('Person','Cat','Dog','Unknown')
 
 def write_json(path,value):
     temp=path.with_suffix('.tmp');temp.write_text(json.dumps(value,indent=2),encoding='utf-8');temp.replace(path)
@@ -13,7 +13,7 @@ def presence_comparison(expected,observations):
     return dict(expected_types=sorted(expected),observed_types=sorted(observed),
                 expected_types_observed=sorted(expected & observed),
                 expected_types_not_observed=sorted(expected-observed),
-                additional_types_to_review=sorted(observed-expected-{'Unknown','Vehicle'}),
+                additional_types_to_review=sorted(observed-expected-{'Unknown'}),
                 unknown_appearances=sum(o['subject_type']=='Unknown' for o in observations),
                 interpretation='Presence checks only. Reviews may be incomplete; extra types and missing types need visual review, not automatic error counts.')
 
@@ -67,7 +67,7 @@ def prepare(snapshot,output,clip_ids,neighbor_seconds=300):
         finally:dst.close()
         manifest=dict(clip_ids=clip_ids,excluded_clip_ids=sorted(excluded),neighbor_seconds=neighbor_seconds,
                       duplicate_reference_hashes_excluded=len(held_hashes),reference_samples=len(refs),
-                      reference_clips_by_type={kind:len({r['catalog_id'] for r in refs if r['subject_type']==kind}) for kind in ('Person','Cat','Dog','Vehicle')},
+                      reference_clips_by_type={kind:len({r['catalog_id'] for r in refs if r['subject_type']==kind}) for kind in ('Person','Cat','Dog')},
                       answers_provisional=True,created_utc=datetime.now(timezone.utc).isoformat(),
                       named_identity_matching=False,live_catalog_written=False)
         write_json(output/'answer-key.json',answers);write_json(output/'manifest.json',manifest)

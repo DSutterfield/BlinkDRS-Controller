@@ -11,7 +11,7 @@ class SpeciesViews(unittest.TestCase):
   return [dict(subject_type='Dog',score=.7,independent_similarities=[.7,.6]),dict(subject_type='Cat',score=.2),dict(subject_type='Person',score=.1)]
  def test_strong_single_kept_and_other_types_unchanged(self):
   self.assertEqual(resolve_track_type(gallery(),self.track()),'Dog')
-  for kind in ('Unknown','Person','Vehicle'):
+  for kind in ('Unknown','Person'):
    self.assertEqual(resolve_track_type([],dict(subject_type=kind)),kind)
  def test_moderate_requires_two_distinct_separated_views(self):
   with patch('subject_type_check.rank_types',return_value=self.moderate()):

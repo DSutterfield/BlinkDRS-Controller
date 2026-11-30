@@ -117,7 +117,7 @@ def load_references(db_path, model, exclude_clip, *, read_only=False):
     else:connection=connect(db_path)
     with connection as conn:
         excluded_hashes={row[0]for row in conn.execute('SELECT crop_sha256 FROM subject_analysis_exclusions WHERE crop_sha256 IS NOT NULL')}
-        for kind in ('Person','Cat','Dog','Vehicle'):
+        for kind in ('Person','Cat','Dog'):
             rows = conn.execute("""SELECT t.*,d.catalog_id FROM subject_type_samples t
                 JOIN clip_detections d USING(detection_id)
                 WHERE d.catalog_id NOT IN (SELECT catalog_id FROM evaluation_excluded_clips)
@@ -137,30 +137,3 @@ def load_references(db_path, model, exclude_clip, *, read_only=False):
             references.support_rows.extend(r for r in usable if r['crop_hash']not in excluded_hashes)
             references.extend(diverse_cat_references(usable) if kind=='Cat' else usable)
     return references
-
-
-def vehicle_supported(references, vector, model):
-    """Veto only with two close nonvehicle examples from distinct clips/images.
-
-    Similarity is not a probability. Ambiguous or missing evidence leaves the
-    conservative detector decision alone, rather than inventing another Type.
-    """
-    vector = normalized(vector)
-    scores = {}
-    vehicle = -1.
-    for item in references:
-        if item['model_version'] != model or len(item['vector']) != len(vector):
-            continue
-        score = sum(a*b for a,b in zip(item['vector'],vector))
-        if item['subject_type'] == 'Vehicle':
-            vehicle = max(vehicle, score)
-        elif score >= .92:
-            scores.setdefault(item['subject_type'], []).append((score,item['catalog_id'],item['crop_hash']))
-    for matches in scores.values():
-        for score,clip,image in matches:
-            if score-vehicle < .05:
-                continue
-            if any(other_clip != clip and other_image != image and other_score-vehicle >= .05
-                   for other_score,other_clip,other_image in matches):
-                return False
-    return True

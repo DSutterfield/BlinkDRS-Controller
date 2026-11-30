@@ -21,7 +21,7 @@ class ReferencePhoto(BaseModel):
 
 class Assignment(BaseModel):
     identity_id: Optional[int] = Field(default=None, gt=0)
-    subject_type: Literal['Person', 'Cat', 'Dog', 'Vehicle', 'Unknown']
+    subject_type: Literal['Person', 'Cat', 'Dog', 'Unknown']
     detection_id: Optional[int] = Field(default=None, gt=0)
     path_key: Optional[str] = Field(default=None, min_length=64, max_length=64)
 
@@ -33,7 +33,7 @@ class ManualCrop(BaseModel):
     width: int = Field(ge=16)
     height: int = Field(ge=16)
     identity_id: Optional[int] = Field(default=None, gt=0)
-    subject_type: Literal['Person','Cat','Dog','Vehicle','Unknown']
+    subject_type: Literal['Person','Cat','Dog','Unknown']
     analysis_excluded: bool = False
 
 

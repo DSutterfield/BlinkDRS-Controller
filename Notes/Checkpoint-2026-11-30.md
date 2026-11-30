@@ -1,0 +1,15 @@
+# BlinkDRS checkpoint — November 30, 2026
+
+Vehicle subject Type removal is deployed and verified: Windows 1.1.78, Controller 1.2.133, Helper 1.0.61, dated November 30. Only the separately scoped tested artifact was deployed. Blink Vehicle motion trigger/reporting/settings remain. Supported subject Types: Person, Cat, Dog, Unknown. Legacy Type metadata is archived; recordings, crops, profiles and human reviews preserved.
+
+Keep THREE PC slots running and Pi standby enabled. Automatic zoom, shadow adjustment and the 35931 motion-presence recovery fallback remain OFF. This commit/checkpoint changes no live settings or running processes. No requeue, restart or live confirmation is authorized merely by this checkpoint.
+
+Bundle/source/rollback hashes and full catalog integrity/FK checks passed. Protected 14-table row/blob hashes match apart from intended retired Type normalization. 119 old Vehicle detection records retained as Unknown with archived metadata. Installed About/review code checked against running Pi. Four animal paths/13 crops took four confirmations on copies, no mixing/JPEG changes/rescoring/live identity writes. New 263340112 and263340113 completed and accepted;263340114/115 also completed. Cloud healthy, final deployment queue 0 with newer work running; this count is a snapshot, not a continuing guarantee. Normal review app open/responding. Test API/tunnel/host stopped; claims unpaused.
+
+See VehicleTypeRemovalDeployment-2026-11-30.md for verification, exact hashes and rollback locations. Never restore a catalog backup over subsequent reviews. Scope source manifest and bounded receipts are in the Codex workspace work/deploy-type-removal-20261130. No backups, credentials, footage, catalogs or reference galleries belong in Git.
+
+Next: review overnight Cloud intake, failures/backlog, three PC slots, standby and real linked-card quality after Dan's reviews. Separate distant-animal recovery/performance changes remain UNCOMMITTED/OFFLINE in the working tree, including263320238/263330255/263330207 and263320241. Their broader accuracy/cost gates remain unresolved; do not deploy the entire checkout or treat the Vehicle release as approval for them.
+
+Outside typing/identification, ROADMAP.md now reflects implemented parallel analysis/standby and restored Cloud intake. Recommended next bounded task: diagnose Live View delivery gaps and saved-media timing using existing recordings/logs, then plan optional camera-specific startup/Stop/restart checks. Do not automatically start live camera sessions or resume direct capture. Direct capture remains on hold; saved experiments still depend on Blink streaming and did not establish a Cloud-independent local route. Audio/video drift investigation stays on hold unless Dan reports a discrepancy; no new camera purchase is proposed.
+
+Paired Windows commit: e6d7b7df4e1313e3d6e614a8315aba3cb08cf842. The controller commit contains the exact 169 deployed source pins; recovery working-tree changes remain unstaged.

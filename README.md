@@ -348,16 +348,16 @@ primary BlinkDRS interface.
 ## Roadmap
 
 The authoritative project plan is `ROADMAP.md` in the BlinkDRS Windows
-repository. Current priorities are:
+repository, reviewed November 30. Three PC analysis slots and Pi standby are
+deployed; local Live View recording and automatic catalog refresh are already
+implemented. Cloud v4 intake is restored. See Notes/Checkpoint-2026-11-30.md.
 
-- Measure and improve Live View startup time and motion smoothness.
-- Add Start/Stop recording during Live View, saving local clips into the normal
-  archive and catalog with trigger type `Live View`.
-- Notify BlinkDRS when the clip catalog changes so Recorded Clips updates
-  automatically without blind polling.
-- Investigate two-way talk after the Live View transport is improved.
-- Research direct local camera streaming without assuming Blink hardware exposes
-  a supported local route.
+Non-identification follow-ups are Live View delivery-gap/saved-media timing
+diagnostics, optional broader camera startup/Stop/restart checks, and measured
+motion smoothness/latency work. Direct capture remains on hold; the isolated
+trials did not establish Cloud-independent local camera streaming. Two-way talk
+remains deferred research. Leave audio/video drift alone unless Dan reports a
+discrepancy, and preserve three PC slots, standby and the three excluded flags.
 
 ---
 

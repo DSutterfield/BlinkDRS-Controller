@@ -121,13 +121,13 @@ class LocalModels:
         from identity_motion_zones import permits, search_view
         views = [(v,x,y) for v,x,y in views if search_view(self,[x,y,x+v.shape[1],y+v.shape[0]],bgr.shape)]
         candidates = []
-        kinds = {1:'Person',3:'Vehicle',4:'Vehicle',6:'Vehicle',8:'Vehicle',17:'Cat',18:'Dog'}
+        kinds = {1:'Person',17:'Cat',18:'Dog'}
         for view,x,y,result in iter_ssd_views(self, views, checkpoint):
             for label,score,box in zip(result['labels'],result['scores'],result['boxes']):
                 label,score = int(label),float(score)
-                if label not in kinds or score < (.85 if kinds[label]=='Vehicle' else .65 if label==1 else .55):
+                if label not in kinds or score < (.65 if label==1 else .55):
                     continue
-                if len(views)>1 and (x or y or view.shape != bgr.shape) and kinds[label] in ('Person','Vehicle'):
+                if len(views)>1 and (x or y or view.shape != bgr.shape) and kinds[label] == 'Person':
                     continue
                 box=box.tolist()
                 if not permits(self,[box[0]+x,box[1]+y,box[2]+x,box[3]+y],bgr.shape):continue
@@ -160,8 +160,8 @@ class LocalModels:
         return sorted(items,key=lambda t:-t['confidence'])[:8]
 
     def embedding(self, crop, kind):
-        if kind == 'Vehicle':
-            return None, None, 0  # Category only: no named vehicle matching.
+        if kind not in ('Person','Cat','Dog','Unknown'):
+            return None, None, 0
         from PIL import Image
         if min(crop.shape[:2]) < 48:
             return None, None, 0
@@ -273,7 +273,7 @@ class LocalModels:
         return self.confirmed_animal_context(frame,box) or result
 
     def type_embedding(self, crop):
-        # Use the same visual space for every Type, including people and vehicles.
+        # Use the same visual space for every Type, including people.
         return self.embedding(crop, 'Cat')
 
     def resolve_animal_type(self, kind, vector, model, person_region=False):
@@ -287,11 +287,3 @@ class LocalModels:
     def accepts_animal_type(self, kind, vector, model):
         from subject_type_check import animal_type_supported
         return animal_type_supported(getattr(self, 'type_references', []), kind, vector, model)
-
-    def accepts_vehicle(self, crop):
-        from subject_type_learning import vehicle_supported
-        references = getattr(self, 'type_references', [])
-        if not references:
-            return True
-        vector, model, quality = self.type_embedding(crop)
-        return vector is None or vehicle_supported(references, vector, model)

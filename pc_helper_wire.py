@@ -40,7 +40,7 @@ def decode(data):
     for row in rows:
         if not isinstance(row,dict):raise ValueError('Invalid observation')
         key=text(row.get('key'));kind=row.get('subject_type')
-        if key in keys or kind not in ['Cat','Dog','Person','Vehicle','Unknown']:raise ValueError('Duplicate/invalid observation')
+        if key in keys or kind not in ['Cat','Dog','Person','Unknown']:raise ValueError('Duplicate/invalid observation')
         keys.add(key);first=number(row.get('first_seen_seconds'));last=number(row.get('last_seen_seconds'))
         if last<first:raise ValueError('Reversed observation time')
         item=dict(key=key,subject_type=kind,confidence=number(row.get('confidence'),0,1),first_seen_seconds=first,last_seen_seconds=last,detector_model=text(row.get('detector_model')),crop_jpeg=jpeg(row.get('crop_jpeg')),embedding=vector(row.get('embedding')),quality_score=number(row.get('quality_score'),0,1),views=[])

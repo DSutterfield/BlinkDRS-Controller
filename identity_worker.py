@@ -134,6 +134,8 @@ def analyze_video(path, models, max_frames=16, checkpoint=None):
                     detector_model=d.get('detector_model',models.detector_version))for d in detections
                     if d['subject_type']in('Cat','Dog')and d['confidence']>=.35)
             for detection in detections:
+                if detection['subject_type'] not in ('Person','Cat','Dog','Unknown'):
+                    continue
                 height,width = frame.shape[:2]
                 box = detection['box']
                 x1,y1,x2,y2 = max(0,int(box[0])),max(0,int(box[1])),min(width,int(box[2])),min(height,int(box[3]))
@@ -141,8 +143,6 @@ def analyze_video(path, models, max_frames=16, checkpoint=None):
                     continue
                 box = [x1,y1,x2,y2]
                 crop = frame[y1:y2,x1:x2]
-                if detection['subject_type'] == 'Vehicle' and not models.accepts_vehicle(crop):
-                    continue
                 vector, version, quality = models.embedding(crop, detection['subject_type'])
                 type_vector, type_version, type_quality = vector, version, quality
                 if detection['subject_type'] in ('Cat','Dog'):
@@ -280,7 +280,7 @@ def analyze_video(path, models, max_frames=16, checkpoint=None):
             for track in tracks:
                 if track['subject_type'] in ('Cat','Dog'):
                     track['subject_type'] = finalize_type(track)
-        tracks = [track for track in tracks if (track['subject_type'] != 'Vehicle' and not track.get('detail_person_only')) or track.get('sample_hits', 1) >= 2]
+        tracks = [track for track in tracks if not track.get('detail_person_only') or track.get('sample_hits', 1) >= 2]
         from animal_track_cleanup import cleanup
         tracks, audit = cleanup(tracks, step/fps, models)
         if hasattr(models, '__dict__'):

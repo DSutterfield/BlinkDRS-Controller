@@ -3,7 +3,7 @@ from unittest.mock import patch
 import test_identity_analysis
 from identity_analysis import publish_detections,crop_image
 from identity_store import connect,get_clip_identities,assign_identity,create_identity
-from identity_unknown_migration import ensure_unknown_subjects
+from identity_subject_migration import ensure_subject_types
 from identity_api import Assignment,ManualCrop
 from subject_type_learning import pending
 class UnknownTypeTests(unittest.TestCase):
@@ -31,14 +31,14 @@ class UnknownTypeTests(unittest.TestCase):
  def test_migration_preserves_rows_links_crops_and_triggers(self):
   c=sqlite3.connect(':memory:');self.addCleanup(c.close);c.execute('PRAGMA foreign_keys=ON')
   c.executescript("""CREATE TABLE clips(id INTEGER PRIMARY KEY);INSERT INTO clips VALUES(1);
-  CREATE TABLE clip_detections(detection_id INTEGER PRIMARY KEY,catalog_id INTEGER REFERENCES clips(id),subject_type TEXT CHECK(subject_type IN ('Person','Cat','Dog','Vehicle')),confirmed INTEGER);
+  CREATE TABLE clip_detections(detection_id INTEGER PRIMARY KEY,catalog_id INTEGER REFERENCES clips(id),subject_type TEXT CHECK(subject_type IN ('Person','Cat','Dog')),confirmed INTEGER);
   INSERT INTO clip_detections VALUES(5,1,'Person',1);
   CREATE TABLE evidence(detection_id INTEGER REFERENCES clip_detections(detection_id),crop BLOB);INSERT INTO evidence VALUES(5,X'010203');
   CREATE TABLE counter(value INTEGER);INSERT INTO counter VALUES(0);
   CREATE INDEX original_idx ON clip_detections(catalog_id);
   CREATE TRIGGER original_trigger AFTER UPDATE ON clip_detections BEGIN UPDATE counter SET value=value+1; END;""")
   before=c.execute('SELECT * FROM clip_detections').fetchall()
-  ensure_unknown_subjects(c);ensure_unknown_subjects(c)
+  ensure_subject_types(c);ensure_subject_types(c)
   self.assertEqual(c.execute('SELECT * FROM clip_detections').fetchall(),before)
   self.assertEqual(c.execute('SELECT * FROM evidence').fetchone(),(5,b'\x01\x02\x03'))
   self.assertEqual(c.execute('PRAGMA foreign_keys').fetchone()[0],1);self.assertEqual(c.execute('PRAGMA foreign_key_check').fetchall(),[])

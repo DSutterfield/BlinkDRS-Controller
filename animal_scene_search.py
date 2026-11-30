@@ -1,4 +1,4 @@
-"""Whole-scene animal search; preserve original Person and Vehicle proposals."""
+"""Whole-scene animal search; preserve original Person proposals."""
 from ssd_views import iter_ssd_views
 from identity_worker import overlap
 

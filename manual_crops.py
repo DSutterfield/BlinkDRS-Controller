@@ -119,10 +119,10 @@ def clip_frame(db_path, archive, catalog_id, seconds, box=None):
 
 def save_crop(db_path, archive, catalog_id, seconds, box, identity_id, subject_type, analysis_excluded=False):
     if analysis_excluded and identity_id is not None:raise ValueError("No Identifiable Subject cannot have a named identity.")
-    if subject_type not in ('Person','Cat','Dog','Vehicle','Unknown'):
-        raise ValueError('Choose Person, Cat, Dog, Vehicle, or Unknown.')
-    if subject_type in ('Vehicle','Unknown') and identity_id is not None:
-        raise ValueError('Vehicles are labeled Unknown Vehicle.')
+    if subject_type not in ('Person','Cat','Dog','Unknown'):
+        raise ValueError('Choose Person, Cat, Dog, or Unknown.')
+    if subject_type == 'Unknown' and identity_id is not None:
+        raise ValueError('Unknown Type does not support named profiles.')
     jpeg = clip_frame(db_path, archive, catalog_id, seconds, box)
     # Decode once, outside the short write transaction and any retry.
     from identity_analysis import is_database_busy

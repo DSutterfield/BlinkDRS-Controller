@@ -60,7 +60,7 @@ def reference_guard(conn,cid):
     asset,records=_review_asset();rows=[]
     versions=[r[0] for r in conn.execute('SELECT DISTINCT t.model_version FROM subject_type_samples t JOIN clip_detections d USING(detection_id) WHERE '+ELIGIBLE+' AND t.model_version IS NOT NULL ORDER BY t.model_version',(cid,))]
     for model in versions:
-        for kind in ('Person','Cat','Dog','Vehicle'):
+        for kind in ('Person','Cat','Dog'):
             for row in conn.execute(REFERENCE_ROW+' AND t.model_version=? AND t.subject_type=? ORDER BY t.detection_id DESC LIMIT ?',(cid,model,kind,2048 if kind=='Cat' else 128)):
                 rows.append([row[0],_row_hash(row)])
     reviewed=[dict(detection_id=r.get('detection_id'),catalog_id=r['catalog_id'],crop_hash=r['crop_hash'],subject_type='Cat') for r in records if _allowed_reviewed(conn,r)]
