@@ -1,0 +1,21 @@
+# Recording fixes deployed — 2026-11-30
+
+COMPLETE: Windows 1.1.79 / controller 1.2.134 / helper 1.0.62, dated November 30. Deployed scope committed separately; paired commit IDs are in the workspace commit receipt. Normal BlinkDRS review app reopened/responding, PID 10508.
+
+Exact tested package: 170 source pins. Only controller_api.py, live_recording.py, recording_input.py, release_info.py and helper version metadata differ from the previous 169-pin runtime. Windows DLL SHA256 3ebb6bd03064b02359664c4df792bfa0ce9a354df1aaedb5a055d61588191eda; controller ZIP SHA256 cde73fda476b822f29148aff310296bb95d0285fc686906519c0088f062a19e3. No database migration. Unfinished identification/recovery work excluded.
+
+Windows/helper rollback backup verified and restoration rehearsed privately: 187 old files and one new file absent in rollback. Pi old 169 source files, helper configuration, standby policy and unit definition backed up and verified. Backups retained under backup-windows locally and backup-pi in the matching Pi deployment folder. Data and reviews were not restored/reset. In-flight old analyses drained before stopping/replacing source; new claims resumed after all three updated PC models were ready.
+
+Verification:
+- Installed About controls confirmed W1.1.79/C1.2.134 and November 30 dates. Controller, identity service and standby active, zero automatic restarts. All 170 deployed controller/helper source hashes match the manifest.
+- Three PC slots running H1.0.62; settings preserved except required release version/date/source pins. Pi standby idle, no model process, behavior unchanged. Claims unpaused. Automatic zoom, shadow adjustment and motion-presence recovery fallback remain off.
+- Actual Water Bowl recordings 263340157 (9.021 seconds) and 263340158 (8.706 seconds) saved with audio, thumbnail and durable quality metadata; full strict audio/video decode passed for both. Repeated installed recording Stop acknowledged in 0.1168206 seconds; Stop Live View took 0.4740353 seconds. No delivery or media-timing gaps reported. Live View stopped afterward.
+- Installed Playback quality lookup passed. Actual installed Windows Confirm controls through copied installed-controller catalogs finished four animal paths (13 crops), one confirmation each; no mixing, no rescoring, original crops preserved and pending cleared. No production identity confirmations from these copied tests.
+- Cloud polling healthy, no last-poll error. All three updated PC slots have resumed live analysis leases. This is not a claim that fresh live clips received human ground-truth identity validation.
+- Private review API and both verification tunnels stopped. Normal installed review app reopened/responding.
+
+Follow-up: first actual recording exceeded the test's 30-second background-save wait. Recorder finalization logged at 16:46:10, but sidecar publication began at 16:46:48, consistent with waiting for archive_lock, which the existing Cloud poll holds during refresh/download/cleanup. The recording remained intact and subsequently saved. Retained first failure/diagnostics; repeated check allowed 180 seconds for background publication while preserving a strict 2-second Stop-acknowledgment gate. Repeat passed. No live untested fix for the shared-lock delay was introduced. Work on reducing this publication delay separately on copies.
+
+Evidence: evidence/bundle-verified.json, rollback-rehearsal.json, windows-installed.json, final-pc.json, installed-review.txt, postreview-confirmations.json, installed-recording-repeat.json, recording-first-save-wait.failure.txt; deployment-evidence.zip contains Pi health, source, flags, recording decode, first-save diagnostics and copied-review evidence. Pi folder /home/dan/BlinkDVR/.deployment-checks/deploy-recording-20261130.
+
+Development source: eight scoped recording files saved in the Windows/controller repositories after checking those paths clean. Existing unfinished controller metadata/helper edits were preserved. The scoped commit takes release_info.py and pc_helper_background.py metadata from the frozen packaged-recording-stalls-20261130/source. The whole unfinished controller tree was not committed. No push performed.
