@@ -1,0 +1,19 @@
+Pi overnight throughput — December 2–3, 2026 (America/Chicago)
+
+Recorder 1.1.0 is running on Pi as SYSTEM service blink-pi-overnight-20261202.service, User=dan. It survives PC shutdown and SSH logout. Recorder cap:20% of one CPU, Nice19, IOWeight1. Pi production analysis stays one slot, AI/CV/proposal threads1/1/1, CPUQuota100%, RSS guard1536MiB. No production services restarted or settings changed. Recognition source, models, thresholds, frames, cameras, recordings and human confirmations are untouched.
+
+It waits for actual PC-helper absence, samples catalog/controller conditions every30seconds, polls guard status every2seconds and records RSS every10seconds. It finalizes after at least one hour absent followed by five minutes of stable PC-helper return, or at30hours. PC presence is the existing lease/recent-acceptance grace rule, not a power sensor. Leave Pi running and shut down PC normally tonight. No desktop automation or separate notification was created.
+
+Measures: completed/unique clips, clips/hour, every unfinished terminal lease attempt, separately supported PC-return interruptions, memory stops, explicit/unattributed errors, standby DB-busy warnings and additional DVR/identity warnings. Controller metrics use health, clip list and idle Live View/recording status; median/p95/max/errors and active-camera/network/thermal/queue conditions are retained. A generic LostLease never establishes PC return. Memory guard evidence takes precedence; ambiguous aborts remain failures rather than disappearing from the report. Raw evidence remains available for morning audit.
+
+Baselines preserved from audited outputs/Pi-overnight-results.json:
+November30–December1:17clips/17.1615hours=.9906/hour;4explicit animal-analysis failures (full unfinished-lease audit unavailable),3193standby DB-busy warnings; no continuous latency baseline.
+December1–2:6clips/16.3926worker-window hours=.3660/hour;30unfinished attempts before morning return,1return interruption,15confirmed sampled memory stops;0busy warnings. Offline controller6393requests/0errors,p95.08353s,max.43705s.
+Use worker-window rates for comparison with both nights and separately report conservatively observed offline exposure. Exclude unknown/gapped intervals from offline exposure/completions. Different clip mix, queue availability, network and active camera use can affect throughput. No nightly result exists yet.
+
+Remote run: /home/dan/BlinkDVR/.deployment-checks/pi-throughput-20261202/overnight-20261202
+Read comparison.json/comparison.txt, attempts.json, samples.jsonl, guard-samples.jsonl, journal.jsonl, http-samples.jsonl, monitor-start.json, service.json and any monitor-error.json. work/overnight-20261202-status.sh retrieves compact current status through the fingerprint-verified helper. The old20261201recorder remains inactive and its raw misclassification is not used as a baseline.
+
+Preflight: source/config/policy hashes and controller/identity/standby PIDs unchanged;171paired source pins and worker1.0.2/SHA verified; current controller1.2.135, helper1.0.63. Regression passed for generic LostLease, memory/return precedence, independent return evidence, terminal abort counting, unknown/gap exposure, both baselines, warning scopes, offline-only HTTP and stable-return gate. Initial live snapshot:56HTTP requests,0errors; no monitoring errors/alerts. These are PC-online setup checks, not overnight results.
+
+Setup receipt: outputs/Pi-overnight-20261202-setup.json. Prior-night reports were preserved. Morning analysis should audit lease terminal states and guard evidence before comparing failure totals; do not repeat the old zero-failures interpretation.

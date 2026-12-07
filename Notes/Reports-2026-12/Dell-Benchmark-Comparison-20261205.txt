@@ -1,0 +1,40 @@
+Dell private analyzer benchmark, December 5, 2026
+
+Dell private inference/evidence generation; six identical clips per trial.
+One Torch/OpenCV/proposal thread per worker; CPU backend; unchanged recognition settings.
+
+API probes originate on Dell across the home LAN. Historical Pi-loopback probes have a different origin.
+
+Workers | Clips/hour | Minutes | Speedup | Failures | API p95 ms | API max ms | Min free RAM GiB
+      1 |      11.11 |   32.41 |    1.00x |        0 |      139.4 |      482.9 |             8.55
+      2 |      19.35 |   18.61 |    1.74x |        0 |      133.7 |      391.2 |             7.38
+      3 |      25.05 |   14.37 |    2.25x |        0 |      142.8 |      273.8 |             6.43
+
+All 18 analyses passed; all 12 repeated packets were byte-identical to the one-worker baseline.
+Original clips/reference snapshots/manifests and 171 source pins verified unchanged after testing.
+
+Pi private replay/scoring controls:
+40906: passed=True; stable decisions/times/crops exact=True; full review-state exact=True; elapsed=373.3s; OpenCV threads=1
+40907: passed=True; stable decisions/times/crops exact=True; full review-state exact=False; elapsed=557.7s; OpenCV threads=1
+
+Person control: complete replay, publication and review state exact.
+Cat control: decisions, identities, candidate rankings, paths, human confirmations, crops and timing exact. Fifteen candidate scores differ by at most 0.000001253; other review-state values match.
+Windows/Pi packets have small numeric differences; see JSON evidence. No recognition tolerance was relaxed.
+Pi validation API checks: 1580 requests, 0 errors, p95 147.7 ms, maximum 523.8 ms.
+Database-busy warnings: {"blink-dvr.service": 0, "blink-identity.service": 0, "blink-pi-standby.service": 0}
+Pi source pins: 171; mismatches: 0; one-thread environment and CPUQuota=100% unchanged.
+
+Short laptop Wi-Fi probe during three workers: p95 226.2 ms; after: p95 96.9 ms; both 0 errors.
+
+Best Dell compute throughput: three workers. Qualify live Pi scoring/publication and laptop UI latency before adopting it as the production configuration.
+No live Dell helper or boot task was enabled. Laptop helpers and Pi one-thread fallback were preserved.
+
+Limits:
+- Rates measure private Dell inference/evidence generation, including model startup and private reference copies. They are not accepted live clips/hour.
+- Six frozen clips per setting; fixed per-worker assignments; trials ran in 1,2,3 order. OS cache/order effects and batch imbalance limit extrapolation.
+- All workers used one Torch, OpenCV and proposal thread. No models, thresholds, sampling, rendering, corrupt-tail policy or human decisions were changed.
+- Private tests made no live job claims or live catalog writes. Existing laptop helpers stayed active. Pi production remains one thread.
+- Dell CPU temperature, sustained clock, hard paging and subjective UI latency were not instrumented. RSS excludes FFmpeg children; available system memory includes their effect.
+- A short laptop Wi-Fi probe was slower during three workers than after; Pi loopback stayed near 90 ms. These short unpaired samples do not establish causality. Verify laptop UI latency in the live pilot.
+- Pi controls use frozen catalog copies, one CPU/OpenCV thread and exact disk-backed frame banks of 64 MiB per bank. This is a guarded control validation, not a benchmark of the live RPC policy or its concurrency.
+- Unattended analyzer startup without login, sustained SMB load and full live pipeline throughput remain to be qualified before cutover.

@@ -1,0 +1,24 @@
+{
+  "version": "1.1.3",
+  "date_updated": "2026-12-07",
+  "components": {
+    "monitor": "1.1.1",
+    "transport": "1.1.3",
+    "inference": "1.0.63",
+    "controller": "1.2.136"
+  },
+  "files": {
+    "analyzer_wrapper.py": "379c5e7609a453d58e0a829b6433d5ca3dd4dc44d00a47eb27dab952a6fd6293",
+    "claim_priority.py": "888524b2dd5e921a391b3cf2f54436055f1f89b184b293209c65ece49c15f9d9",
+    "controller_wait.py": "a8b37be1fe630433410fafc87c627f70e122d1b417a7a72161f6eec7ec3f8b14",
+    "expected-config.json": "1edf495c0202d26f7c501d2dd7aad02e3d04d699ad44578b0df6220678a84f6d",
+    "Install-Dell-Analyzer.cmd": "50bf626445d90543112d69325d82b2b32eab96d8c3118de5f82e282e0910d396",
+    "Install-Dell-Analyzer.ps1": "3e731a001b11847342807181537386079f2ffbc21b0e5f71534f03b35b43a3bb",
+    "json_atomic.py": "59d2a6a38c73088369eb5489e614eccda4a519889ddf58ac44e802f323e925d8",
+    "README.txt": "bdc754ec0f7f7f552df450b23bfd196caeceb29daf6c876f5814a79adc396730",
+    "Restart-Dell-Analyzer.cmd": "261318436320368ce357298777a9f2b11f57eb4127efdc6e050e44a7562c25cf",
+    "Restart-Dell-Analyzer.ps1": "9820d09e70f1e7f6d6ba8f1fe7ab8cbabea2903fc24598171faadd2131afbf32",
+    "server_runner.py": "4596366b5d401d5adb926559a67b124e1cadab8535210993d3c539c38a4b8f0c",
+    "transport-hashes.json": "fd88254c4cdf03b079363d0dedbf8557f990f40bfcc2d16ff7d68c0caf26a9ba"
+  }
+}

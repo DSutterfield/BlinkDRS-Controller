@@ -1,0 +1,59 @@
+Dell primary analyzer online - December 6, 2026
+Completed: 2026-12-06 07:51:20 PM CST
+
+Dell DRS01_SVR is the primary analyzer: 3 workers, Torch/OpenCV/proposal 1/1/1.
+Analyzer monitor/wrapper 1.1.1; existing pinned inference runtime/helper 1.0.63.
+Runs as LOCAL SERVICE in session 0, independently of Remote Desktop and sign-in.
+The at-startup trigger survived the physical reboot; the fixed monitor also
+passed its real noninteractive model and pinned-Pi-connection qualification.
+
+Laptop helpers were paused, allowed to finish, then stopped. Their configuration
+is unchanged apart from enabled=false. The three Dell models were ready before
+claims resumed at 2026-12-06 07:40:34 PM CST. Successful acceptances from every worker:
+41878: DRS01_SVR-slot-1, 2026-12-06 07:50:08 PM CST
+41879: DRS01_SVR-slot-2, 2026-12-06 07:47:20 PM CST
+41877: DRS01_SVR-slot-3, 2026-12-06 07:46:30 PM CST
+
+Verification at collection
+New Dell lease statuses: {'accepted': 3, 'leased': 1}
+Terminal failed jobs among newly claimed clips: 0
+Database-busy warnings in controller/identity/standby journals: {'blink-dvr.service': 0, 'blink-identity.service': 0, 'blink-pi-standby.service': 0}
+Database-busy transport warnings: 0
+Laptop-to-controller API checks: 148, errors 0,
+p95 114.3ms, maximum 269.9ms.
+Three Dell models alive; fixed worker-status updates remained fresh.
+Pi controller healthy; all 171 source pins, fallback worker/supervisor/policy
+and shared configuration preserved; service PIDs unchanged; one-core quota 100% CPU.
+Pi retains controller/archive duties and unchanged one-thread fallback.
+No Pi optimization, Dell Torch2, recognition-model, threshold, or sampling
+changes were enabled. No recordings or human-confirmed identity data reset.
+Owned claim pause absent; handover cleanup timer stopped.
+Existing authenticated SharedFiles remains reachable over SMB.
+
+Resolved handover fault
+The first handover detected a stale helper status after Windows denied atomic
+replacement of status.json (WinError5). It paused/drained Dell and restored the
+laptop. All 3 initial Dell clips 41862/41863/41864 ultimately accepted.
+Version 1.1.1 adds bounded sharing-error retries to metadata writes, without
+changing recognition/publication. Five tests passed, including a real Windows
+open-reader conflict, bounded persistent denial and preservation of original
+generated RPC/recognition settings. Previous installed files were backed up.
+The fixed monitor was restarted locally and passed its qualification again.
+
+Recovery limits
+Startup under LOCAL SERVICE/session 0 is proven. Native TaskScheduler retry
+settings are 999/PT1M, but they did not restart the initial idle monitor after
+its error. Version 1.1.1 handles recoverable exceptions internally with 30-second
+retry and diagnostic logging. Native recovery from a hard process crash has
+not been retested. Pi's existing fallback remains available.
+API probes are responsiveness checks, not an interactive UI stress test.
+This is a startup/cutover check, not a controlled throughput benchmark.
+
+Operation
+Keep Dell powered on and Ethernet connected. Remote Desktop and BlinkDRS may
+be closed without stopping the analyzer. Keep the verified runtime folder
+C:/Users/DanSu/AppData/Local/BlinkDRS/DellBenchmark/runtime: the service uses it.
+The laptop helper setup is retained for safe rollback; avoid starting both
+sets of helpers manually. Pi remains the authoritative catalog/archive.
+
+Evidence: C:\Users\DanSu\Documents\Codex\2026-12-01\he\work\dell-service-20261206\final-evidence

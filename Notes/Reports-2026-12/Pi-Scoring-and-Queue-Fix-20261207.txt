@@ -1,0 +1,65 @@
+BlinkDRS Pi scoring retries and validation queues — December 7, 2026
+
+Deployed controller 1.2.136 and Dell transport 1.1.3. Pi stays at one
+AI/OpenCV/proposal thread, CPU quota 100% of one core, and its existing
+memory-limit configuration. Dell keeps three workers with Torch/OpenCV/proposal 1/1/1. Models,
+inference, scoring algorithms, recognition thresholds, review rules and
+lease/source/publication ownership checks remain unchanged.
+
+Cause and correction
+Every ordinary recording arrival advanced a global Type counter. The old
+commit path discarded expensive name scoring whenever this counter changed,
+even when the actual clip and pinned references had not changed. It could
+repeat until its work budget expired. The fix revalidates the exact pinned
+inputs and effective name-scoring gallery instead. Real identity changes
+still require fresh scoring; own-clip reviews or invalid Type references
+remain rejected. The final write transaction fences the verified epoch again.
+All slow checks/scoring remain outside the SQLite writer transaction.
+
+The former two-second claim handoff was insufficient when multiple claims
+waited behind validation. Renewable waiting-claim tickets now give those
+claims priority between serialized Pi actions. Stale tickets expire after
+five seconds, and priority is bounded. Heavy Pi RPCs remain serialized.
+
+Retained clip 41956
+The original attempt had already released its lease after exhausting the
+old scoring budget. Its saved packet/manifest were retained as evidence;
+that token was not revived and its packet was not relabeled. A normal fresh
+lease reanalyzed the same source recording and was accepted by Pi:
+{"token": "e0b0f48b584c44c89faac85740fc0ff9", "status": "accepted", "accepted_at": 1796665052.6241126, "result_sha256": "60991ad6a2e9dc852f25142d1121b85f1b34e825d4f2580fc694baf5f0662ad0"}
+Recognition comparison with the retained packet:
+{"same_recording_sha256": "3ce90d8528c7094f78226bb13608d144faf87ab8e4375616b0a094b5b28e999b", "same_observations": true, "same_route_evidence": true, "old_token": "2f854fedbb27412ea4e562a35fb30c19", "accepted_token": "e0b0f48b584c44c89faac85740fc0ff9", "accepted_packet_sha256": "60991ad6a2e9dc852f25142d1121b85f1b34e825d4f2580fc694baf5f0662ad0", "old_observations": 8, "new_observations": 8}
+The old and new manifests have identical clip/reference context hashes and
+source bytes, despite global Type revisions 40209 and 40358 respectively.
+Target validation evidence: {"service_seconds": 345.0630000000019, "scoring_retries": 0, "type_revision_changes": 6, "identity_revision_changes": 0}
+
+Verification
+53 queue/fence regressions, 9 retained-result transport tests and 2 Windows
+priority tests passed (64 total). Tests include unrelated arrivals during
+scoring, identity/gallery changes, review/source/pinned-reference/expiry
+fences, unchanged publication, exact packet retries and serialized scheduling.
+New recordings since deployment: 13.
+Observed completed commit RPCs: 3; accepted 3;
+internal scoring retries 0.
+RPC errors/rejections in the observed window: 0 (see JSON).
+New first-claim gate waits: median 0.000s,
+maximum 0.000s across 3 handoffs.
+Individual handoffs: [{"catalog_id": 41956, "request_seconds": 0.523735523223877, "gate_wait_seconds": 0.0, "service_seconds": 18.922000000005937, "claimed": 41967}, {"catalog_id": 41965, "request_seconds": 0.7137351036071777, "gate_wait_seconds": 0.0, "service_seconds": 16.718999999997322, "claimed": 41968}, {"catalog_id": 41966, "request_seconds": 0.6583046913146973, "gate_wait_seconds": 0.0, "service_seconds": 16.0309999999954, "claimed": 41969}]
+Earlier measured waits included 921.812s and 14.812s in a two-handoff sample.
+The new sample verifies the scheduling behavior; it is not a sustained
+throughput benchmark or a guarantee against long validations themselves.
+
+Controller API samples during live analysis: {"samples": 294, "failures": 0, "median": 0.0203965499822516, "p95": 0.03528269997332245, "max": 0.0882389000034891}
+An active Pi validation was observed with AI/OpenCV/proposal/OpenBLAS/OMP
+thread settings all 1 and cgroup cpu.max=100000/100000 (one core).
+Database-busy warnings since deployment: {"blink-dvr.service": 0, "blink-identity.service": 0, "blink-pi-standby.service": 0}
+Service status: {"blink-dvr.service": "MainPID=2668844\nNRestarts=0\nActiveState=active\n", "blink-identity.service": "MainPID=1664023\nNRestarts=0\nActiveState=active\n", "blink-pi-standby.service": "MainPID=1664027\nNRestarts=0\nActiveState=active\n"}
+Available Pi RAM: 6202.0MiB; temperature
+52.1C at the final snapshot. No peak-memory claim.
+All three Dell workers alive; laptop helpers remain disabled/stopped.
+Temporary claim pause absent and recovery timer cleared: inactive.
+Private Pi frame/scoring optimization from the earlier pilot remains separate.
+
+Backups: Pi /home/dan/BlinkDVR/.deployment-checks/scoring-20261207/backup;
+Dell path recorded in work/scoring-20261207/backup.json. Detailed source pins,
+leases, byte hashes, response samples and per-clip outcomes accompany this report.

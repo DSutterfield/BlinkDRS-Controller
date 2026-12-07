@@ -1,0 +1,48 @@
+Dell analyzer maintenance — current December 7, 2026
+
+Topology/current release: Notes/Current-System-2026-12-07.txt in this repository.
+This directory preserves the tested permanent DRS01_SVR deployment, not a generic
+unattended installer for arbitrary machines. monitor1.1.1 / transport1.1.3 /
+inference1.0.63, three workers at Torch/OpenCV/proposal1/1/1. Pi stays one thread.
+
+Prerequisites: the already-qualified private Dell runtime and disabled/drained
+DellPilot, matching model/renderer/source fingerprints, Visual C++ runtime,
+protected Dell-specific SSH key directory, independently verified Pi host key,
+and the existing authenticated LAN connection. SSH binaries are external; verify
+transport-hashes.json before reuse. connection.example.json is a schema example
+only; populate connection.json and known_hosts locally after host verification.
+Never commit connection.json, keys, passwords, private catalogs or test footage.
+
+Install-Dell-Analyzer.ps1 creates the named startup task for LOCAL SERVICE and
+qualifies models/transport before enabling work. It refuses an existing permanent
+task/installation and is not an in-place updater. Re-running it on today's Dell
+is not a maintenance step. RDP may be closed; analysis must not depend on a user
+session. The permanent monitor uses bounded internal retries after helper exits.
+Native Task Scheduler hard-crash recovery remains a separately qualified concern.
+
+Updates: inspect Live View/recording first; keep Pi one thread, pause ONLY new
+claims with a clearly owned marker and recovery guard, drain existing leases,
+back up affected source/configuration, stage syntax/tests/hash checks, update
+paired Pi/runtime source fingerprints together, and verify all three actual
+models ready before releasing the owned pause. Do not reset jobs/catalogs or
+kill completed work to make a test pass. Never copy the mixed experiment tree.
+Do not transfer the laptop's private credential store or share the Pi database
+through SMB. Ordinary UI and controller use continues through the API.
+
+Completed results: keep exact token/packet bytes while controller/Live View is
+busy; renew independently, release the heavy gate while waiting. Actual input,
+review and lease fences still apply. A released/expired lease cannot be revived:
+the clip needs a new valid claim/inference/manifest. Do not relabel old packets.
+Claims use expiring tickets between serialized heavy actions. Source mismatch,
+human edits and real gallery changes must be handled, not bypassed.
+
+Tests (no live claims/SSH required): set BLINK_TEST_RUNTIME to the qualified
+helper runtime directory containing source/; otherwise the user's existing
+%LOCALAPPDATA%/BlinkDRS/PCHelper/versions/1.0.0 is used. Run tests/test_controller_wait.py
+and tests/test_priority.py with that runtime's Python. Native scheduling tests
+require Windows. The root controller tests/test_pc_helper_scoring_fences.py
+checks real input/review/gallery fences against isolated SQLite fixtures.
+
+Reports are in Notes/Reports-2026-12. Record startup/first-paint time separately
+from full archive load, and acceptance/actual work separately from queue waits.
+Do not equate quiet overnight arrival-limited clips/hour with loaded capacity.

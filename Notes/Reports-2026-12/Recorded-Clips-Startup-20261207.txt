@@ -1,0 +1,44 @@
+BlinkDRS Recorded Clips startup — December 7, 2026
+
+Installed Windows1.1.80, date updated December7. First request now loads the
+newest100 clips, making them usable before the complete archive is fetched.
+The list explicitly says older clips are loading; no archive cap is introduced.
+The full sync and subsequent incremental updates remain authoritative.
+Navigation/status events share startup completion instead of competing with
+its preview/full sequence. Full expansion preserves filters, row selection,
+scroll anchor and newer identity edits. During modal playback the full backing
+archive/cursor is retained without replacing visible rows; the deferred view
+is applied afterward. Bulk deletion waits for the complete archive.
+
+Observed timing
+Before: full baseline HTTP 21.858s for 4241clips,
+9180777bytes, before the old view could populate any rows.
+Newest100 HTTP probe: 0.383s.
+Installed WPF view: first100rows ready in
+0.334s; complete4243clip archive
+ready in 9.667s in that run. About controls confirm
+version1.1.80, December7. Staged repeat: first100 in
+0.334s, complete archive in8.836s.
+The complete-archive endpoint is unchanged. These observations include cache
+and live-workload variation; the change deliberately removes the full-archive
+wait from first display, rather than claiming every archive query is faster.
+Catalog counts vary while normal intake/retention continues.
+
+Verification
+Release publish: zero compiler warnings/errors. Eight startup regression
+scenarios passed on both staged and installed UI: fast preview, single shared
+baseline, context preservation, newer human labels, modal/deferred completion,
+failure/retry, preview fallback, and legacy fallback. Existing ReviewListSmoke
+passed for stable path grouping/order, captions, hover counts and review cues.
+Installed DLL/file hashes match the tested publish; About1.1.80/date verified.
+The older IdentityLabelSync harness has a stale endpoint/response fixture:
+both original1.1.79 and candidate fail its expected /identities assertion
+because the existing player uses /identity-snapshot. No playback source was
+changed for this fix, and the new startup test covers newer-label precedence.
+
+Pi/Dell source, analysis settings, services, model code and data unchanged.
+Pi health after testing: {"status": "ok", "blink_connected": true, "archive_available": true}.
+No helper or controller restart was needed. BlinkDRS was closed for install.
+Desktop shortcut continues pointing to the updated release directory.
+Binary backup: C:\Users\DanSu\Documents\Codex\2026-12-01\he\work\clips-startup-20261207\installed-before
+Source backup: C:\Users\DanSu\Documents\Codex\2026-12-01\he\work\clips-startup-20261207\source-before

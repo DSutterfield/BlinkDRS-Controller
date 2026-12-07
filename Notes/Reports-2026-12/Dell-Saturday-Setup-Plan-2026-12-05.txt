@@ -1,0 +1,122 @@
+BlinkDRS: Dell setup plan for Saturday, December 5, 2026
+Updated December 3: two laptops, no desktop, Dan as the only user and one active BlinkDRS editor initially. Saturday priorities are headless access, file sharing and analyzer performance over wired Ethernet. Planning only: no system or storage changes were made.
+
+OBJECTIVE AND ROLES
+
+The router continues managing the home network: local IP address assignment, routing, and Internet access. Pi remains the Blink controller, recording/archive server, authoritative catalog and final publication authority. The Dell becomes the primary always-on analyzer and file server. BlinkDRS initially runs on one of Dan's two laptops as the UI, with one editor at a time. The second laptop can be configured later. Remote Desktop is for administering the Dell, not for hosting the everyday BlinkDRS UI.
+
+Proposed layout:
+  Existing router: home LAN, IP addresses, Internet gateway
+       |-- Dell: wired Ethernet, analyzer and file shares
+       |-- Pi: Blink controller, archive and catalog
+       |-- Laptop 1: Dan's initial BlinkDRS UI
+       `-- Laptop 2: optional later UI, also used by Dan
+
+  Active laptop -- Pi API -- Pi catalog/archive -- jobs/results -- Dell analyzer
+  Both laptops -- authenticated SMB -- Dell USB file-share folders
+
+“Direct connection” is interpreted as wired Ethernet to the existing router/switch, rather than Wi-Fi. The Dell stays on the home LAN behind the router. Neither Dell nor Pi replaces the router. Internet-facing administration or file sharing is not part of this setup.
+
+Keep the live SQLite catalog on Pi and reach it through the API. Neither Dell nor laptop should open that database directly through an SMB share. SQLite recommends keeping the database engine and its file together, with API traffic crossing the network: https://sqlite.org/useovernet.html
+
+The Dell is the OptiPlex 3060 Micro, i5-8500T, 16 GB RAM, Windows 11 Pro and 256 GB NVMe. Its advertised specifications and installed condition will be verified on arrival. We will establish actual throughput before choosing concurrency. Integrated graphics/video acceleration will not be assumed to speed up our current model pipeline.
+
+USB DRIVE: WHAT THE ATTACHMENT ESTABLISHES
+
+Current volume: “2T Passport”, currently D: on the existing computer.
+File system: NTFS.
+Capacity: 2,000,364,236,800 bytes, displayed by Windows as 1.81 TB.
+Used: 98,203,021,312 bytes, displayed as 91.4 GB.
+Free: 1,902,161,215,488 bytes, displayed as 1.72 TB.
+Compression is unchecked and content indexing is checked.
+
+The properties dialog does not establish the physical drive model, SSD versus HDD, USB link speed or health. “Passport” and a volume name alone do not identify the medium. Verify those on Saturday. Preserve all existing files, labels, partitions and settings. No formatting, repartitioning or bulk permission changes are part of this plan. Its drive letter on Dell may differ from D:; identify it by model/serial/volume before creating anything.
+
+Initial storage allocation:
+* Dell NVMe: Windows, analyzer runtime/models, bounded private processing cache, logs and benchmark copies. Keep working clips local while analyzing. Set a modest initial cache cap, such as 30 GB, after checking actual free space; clean only validated derived/completed workspaces. Preserve Windows update/free-space headroom.
+* USB Passport: a new, clearly separated folder for network shares; existing approximately 91.4 GB of files left alone. Do not share the entire volume by default. Shared files and analyzer scratch should have separate directories and permissions.
+* Pi: existing recordings, catalog, references and archive layout stay in place. No archive migration on Saturday.
+* Backup: sharing the Passport does not make its own contents backed up. Decide a separate backup destination and retention policy before relying on it for important new files. Copying selected Pi backups there is possible only after capacity and existing data are inventoried; a live database file must not simply be copied mid-write as a supposed consistent backup.
+
+EQUIPMENT TO HAVE READY
+
+* Dell OptiPlex 3060 Micro and its correct power adapter.
+* Anyuse portable monitor, model PM1561P, with its stand.
+* Full-size HDMI-to-mini-HDMI cable: Dell HDMI output to the monitor's mini-HDMI input. This is mini-HDMI, not micro-HDMI; no DisplayPort adapter is required.
+* Separate USB power for the monitor: its USB power cable and original wall power adapter, connected to the monitor's USB-C power connection. HDMI carries the picture; USB supplies power. Use the monitor's original adapter for initial setup rather than relying on power from a Dell USB port.
+* USB keyboard and mouse connected to Dell.
+* Ethernet cable and an available home router/switch port.
+* Primary laptop with this chat available, on the same home network; the laptop may use Wi-Fi while Dell uses wired Ethernet.
+* Passport drive and its cable, with existing contents preserved.
+
+Monitor connection guide: https://m.media-amazon.com/images/I/C1sPMnTQOBL.pdf#page=7
+Dell rear connectors: https://dl.dell.com/topicspdf/optiplex-3060-desktop_Specifications3_en-us.pdf#page=10
+
+HEADLESS ACCESS — SATURDAY FIRST PRIORITY
+
+1. Connect the Anyuse PM1561P using HDMI-to-mini-HDMI for video and separate USB power from its adapter. Select HDMI in the monitor's input menu if it does not switch automatically. Connect the USB keyboard and mouse to Dell; a TV is not required. Verify service tag, CPU/RAM/NVMe, Windows Pro activation, Ethernet, storage health and fan/temperature behavior. Complete trusted Dell/Windows updates and required reboots before benchmarking.
+2. Use wired Ethernet for Dell and Pi through the existing router/switch. Proposed Dell hostname: BLINK-SERVER. The router remains the DHCP/network manager; use a DHCP reservation/stable network identity for Dell. Leave Pi's current address and API endpoint unchanged. Confirm the primary laptop can resolve and reach Dell; optionally test file access from the second laptop.
+3. Use separate administrative access and a standard analyzer account. These are operating identities, not additional BlinkDRS human users. Provision the analyzer's Pi credentials on Dell under the account that will actually run it. Do not assume the current laptop's DPAPI-protected credential files can simply be copied to another machine/account. Verify the saved Pi host-key fingerprint.
+4. Enable Remote Desktop with Network Level Authentication for Dan on the trusted home LAN. Test connection from the primary laptop; the second laptop is optional. Keep management access on the LAN; a future outside-home requirement can be designed separately. Microsoft guidance: https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/remotepc/remote-desktop-allow-access
+5. Configure AC power operation so the server does not sleep during service, while allowing the display to turn off. Choose update/restart timing and Dell power-loss recovery behavior deliberately. Confirm external USB storage remains available under sustained use and after reboot.
+6. Install the analyzer to start without an interactive sign-in, using a suitable service or scheduled task under its intended account. The current laptop helper uses a logged-in-user arrangement; that is not yet proof of unattended server operation. Test credentials, network access, paths, model loading and Windows job supervision in the actual noninteractive startup context. Do not use automatic Windows login as the solution.
+7. Acceptance test: reboot Dell, do not sign in through RDP, and verify from the primary laptop that the analyzer starts and claims a test job. Then connect/disconnect RDP and sign out; analysis must continue. Test reconnect after a routine restart before removing the temporary monitor/keyboard.
+
+NETWORK FILE SHARING — SEPARATE FROM BLINK'S CATALOG
+
+1. Agree which existing/new folders Dan wants available. Dan is the only human user, accessing files from two laptops; separate-person accounts and role design are deferred.
+2. Create only approved new folders, for example SharedFiles for Dan. Proposed UNC name: \\BLINK-SERVER\SharedFiles. Map it on the laptops if convenient; the UNC name remains the stable reference even if USB drive letters differ.
+3. Use authenticated SMB sharing with Dan's agreed share and NTFS permissions. The analyzer account needs its private cache/runtime access, not unrestricted access to existing documents. Keep guest access disabled; do not enable SMB1 or weaken SMB signing to get an old client working. Microsoft recommends authenticated sharing: https://learn.microsoft.com/en-us/windows-server/storage/file-server/enable-insecure-guest-logons-smb2-and-smb3
+4. Test from the primary laptop and optionally the second: read, create, modify, rename and delete a disposable file in the agreed share; confirm access is limited to intended folders and survives reconnect/reboot. File Explorer's specific-user sharing workflow is documented here: https://support.microsoft.com/en-us/windows/experience/connectivity-networking/file-sharing-over-a-network-in-windows
+5. Measure file copies without analysis, then with analysis running. Use disposable test files and verify the copied data. Do not use or overwrite existing Passport files as benchmark targets. Leave existing indexing alone during initial setup; investigate only measured interference and target any later adjustment to approved new/generated folders.
+
+ONE USER / TWO LAPTOPS — INITIAL SCOPE
+
+* Dan is the only user. Set up the current BlinkDRS UI on the primary laptop and use one editor at a time. Installing it on the second laptop is optional later work, not a Saturday requirement.
+* The active UI uses Pi's API and authoritative catalog. Recordings, labels and human confirmations stay centralized; laptop UI preferences stay local.
+* Once Dell becomes the primary analyzer, disable the current laptop's background analysis helpers after draining their jobs. Do not enable helpers merely because BlinkDRS is installed on the second laptop.
+* Test normal browsing, playback, review and confirmations from the active laptop while Dell analyzes. Existing human-confirmation and source-evidence protections remain in force.
+* No multi-person roles, additional reviewer accounts, simultaneous-editor support, per-user watch-history work or new authorization/conflict-handling features are scheduled for Saturday. The earlier concurrent-edit concerns are deferred until that requirement actually arises.
+* Separate administrative/analyzer operating accounts, if used for reliable unattended operation, are technical identities; they do not introduce additional human BlinkDRS users.
+
+ANALYZER BENCHMARKS — SAME RECOGNITION, MEASURED CAPACITY
+
+Freeze the currently deployed, verified runtime/models and portable renderer at setup time. The December 3 checkpoint is controller1.2.135, helper1.0.63, Windows UI1.1.79 and Pi worker1.0.2; recheck actual installed versions on Saturday. Use the exact tested runtime bundle/pins, not the mixed local development tree containing undeployed recognition work. Provision Dell-specific paths and credentials; give it unique worker ownership IDs derived from its hostname.
+
+Run private/copy tests first:
+1. Select a fixed corpus of original hash-verified clips and consistent reference/catalog snapshots. Include Person, Cat, Dog, mixed/unknown, difficult routes and representative durations; retain the existing corrupt-tail policy. Use known controls such as40907 and40906 where applicable. Never overwrite live labels with benchmark results.
+2. Establish one Dell worker with explicit CPU/OpenCV/proposal thread settings. Record cold initialization separately from warm steady processing; decoding, inference, transfer, Pi validation/scoring, publication and total turnaround should be distinguishable.
+3. Repeat the same corpus at two workers and three workers. Do not give every worker all six CPU cores. Hold recognition models, thresholds, frame schedule and quality checks fixed. Record CPU, peak committed/RSS memory, paging, disk/network I/O, temperature and sustained clock behavior. Warm local clip/reference caches deliberately and identify whether a trial is cold or warm.
+4. Check output equivalence: source/crop hashes and human-confirmation preservation must match. Compare detections, Types, tracks, identities and scores with the control. Investigate any platform/backend floating-point difference explicitly; do not lower recognition thresholds or relax evidence validation to make a benchmark pass. Do not enable hardware decoding/new model backends in the initial baseline.
+5. With each promising configuration, repeat while the active laptop browses/plays clips and while an approved SMB file copy runs. Measure complete-system throughput and Pi controller latency, not only Dell inference speed. Pi-side validation/scoring can remain a bottleneck even if Dell is fast.
+
+Then run a bounded live pilot:
+* Drain/pause the current laptop helpers first. Keep the existing global three-PC-slot limit; do not accidentally combine three Dell and three laptop workers. Start Dell at the proven worker count, increasing only after benchmark evidence.
+* Preserve Pi's one-thread fallback. Confirm Dell disappearance triggers the existing grace/fallback behavior, and Dell return fences/requeues unfinished Pi work safely. Normal boundary interruptions are reported separately from analysis failures.
+* Measure 3–4 hours initially; a longer unattended run can follow Saturday's checks. Track accepted/unique clips and clips/hour, all unfinished attempts, busy warnings, response median/p95/max/errors, queue availability and active-camera time. The new Dell has no promised rate before measurement.
+
+Reference measurements:
+* Pi overnight:38clips/17.4561hours=2.1769/hour;0analysis failures;0busy warnings;6688controller requests/0errors;p95 85.7ms,max428.9ms.
+* Pi daytime with Windows online/helpers paused:6clips/2.9917hours=2.0056/hour;0analysis failures;0busy warnings;1160controller requests/0errors;p95 84.6ms,max359.7ms. It averaged99.4%of its one-core CPU allowance. Different clip mixes and the six-clip sample prevent a controlled speedup claim.
+* For an actual hardware comparison, pair the same frozen corpus and distinguish total system turnaround from analysis-only time.
+
+Initial acceptance targets, to revisit with measured load:
+* No unexplained failed/aborted analyses, database-busy warnings, missing/duplicate publication, or changed human confirmations.
+* Recognition/evidence regression checks pass without relaxed settings.
+* No sustained paging or thermal throttling. Choose concurrency with memory/CPU headroom for Windows and file service; the fastest safe completed throughput wins, not the highest worker count.
+* Under a comparable idle-controller probe load, aim to keep p95 below150ms and no repeated responses above2seconds; these are initial targets, not a guaranteed limit for every UI operation. Active streaming, playback and large file transfers need their own user-visible checks.
+* The active laptop remains usable during analysis and file sharing. Unattended boot/restart works without RDP login; Dell failure does not stop Pi recording/archive/controller functions.
+
+SATURDAY ORDER AND STOPPING POINT
+
+Morning/arrival: hardware/OS/network checks, preserve/inventory USB data, prove remote access.
+Next: prove unattended analyzer startup and create/test a small authenticated share.
+Then: private one/two/three-worker benchmarks, followed by a bounded live pilot if outputs and controller behavior pass.
+Laptop: normal single-user browsing, playback and editing checks during Dell analysis. Second-laptop BlinkDRS installation and multiuser development are deferred.
+Unattended evening/overnight: only the configuration already proven during the day, with logging and automatic recovery. Saturday does not include multiuser development.
+
+Before cutover, preserve the old helper setup and back up affected configuration/source. If Dell tests fail, stop its new claims, drain/return owned jobs, and resume the existing helpers. Pi remains the controller/archive throughout. Do not restore a stale catalog over later human reviews. Keep a monitor/keyboard available until headless boot and recovery are proven.
+
+DECISIONS TO CONFIRM ON SATURDAY
+
+Which folders Dan wants shared, actual Passport model/health, where a separate backup will live, and the primary laptop connection details. Two laptops, no desktop, one human user and one editor at a time are confirmed. This is a setup plan; no configuration or storage changes have been made during preparation.

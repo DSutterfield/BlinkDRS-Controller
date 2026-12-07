@@ -1,0 +1,41 @@
+Pi frame processing and scoring optimization - December 6, 2026
+
+Five completed original-versus-candidate pairs: replay + scoring + publication 1181.1 -> 1054.3 seconds (10.7% less time).
+This excludes private catalog copying/import startup and does not measure live accepted clips/hour.
+Final comparison window: December 6, 2026, 11:13:12 AM-12:20:04 PM CST. One alternating-order pair per ordinary clip; timings are not a statistical confidence estimate.
+
+Clip      Original/reference(s)   Candidate(s)   Reduction
+40906         241.5                     212.0        12.2%
+40907         321.8                     294.0         8.6%
+40019         418.4                     357.7        14.5%
+40398          45.2                      43.9         2.8%
+40736         154.3                     146.6         5.0%
+40840         556.7                     407.9        26.7%  [larger-cache original-algorithm reference]
+
+Changes:
+- Reuse only exact, original-renderer frames within one replay attempt. Bound RAM/spill and validate source/renderer binding; original crop checks still run.
+- Keep the motion working set in a separate bounded cache; write temporary motion files only when evicted. Ordinary grayscale bank remains 64MiB; motion bank 512MiB in private validation only.
+- Read fresh scoring eligibility/data on every request, then reuse identical prepared training data before repeated JSON parsing/normalization. No cached identity decisions.
+
+Quality and failure audit:
+All six completed candidates match control replay, published detections (including confidence/crops/embeddings) and review state exactly. Difficult clip 40840 also passed an identical second candidate run. 38 focused regressions passed locally and on Pi.
+Original 64MiB baseline40840 aborted at its unchanged association budget. Earlier256MiB/eager-cache candidates also hit this budget; those failures are retained. The final candidate completed twice with unchanged time and memory guards. Its comparator is a reused successful original-algorithm 512MiB reference, not a successful stock 64MiB result.
+No recognition models, thresholds, source pixels, frame sampling, route mathematics or verification checks were relaxed.
+
+Resource and responsiveness audit:
+Peak process-tree RSS MiB: {"baseline": 425.1640625, "candidate": 984.73828125, "repeat": 985.58984375}. 1536MiB process-tree guard and 512MiB free-memory reserve retained.
+Controller requests=7076; errors=0; p95=95.0ms; maximum=509.6ms.
+Database-busy log matches: {"blink-dvr.service": 0, "blink-identity.service": 0, "blink-pi-standby.service": 0}.
+HTTP probes measure controller API responsiveness; no interactive Live View/recording session was load-tested. Those operations had priority and would stop the private test.
+
+Production:
+Pi remained 1/1/1 threads with 100% CPU quota. All 171 deployed source pins verified unchanged; three production services active. No live catalog writes from the benchmark. Laptop helpers stayed enabled, safely drained, then resumed claims after the owned pause was removed. No production deployment was performed.
+Live recovery verified: laptop slot 1 accepted clip 41781 at 12:26:07 PM CST, then claimed another clip. All three helper processes alive; owned cleanup timer inactive.
+The existing corrupt-final-frame clips retained their original files and used the same verified-prefix handling in both arms.
+The 512MiB motion setting is validated here for controller-side replay; it must not be applied blindly to Pi fallback inference, which also holds recognition models.
+
+Evidence:
+C:\Users\DanSu\Documents\Codex\2026-12-01\he\work\pi-opt-20261206-v4\candidate.patch
+C:\Users\DanSu\Documents\Codex\2026-12-01\he\work\pi-opt-20261206-v4\results-final\result.json
+C:\Users\DanSu\Documents\Codex\2026-12-01\he\work\pi-opt-20261206-v4\results-final\final-audit.json
+Remote isolated roots pi-opt-20261206, -v2, -v3 and -v4 retain experimental failures and catalogs.

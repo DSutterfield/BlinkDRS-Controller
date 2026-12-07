@@ -1,0 +1,8 @@
+{
+  "host": "192.168.0.124",
+  "port": 22,
+  "username": "dan",
+  "remote_root": "/home/dan/.local/share/BlinkDRS/pc-helper",
+  "host_key_type": "ssh-ed25519",
+  "fingerprint_sha256": "VERIFY_THE_PI_HOST_FINGERPRINT_BEFORE_INSTALLING"
+}

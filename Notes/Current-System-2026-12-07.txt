@@ -1,0 +1,121 @@
+BlinkDRS current system and release checkpoint — December 7, 2026
+
+CURRENT DEPLOYED SYSTEM
+Windows UI: BlinkDRS1.1.80, updated December7.
+Pi controller:1.2.136, updated December7; authoritative catalog/archive.
+Analyzer helper/inference:1.0.63. Dell monitor1.1.1, transport1.1.3.
+Dell DRS01_SVR: Windows11Pro, i5-8500T,16GB, wired Ethernet; three workers,
+Torch/OpenCV/proposal1/1/1. Runs as LOCAL SERVICE/session0, independent of RDP.
+Pi remains controller/archive and one-thread fallback; Pi validation is serialized,
+one thread with one-core CPU quota. Existing configured memory guards retained.
+The two laptops are UI clients. Laptop helpers are disabled. Dan is the only
+editor initially. The router supplies LAN addressing/routing/Internet; it does
+not host BlinkDRS's authoritative catalog. Dell supplies authenticated SMB file
+sharing. No Internet-facing RDP/SMB was introduced, and storage was not formatted.
+
+SOURCE AND RELEASE REPRODUCTION
+The active controller source is reconciled to a fresh fingerprint-verified Pi
+capture:171 helper/analysis source pins plus3 Pi-only worker/supervisor/index
+modules. See deployments/2026-12-07/pi-runtime.json. The standby policy hash is
+recorded without committing that machine's mutable configuration or credentials.
+The Git tag deployed-pi-1.2.136-20261207 identifies this deployed baseline.
+Git can normalize line endings; tools/export_pinned_runtime.py reconstructs and
+verifies all174 deployed byte sequences before writing a NEW offline folder.
+It never installs, enables a helper, changes data, or restarts a service.
+Model/renderer assets remain external and must match their existing verified
+fingerprints. Do not deploy a whole experimental directory or mixed source tree.
+
+tools/dell-analyzer contains the permanent monitor/wrapper, retained-result wait,
+queued-claim priority, atomic metadata writer, installer/restart scripts, package
+manifest, expected recognition configuration and strict SSH transport source.
+The installer is for the already-qualified DRS01_SVR runtime/pilot, not a generic
+fresh-machine bootstrap. No private SSH identity, known_hosts file, password,
+transport executable, model bundle or live connection configuration is shipped.
+See tools/dell-analyzer/RUNBOOK.txt for prerequisites and maintenance boundaries.
+
+DECEMBER1–3 PI WORK
+Status-write contention, offline-PC lookup indexing, PC-return handling and Pi
+memory/aborted-analysis controls are retained in the reconciled runtime. The
+corresponding implementation history and measured overnight/daytime tests are
+in Notes/Pi*.txt and Notes/Reports-2026-12. Pi stays at one thread; recognition
+models/thresholds and human decisions were preserved. A configured systemd
+memory setting is not a claim that every kernel exposes memory.max; observed
+process-tree/available-memory measures and configured bounds are recorded in
+the individual reports. Do not substitute an unmeasured overnight peak.
+
+DECEMBER5–6 DELL BRING-UP AND TESTS
+Headless RDP and authenticated file sharing were established. Windows/firmware
+updates and hardware checks completed. Private model runtime and Visual C++
+prerequisite passed. Controlled same-clip1/2/3-worker and thread comparisons,
+safe laptop drain, three-hour live pilot and permanent unattended installation
+are documented in Notes/Reports-2026-12/Dell*.txt. The Dell became the primary
+analyzer; laptop helpers remain stopped. Native Task Scheduler hard-crash
+restart qualification is distinct from the monitor's tested internal retry
+loop and reboot/logoff independence; do not overstate a native failure test.
+
+DECEMBER7 LIVE VIEW / SCORING / QUEUES
+Transport1.1.2 retained completed packets and renewed leases while Live View had
+priority. Video frames continued during the45-second hold. Its initial
+end-to-end acceptance test did NOT pass: scoring kept retrying and the old
+41956 lease eventually released. That negative result remains in the report.
+
+Controller1.2.136 fixes repeated scoring caused by unrelated recording arrivals
+advancing a global Type counter. It revalidates exact pinned clip/reference
+inputs and effective scoring-gallery eligibility instead of discarding valid
+name scoring. Real identity changes still rescore; own-clip reviews, changed
+references, zones, source bytes and ownership/publication fences remain checked.
+Slow preparation stays outside the short SQLite publication transaction.
+Transport1.1.3 tracks fresh waiting claims between serialized validations;
+the previous two-second advisory alone did not prevent claim starvation.
+Tickets expire and priority is bounded. No heavy-RPC parallelism was added.
+
+41956 was accepted under a NORMAL FRESH LEASE. Its old lease was never revived
+and its saved packet was never relabeled. The new eight observations, route
+evidence and recording fingerprint exactly matched the retained analysis.
+Validation accepted despite6 Type-counter changes, with zero scoring retries.
+Three observed post-update clips accepted, zero failures/RPC errors/DB-busy
+warnings. Next-work requests began0.52–0.71s after acknowledgement, all with
+zero validation-gate wait; package preparation16.03–18.92s. Controller API:
+294requests,0errors,p9535.3ms,max88.2ms.64 focused tests passed; seven portable
+scoring tests and eleven portable Dell tests are versioned. These are bounded
+verification samples, not a sustained capacity benchmark; real validation still
+takes time. Models, thresholds and human-review protections were not changed.
+
+RECORDED CLIPS UI1.1.80
+The old first request assembled the entire archive before showing any rows:
+21.858s/4241clips/9.18MB in the measured baseline. The UI now shows the newest
+100 first and fills the complete archive in the background. Installed test:
+first100 in0.334s, complete4243 in9.667s; staged run first100 in0.334s, complete
+4245 in8.836s. Counts/cache/load vary; the backend full-sync endpoint was not
+optimized by this change. There is no100-clip archive cap. Filters, selection,
+scroll anchor and newer human identity snapshots survive expansion. Modal
+playback retains visible rows/cursor, deferred views apply afterward, and bulk
+deletion waits for complete scope. Startup/navigation/status reads coalesce.
+Eight startup cases and existing ReviewListSmoke passed on the tested UI.
+The older IdentityLabelSync fixture expects an obsolete endpoint/array: both
+old1.1.79 and new1.1.80 fail that same stale assertion. No player source was
+changed; the new startup suite covers newer-label precedence explicitly.
+
+UNRELEASED WORK IS PRESERVED, NOT PROMOTED
+experiments/unreleased-source-checkpoint-20261207 preserves the pre-audit
+working variants and fingerprints, including older recovery changes. Its
+manifest identifies differences from deployment; some files are reference
+copies already equal to deployed source. Offline recognition/recovery results
+and known failed gates remain in their dated experiment folders and Notes.
+
+experiments/pi-validation-20261206 preserves the separate frame-reuse, lazy
+motion-spill and scoring-preparation candidate, originals, reference sources,
+tests and audit harness. It remains NOT permanently deployed. A private live
+pilot observed higher throughput but included failures, instrumentation
+exclusions, memory differences, cache/order/workload effects and bounded quality
+samples. The full report retains those limits. Do not enable the512MiB motion
+cache in model-loaded Pi fallback without its required memory/quality gates.
+
+PRIVACY AND MAINTENANCE
+Recordings, crops, catalogs, credentials, private keys, runtime binaries/model
+weights, generated ZIPs and raw logs stay local. Source, non-secret configuration,
+patches, aggregate reports and test evidence are versioned. A source checkpoint
+is not a deployment. No running controller/analyzer was changed or restarted
+while documenting/committing this checkpoint. Never restore an old catalog over
+newer reviews. Preserve backups and revalidate real source/lease/review guards
+before accepting any later result; never rewrite a retained packet's token.

@@ -1,0 +1,52 @@
+Dell accepted-throughput investigation — December 6, 2026
+
+Finding
+Dell's lower accepted rate is substantially affected by the conservative Pi acceptance pipeline and worker scheduling, not explained by slow Ethernet or longer source clips. Hardware speed has not been isolated in a matched laptop/Dell trial. No production settings or source were changed during this investigation. Pi remains one thread; normal laptop analysis continues; Dell pilot remains stopped.
+
+Measured evidence
+37 accepted clips in the three-hour window;39 completed including drain. Reconciled39 accepted tokens with41 commit RPCs. The following per-clip timings cover all39 completed clips, including drain. Retained pending-result timestamps approximate when Dell analysis finished. The input/analysis interval also includes downloads, reference preparation and encoding; it is not pure model inference.
+
+Stage                                  Median       Mean
+Claim queue wait                       115.59s      156.06s
+Pi claim/export service                 16.05s       16.15s
+Claim returned to completed packet     317.71s      315.03s
+Packet to commit request start            0.96s        0.97s
+Commit queue wait, summed per clip       67.88s      125.78s
+Pi commit service, summed per clip      174.92s      223.22s
+Completed packet to accepted            257.88s      349.40s
+
+Queue waits overlap work on other workers and cannot be added together as a predicted speedup. The common claim/commit gate was occupied78.57% of the three-hour window:7855.54seconds in commit service and629.86seconds in successful claim/export service. These are remote RPC elapsed intervals after gate acquisition, not Pi CPU utilization. There was no stage profiler inside replay/scoring, so that split remains unknown.
+
+Transport
+Recorded in-window downloads:67 calls, median0.594s, p95 3.750s. Uploads:40 calls, median0.516s, p95 0.610s. Median result packet557441bytes. Transfers are seconds beside minutes of analysis/acceptance. No observed database-busy warnings or analysis failures. Network/storage upgrades are not supported as the first remedy by these timings.
+
+The comparison used different policies
+Dell:three workers, Torch/OpenCV/proposal1/1/1; Pi claim AND commit share one serialized gate, each resource-limited RPC CPUQuota100%; tested exact disk-backed frame stores64MiB per bank.
+Laptop:three workers, logged Torch2/OpenCV3, existing proposal setting3; stock transport permits overlapping claim/commit RPCs, per-RPC CPUQuota150%. Pi fallback itself remains one thread in both cases. Thus27 laptop acceptances in the preceding hour versus12.33/hour on Dell is not a hardware-only comparison.
+Dell CPU:i5-8500T six cores/six logical processors. Laptop:i5-8365U four cores/eight logical processors. Core counts alone do not establish per-clip speed.
+
+Workload
+Dell39clips:mean13.771s, median15.030s. Laptop baseline27clips:mean15.236s, median15.040s. Dell clips were not longer on average; subject count, motion, difficult crops and reference state can still differ. The same frozen clips on both machines are needed to quantify hardware/thread effects.
+
+Long-tail retry
+Clip41608 had two retry_scoring responses followed by acceptance on the third commit, all using the same saved evidence. Combined commit service1524.95s (25.42minutes), combined queue wait357.52s; packet-to-accept1886.62s (31.44minutes). This was an input/scoring-revision retry, not a failed analysis. Current Coordinator.commit caches replay only inside one RPC's three-attempt loop; a new RPC resets replayed=None and starts route replay again. The logs do not identify which input/scoring revision changed, so human edits or a specific camera event cannot be blamed.
+
+Recommended improvements, in order
+1. Instrument an isolated frozen-clip acceptance run on Pi to separate source verification/route replay, reference preparation, name scoring, revision retries and SQLite publication. Use one thread and the existing CPU/memory/controller guards. This identifies the costly stage before a production rewrite.
+2. Reduce repeated safe work during scoring-only retries. Candidate:retain independently validated immutable source/route intermediates, keyed by exact evidence, video, manifest, references, zones and source version, with bounded memory/disk lifetime. Re-run live-catalog-dependent detail checks and fresh name scoring, plus every existing input/ownership/publication fence. Current source comments intentionally disallow cross-attempt source-crop caching, so this needs an explicit contract change and tampering/invalidation regression coverage. It is not safe to cache the whole accepted result or trust Dell-provided decoded pixels.
+3. Consider a single persistent, one-thread Pi validator rather than a fresh Python/SSH validation process for every call. This may avoid repeated imports/preparation and enable properly guarded reuse; savings remain unmeasured. Release clip-scoped buffers between jobs and retain real memory/reserve guards. Do not keep unbounded models or frame banks resident.
+4. Test Dell Torch2 with OpenCV/proposal left at1 against the existing1/1/1 baseline, on exactly the same frozen corpus with three workers. Dell-only setting; Pi remains one thread. Require equivalent reviewed observations, identities, routes/crops and confidence/ranking checks, plus healthy controller timing/memory. Faster inference may help, but the serialized Pi acceptance stage will limit end-to-end gains.
+5. Revisit queue scheduling only after profiling. Claims wait behind long validation, leaving completed Dell workers idle. A bounded queue could distinguish prepared input, Dell inference and pending validation while preserving at most three authorized leases, fencing and one-thread Pi resource limits. This is a protocol/scheduler change, not permission to launch extra workers or remove serialization without measurement.
+
+Do not improve speed by skipping original-pixel checks, reducing frames/resolution, weakening matching thresholds, removing revision fences, increasing Pi threads, or running several unguarded Pi validations. These would change the quality/responsiveness constraints. Increasing Dell workers alone is not the first experiment.
+
+Validation required before any deployment
+Use frozen person, cat, dog/mixed and difficult footage plus clip41608 if its pinned inputs can be reconstructed. Compare canonical packets and independently replayed/published review state, source crops, identities and Type rankings against controls. Test human Type/name/crop/zone changes, input tampering, changed recordings, lease expiry, duplicate/lost acknowledgements, scoring-only retries, and cleanup/restart memory. Deploy only a measured candidate that preserves these behaviors, then repeat a bounded live pilot with safe laptop drain/recovery.
+
+Evidence
+work/dell-live-20261205/bottleneck-analysis.json
+work/dell-live-20261205/retained-timings.json
+work/dell-live-20261205/clip-metadata.json
+work/dell-live-20261205/dell-final/data-rpc-events.jsonl
+work/dell-live-20261205/dell-final/transport-transport-events.jsonl
+Pinned pc_helper_client.py, pc_helper_queue.py, pc_helper_bridge.py and pc_helper_route_transfer.py from installed helper1.0.63/source171.

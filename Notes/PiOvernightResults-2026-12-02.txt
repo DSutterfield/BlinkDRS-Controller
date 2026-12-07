@@ -1,0 +1,24 @@
+Pi overnight comparison — December 2, 2026
+
+Production remains one Pi slot, AI/CV/proposal threads1/1/1, CPUQuota100%. Current controller healthy, all170paired source pins verified unchanged, helper config/policy unchanged, three PC helper slots active. No production changes were made during this check.
+
+                          Prior night       Measured night
+Worker-window hours       17.1615           16.3926
+Completed Pi clips        17                6
+Completed clips/hour      0.9906            0.3660
+DB-busy warnings           3193              0
+Failed/aborted attempts*   4                 30
+PC-return interruption    1                 1
+
+Completed throughput fell63.05%. Different clip mix and processing stages mean this is an observed workload comparison, not proof that either database fix caused the regression.
+
+*Prior night had4explicit animal-analysis failures. This night had no recorded explicit animal-budget exceptions, but30attempts ended unfinished before the PC returned:23retired and7released. Final morning attempt was also retired, bringing total unfinished to31including the legitimate PC-return interruption. Six accepted out of37attempts. At least15distinct memory-pressure guard events were captured in30-second status samples; additional short events may not have been sampled, so the remaining15overnight aborts are not individually attributed. Captured RSS exceeded the unchanged1536MiB cap while over5GiB system memory remained available. Do not equate zero budget exceptions with zero failures.
+
+Recorder correction: its raw failure classifier treats generic LostLease as a PC-return interruption. Memory/signal stops use that same message. The raw zero-analysis-failures field is misleading; audited lease-state counts and memory samples above take precedence. Correct the recorder classification before another run.
+
+Controller responsiveness while PC absent:6393requests,0errors, median8.10ms,p95 83.53ms,max437.05ms, none over2seconds. No previous-night continuous latency series exists, so a latency change percentage cannot be claimed. No active Live View/recording session occurred during measurement. Night peak68.166C; no throttling; minimum available5198.8MiB; three samples reported internet unreachable; no catalog/journal monitoring errors or missing exposure time. Queue never empty: minimum49queued jobs while PC absent.
+
+Database contention improved, but completed throughput did not. Worker peak memory and termination during the analysis pipeline are the next investigation target. Thread count and memory protections have been retained.
+
+Detailed audited evidence: Pi-overnight-results.json
+Original raw recorder report: Pi-overnight-recorder-raw.json

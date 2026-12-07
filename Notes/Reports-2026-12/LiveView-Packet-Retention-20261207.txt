@@ -1,0 +1,37 @@
+BlinkDRS Live View packet retention and claim handoff — December 7, 2026
+
+Dell transport 1.1.2 deployed; permanent monitor 1.1.1 and inference runtime
+1.0.63 unchanged. Pi production source hashes remain exact, one thread and
+100% one-core standby quota retained. Laptop helpers remain disabled.
+
+Completed Dell packets now wait through Live View/controller pauses with
+the same token and bytes, while heartbeats continue. They resume validation
+when the controller is idle. Waiting does not hold the serialized validation
+gate. Accepted results give claims a bounded two-second handoff opportunity.
+Fresh source/review/ownership guards and recognition settings remain intact.
+Scoring retries retain the packet within the existing actual-service budget;
+queue and Live View idle time no longer consume that scoring-work budget.
+
+Verification: 9 transport tests and 6 existing backend fence tests passed.
+Real Live View test final state: stopped.
+Exact-token/hash acceptance: null
+The 45-minute acceptance deadline expired while the original token remained
+leased with heartbeats. Packet retention during Live View passed; full
+same-packet acceptance was NOT demonstrated. The test timeout did not cancel
+the ongoing production job. Scoring retries remain a separate unresolved issue.
+Lease renewed during the observed 45-second packet hold; video frames
+continued and health requests passed. API timing sample: {'n': 63, 'median': 0.025396899960469455, 'p95': 0.07104010001057759, 'max': 0.1292247999808751}.
+Post-deployment first-claim handoffs (small sample): [{"catalog_id": 41955, "request_delay": 0.7449848651885986, "gate_wait": 921.8119999999981, "outcome": "claimed", "next_catalog_id": 41958}, {"catalog_id": 41957, "request_delay": 0.42829203605651855, "gate_wait": 14.812000000005355, "outcome": "claimed", "next_catalog_id": 41959}]
+This is not a sustained throughput benchmark. The bounded handoff does not
+guarantee all waiting claims precede another validation; multiple queued
+claims can still wait behind long scoring. No latency improvement is claimed
+without completed handoff measurements. Long Pi scoring/route work can still
+delay acceptance; route-association limits are unchanged. One other clip,
+41954, returned for retry after its existing route-association time limit.
+No result was forced through a failed source/review/lease guard.
+
+Final Pi state and individual clip outcomes are in the companion JSON.
+Temporary Live View stopped; both owned timers inactive; claim pause absent.
+Pi services active with unchanged PIDs and zero restarts/database-busy warnings.
+Laptop helpers disabled/stopped; Dell monitor and all three workers alive.
+Overnight audit: Dell-Overnight-and-Health-20261207.txt/.json.

@@ -1,4 +1,4 @@
-"""Pi standby supervisor 1.0.1, 2026-11-26: keep models out of idle memory."""
+"""Pi standby supervisor 1.0.2, 2026-12-01: avoid no-op status writer locks."""
 import argparse
 from contextlib import closing
 import hashlib
@@ -14,8 +14,8 @@ import sys
 import time
 from urllib.request import urlopen
 
-VERSION='1.0.1'
-UPDATED='2026-11-26'
+VERSION='1.0.2'
+UPDATED='2026-12-01'
 def memory_budget(pid=None,proc=Path('/proc')):
  """Fail closed when Linux memory measurements are unavailable."""
  available=None;parents={};rss={}
@@ -57,10 +57,19 @@ def hand_back(worker,db):
   tokens=[r[0]for r in c.execute("SELECT token FROM pc_helper_leases WHERE owner=?AND status='leased'",(worker.OWNER,))]
  return sum(bool(worker.return_to_pc(db,token))for token in tokens)
 def label_local(worker,db):
+ # A no-op UPDATE still needs SQLite's single writer lock. Read first so an
+ # already-correct display label cannot contend with reviews or publication.
+ with closing(worker.connection(db))as reader:
+  needed=reader.execute("""SELECT 1 FROM identity_analysis_jobs
+   WHERE state='running'AND message<>'Pi standby analyzing'AND catalog_id IN
+   (SELECT catalog_id FROM pc_helper_leases WHERE owner=?AND status='leased')
+   LIMIT 1""",(worker.OWNER,)).fetchone()
+ if needed is None:return False
  with closing(sqlite3.connect(db,timeout=.2))as c,c:
-  c.execute("""UPDATE identity_analysis_jobs SET message='Pi standby analyzing'
+  changed=c.execute("""UPDATE identity_analysis_jobs SET message='Pi standby analyzing'
    WHERE state='running'AND message<>'Pi standby analyzing'AND catalog_id IN
    (SELECT catalog_id FROM pc_helper_leases WHERE owner=?AND status='leased')""",(worker.OWNER,))
+  return changed.rowcount>0
 def recover_orphans(worker,db,folder):
  import fcntl
  with (folder/'worker.lock').open('a+b')as lock:

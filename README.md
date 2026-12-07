@@ -1,3 +1,5 @@
+Current BlinkDRS system/release checkpoint: Notes/Current-System-2026-12-07.txt. Older examples and dated experimental notes are historical.
+
 # BlinkDRS Controller
 
 The Raspberry Pi controller for the BlinkDRS project. It downloads and catalogs Blink clips, provides the API used by the BlinkDRS Windows application, and handles camera controls and Live View. The original browser dashboard remains available as a legacy interface.

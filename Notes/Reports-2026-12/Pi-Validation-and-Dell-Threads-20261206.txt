@@ -1,0 +1,64 @@
+Pi validation profiling and Dell thread comparison — December 6, 2026
+
+Pi validation profiling
+One-thread private frozen-input tests; no production catalog writes. Five of six cases completed; mixed Dog/Cat40840 reached the existing Offline route-association budget. The budget, recognition models, frames, thresholds and publication checks were not relaxed. This is a private validation failure, not a newly failed live catalog job. Remaining cases were collected separately after another safe laptop drain; original failure evidence was preserved.
+
+Clip   Result    Replay total  Route recovery* Detail paths* Name scoring Publication
+40906  pass      228.36s       84.06s          127.27s       0.007s       0.114s
+40907  pass      243.37s       91.61s          144.40s       88.53s       0.466s
+40840  timeout   299.46s       291.43s         not reached   not reached  not reached
+40019  pass      291.13s       122.21s         160.36s       106.10s      0.254s
+40398  pass      44.77s        37.39s          not required  0.019s      0.017s
+40736  pass      25.88s        18.40s          not required  114.14s     0.200s
+
+*Route recovery and detail paths are inclusive components of replay total. Other instrumented reference preparation, ranking and crop callbacks overlap these intervals; do not add them again. Function CPU measurements exclude CPU consumed by external FFmpeg children. Replay totals are measured frozen-input pipeline calls, not a full Coordinator.commit RPC. Private setup/catalog copying/import time is outside these stage totals. The full RPC's live lease/revision fences and scoring-retry interactions were not replayed by this stage profiler.
+
+Person40906 and six-cat40907 replayed and published outputs exactly match their prior uninstrumented Pi controls. All five completed cases passed the existing original-source/route-evidence validation and private publication pipeline. This does not establish that the two-thread Dell candidate preserves downstream identity ranking; these Pi profiles used the original one-thread Dell evidence.
+
+The existing route budget is measured at checkpoints in motion association; a checkpoint may only observe the timeout after decoding/setup or an expensive operation. Total replay/route-function wall time is not the numeric budget itself. No failed case was made to pass by extending it.
+
+Pi safety and responsiveness
+3904 sampled HTTP requests,0 errors, p95=98.78ms, maximum607.69ms. Peak sampled profile process-tree RSS431.86MiB, below1536MiB guard;512MiB system reserve guard retained. No memory, thermal or controller-response safety stop. DVR, identity and standby journals each have0 database-busy warnings in the profiling interval. All171 production source pins unchanged; fallback CPUQuota100% unchanged; profile units also100% with AI/OpenCV/proposal1/1/1. Profile units and owned cleanup timer are inactive. Claim pause removed, all three laptop helpers alive and claiming fresh clips. Dell production pilot remains disabled. Source recordings, human labels and live catalogs were not altered by the private tests.
+
+Dell comparison
+Original six frozen clips, same pinned runtime/models/renderer/settings. Three workers; only Torch thread count varied. OpenCV/proposal remained1.
+
+                        Torch1 baseline   Torch2 candidate
+Completed analyses      6                 6
+Analysis failures       0                 0
+Trial elapsed           936.438s          796.421s
+Private clips/hour      23.066            27.121
+Sum inference times     2217.437s         2035.859s
+Model loading/worker    106.0s            27.33–27.38s
+Controller requests     740               616
+Controller errors       0                 0
+Controller p95          129.77ms          120.86ms
+Controller maximum      350.27ms          386.09ms
+Minimum available RAM   6.819GiB          6.801GiB
+Peak combined workerRSS 4711.13MiB        4807.43MiB
+
+Inference time fell8.19% across the same six clips. The raw private rate rose17.58%, partly due to shorter second-trial startup, and must not be called a controlled17.58% model speedup. No final warm Torch1 repeat ran:the strict recognition-packet guard stopped the candidate after all six Torch2 clips completed. No accepted-live-throughput trial was run here, so these are private computation rates, not accepted clips/hour.
+
+Recognition audit
+All six new Torch1 packets match the original frozen benchmark byte for byte. Torch2 produced one exact packet and five different packets. Recursive comparison found only numerical value differences:dictionary keys, list lengths and nonnumeric values match in all six cases. Maximum absolute numerical difference0.0001220703125; all detection counts and subject-type sequences match. No crop-data changes or frame-index changes were found; the differing values are feature vectors, numerical proposal geometry and associated floating-point evidence. Numerical equality is not guaranteed by changing CPU parallelism. These observations are not proof of worse recognition, but they do not qualify the candidate against the strict exact-packet requirement. Pi replay/naming/ranking/publication of these Torch2 packets has not been compared. Keep production thread settings unchanged pending that validation.
+
+Per-clip inference, seconds(Torch1→Torch2)
+40906 Person       311.781→286.141
+40907 six Cats     399.688→364.140
+40840 Dog/Cat      464.422→444.906
+40019 mixed        514.656→478.812
+40398 difficult    257.469→229.625
+40736 Cat          269.421→232.235
+
+Performance implication
+Pi route recovery/detail-path replay is a major cost, and identity scoring dominates some other clips. SQLite publication is not the principal time sink in these frozen tests. Source crop-check callbacks were small compared with the complete route/detail passes; dropping source verification would violate the contract and is not justified by these measurements. The larger opportunity is to investigate shared exact original-frame decoding across route/detail validation, and safely reuse immutable model/reference descriptors in scoring. Retain fresh identity decisions and every input/ownership/revision/publication fence. Profile decode/flow inside the40840 timeout before choosing an implementation; the current stage profiler does not separate all decoding, motion, model, disk and scheduler costs.
+
+Recommendation
+Keep Pi and production recognition settings as they are. Treat Dell Torch2 as a modest computation gain requiring downstream recognition qualification, not a demonstrated accepted-throughput fix. Prioritize a guarded one-thread Pi optimization on frozen cases, including40840, with source/crop/route and published identity-state comparisons. Do not solve the timeout by reducing footage, skipping checks or raising budgets.
+
+Evidence
+work/dell-profile-20261206/final-summary.json
+work/dell-profile-20261206/pi-results/*
+work/dell-profile-20261206/dell-results/*
+work/dell-profile-20261206/thread-diffs/comparison-*.json
+Original archives:profile-results.zip and Dell-Thread-Results.zip

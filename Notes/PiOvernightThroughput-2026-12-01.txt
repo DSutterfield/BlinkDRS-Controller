@@ -1,0 +1,25 @@
+Pi overnight throughput measurement — December 1, 2026
+
+Recorder1.0.1 (2026-12-01) running as an unprivileged dan system transient service blink-pi-overnight-20261201.service on Pi. Source in experiments/pi-overnight-20261201. Read-only production catalog access; output files confined to:
+/home/dan/BlinkDVR/.deployment-checks/pi-throughput-20261201/overnight-20261201
+
+Purpose: compare actual production Pi completions overnight following supervisor1.0.2 status-write fix, standby worker1.0.1 read-first PC-return fix, and pc_helper_acceptance index. Keep Pi one slot, threads1/1/1, CPUQuota100%, source/helper policy unchanged. No PC shutdown or helper disable was performed. PC presence was still true at setup; user can power PC off normally.
+
+Prior-night baseline saved baseline.json and baseline-journal.jsonl. First worker launch2026-11-30 19:45:17 Central to PC-return interruption2026-12-01 12:54:58 Central:17.161495h,17accepted clips,0.990590clips/hour,4analysis-failed attempts,1PC-return interruption,3193database-busy warnings. Window is reconstructed from logs, not a physical power/offline sensor. No prior-night HTTP latency recorder exists.
+
+Recorder samples every30seconds: production PC-presence gate, new Pi lease states, accepted Pi clips, queue states, standby/worker status, controller health/Live View/recording status, temperature/free memory/throttling. Clip-list endpoint every2minutes. Standby journal cursor drained every2minutes and at exit. Hash/config/quota invariants checked every5minutes; all170paired pins verified at startup. CPUQuota20%, Nice19, IOWeight1 apply ONLY to the recorder, not Pi analysis; this bounds observer load. Source invariants and responsiveness samples are observational and never interrupt or requeue production work.
+
+One overnight cycle: wait for PC absence, then after at least1continuous hour offline, stop once helper presence returns continuously for5minutes. Bounded30hour maximum from recorder start. Short reconnects/unknown samples reset the return timer, not the run. Prior preflight samples retained in preflight/ and preflight-user-service/. The initial user-service preflight was replaced because Linger=no; final collector runs in system.slice as User=dan and survives SSH logout without changing account linger settings. Summary tests passed for missing-time exclusion, offline-only HTTP metrics, failed-attempt vs PC-return separation, rate calculation, transient reconnect/unknown samples.
+
+comparison.json and comparison.txt refresh each sample and finalize automatically on Pi. They report accepted clips and unique clips per observed offline hour, matching first-worker-launch-to-PC-return rate vs prior night, per-worker failure reasons, interrupted attempts, DB warnings, endpoint median/p95/max/errors, queue conditions, resource/network observations and changed-setting alerts. Raw samples.jsonl, http-samples.jsonl, journal.jsonl retained.
+
+Caveats: PC absence uses the unchanged180second accepted-work grace and active lease expiry rules, not physical power state. Sampling boundaries have about30seconds uncertainty. Exclude unknown/long-gap exposure. Different clip mix, queue supply, cloud/network and live camera use can affect rates. Observer CPU scheduling is included in response timings. Do not claim before/after controller latency improvement without a prior-night series. Initial status snapshots still show the old stopped worker1.0.0 until a fresh1.0.1 worker launches; standby supervisor's live pinned worker hash is1.0.1.
+
+Retrieval next time: run the verified SSH helper with work/overnight-status.sh; download comparison.json and comparison.txt from the directory above to user-facing outputs. Read monitor-error.json if present and check systemctl status blink-pi-overnight-20261201.service. Do not mistake a non-running successfully completed transient unit for failure; inspect report state/stop_reason.
+Local setup snapshots:
+C:/Users/DanSu/Documents/Codex/2026-12-01/he/outputs/Pi-overnight-baseline.json
+C:/Users/DanSu/Documents/Codex/2026-12-01/he/outputs/Pi-overnight-measurement.json
+The local measurement JSON is an initial snapshot and will not update while the PC is powered off; the live report is saved on Pi. No desktop automation or automatic notification has been scheduled.
+
+
+FINALIZED December2morning: see PiOvernightResults-2026-12-02.txt. Recorder stopped; production unchanged. Important audit correction: generic LostLease also means memory/signal cancellation. Original zero-analysis-failures field is not a clean-run assessment; use audited lease-state/safety-event counts. Correct this classifier before reusing experiments/pi-overnight-20261201/pi_overnight_monitor.py.

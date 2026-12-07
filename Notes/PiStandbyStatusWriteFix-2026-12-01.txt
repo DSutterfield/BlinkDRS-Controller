@@ -1,0 +1,36 @@
+Pi standby status-write fix — December 1, 2026
+
+DEPLOYED: standalone standby supervisor 1.0.2, dated 2026-12-01.
+SHA256: 9291d9ffc7d6d19641aa4d452b4bcfc53d7e64a83371b02b1b51b0c74bca64aa
+The label_local function reads first and skips SQLite writer acquisition when its display label is already correct. The guarded UPDATE still rechecks job state and lease ownership. Isolated held-writer, label transition, PC ownership, and takeover-race tests passed.
+
+Only the idle standby supervisor restarted. Controller API/build remains 1.2.134; the controller and identity service processes were unchanged. Three PC slots, Pi worker 1.0.0, one Pi slot, AI/CV/proposal threads 1/1/1, CPUQuota 100%, memory reserve behavior, and all three excluded features were preserved.
+
+Effective unit override: /etc/systemd/system/blink-pi-standby.service.d/ followed by 80 lowercase z characters and -standby102-20261201.conf.
+Release integration: this override has higher lexical precedence than earlier release overrides. It pins supervisor self-sha, worker-sha, and policy-sha. When updating helper/controller source policy pins, inspect the EFFECTIVE systemctl show ExecStart and preserve the deployed supervisor/worker source hashes while changing the policy pin. A lower-precedence new override will not update the effective command. Verify the supervisor status version and source/policy hashes after subsequent releases.
+
+Rollback files and exact deployed receipt:
+/home/dan/BlinkDVR/.deployment-checks/pi-throughput-20261201/status-deploy
+
+Full-clip comparison completed on frozen private inputs/catalogs under:
+/home/dan/BlinkDVR/.deployment-checks/pi-throughput-20261201/full-clips
+Production remains one Pi slot, AI/CV/proposal threads 1/1/1 and CPUQuota 100%.
+
+Clean Cat263340195: one-thread pipeline1339.108s vs two-thread1314.043s (1.87% shorter); total including copies/startup1413.325s vs1405.432s. Same one Cat, crops and review state; floating-point confidence delta2.384e-7 and maximum proposal-box delta3.052e-5. Inference alone1164.135s vs1166.957s. No meaningful general speedup established.
+Historical Cat263330255: zero fresh observations at BOTH settings; an existing miss in this frozen setup, not accuracy validation.
+Verified mixed263320183: one-thread failed route-search budget after2290.201s overall; two-thread failed native-bridge budget after2145.119s. Neither published partial evidence. No general recognition-equivalence claim is possible.
+First Cat two-thread timing is excluded because a private database diagnostic overlapped116.6s. The clean repeat above replaces it. Initial40398 control was mislabeled mixed; corrected stable mixed clip40019 was subsequently run at both settings.
+
+20324 controller HTTP checks across both sequences, zero errors, maximum0.728s. Active Live View/recording was not exercised. Peak73.036C, throttled=0x0, all4624 RSS guard samples passed (peak1332.36MiB). Kernel lacks memory cgroup enforcement; safety relies on the production-equivalent1536MiB worker-tree RSS guard. All benchmark workers stopped. Controller/identity PIDs and production policy/config/170source pins preserved.
+These direct pipeline tests exclude live queue/transport/heartbeat/PC-return waiting and do not measure overnight throughput.
+
+Additional database investigation, PRIVATE ONLY, NOT DEPLOYED:
+- return_to_pc acquires a writer even with no PC. Held-writer fixture0.840s current vs0.015s read-first candidate; ownership fencing passed.
+- pc_present offline accepted-history query took105.608s and83.444s. Private index(status,accepted_at,owner) reduced it to0.000303s/0.000039s/0.000023s, same result; leased-PC, own-Pi-only, recent/expired acceptance checks passed. Synthetic rows rolled back. Original240s shared deadline interrupted first index build after baseline queries; bounded continuation built the index in52.986s. Live schema untouched.
+Next optimization target is the offline-presence lookup and short PC-return transactions, ahead of more threads. No other fix deployed.
+
+Local evidence:
+C:/Users/DanSu/Documents/Codex/2026-12-01/he/outputs/Pi-full-clip-results.json
+C:/Users/DanSu/Documents/Codex/2026-12-01/he/outputs/Pi-status-fix-deployment.json
+
+Follow-up: offline-PC index and PC-return fix are now deployed; see PiOfflinePcLookupFix-2026-12-01.txt. Earlier PRIVATE ONLY statements above describe the preceding benchmark stage.

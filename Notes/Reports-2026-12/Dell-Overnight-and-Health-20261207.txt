@@ -1,0 +1,47 @@
+BlinkDRS Pi, laptop and Dell morning audit - December 7, 2026
+
+Overnight window: 2026-12-06 08:01:18 PM CST through 2026-12-07 08:55:21 AM CST
+71 unique Dell clips accepted in 12.901 hours: 5.503 accepted clips/hour.
+Lease outcomes: {'accepted': 71, 'released': 4, 'leased': 2}
+Terminal failed jobs among these clips: [{'catalog_id': 41856, 'state': 'failed', 'message': 'PC helper returned job: RuntimeError: Offline route-association budget reached', 'updated_at': '2026-12-07 04:39:41'}]
+Four returned attempts: [{'catalog_id': 41856, 'reason': 'RuntimeError: Offline route-association budget reached'}, {'catalog_id': 41898, 'reason': 'LostLease: Identity scoring remained busy; saved evidence retained'}, {'catalog_id': 41899, 'reason': 'LostLease: Identity scoring remained busy; saved evidence retained'}, {'catalog_id': 41856, 'reason': 'RuntimeError: Offline route-association budget reached'}]
+The completed-packet scoring-wait limit returned two attempts to the queue;
+two route-budget returns concerned the existing difficult-clip path. No
+expired leases were observed. These are not all terminal clip failures.
+Scoring retry responses: 10; paused RPC responses: 33.
+Database-busy warnings: {'blink-dvr.service': 0, 'blink-identity.service': 0, 'blink-pi-standby.service': 0} (Pi services),
+0 (Dell transport).
+
+Health
+Pi controller, identity and standby active; all service PIDs unchanged,
+NRestarts=0. API healthy, Blink connected, archive available. Current available
+RAM 6157.4MiB; temperature 52.6C; standby
+CPU quota 100%. Live View inactive and local recorder idle at the audit.
+Dell monitor PID 8564, helper PID 5488 and all
+three worker PIDs stayed unchanged across the night. All alive with fresh
+status; current available RAM 10.28GiB,
+free C space 169.72GiB. Metadata fix 1.1.1
+remained stable. Laptop DRS0003: 23.59GiB currently
+available; helper disabled and stopped, as intended.
+These memory values are snapshots, not overnight minima or peaks. Continuous
+overnight API response timing was not recorded; no historical p95 is inferred.
+
+Delay after a clip completes
+The first next-claim request was issued after median
+0.92s (p95 1.28s).
+Its gate wait was median 15.53s;
+p95 364.69s. 11 of
+71 observed handoffs waited over 120s before Pi could
+start serving that request. The remaining worker's request can queue behind
+other completed-result validations on Pi's shared, serialized gate.
+The Recorded Clips source refreshes analysis state every 5 seconds; the client
+trace independently establishes a real backend wait, not just a display delay.
+
+Workload caveat
+{'claimed': 35, 'no_work': 36} were the outcomes of first next-claim checks. In particular,
+no-work replies occurred, so not every long interval to a later successful
+claim means a stalled analyzer. The overall overnight rate includes quiet
+periods/availability, different clips, scoring retries, and Live View pauses.
+It cannot be equated to the earlier three-hour loaded Dell rate 12.33/h.
+
+Evidence: C:\Users\DanSu\Documents\Codex\2026-12-01\he\work\liveview-20261207

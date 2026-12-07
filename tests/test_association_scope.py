@@ -15,7 +15,7 @@ class ScopeTests(unittest.TestCase):
   with patch.dict(os.environ,BLINK_ROUTE_SERIAL_ASSOCIATION='1'),patch('animal_review_routes._recover',return_value=([],{}))as body:
    recover(None,[],{},None,api,budget=90,frame_observer=observer)
   self.assertEqual([c.args for c in api.setNumThreads.call_args_list],[(1,),(3,)])
-  self.assertEqual(body.call_args.kwargs,dict(budget=90,frame_observer=observer))
+  self.assertEqual({k:body.call_args.kwargs[k]for k in('budget','frame_observer')},dict(budget=90,frame_observer=observer))
  def test_restores_after_timeout_or_cancel(self):
   for error in(TimeoutError('budget'),RuntimeError('cancel')):
    api=Mock();api.getNumThreads.return_value=3

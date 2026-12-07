@@ -104,6 +104,14 @@ def publication_context(conn):
     # A fresh fence for short Pi-side identity scoring, not four-minute PC work.
     return digest(conn,[
         ('profiles','SELECT identity_id,name,subject_type,active FROM identities ORDER BY identity_id',()),
+        # Include effective gallery eligibility when clip metadata changes but
+        # the identity counter does not. Ordinary new recordings add no rows.
+        ('gallery-policy',"""SELECT c.id,c.device_id,c.captured_at,c.blink_media_id,
+            c.id IN (SELECT catalog_id FROM evaluation_excluded_clips)
+            FROM clips c WHERE c.id IN
+            (SELECT d.catalog_id FROM identity_samples s JOIN clip_detections d USING(detection_id)
+             UNION SELECT catalog_id FROM clip_detections WHERE confirmed=1 AND identity_id IS NULL AND subject_type IN ('Cat','Dog'))
+            ORDER BY c.id""",()),
         ('identity-samples','SELECT s.*,d.catalog_id,d.confirmed,d.identity_id,d.subject_type FROM identity_samples s LEFT JOIN clip_detections d USING(detection_id) ORDER BY s.sample_id',()),
         ('unknowns',"""SELECT d.detection_id,d.catalog_id,d.subject_type,e.embedding,e.embedding_model,e.quality_score
             FROM clip_detections d JOIN identity_evidence e USING(detection_id)

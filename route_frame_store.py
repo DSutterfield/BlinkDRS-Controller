@@ -1,0 +1,90 @@
+"""Exact bounded route-frame storage 1.0.0, 2026-12-02.
+
+The default remains ordinary in-memory dictionaries. Pi may spool immutable
+grayscale arrays to private temporary files, keeping only a bounded LRU in RSS.
+No frame, pixel, dtype, order or motion operation is changed.
+"""
+from collections import OrderedDict
+from collections.abc import MutableMapping
+from pathlib import Path
+import hashlib,os,tempfile
+import numpy as np
+VERSION='1.0.0'
+UPDATED='2026-12-02'
+
+class ExactFrameMap(MutableMapping):
+    def __init__(self,limit_bytes,directory=None):
+        self.limit_bytes=limit_bytes
+        self.directory=tempfile.TemporaryDirectory(prefix='blink-route-frames-',dir=directory)
+        self.root=Path(self.directory.name)
+        self.entries=OrderedDict();self.cache=OrderedDict();self.cache_bytes=0
+        self.peak_cache_bytes=0;self.loads=0;self.closed=False
+    def _remember(self,key,array):
+        previous=self.cache.pop(key,None)
+        if previous is not None:self.cache_bytes-=previous.nbytes
+        if array.nbytes<=self.limit_bytes:
+            self.cache[key]=array;self.cache_bytes+=array.nbytes
+        while self.cache_bytes>self.limit_bytes:
+            _,old=self.cache.popitem(last=False);self.cache_bytes-=old.nbytes
+        self.peak_cache_bytes=max(self.peak_cache_bytes,self.cache_bytes)
+        return array
+    def __setitem__(self,key,value):
+        if self.closed:raise ValueError('Frame store closed')
+        if type(key)is not int or not 0<=key<5400:raise ValueError('Invalid frame index')
+        source=np.asarray(value)
+        if source.dtype!=np.uint8 or source.ndim!=2:raise ValueError('Expected exact uint8 grayscale frame')
+        array=np.array(source,copy=True,order='C');view=memoryview(array)
+        file=self.root/(str(key)+'.gray');stage=file.with_suffix('.partial')
+        with stage.open('wb')as stream:
+            if stream.write(view)!=array.nbytes:raise OSError('Incomplete frame write')
+        os.replace(stage,file)
+        self.entries[key]=(array.shape,array.nbytes,hashlib.sha256(view).digest())
+        array.flags.writeable=False;self._remember(key,array)
+    def __getitem__(self,key):
+        if self.closed:raise ValueError('Frame store closed')
+        if key in self.cache:
+            array=self.cache.pop(key);self.cache[key]=array;return array
+        shape,size,digest=self.entries[key];file=self.root/(str(key)+'.gray')
+        if file.stat().st_size!=size:raise ValueError('Stored source frame length changed')
+        array=np.fromfile(file,dtype=np.uint8)
+        if array.nbytes!=size or hashlib.sha256(memoryview(array)).digest()!=digest:
+            raise ValueError('Stored source frame bytes changed')
+        array=array.reshape(shape);array.flags.writeable=False;self.loads+=1
+        return self._remember(key,array)
+    def __delitem__(self,key):
+        del self.entries[key];old=self.cache.pop(key,None)
+        if old is not None:self.cache_bytes-=old.nbytes
+        (self.root/(str(key)+'.gray')).unlink()
+    def __iter__(self):return iter(self.entries)
+    def __len__(self):return len(self.entries)
+    def __contains__(self,key):return key in self.entries
+    def close(self):
+        if self.closed:return
+        self.cache.clear();self.entries.clear();self.cache_bytes=0
+        self.directory.cleanup();self.closed=True
+
+class FrameStores:
+    def __init__(self):
+        value=os.environ.get('BLINK_ROUTE_FRAME_CACHE_MB','0')
+        if value not in('0','32','64','96','128'):raise ValueError('Invalid exact frame-cache budget')
+        self.limit=int(value)*1024**2;self.banks=[]
+        self.directory=os.environ.get('BLINK_ROUTE_FRAME_SPOOL_DIR')or None
+        if self.limit and self.directory:
+            path=Path(self.directory)
+            if path.is_symlink():raise ValueError('Frame spool root must not be a symlink')
+            path.mkdir(parents=True,exist_ok=True)
+    def bank(self):
+        if not self.limit:return {}
+        bank=ExactFrameMap(self.limit,self.directory);self.banks.append(bank);return bank
+    def __enter__(self):return self
+    def __exit__(self,*exc):
+        try:
+            for bank in self.banks:bank.close()
+        finally:
+            if self.banks:
+                # Array data are no longer needed once route association has
+                # returned. Only unused allocator pages can be released here.
+                try:
+                    import ctypes
+                    trim=ctypes.CDLL(None).malloc_trim;trim.argtypes=[ctypes.c_size_t];trim.restype=ctypes.c_int;trim(0)
+                except(AttributeError,OSError):pass

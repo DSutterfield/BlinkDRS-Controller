@@ -1,4 +1,4 @@
-"""Pi standby helper 1.0.0 (2026-11-26); same pinned helper contract as PC."""
+"""Pi standby helper 1.0.2 (2026-12-02); bounded route frames and post-inference model release."""
 import argparse
 from contextlib import closing
 import gc
@@ -6,16 +6,30 @@ import hashlib
 import json
 import logging
 import os
+import re
 from pathlib import Path
 import shutil
 import signal
 import sqlite3
 import time
 
-VERSION = '1.0.0'
-UPDATED = '2026-11-26'
+VERSION = '1.0.2'
+UPDATED = '2026-12-02'
 OWNER = 'PI-fallback-slot-1'
 GRACE = 180
+
+def cleanup_route_spool(root):
+    """After taking the exclusive worker lock, reclaim only our orphaned frames."""
+    root = Path(root)
+    if root.is_symlink():raise ValueError('Frame spool root must not be a symlink')
+    root.mkdir(parents=True,exist_ok=True)
+    for folder in root.iterdir():
+        if folder.is_symlink() or not folder.is_dir() or not re.fullmatch(r'blink-route-frames-[a-z0-9_]{8}',folder.name):continue
+        if folder.resolve().parent != root.resolve():continue
+        children=list(folder.iterdir())
+        if any(f.is_symlink() or not f.is_file() or not re.fullmatch(r'(0|[1-9][0-9]{0,3})\.(gray|partial)',f.name) or int(f.name.split('.')[0])>=5400 for f in children):continue
+        for file in children:file.unlink()
+        folder.rmdir()
 
 def connection(db):
     c = sqlite3.connect(Path(db).resolve().as_uri() + '?mode=ro', uri=True, timeout=3)
@@ -45,6 +59,14 @@ def eligible(db, now=None):
 def return_to_pc(db, token, now=None):
     """Fence unfinished Pi evidence and requeue atomically, without retry debt."""
     now = time.time() if now is None else now
+    # Most checkpoints have no returning PC. Avoid taking SQLite's writer
+    # lock in that case, then recheck everything under the lock if needed.
+    with closing(connection(db)) as reader:
+        row = reader.execute("SELECT catalog_id,status,owner FROM pc_helper_leases WHERE token=?", (token,)).fetchone()
+        if row is None or row[2] != OWNER:
+            raise ValueError('Fallback does not own this attempt')
+        if row[1] != 'leased' or not pc_present(reader, now):
+            return False
     with closing(sqlite3.connect(db, timeout=30)) as c, c:
         c.execute('BEGIN IMMEDIATE')
         row = c.execute("SELECT catalog_id,status,owner FROM pc_helper_leases WHERE token=?", (token,)).fetchone()
@@ -78,9 +100,33 @@ def verify(source, cfg, expected):
     for name, h in cfg['route_asset_sha256'].items():
         assert Path(name).name == name and digest(source/'ai-models'/name) == h, name
 
+def reclaim_unused_memory():
+    """Collect unreachable objects and return unused allocator pages only."""
+    gc.collect()
+    try:
+        import ctypes
+        trim = ctypes.CDLL(None).malloc_trim
+        trim.argtypes = [ctypes.c_size_t]
+        trim.restype = ctypes.c_int
+        trim(0)
+    except (AttributeError, OSError):
+        pass
+
+
+def release_inference_state(models):
+    """Inference has returned immutable packet bytes; validation uses no models.
+
+    run_one still holds its models argument during commit. Clear that object's
+    state too, including detector cycles and feature caches, before freeing
+    allocator pages. No models or evidence are released during inference.
+    """
+    models.__dict__.clear()
+    reclaim_unused_memory()
+
 class LocalTransport:
-    def __init__(self, root, cfg):
+    def __init__(self, root, cfg, before_commit=None):
         self.root, self.cfg, self.token = Path(root), cfg, None
+        self.before_commit = before_commit
     def rpc(self, request):
         from pc_helper_bridge import dispatch
         action = request['action']
@@ -88,6 +134,9 @@ class LocalTransport:
             return None
         if action in ('heartbeat', 'commit') and self.token and return_to_pc(self.cfg['db'], self.token):
             raise RuntimeError('Pi standby yielded to PC')
+        if action == 'commit' and self.before_commit is not None:
+            callback, self.before_commit = self.before_commit, None
+            callback()
         result = dispatch(self.root, request)
         if action == 'claim' and result:
             self.token = result['token']
@@ -142,6 +191,10 @@ def main():
         OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1',
         BLINK_SOURCE_FFMPEG=cfg['source_ffmpeg'], BLINK_POSSIBLE_ID_ZOOM='0', BLINK_SHADOW_ADJUSTMENT='0',
         BLINK_MOTION_PRESENCE_DISCOVERY='0')
+    if args.once:
+        spool=Path(cfg['archive'])/'.pi-route-frame-spool'
+        cleanup_route_spool(spool)
+        os.environ.update(BLINK_ROUTE_FRAME_CACHE_MB='64', BLINK_ROUTE_FRAME_SPOOL_DIR=str(spool))
     models = None
     def status(state, **fields):
         p = workspace/'status.json';t = p.with_suffix('.partial')
@@ -165,7 +218,13 @@ def main():
                     models.cat_proposal_detector = CatProposalDetector(models.cv2,args.source/'ai-models'/MODEL_FILE)
                 from pc_helper_client import run_one
                 from identity_worker import wait_for_controller
-                transport = LocalTransport(root,cfg);last_check = 0.0
+                def before_commit():
+                    nonlocal models
+                    release_inference_state(models)
+                    models = None
+                # The supervisor launches one clip per process. Persistent
+                # manual mode retains its model-reuse/thread-init lifecycle.
+                transport = LocalTransport(root,cfg,before_commit=before_commit if args.once else None);last_check = 0.0
                 def checkpoint():
                     nonlocal last_check
                     if stopping:return True
@@ -191,3 +250,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

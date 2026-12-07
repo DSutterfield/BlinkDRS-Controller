@@ -1,0 +1,30 @@
+Pi overnight comparison — December 3, 2026
+
+                            Nov30–Dec1       Dec1–2        Dec2–3
+Completed Pi clips          17               6             38
+Worker-window hours         17.1615          16.3926       17.4561
+Completed clips/hour        0.9906           0.3660        2.1769
+Analysis failures           4*               30            0
+PC-return interruption      1                1             1
+Standby DB-busy warnings     3193             0             0
+Offline controller requests unavailable      6393          6688
+Controller request errors   unavailable      0             0
+Controller p95 latency      unavailable      83.5 ms       85.7 ms
+Controller maximum latency  unavailable      437.0 ms      428.9 ms
+
+Last night's rate was 119.76% higher than Nov30–Dec1 (2.20x), and 494.75% higher than Dec1–2 (5.95x). Observed worker window: December 2, 3:00:21pm through December 3, 8:27:43am Central. Conservative sampled offline exposure 17.4493 hours; 38 completions. No missing exposure, catalog errors or journal errors. Queue never empty: minimum 98 queued clips.
+
+Failure audit
+All 38 accepted leases agree with 38 worker completion logs and 38 unique clip IDs. There were 39 attempts: 38 completed and one morning PC-return interruption. Catalog 41028 was retired/requeued when PC returned; its commit then reported an ownership Conflict, as expected from the lease fence. It remained queued for PC analysis at audit. No other unfinished attempts or unmatched worker errors occurred. A generic error line was not treated as proof of either an analysis failure or normal return; timing, lease state and independent PC presence were checked.
+*The oldest night's 4 failures are explicit animal-analysis errors only; full unfinished-attempt counts were unavailable. Dec1–2 had 30 unfinished attempts before morning return, plus one morning return, and at least 15 sampled memory-guard stops.
+
+Memory and responsiveness
+No recorded memory-guard stops last night. Peak sampled worker-tree RSS 1367.7 MiB stayed below the original 1536 MiB guard. Peak temperature 64.27°C, no throttling, minimum available RAM 5489.2 MiB. Idle controller responsiveness was essentially unchanged: all 6688 offline requests succeeded and none exceeded 2 seconds. No active Live View/recording session occurred. Standby, DVR and identity services each logged 0 database-busy warnings.
+
+Production remains one Pi slot, AI/CV/proposal threads 1/1/1, CPU quota 100%, original memory/reserve guards. All 171 source pins/config/policy hashes stayed unchanged; controller 1.2.135 healthy. Three PC helpers resumed, Pi standby idle with no model process. The bounded recorder finalized automatically after stable PC return and is inactive. No production changes, restarts, requeues or thread changes were made during this check.
+
+This supports the memory fix under the observed overnight workload. Different clips and conditions prevent attributing the full speed increase to a controlled per-clip speedup. Recognition settings were preserved; recognition accuracy was not manually reassessed.
+
+Detailed audited evidence: Pi-overnight-20261203-results.json
+Original recorder result: Pi-overnight-20261203-recorder-raw.json
+Remote run: /home/dan/BlinkDVR/.deployment-checks/pi-throughput-20261202/overnight-20261202

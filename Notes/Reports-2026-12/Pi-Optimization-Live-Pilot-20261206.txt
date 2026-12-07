@@ -1,0 +1,180 @@
+Controlled Pi validation optimization live pilot - December 6, 2026
+
+Valid comparison: attempt3 only. Original 45min, optimized 90min, original 45min; all source changes between phases were drained.
+LAPTOP inference remained three stock workers (Torch 2/OpenCV 3/proposal 3). Pi validation was serialized at 1/1/1 threads,100% CPU, in both arms. Pi fallback worker remained its unchanged one-thread configuration.
+The optimization ran from a separate Pi folder; no production controller source/configuration was replaced.
+
+Metric                                  Original combined       Optimized
+Accepted unique clips (activewindows)             12                     22
+Active hours                                  1.500                  1.500
+Accepted clips/hour                           8.000                 14.667
+Clips/hour including drain time                8.612                 14.882
+Released / expired attempts               0/0                      1/1
+Terminal failed jobs (still failed)                 0                      1
+Scoring retries / reference changes       1/0                      0/0
+Database-busy journal / RPC warnings      0/0                      0/0
+Peak validation process-tree RSS MiB           455.6                 1002.4
+Minimum system available MiB                  5721.7                 5522.4
+Controller loopback p95 ms                     109.3                  107.9
+Controller loopback errors/requests       0/4192                  0/4200
+Laptop-to-controller p95 ms                    115.6                  113.8
+Captured snapshot overhead seconds             355.1                  358.2
+
+Active-window throughput change: 83.3%. Including drain time: 72.8%.
+
+Exact phase windows:
+original-before: Dec 06 01:54:06 PM CST to Dec 06 02:39:06 PM CST; 6 active-window accepted (8.000/h), 1 more while draining; including-drain rate 8.238/h.
+optimized: Dec 06 02:45:50 PM CST to Dec 06 04:15:50 PM CST; 22 active-window accepted (14.667/h), 2 more while draining; including-drain rate 14.882/h.
+original-after: Dec 06 04:23:07 PM CST to Dec 06 05:08:07 PM CST; 6 active-window accepted (8.000/h), 2 more while draining; including-drain rate 8.968/h.
+
+Recognition consistency:
+Private opposite-arm checks completed for 4 qualified captured live animal clips; audit state=complete. Compared canonical replay species/grouping and published IDs, confidence, crop hashes, embeddings and times, plus review names, candidate ranks/scores and proposal caches.
+Original 64MiB association-budget failures during private comparison: 0. Any larger-cache original-algorithm reference is separately recorded.
+Sample selection was bounded to actual animal replays of 240seconds or less; it does not prove every difficult or long clip. Identity-gallery changes or capture failures disqualify a sample rather than affecting an analysis.
+Before the valid run: 38 core regressions and 9 audit fault-injection tests passed; a full private copy of live clip 41799 completed normal original publication, full capture and an exact optimized counterpart comparison. Internal route certificates remained process-local.
+
+Interpretation limits:
+Warm original-after comparison: optimized active-window rate 14.667/h versus original-after 8.000/h; including drain 14.882/h versus 8.968/h.
+The private laptop helper data/reference-variant caches began fresh in the first original window and persisted through later phases. Early warmup can bias the before-versus-optimized contrast; the final original window is the more relevant warm control. The amount of this effect was not isolated.
+The live phases process different clips. Two original windows have two sets of pipeline boundaries; optimized has one. The rate including drain time reduces that boundary bias. Neither rate is a statistically established capacity increase.
+Median accepted clip duration including drain: original 15.03seconds; optimized 15.03seconds. Median helper observations: 4 versus 4.0.
+Queue-empty samples: original 0/1048; optimized 0/1050. An empty queue can make throughput arrival-limited.
+Evidence snapshots add measured overhead: original 2 samples/355.1s, optimized 2 samples/358.2s. Live throughput includes that overhead.
+Pi heavy-RPC busy fraction: original 79.7%, optimized 66.2%. Median Pi commit service per accepted attempt: 251.9278061389923s versus 115.43522679805756s; includes sample capture overhead and has different clip mixes.
+HTTP probes measure API response time. Interactive Live View/recording was not stress-tested; those operations had priority and could stop the pilot.
+
+Preliminary instrumentation faults (excluded, preserved):
+Attempt1: a read-only SQLite backup restarted with concurrent writes. Only that incomplete private capture was stopped, and the same evidence/token followed the retry_scoring path. All 3 current clips were accepted. The measurement was discarded.
+Attempt2: serializing a process-local route Certificate raised TypeError; one attempt for 41799 returned to the queue before publication. The measurement was discarded. The replacement audit records public replay/publication/review state only; capture errors cannot change a valid job result. Nine injected failures and a complete private publication test qualified it before attempt3.
+These are setup/instrumentation failures and must not be described as zero failures across the entire session. Valid-run failures are reported separately above.
+
+Recovery and retained settings:
+Production 171 source files, Pi configuration, worker and standby policy hashes unchanged=True. Main controller/identity/standby PIDs unchanged={'blink-dvr.service': '1664019', 'blink-identity.service': '1664023', 'blink-pi-standby.service': '1664027'}.
+Pi standby quota=1s; worker threads=[1, 1, 1]. Original laptop config restored exactly; all 3 normal helpers alive. Private helpers disabled.
+Normal live acceptances after recovery: [[41844, 'DRS0003-slot-2', 1796599526.990512], [41843, 'DRS0003-slot-3', 1796599691.9666178], [41842, 'DRS0003-slot-1', 1796599849.7871933]]. Final claims pause remaining=False.
+No permanent production deployment was performed. No recordings, identities or human-confirmed crops were reset. All private publications used copied catalogs.
+
+Evidence:
+C:\Users\DanSu\Documents\Codex\2026-12-01\he\work\pi-live-opt-20261206\results-final\live-result.json
+C:\Users\DanSu\Documents\Codex\2026-12-01\he\work\pi-live-opt-20261206\analysis-final.json
+C:\Users\DanSu\Documents\Codex\2026-12-01\he\work\pi-live-opt-20261206\checkpoint.json
+
+Connectivity incident:
+During the optimized window the laptop lost its connection to Pi at about 3:55PM CST; helper heartbeats/settings requests failed. Monitoring resumed after the connection returned, without changing the window deadline. These lost/released attempts and elapsed time remain in the optimized results.
+Pi local checks during that incident: {"utc": 1796595248.008866, "local_controller_checks_during_network_loss": 272, "local_errors": 0, "local_p95_ms": 98.49180909805, "main_pids_unchanged": true, "private_rpc_children": 0}
+Laptop-to-controller probes have a monitoring gap while the coordinator/probe had exited; their request counts and p95 cover only collected samples. Pi local probes continued throughout.
+
+Mean accepted clip duration including drain: original 15.97s; optimized 12.84s. The shorter optimized clip mix can contribute to the throughput difference.
+Minimum available memory including drains: original 5721.7MiB; optimized 5358.8MiB.
+Valid optimized run: clip41664 remains failed after the unchanged route-association time limit; clip41830 is queued after the network-related lease expiration. Original arms had no released/expired attempts or terminal failed jobs. Late heartbeat conflicts after accepted commits are not additional failed analyses.
+
+Helper warning log during valid windows and drains:
+[
+  {
+    "phase": "original-before",
+    "arm": "baseline",
+    "utc": 1796588711.856,
+    "slot": "slot-1",
+    "message": "2026-12-06 14:25:11,856 WARNING Source video video.mp4 has one corrupt final frame (689); analyzing the verified prefix only; original retained"
+  },
+  {
+    "phase": "optimized",
+    "arm": "candidate",
+    "utc": 1796591789.868,
+    "slot": "slot-1",
+    "message": "2026-12-06 15:16:29,868 WARNING Source video video.mp4 has one corrupt final frame (235); analyzing the verified prefix only; original retained"
+  },
+  {
+    "phase": "optimized",
+    "arm": "candidate",
+    "utc": 1796593061.72,
+    "slot": "slot-1",
+    "message": "2026-12-06 15:37:41,720 WARNING Source video video.mp4 has one corrupt final frame (113); analyzing the verified prefix only; original retained"
+  },
+  {
+    "phase": "optimized",
+    "arm": "candidate",
+    "utc": 1796594149.158,
+    "slot": "slot-1",
+    "message": "2026-12-06 15:55:49,158 WARNING LostLease: Heartbeat failed; abandon result safely"
+  },
+  {
+    "phase": "optimized",
+    "arm": "candidate",
+    "utc": 1796594366.628,
+    "slot": "slot-1",
+    "message": "2026-12-06 15:59:26,628 WARNING RuntimeError: Camera motion zones unavailable; retry analysis after camera settings reconnect"
+  },
+  {
+    "phase": "optimized",
+    "arm": "candidate",
+    "utc": 1796594383.708,
+    "slot": "slot-1",
+    "message": "2026-12-06 15:59:43,708 WARNING RuntimeError: Camera motion zones unavailable; retry analysis after camera settings reconnect"
+  },
+  {
+    "phase": "optimized",
+    "arm": "candidate",
+    "utc": 1796595754.583,
+    "slot": "slot-1",
+    "message": "2026-12-06 16:22:34,583 WARNING RuntimeError: Offline route-association budget reached"
+  },
+  {
+    "phase": "original-after",
+    "arm": "baseline",
+    "utc": 1796596707.086,
+    "slot": "slot-1",
+    "message": "2026-12-06 16:38:27,086 WARNING Source video video.mp4 has one corrupt final frame (233); analyzing the verified prefix only; original retained"
+  },
+  {
+    "phase": "original-before",
+    "arm": "baseline",
+    "utc": 1796588139.158,
+    "slot": "slot-2",
+    "message": "2026-12-06 14:15:39,158 WARNING Source video video.mp4 has one corrupt final frame (374); analyzing the verified prefix only; original retained"
+  },
+  {
+    "phase": "original-before",
+    "arm": "baseline",
+    "utc": 1796588685.736,
+    "slot": "slot-2",
+    "message": "2026-12-06 14:24:45,736 WARNING Source video video.mp4 has one corrupt final frame (221); analyzing the verified prefix only; original retained"
+  },
+  {
+    "phase": "optimized",
+    "arm": "candidate",
+    "utc": 1796594363.678,
+    "slot": "slot-2",
+    "message": "2026-12-06 15:59:23,678 WARNING RuntimeError: Camera motion zones unavailable; retry analysis after camera settings reconnect"
+  },
+  {
+    "phase": "optimized",
+    "arm": "candidate",
+    "utc": 1796594381.505,
+    "slot": "slot-2",
+    "message": "2026-12-06 15:59:41,505 WARNING RuntimeError: Camera motion zones unavailable; retry analysis after camera settings reconnect"
+  },
+  {
+    "phase": "optimized",
+    "arm": "candidate",
+    "utc": 1796594368.857,
+    "slot": "slot-3",
+    "message": "2026-12-06 15:59:28,857 WARNING RuntimeError: Camera motion zones unavailable; retry analysis after camera settings reconnect"
+  },
+  {
+    "phase": "optimized",
+    "arm": "candidate",
+    "utc": 1796594386.114,
+    "slot": "slot-3",
+    "message": "2026-12-06 15:59:46,114 WARNING RuntimeError: Camera motion zones unavailable; retry analysis after camera settings reconnect"
+  },
+  {
+    "phase": "original-after",
+    "arm": "baseline",
+    "utc": 1796597048.095,
+    "slot": "slot-3",
+    "message": "2026-12-06 16:44:08,095 WARNING Source video video.mp4 has one corrupt final frame (257); analyzing the verified prefix only; original retained"
+  }
+]
+
+User-confirmed outage cause: Dan reports a temporary Internet outage required a router restart to restore streaming-device service. This was an external connectivity interruption; all measured elapsed time, probe errors and lease expiration remain included.

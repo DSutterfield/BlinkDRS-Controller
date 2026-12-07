@@ -1,0 +1,22 @@
+Pi memory fix — December 2, 2026
+
+Deployed controller 1.2.135, PC helper 1.0.63, Pi worker 1.0.2 dated December 2. Pi remains one slot, threads 1/1/1, CPU quota 100%, original 1,536 MiB RSS guard. All 171 paired source pins, model/renderer hashes, health and About metadata verified. Backups: /home/dan/BlinkDVR/.deployment-checks/pi-memory-20261202/paired-deploy.
+
+Memory investigation
+Two overlapping working sets caused the spikes: inference models remained live during publication, and route analysis kept two complete grayscale frame collections. Periodic garbage collection could not free live arrays; that trial failed and was discarded.
+The fix releases completed model state after saving the immutable packet and uses exact disk-backed frames with two 64 MiB caches during Pi route analysis. No model, threshold, frame, pixel, evidence check or budget was relaxed. Temporary frames are cleaned normally, on exceptions and on the next exclusive worker start after interruption.
+
+Recognition checks
+Five replayed-observation, published-detection and private-review-state comparisons were byte-for-byte identical. Full inference for catalog 40907 also regenerated the retained original packet exactly. Final bounded-storage run: 6 detections, peak 1355.1 MiB, elapsed 43.4 minutes including private setup/copies.
+Previously aborted-before-packet catalog 40906: completed inference, validation, scoring and private publication, 1 detection(s), peak 1280 MiB, elapsed 32.1 minutes. No original completed packet exists for this clip, so it is a completion/guard test.
+The handoff-only 40907 control measured release from 1455.4 to 474.6 MiB at the saved-packet boundary.
+
+Controller responsiveness
+40906: 3140 requests, 0 errors, p95 187.2 ms, max 775.4 ms.
+40907 final: 4188 requests, 0 errors, p95 232.4 ms, max 960.6 ms.
+After deployment: 120 requests, 0 errors, max 132.9 ms. Database-busy warnings: 0. Active streaming was not exercised.
+
+Regressions passed: exact pixels/dtype, cache bounds, corruption rejection, exception/orphan cleanup, identical commit retries, model-state release, SQLite read-first checks, PC-return fencing and ownership races.
+
+A real PC-offline night is needed to measure completed clips/hour and remaining aborts. No new overnight throughput or general recognition-accuracy claim is made.
+Evidence: Pi-memory-fix-results.json

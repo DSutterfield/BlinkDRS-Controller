@@ -1,0 +1,27 @@
+Pi offline-PC lookup and PC-return fix — December 1, 2026
+
+DEPLOYED: standby worker 1.0.1 (2026-12-01), SHA256 b59929e82e80a9552832896329494610be634ebed87a60e7a22efd82c8524f84.
+Standalone catalog migration pi_standby_catalog_index.py 1.0.0 (2026-12-01).
+Live catalog index: CREATE INDEX pc_helper_acceptance ON pc_helper_leases(status,accepted_at,owner).
+
+return_to_pc reads first using a read-only connection and returns without writer acquisition when no PC is present or the Pi lease is inactive. When a PC is present, the original BEGIN IMMEDIATE transaction rechecks lease ownership, status and PC presence before fencing/requeueing. No recognition, lease grace, model, thread, or paired-helper contract change.
+
+Backup and receipts: /home/dan/BlinkDVR/.deployment-checks/pi-throughput-20261201/offline-deploy
+Contains consistent pre-change catalog, prior worker/config/policy/effective unit, regression results, deployment and final-verification receipts. Backup took268.638s. New claims were paused and all existing helper leases drained without cancellation. Index build65.556s. Only idle standby supervisor restarted; controllerPID1345816 and identityPID1345895 preserved. Claims resumed; all3 PC slots active at final check.
+
+Supervisor remains1.0.2 with prior status-write fix. Effective unit override still uses80 lowercase z characters followed by -standby102-20261201.conf; its worker-sha pin is updated to the1.0.1 hash above. For future releases inspect effective ExecStart precedence and preserve current source/worker/policy hashes. About/controller remains1.2.134 dated2026-11-30 because controller code/process was unchanged.
+
+Pi settings unchanged: one Pi slot, AI/CV/proposal threads1/1/1, CPUQuota100%, all170 paired source pins, helper config, fallback policy and excluded-feature flags unchanged. Kernel memory-cgroup limitation and RSS guards unchanged. throttled=0x0.
+
+Verification:
+- Fresh pre-deployment catalog snapshot, simulated offline timestamp: original lookup83.192838s. Live indexed catalog, same timestamp:1000 calls median0.000022112s, maximum0.007786513s. Actual current PC presence also returnedTrue quickly. Offline PCs were simulated read-only; actual PCs were not disconnected. Query plan uses pc_helper_acceptance for status/accepted_at range.
+- Held-writer private fixture: old return check0.831676s; new0.020818s. Returning-PC fencing and requeue preserved. Ownership takeover, lease retirement, disappearing PC, invalid ownership/missing lease, exact-grace and recent-acceptance cases passed on private fixtures. Installed worker fingerprint and acceptance boundaries checked.
+- Index migration idempotence, row preservation and incompatible-name rejection passed.
+- 1892 controller checks across deployment, zero errors, overallmax0.552280s. Post-deployment2-minute soak296checks, zero errors, p95 0.130299s, max0.391668s. Endpoints health, clips list, Live View status and recording status. Active streaming was not exercised.
+
+Rollback: pause claims and drain leases; stop standby supervisor while idle; restore worker-before.py and override-before.conf, reload unit and start; DROP INDEX pc_helper_acceptance if index rollback is needed. Do not restore the stale catalog backup over current recordings, labels, jobs or PC work. Removing only this added index preserves live rows. The new standalone migration file can be removed when reverting its installation.
+
+Future/new catalogs: run the standalone migration with --db against each standby catalog before enabling standby eligibility. Existing index survives ordinary releases and is not removed by ensure_analysis. Keep its schema addition when next pairing identity_analysis across PC/controller; this deployment intentionally preserves the current170 source contract.
+
+No overnight clips-per-hour measurement was made. These fixes remove measured database overhead without changing recognition behavior or Pi thread settings.
+Evidence: C:/Users/DanSu/Documents/Codex/2026-12-01/he/outputs/Pi-offline-PC-fix-results.json

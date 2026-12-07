@@ -27,3 +27,14 @@ config/settings.local.ini
 ai-models/
 .ai-stage-*/
 .ai-backup-*/
+
+# Private/generated experiment artifacts; source, configs and summary evidence stay versioned.
+experiments/**/*.jpg
+experiments/**/*.jpeg
+experiments/**/*.png
+experiments/**/*.mp4
+experiments/**/*.sqlite*
+experiments/**/*.db
+experiments/**/*.zip
+experiments/**/*.log
+experiments/**/*.jsonl

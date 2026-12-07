@@ -1,4 +1,4 @@
-"""Controller-owned helper leases, retryable input changes and fenced publication."""
+"""Controller helper queue 1.2.136, 2026-12-07: relevant-input scoring fences."""
 import json,sqlite3,time,uuid,shutil
 from contextlib import contextmanager,closing
 from pathlib import Path
@@ -222,9 +222,18 @@ class Coordinator:
                         replayed=replay(packet,observations,manifest,video,refs,identity_db=self.db)
                     observations=replayed
                 scoring_revision=identity_revision(conn)
+                scoring_context=publication_context(conn)
                 from identity_analysis import prepare_detections,publish_prepared
                 prepared=prepare_detections(conn,cid,observations,fingerprint=packet['video_sha256'])
-                if inference_revision(conn,cid)!=epoch or identity_revision(conn)!=scoring_revision:continue
+                # Global Type counters also advance for unrelated new recordings.
+                # Recheck the exact pinned inputs instead of discarding name scoring.
+                # Identity edits still require fresh scoring. The short publication
+                # transaction below fences the freshly verified epoch again.
+                if identity_revision(conn)!=scoring_revision:continue
+                if inference_revision(conn,cid)!=epoch:
+                    epoch=self._verify_inputs(conn,cid,manifest)
+                    if publication_context(conn)!=scoring_context:continue
+                if identity_revision(conn)!=scoring_revision:continue
             if not self.ready():raise Paused('Controller is busy or unavailable')
             with transaction(self.db) as conn:
                 accepted=duplicate(conn)

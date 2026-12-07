@@ -1,0 +1,30 @@
+Dell three-worker live pilot — December 5–6, 2026
+
+Outcome and recovery
+Measurement: Dec5 11:31:07pm–Dec6 2:31:07am CST, exactly three hours. 37 unique clips accepted =12.3333 accepted clips/hour. Two more clips accepted during the safe drain, giving39 total; these are excluded from the three-hour rate. No expired/released analyses, reference-change cancellations or user cancellations. All39 attempts ended accepted. Dell stopped after drain at2:46:16am. Three laptop models were verified ready, the claim pause was removed and recovery completed at2:46:50am. Current laptop status shows all three alive and logs show subsequent accepted clips. Dell remains disabled. The temporary recovery task was removed. Pi DVR, identity and standby services are active, source/configuration checks passed and the one-core quota remains unchanged. Pi stayed at one AI/CV/proposal thread.
+
+Throughput comparisons
+Dell live accepted rate:12.3333/hour.
+Laptop three-helper preceding hour:27 unique accepted/hour (observer baseline).
+Pi Dec2–3 overnight:2.1769/hour (38 completions/17.4561hours).
+Pi Dec3 daytime:2.0056/hour (6 completions/2.9917hours).
+Dell is5.67x the overnight Pi rate and6.15x the daytime Pi rate; its accepted rate is45.68% of the laptop preceding-hour rate. This is a workload comparison, not a controlled hardware comparison: different clips and durations, Dell uses one thread per worker and serial Pi validation under a100% CPU quota; laptop uses its original settings and different validation concurrency/quota. Private Dell three-worker inference benchmark25.05clips/hour excluded live Pi validation/publication and cannot be equated with accepted throughput. Eligible local queue never empty:minimum164, so queue starvation does not explain the rate.
+
+Reliability and database warnings
+Zero unfinished/failed analyses across the full pilot and drain. Zero database-busy warnings in DVR, identity and standby journals, Dell helper logs, or captured RPC stderr during measurement. Zero catalog sampling errors. Three late heartbeat RPCs returned Conflict0.94–2.79seconds after the same tokens were already accepted; independently correlated to authoritative accepted leases. They are completion races, not failed analyses. Ten source-video warnings reported a corrupt final frame; the existing verified-prefix behavior completed analysis and retained originals. These warnings are not analysis aborts or recognition-quality proof.
+
+Responsiveness
+Immediate pre-pilot baseline is about seven minutes,164 requests per origin, and includes laptop drain/startup transition; it is not a full steady-state laptop benchmark. Three-hour Pi-local requests4252, errors0, p95=111.56ms, maximum458.55ms. Before p95=121.00ms, max308.16ms. Laptop-to-Pi requests4252, errors0, p95=129.93ms, max451.79ms; before p95=143.97ms, max229.94ms. Dell-to-Pi4260requests, errors0, p95=111.31ms, max505.46ms. All three paths remained below one second. Historical Pi overnight controller p95=85.7ms and daytime84.6ms used different workloads/conditions and are context, not paired latency controls.
+Laptop median CPU fell18.55%→4.40%; p95 CPU63.73%→12.69%. Median available RAM rose19.31→22.55GiB. Scheduling-lag p95 remained16ms, no sampled gaps above three seconds. HTTP/scheduling/resource metrics are responsiveness proxies; mouse/keyboard or UI rendering latency was not directly measured.
+Pi minimum available RAM6032.52MiB, maximum temperature55.991C, all source/quota checks passed. Commit RPC median257.58seconds includes median67.88seconds waiting for the serialized Pi gate; this shows material acceptance-pipeline waiting, but does not isolate a single cause of the throughput difference.
+
+Assessment
+The Dell successfully takes analysis off the laptop with substantially more accepted throughput than Pi alone, no aborted analyses or database-busy warnings, and healthy measured responsiveness. The conservative live acceptance pipeline is slower than the preceding laptop hour. No recognition models, thresholds or source pins changed; this pilot was not a new manual recognition-accuracy study.
+
+Evidence
+work/dell-live-20261205/analysis-final.json
+work/dell-live-20261205/pi-result.json
+work/dell-live-20261205/pi-final/*
+work/dell-live-20261205/dell-final/*
+work/dell-live-20261205/laptop-{http,system,scheduling}.jsonl
+work/dell-live-20261205/lifecycle-events.jsonl
