@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "clip_number": "263320241",
+  "seconds": 368.51600000006147,
+  "observations": 0,
+  "types": [],
+  "route_audit": {
+    "no_motion_routes": true,
+    "route_count": 0,
+    "allocation": {
+      "limit": 64,
+      "native_anchors": 0,
+      "supplemental_candidates": 0,
+      "supplemental_selected": 0,
+      "supplemental_skipped": 0
+    },
+    "search": {
+      "seconds": 86.375,
+      "inference_calls": 218,
+      "unchanged_windows_skipped": 14,
+      "intermediate_observation_frames": 0,
+      "oriented_locations": {
+        "inference_calls": 48,
+        "observations": 0,
+        "guides": 4,
+        "typed_components": [],
+        "seconds": 22.188000000081956,
+        "shape_guides_are_not_animal_evidence": true
+      },
+      "native_bridge": {
+        "inference_calls": 0,
+        "context_calls": 0,
+        "observations": 0,
+        "seconds": 0.0
+      },
+      "occlusion_bridge": {
+        "frames": 0,
+        "observations": 0
+      }
+    },
+    "background_rejections": []
+  },
+  "zone_suppressed": 88,
+  "live_writes": 0
+}

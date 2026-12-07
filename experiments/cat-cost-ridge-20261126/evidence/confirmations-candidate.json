@@ -1,0 +1,120 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "clip_number": "263140319",
+      "actor": "black_dog",
+      "crops": 3,
+      "confirmations": 1,
+      "others_unchanged": true,
+      "source_pixels_unchanged": true
+    },
+    {
+      "clip_number": "263140319",
+      "actor": "tan_dog",
+      "crops": 5,
+      "confirmations": 1,
+      "others_unchanged": true,
+      "source_pixels_unchanged": true
+    },
+    {
+      "clip_number": "263150093",
+      "actor": "black_dog",
+      "crops": 2,
+      "confirmations": 1,
+      "others_unchanged": true,
+      "source_pixels_unchanged": true
+    },
+    {
+      "clip_number": "263150093",
+      "actor": "tan_dog",
+      "crops": 1,
+      "confirmations": 1,
+      "others_unchanged": true,
+      "source_pixels_unchanged": true
+    },
+    {
+      "clip_number": "263120406",
+      "actor": "black_white_cat",
+      "crops": 1,
+      "confirmations": 1,
+      "others_unchanged": true,
+      "source_pixels_unchanged": true
+    },
+    {
+      "clip_number": "263120406",
+      "actor": "tabby_cat",
+      "crops": 2,
+      "confirmations": 1,
+      "others_unchanged": true,
+      "source_pixels_unchanged": true
+    },
+    {
+      "clip_number": "263120407",
+      "actor": "edge_dog",
+      "crops": 1,
+      "confirmations": 1,
+      "others_unchanged": true,
+      "source_pixels_unchanged": true
+    },
+    {
+      "clip_number": "263120407",
+      "actor": "black_white_cat",
+      "crops": 2,
+      "confirmations": 1,
+      "others_unchanged": true,
+      "source_pixels_unchanged": true
+    },
+    {
+      "clip_number": "263120407",
+      "actor": "tabby_cat",
+      "crops": 2,
+      "confirmations": 1,
+      "others_unchanged": true,
+      "source_pixels_unchanged": true
+    },
+    {
+      "clip_number": "263190070",
+      "actor": "tan_dog",
+      "crops": 3,
+      "confirmations": 1,
+      "others_unchanged": true,
+      "source_pixels_unchanged": true
+    },
+    {
+      "clip_number": "263190070",
+      "actor": "duke_dog",
+      "crops": 5,
+      "confirmations": 1,
+      "others_unchanged": true,
+      "source_pixels_unchanged": true
+    },
+    {
+      "clip_number": "263220071",
+      "actor": "stationary_tabby",
+      "crops": 1,
+      "confirmations": 1,
+      "others_unchanged": true,
+      "source_pixels_unchanged": true
+    },
+    {
+      "clip_number": "263220071",
+      "actor": "black_white",
+      "crops": 2,
+      "confirmations": 1,
+      "others_unchanged": true,
+      "source_pixels_unchanged": true
+    },
+    {
+      "clip_number": "263220071",
+      "actor": "light_cat",
+      "crops": 1,
+      "confirmations": 1,
+      "others_unchanged": true,
+      "source_pixels_unchanged": true
+    }
+  ],
+  "no_rescoring": true,
+  "live_writes": 0,
+  "typing_issues_preserved_in_quality_report": true
+}

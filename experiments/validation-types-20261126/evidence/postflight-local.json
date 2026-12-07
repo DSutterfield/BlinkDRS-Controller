@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "helper_config_unchanged": true,
+  "settings_unchanged": true,
+  "source_pins": 158,
+  "max_slots": 3,
+  "status": {
+    "version": "1.0.44",
+    "state": "running",
+    "pid": 9528,
+    "updated_at": 1795748100.655222,
+    "slots": {
+      "1": {
+        "pid": 468,
+        "alive": true
+      },
+      "2": {
+        "pid": 18120,
+        "alive": true
+      },
+      "3": {
+        "pid": 16516,
+        "alive": true
+      }
+    }
+  },
+  "three_excluded_features_off": true
+}

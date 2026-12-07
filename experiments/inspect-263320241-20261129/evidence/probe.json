@@ -1,0 +1,242 @@
+[
+  {
+    "seconds": 2.0,
+    "full_ssd": [
+      {
+        "offset": [
+          0,
+          0
+        ],
+        "view_shape": [
+          1080,
+          1920,
+          3
+        ],
+        "proposals": []
+      },
+      {
+        "offset": [
+          0,
+          0
+        ],
+        "view_shape": [
+          648,
+          1152,
+          3
+        ],
+        "proposals": []
+      },
+      {
+        "offset": [
+          768,
+          0
+        ],
+        "view_shape": [
+          648,
+          1152,
+          3
+        ],
+        "proposals": []
+      },
+      {
+        "offset": [
+          0,
+          432
+        ],
+        "view_shape": [
+          648,
+          1152,
+          3
+        ],
+        "proposals": []
+      },
+      {
+        "offset": [
+          768,
+          432
+        ],
+        "view_shape": [
+          648,
+          1152,
+          3
+        ],
+        "proposals": []
+      }
+    ],
+    "kept_full_ssd": [],
+    "full_yolo_animals": [],
+    "full_yolo_people": [],
+    "diagnostic_roi": [
+      400,
+      280,
+      1250,
+      620
+    ],
+    "roi_animals": [],
+    "roi_people": []
+  },
+  {
+    "seconds": 7.0,
+    "full_ssd": [
+      {
+        "offset": [
+          0,
+          0
+        ],
+        "view_shape": [
+          1080,
+          1920,
+          3
+        ],
+        "proposals": []
+      },
+      {
+        "offset": [
+          0,
+          0
+        ],
+        "view_shape": [
+          648,
+          1152,
+          3
+        ],
+        "proposals": []
+      },
+      {
+        "offset": [
+          768,
+          0
+        ],
+        "view_shape": [
+          648,
+          1152,
+          3
+        ],
+        "proposals": []
+      },
+      {
+        "offset": [
+          0,
+          432
+        ],
+        "view_shape": [
+          648,
+          1152,
+          3
+        ],
+        "proposals": []
+      },
+      {
+        "offset": [
+          768,
+          432
+        ],
+        "view_shape": [
+          648,
+          1152,
+          3
+        ],
+        "proposals": []
+      }
+    ],
+    "kept_full_ssd": [],
+    "full_yolo_animals": [],
+    "full_yolo_people": [],
+    "diagnostic_roi": [
+      400,
+      280,
+      1250,
+      620
+    ],
+    "roi_animals": [],
+    "roi_people": [
+      {
+        "subject_type": "Person",
+        "confidence": 0.8408093452453613,
+        "box": [
+          560.3092651367188,
+          66.2874755859375,
+          612.8251953125,
+          199.91773986816406
+        ],
+        "detector_model": "yolo11s-person-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6"
+      }
+    ]
+  },
+  {
+    "seconds": 14.0,
+    "full_ssd": [
+      {
+        "offset": [
+          0,
+          0
+        ],
+        "view_shape": [
+          1080,
+          1920,
+          3
+        ],
+        "proposals": []
+      },
+      {
+        "offset": [
+          0,
+          0
+        ],
+        "view_shape": [
+          648,
+          1152,
+          3
+        ],
+        "proposals": []
+      },
+      {
+        "offset": [
+          768,
+          0
+        ],
+        "view_shape": [
+          648,
+          1152,
+          3
+        ],
+        "proposals": []
+      },
+      {
+        "offset": [
+          0,
+          432
+        ],
+        "view_shape": [
+          648,
+          1152,
+          3
+        ],
+        "proposals": []
+      },
+      {
+        "offset": [
+          768,
+          432
+        ],
+        "view_shape": [
+          648,
+          1152,
+          3
+        ],
+        "proposals": []
+      }
+    ],
+    "kept_full_ssd": [],
+    "full_yolo_animals": [],
+    "full_yolo_people": [],
+    "diagnostic_roi": [
+      400,
+      280,
+      1250,
+      620
+    ],
+    "roi_animals": [],
+    "roi_people": []
+  }
+]

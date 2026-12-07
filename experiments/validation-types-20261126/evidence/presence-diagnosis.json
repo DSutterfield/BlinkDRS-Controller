@@ -1,0 +1,1701 @@
+[
+  {
+    "cid": 37086,
+    "key": "0:Cat:[1665, 769, 1854, 953]",
+    "answer": {
+      "q": 1.0,
+      "ranks": [
+        {
+          "subject_type": "Person",
+          "score": 0.4975570034522681,
+          "independent_similarities": [
+            0.32319105134378384,
+            0.3123214961033003,
+            0.297901357346943
+          ]
+        },
+        {
+          "subject_type": "Cat",
+          "score": 0.36426121748688706,
+          "independent_similarities": [
+            0.4058989919249474,
+            0.3533289120975981,
+            0.345027077514264
+          ]
+        },
+        {
+          "subject_type": "Dog",
+          "score": 0.13818177906084464,
+          "independent_similarities": [
+            0.3055658999091766,
+            0.3005158696300366,
+            0.2924312715131153
+          ]
+        }
+      ]
+    },
+    "proposals": [
+      {
+        "box": [
+          1665.3737397193909,
+          769.7308319807053,
+          1854.4765319824219,
+          953.9744110107422
+        ],
+        "confidence": 0.5668920874595642,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 0,
+        "proposal_source": "observed-body",
+        "subject_type": "Cat"
+      }
+    ],
+    "details": []
+  },
+  {
+    "cid": 37086,
+    "key": "20:Dog:[827, 660, 979, 871]",
+    "answer": {
+      "q": 1.0,
+      "ranks": [
+        {
+          "subject_type": "Cat",
+          "score": 0.528474941268302,
+          "independent_similarities": [
+            0.4574948513491162,
+            0.4366051225820975,
+            0.42723328712994124
+          ]
+        },
+        {
+          "subject_type": "Dog",
+          "score": 0.4700074844880055,
+          "independent_similarities": [
+            0.5210480165875118,
+            0.4933851156570934,
+            0.48645603873255994
+          ]
+        },
+        {
+          "subject_type": "Person",
+          "score": 0.0015175742436925321,
+          "independent_similarities": [
+            0.4247750378969634,
+            0.41058930775988184,
+            0.3830585075223541
+          ]
+        }
+      ]
+    },
+    "proposals": [
+      {
+        "box": [
+          849.9103698730469,
+          731.3739776611328,
+          961.8865356445312,
+          866.9190979003906
+        ],
+        "confidence": 0.390308141708374,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 0,
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          848.4828796386719,
+          731.6246643066406,
+          960.0912780761719,
+          866.8341369628906
+        ],
+        "confidence": 0.4873248040676117,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 7,
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          805.0148010253906,
+          648.9004516601562,
+          961.9513854980469,
+          703.5650634765625
+        ],
+        "confidence": 0.41587594151496887,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 20,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          801.3692321777344,
+          651.2492980957031,
+          963.1319580078125,
+          726.8281860351562
+        ],
+        "confidence": 0.448872834444046,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 20,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          803.7991180419922,
+          650.7111053466797,
+          962.2734375,
+          726.2574462890625
+        ],
+        "confidence": 0.5083281397819519,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 20,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          805.8972473144531,
+          650.6246032714844,
+          965.3360595703125,
+          726.4480743408203
+        ],
+        "confidence": 0.6294630169868469,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 21,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          829.2835998535156,
+          650.1038513183594,
+          986.6174926757812,
+          722.71533203125
+        ],
+        "confidence": 0.38372430205345154,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 28,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          834.7138366699219,
+          646.6370544433594,
+          995.6448669433594,
+          722.503662109375
+        ],
+        "confidence": 0.415483295917511,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 30,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          834.2921905517578,
+          646.648193359375,
+          996.6529846191406,
+          719.2037658691406
+        ],
+        "confidence": 0.17883428931236267,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 30,
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          856.097900390625,
+          644.1049194335938,
+          1009.4976806640625,
+          703.8839721679688
+        ],
+        "confidence": 0.15701159834861755,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 35,
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          862.8731689453125,
+          648.15625,
+          1019.3662719726562,
+          723.5624084472656
+        ],
+        "confidence": 0.36009252071380615,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 40,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          848.4420471191406,
+          646.4250946044922,
+          1020.2509155273438,
+          866.7574157714844
+        ],
+        "confidence": 0.3509063124656677,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 40,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          890.6162567138672,
+          651.2921295166016,
+          1022.5210876464844,
+          726.0550231933594
+        ],
+        "confidence": 0.24088075757026672,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 49,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          902.3702392578125,
+          651.7338256835938,
+          1022.0343627929688,
+          703.689453125
+        ],
+        "confidence": 0.4254627823829651,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 50,
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          899.9524536132812,
+          651.9029541015625,
+          1022.7648315429688,
+          723.2696533203125
+        ],
+        "confidence": 0.3641974925994873,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 50,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          850.3411865234375,
+          651.3442687988281,
+          1022.3749389648438,
+          867.1705932617188
+        ],
+        "confidence": 0.11272990703582764,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 50,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          882.9910125732422,
+          651.4736175537109,
+          1022.2118225097656,
+          731.1039123535156
+        ],
+        "confidence": 0.13322332501411438,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 50,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          876.5688934326172,
+          651.7460479736328,
+          1021.6065979003906,
+          726.6438446044922
+        ],
+        "confidence": 0.301175594329834,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 56,
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          900.962646484375,
+          654.1274719238281,
+          1021.6011352539062,
+          722.3960418701172
+        ],
+        "confidence": 0.3139987885951996,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 63,
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          905.2919921875,
+          654.4957885742188,
+          1011.5458984375,
+          703.6023559570312
+        ],
+        "confidence": 0.11727595329284668,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 70,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          872.978515625,
+          654.3297882080078,
+          1011.9283752441406,
+          733.7747497558594
+        ],
+        "confidence": 0.3117930591106415,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 70,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          877.5099639892578,
+          654.3772125244141,
+          1011.8330688476562,
+          732.9459533691406
+        ],
+        "confidence": 0.13173234462738037,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 70,
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          877.1284484863281,
+          654.3678436279297,
+          1011.7859191894531,
+          739.1042022705078
+        ],
+        "confidence": 0.19849273562431335,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 77,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          878.1518859863281,
+          654.5643310546875,
+          1007.9453735351562,
+          739.7444763183594
+        ],
+        "confidence": 0.1697726547718048,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 80,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          879.9173278808594,
+          654.3905029296875,
+          1007.7880249023438,
+          737.0054473876953
+        ],
+        "confidence": 0.14271730184555054,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 80,
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          850.03076171875,
+          712.4338684082031,
+          998.8590698242188,
+          868.1475219726562
+        ],
+        "confidence": 0.11210748553276062,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 80,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          877.5196533203125,
+          656.17578125,
+          1004.5059204101562,
+          741.9398651123047
+        ],
+        "confidence": 0.3625124394893646,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 84,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          878.6170196533203,
+          656.1826171875,
+          1004.3190612792969,
+          741.5082550048828
+        ],
+        "confidence": 0.24887454509735107,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 84,
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          876.1163940429688,
+          656.8063049316406,
+          1008.8486328125,
+          742.7578887939453
+        ],
+        "confidence": 0.48740628361701965,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 90,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          876.9937438964844,
+          656.8938903808594,
+          1008.451171875,
+          743.4319763183594
+        ],
+        "confidence": 0.319619357585907,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 91,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          850.8866271972656,
+          657.4871520996094,
+          1008.9173278808594,
+          867.7464904785156
+        ],
+        "confidence": 0.25212788581848145,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 91,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          848.9492645263672,
+          736.3552551269531,
+          961.9442443847656,
+          868.2510375976562
+        ],
+        "confidence": 0.12337931990623474,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 91,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          877.4604949951172,
+          657.2701721191406,
+          1001.7835998535156,
+          745.3111877441406
+        ],
+        "confidence": 0.3245784044265747,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 98,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          851.8638610839844,
+          657.5590515136719,
+          1003.2288208007812,
+          868.0850830078125
+        ],
+        "confidence": 0.29740428924560547,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 98,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          849.0410614013672,
+          737.3826446533203,
+          962.6273498535156,
+          868.7926025390625
+        ],
+        "confidence": 0.10365903377532959,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 98,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          880.4742126464844,
+          658.4597625732422,
+          1002.42431640625,
+          745.1173858642578
+        ],
+        "confidence": 0.6872244477272034,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 105,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          848.7703094482422,
+          738.06640625,
+          961.8042602539062,
+          868.8817443847656
+        ],
+        "confidence": 0.2264617383480072,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 105,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          880.6328887939453,
+          658.6233215332031,
+          1002.4135131835938,
+          745.8654022216797
+        ],
+        "confidence": 0.6270283460617065,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 110,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          880.7843933105469,
+          658.6721496582031,
+          1000.8342590332031,
+          745.5184783935547
+        ],
+        "confidence": 0.6525958776473999,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 112,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          848.9186553955078,
+          740.6888122558594,
+          960.7761840820312,
+          868.2402954101562
+        ],
+        "confidence": 0.15383657813072205,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 112,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          881.7014007568359,
+          659.078857421875,
+          1001.800048828125,
+          747.5666046142578
+        ],
+        "confidence": 0.3660232424736023,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 119,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          851.8183898925781,
+          659.306396484375,
+          1002.0108642578125,
+          867.1721801757812
+        ],
+        "confidence": 0.23884376883506775,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 119,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          848.9696044921875,
+          739.3409118652344,
+          960.7448120117188,
+          868.039306640625
+        ],
+        "confidence": 0.16085666418075562,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 119,
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          848.837646484375,
+          739.1401672363281,
+          960.5808715820312,
+          867.9153137207031
+        ],
+        "confidence": 0.1329798698425293,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 119,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          882.5586853027344,
+          659.4169006347656,
+          1000.4313354492188,
+          745.7917175292969
+        ],
+        "confidence": 0.33353352546691895,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 126,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          911.43798828125,
+          659.6195678710938,
+          999.3471069335938,
+          703.647216796875
+        ],
+        "confidence": 0.1365949511528015,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 130,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          881.5599365234375,
+          659.11376953125,
+          999.76025390625,
+          745.6795349121094
+        ],
+        "confidence": 0.6122885942459106,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 130,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          960.1750640869141,
+          659.2931518554688,
+          999.2157821655273,
+          720.2017517089844
+        ],
+        "confidence": 0.21415871381759644,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 130,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          881.7958984375,
+          659.277099609375,
+          998.7967834472656,
+          746.6089324951172
+        ],
+        "confidence": 0.34041815996170044,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 130,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          884.0469970703125,
+          659.1545104980469,
+          1000.1237182617188,
+          746.6175842285156
+        ],
+        "confidence": 0.2133190631866455,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 133,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          882.1760101318359,
+          657.6525115966797,
+          1007.170654296875,
+          746.8500061035156
+        ],
+        "confidence": 0.3323594927787781,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 140,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          881.3104705810547,
+          657.1949005126953,
+          1013.7064819335938,
+          746.0077819824219
+        ],
+        "confidence": 0.5562538504600525,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 146,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          827.7965354919434,
+          660.4190826416016,
+          979.0068511962891,
+          871.5259399414062
+        ],
+        "confidence": 0.6530334949493408,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 20,
+        "proposal_source": "observed-body",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          828.6822814941406,
+          649.6428070068359,
+          993.5911102294922,
+          730.1383209228516
+        ],
+        "confidence": 0.5648741126060486,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 30,
+        "proposal_source": "observed-body",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          896.0481384284794,
+          645.9829988479614,
+          1017.4820327758789,
+          724.7136306762695
+        ],
+        "confidence": 0.4979943335056305,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 40,
+        "proposal_source": "observed-body",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          841.8716306686401,
+          656.9054565429688,
+          1020.8185577392578,
+          805.9356536865234
+        ],
+        "confidence": 0.8579904437065125,
+        "detector_model": "fasterrcnn-mobilenet-v3-large-fpn:fb6a3cc702b1df54c18a44b26708cd083614211062d0c36d2ca7bf9270df3533",
+        "frame": 50,
+        "proposal_source": "observed-body",
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          836.889612197876,
+          649.519905090332,
+          1020.7309112548828,
+          810.3925018310547
+        ],
+        "confidence": 0.9813662767410278,
+        "detector_model": "fasterrcnn-mobilenet-v3-large-fpn:fb6a3cc702b1df54c18a44b26708cd083614211062d0c36d2ca7bf9270df3533",
+        "frame": 60,
+        "proposal_source": "observed-body",
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          817.0820922851562,
+          652.9074249267578,
+          1068.3238830566406,
+          873.1948547363281
+        ],
+        "confidence": 0.7927432060241699,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 70,
+        "proposal_source": "observed-body",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          839.8296127319336,
+          651.1765289306641,
+          1023.1707763671875,
+          874.1098937988281
+        ],
+        "confidence": 0.8218287229537964,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 80,
+        "proposal_source": "observed-body",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          839.6193466186523,
+          651.5144195556641,
+          1046.4173278808594,
+          873.65966796875
+        ],
+        "confidence": 0.8500574231147766,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 90,
+        "proposal_source": "observed-body",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          841.4476318359375,
+          651.9213104248047,
+          1056.8472290039062,
+          874.1329956054688
+        ],
+        "confidence": 0.8668966889381409,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 100,
+        "proposal_source": "observed-body",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          839.0251235961914,
+          653.4117279052734,
+          1077.71044921875,
+          870.8367919921875
+        ],
+        "confidence": 0.8278768658638,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 110,
+        "proposal_source": "observed-body",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          848.9330291748047,
+          656.2958984375,
+          1025.5937805175781,
+          876.9364318847656
+        ],
+        "confidence": 0.6352826952934265,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 120,
+        "proposal_source": "observed-body",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          845.9006805419922,
+          654.5303649902344,
+          1030.8807983398438,
+          876.0149536132812
+        ],
+        "confidence": 0.7449436187744141,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 130,
+        "proposal_source": "observed-body",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          846.5836639404297,
+          654.5232086181641,
+          1023.2490386962891,
+          876.932373046875
+        ],
+        "confidence": 0.6992172598838806,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 140,
+        "proposal_source": "observed-body",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          846.0305328369141,
+          654.1910858154297,
+          1028.9504699707031,
+          876.1847839355469
+        ],
+        "confidence": 0.6998929977416992,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 143,
+        "proposal_source": "observed-body",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          846.4558334350586,
+          655.3646850585938,
+          1021.3155822753906,
+          875.771484375
+        ],
+        "confidence": 0.7839374542236328,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 146,
+        "proposal_source": "observed-body",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          795.1292266845703,
+          651.6916809082031,
+          962.7230834960938,
+          748.0559997558594
+        ],
+        "confidence": 0.655536413192749,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 20,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          838.7648849487305,
+          688.0861740112305,
+          980.5943908691406,
+          870.1278381347656
+        ],
+        "confidence": 0.5976541638374329,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 20,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          864.5845642089844,
+          739.3771514892578,
+          958.0935668945312,
+          867.5921020507812
+        ],
+        "confidence": 0.415434867143631,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 20,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          800.6867294311523,
+          658.0177841186523,
+          972.0979309082031,
+          835.6648254394531
+        ],
+        "confidence": 0.40250203013420105,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 20,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          812.0812530517578,
+          657.0207214355469,
+          1015.8438415527344,
+          869.1779479980469
+        ],
+        "confidence": 0.5220855474472046,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 20,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          850.9677124023438,
+          736.8071136474609,
+          957.9821472167969,
+          869.8419799804688
+        ],
+        "confidence": 0.4637206494808197,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 27,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          833.6513061523438,
+          631.5815200805664,
+          968.5279541015625,
+          721.5713348388672
+        ],
+        "confidence": 0.32972848415374756,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 27,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          823.6039123535156,
+          654.2013702392578,
+          996.9446716308594,
+          866.5342407226562
+        ],
+        "confidence": 0.5000616312026978,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 27,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          862.2706451416016,
+          735.3138580322266,
+          962.5738067626953,
+          865.9822692871094
+        ],
+        "confidence": 0.4256734251976013,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 30,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          847.2470092773438,
+          715.1463165283203,
+          979.4492797851562,
+          871.1336669921875
+        ],
+        "confidence": 0.41997647285461426,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 30,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          829.8494186401367,
+          646.295654296875,
+          993.7897033691406,
+          723.4413604736328
+        ],
+        "confidence": 0.3647345006465912,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 30,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          836.2697296142578,
+          646.9487609863281,
+          997.5296020507812,
+          720.7808837890625
+        ],
+        "confidence": 0.35422852635383606,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 30,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          853.8708343505859,
+          735.4185485839844,
+          969.2720031738281,
+          869.0585021972656
+        ],
+        "confidence": 0.291128545999527,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 30,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          829.8494110107422,
+          664.8527679443359,
+          1015.8318786621094,
+          881.2500915527344
+        ],
+        "confidence": 0.30923545360565186,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 35,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          849.7054977416992,
+          657.0641326904297,
+          1019.5483093261719,
+          872.0304260253906
+        ],
+        "confidence": 0.30458781123161316,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 45,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          845.8058013916016,
+          645.5152587890625,
+          1047.6548767089844,
+          873.1922302246094
+        ],
+        "confidence": 0.5900526642799377,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 45,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          891.1982116699219,
+          635.49560546875,
+          1006.0,
+          722.7380828857422
+        ],
+        "confidence": 0.44383713603019714,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 47,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          858.0934600830078,
+          742.4301300048828,
+          960.7376098632812,
+          872.787841796875
+        ],
+        "confidence": 0.39879584312438965,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 47,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          838.5069122314453,
+          641.9152526855469,
+          1001.8523864746094,
+          871.7335205078125
+        ],
+        "confidence": 0.39241287112236023,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 47,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          843.43359375,
+          649.5231323242188,
+          1051.9580993652344,
+          872.7196350097656
+        ],
+        "confidence": 0.49628686904907227,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 47,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          838.3078231811523,
+          649.86376953125,
+          1021.7537536621094,
+          879.803955078125
+        ],
+        "confidence": 0.8665698170661926,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 50,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          842.1896820068359,
+          656.2836608886719,
+          1031.3733215332031,
+          873.8681335449219
+        ],
+        "confidence": 0.7808043360710144,
+        "detector_model": "ssdlite-coco:a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+        "frame": 50,
+        "proposal_source": "native-ssd-context",
+        "subject_type": "Dog"
+      }
+    ],
+    "details": [
+      {
+        "key": "detail:0:528:563:881:869",
+        "kind": "Person",
+        "q": 1.0,
+        "box": [
+          528,
+          563,
+          881,
+          869
+        ],
+        "confidence": 0.346518337726593,
+        "ranks": [
+          {
+            "subject_type": "Cat",
+            "score": 0.6125761487166685,
+            "independent_similarities": [
+              0.5260445409143809,
+              0.4838223548954478,
+              0.4706003641185689
+            ]
+          },
+          {
+            "subject_type": "Dog",
+            "score": 0.5486426008085282,
+            "independent_similarities": [
+              0.5375182687009189,
+              0.5199598874569491,
+              0.47755521424307135
+            ]
+          },
+          {
+            "subject_type": "Person",
+            "score": -0.16121874952519727,
+            "independent_similarities": [
+              0.3175376532915641,
+              0.31608667225769216,
+              0.31412996342471877
+            ]
+          }
+        ]
+      },
+      {
+        "key": "detail:0:851:720:968:869",
+        "kind": "Cat",
+        "q": 1.0,
+        "box": [
+          851,
+          720,
+          968,
+          869
+        ],
+        "confidence": 0.3046818673610687,
+        "ranks": [
+          {
+            "subject_type": "Cat",
+            "score": 0.5149766916102229,
+            "independent_similarities": [
+              0.5895249109610816,
+              0.5370554020554248,
+              0.5272039703578062
+            ]
+          },
+          {
+            "subject_type": "Dog",
+            "score": 0.4673478217028878,
+            "independent_similarities": [
+              0.6055516669716365,
+              0.597727685368937,
+              0.5971105273985413
+            ]
+          },
+          {
+            "subject_type": "Person",
+            "score": 0.017675486686889563,
+            "independent_similarities": [
+              0.35801121126111185,
+              0.3240867467271733,
+              0.32041508316757905
+            ]
+          }
+        ]
+      },
+      {
+        "key": "detail:146:840:677:994:869",
+        "kind": "Dog",
+        "q": 1.0,
+        "box": [
+          840,
+          677,
+          994,
+          869
+        ],
+        "confidence": 0.39948275685310364,
+        "ranks": [
+          {
+            "subject_type": "Cat",
+            "score": 0.6435960550983402,
+            "independent_similarities": [
+              0.5337164196206396,
+              0.5100383507258016,
+              0.5085997078732706
+            ]
+          },
+          {
+            "subject_type": "Dog",
+            "score": 0.39871811292447545,
+            "independent_similarities": [
+              0.5777382687789823,
+              0.552321785918048,
+              0.5494475067847066
+            ]
+          },
+          {
+            "subject_type": "Person",
+            "score": -0.042314168022815624,
+            "independent_similarities": [
+              0.40014623284923595,
+              0.3732566287269275,
+              0.37292511501070724
+            ]
+          }
+        ]
+      },
+      {
+        "key": "detail:146:799:653:1228:869",
+        "kind": "Person",
+        "q": 1.0,
+        "box": [
+          799,
+          653,
+          1228,
+          869
+        ],
+        "confidence": 0.3962213695049286,
+        "ranks": [
+          {
+            "subject_type": "Dog",
+            "score": 0.5876030399221878,
+            "independent_similarities": [
+              0.5479623278308953,
+              0.5460083844222813,
+              0.5383686055190138
+            ]
+          },
+          {
+            "subject_type": "Cat",
+            "score": 0.4986748936442267,
+            "independent_similarities": [
+              0.5231608766998048,
+              0.5115177019318876,
+              0.5020782778420896
+            ]
+          },
+          {
+            "subject_type": "Person",
+            "score": -0.08627793356641444,
+            "independent_similarities": [
+              0.35785889820404293,
+              0.3411701056231094,
+              0.333818131000051
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "cid": 34610,
+    "key": "motion-animal:8:[216, 620, 305, 799]",
+    "answer": {
+      "q": 1.0,
+      "ranks": [
+        {
+          "subject_type": "Dog",
+          "score": 0.6080751048937052,
+          "independent_similarities": [
+            0.6889724366508574,
+            0.5953679458470147,
+            0.5837079749299435
+          ]
+        },
+        {
+          "subject_type": "Cat",
+          "score": 0.3019189243964608,
+          "independent_similarities": [
+            0.561715079781751,
+            0.5123891843401356,
+            0.5089412102920791
+          ]
+        },
+        {
+          "subject_type": "Person",
+          "score": 0.09000597070983393,
+          "independent_similarities": [
+            0.519482197087904,
+            0.47470548804275764,
+            0.46535468111977996
+          ]
+        }
+      ]
+    },
+    "proposals": [
+      {
+        "box": [
+          219.4006805419922,
+          626.7235107421875,
+          287.862060546875,
+          703.6688232421875
+        ],
+        "confidence": 0.18069890141487122,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 0,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          220.7864532470703,
+          626.7747802734375,
+          302.8050842285156,
+          805.7980346679688
+        ],
+        "confidence": 0.5612549781799316,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 0,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          215.7202606201172,
+          620.3459014892578,
+          305.11285400390625,
+          799.0676879882812
+        ],
+        "confidence": 0.6059149503707886,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 8,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          210.2073516845703,
+          615.1123657226562,
+          284.59747314453125,
+          703.70166015625
+        ],
+        "confidence": 0.11048537492752075,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 16,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          213.41893005371094,
+          617.7541046142578,
+          305.18682861328125,
+          796.974853515625
+        ],
+        "confidence": 0.5106104016304016,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 16,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          212.07022094726562,
+          616.529296875,
+          304.3270568847656,
+          801.3152465820312
+        ],
+        "confidence": 0.5227342247962952,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 16,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          213.5677032470703,
+          624.6933441162109,
+          303.2537841796875,
+          799.1715698242188
+        ],
+        "confidence": 0.42728352546691895,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 24,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          221.8404998779297,
+          654.0723876953125,
+          304.0616149902344,
+          800.1865539550781
+        ],
+        "confidence": 0.5096158981323242,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 32,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          216.43594360351562,
+          651.5916442871094,
+          304.28045654296875,
+          803.4990844726562
+        ],
+        "confidence": 0.28670498728752136,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 32,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          220.486083984375,
+          655.8133697509766,
+          304.4358825683594,
+          799.6119995117188
+        ],
+        "confidence": 0.3657570481300354,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 40,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          214.21324157714844,
+          629.6300964355469,
+          304.5037536621094,
+          798.9001159667969
+        ],
+        "confidence": 0.31694233417510986,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 48,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          215.030517578125,
+          639.9632873535156,
+          304.0221252441406,
+          796.86376953125
+        ],
+        "confidence": 0.32359468936920166,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 48,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          217.8346710205078,
+          650.1028747558594,
+          304.1781311035156,
+          799.953369140625
+        ],
+        "confidence": 0.444872111082077,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 54,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          218.1904754638672,
+          637.2560424804688,
+          304.2062072753906,
+          799.1649475097656
+        ],
+        "confidence": 0.46369728446006775,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 56,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          218.47909545898438,
+          637.4528961181641,
+          303.54180908203125,
+          797.8607788085938
+        ],
+        "confidence": 0.17911463975906372,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 56,
+        "subject_type": "Cat"
+      },
+      {
+        "box": [
+          220.9456329345703,
+          661.6016540527344,
+          305.33868408203125,
+          800.6322326660156
+        ],
+        "confidence": 0.1816718876361847,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 64,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          226.2167739868164,
+          662.6056900024414,
+          303.8186798095703,
+          798.0739288330078
+        ],
+        "confidence": 0.32616162300109863,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 72,
+        "subject_type": "Dog"
+      },
+      {
+        "box": [
+          224.46627807617188,
+          662.3059234619141,
+          304.2678527832031,
+          797.1637268066406
+        ],
+        "confidence": 0.3997061550617218,
+        "detector_model": "yolo11s-cat-onnx-v1:4adb6d0246798aebadda6fd62ee1d909f5ab522d735d1067592f7d4e5a5cd4a6",
+        "frame": 72,
+        "subject_type": "Dog"
+      }
+    ],
+    "details": [
+      {
+        "key": "detail:0:221:614:302:794",
+        "kind": "Person",
+        "q": 1.0,
+        "box": [
+          221,
+          614,
+          302,
+          794
+        ],
+        "confidence": 0.9901193380355835,
+        "ranks": [
+          {
+            "subject_type": "Dog",
+            "score": 0.3668592411773421,
+            "independent_similarities": [
+              0.6534822648135418,
+              0.5425642184304493,
+              0.538021586439586
+            ]
+          },
+          {
+            "subject_type": "Cat",
+            "score": 0.35678013491499677,
+            "independent_similarities": [
+              0.5578371662856366,
+              0.5403223559960608,
+              0.5331295591227048
+            ]
+          },
+          {
+            "subject_type": "Person",
+            "score": 0.27636062390766125,
+            "independent_similarities": [
+              0.5282767375676598,
+              0.5066574779424626,
+              0.48464609268965403
+            ]
+          }
+        ]
+      },
+      {
+        "key": "detail:0:202:571:421:803",
+        "kind": "Person",
+        "q": 1.0,
+        "box": [
+          202,
+          571,
+          421,
+          803
+        ],
+        "confidence": 0.32302048802375793,
+        "ranks": [
+          {
+            "subject_type": "Dog",
+            "score": 1.0131298961708208,
+            "independent_similarities": [
+              0.6184855336640123,
+              0.5838285727811139,
+              0.5817771097271942
+            ]
+          },
+          {
+            "subject_type": "Person",
+            "score": 0.12539341978492863,
+            "independent_similarities": [
+              0.4518921541552264,
+              0.42703325172250184,
+              0.42140504926309347
+            ]
+          },
+          {
+            "subject_type": "Cat",
+            "score": -0.13852331595574996,
+            "independent_similarities": [
+              0.46190333941294437,
+              0.44996520568859116,
+              0.4443544445758336
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

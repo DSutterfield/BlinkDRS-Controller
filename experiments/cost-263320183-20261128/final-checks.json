@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "packet_bit_identical": true,
+  "live_config_unchanged": true,
+  "installed_source_pins": 162,
+  "live_slots": 3,
+  "source_changes": [
+    "animal_review_routes.py",
+    "ssd_preprocess.py"
+  ],
+  "deployed": false
+}

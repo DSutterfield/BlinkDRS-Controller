@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "live_config_byte_unchanged": true,
+  "live_source_pins": 162,
+  "candidate_source_pins": 162,
+  "live_supervisor": 12480,
+  "live_slots": [
+    12648,
+    11468,
+    1204
+  ],
+  "live_helper_version": "1.0.53",
+  "private_test_processes": 0,
+  "private_models_completed": 24
+}

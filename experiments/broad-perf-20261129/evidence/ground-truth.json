@@ -1,0 +1,22 @@
+{
+  "263330255": {
+    "type": "Cat",
+    "animals": 1,
+    "source": "Dan confirmed light animal under table, November 29",
+    "catalog_id": 40398
+  },
+  "263330207": {
+    "animals_at_least": 1,
+    "type": "Cat",
+    "source": "Dan: A cat is present. Look in the cage.",
+    "catalog_id": 40350,
+    "empty": false
+  },
+  "263320194": {
+    "animals": 0,
+    "catalog_id": 40030,
+    "source": "Completed human identity review with zero retained detections, plus full-scene 20-sample visual check and native rack inspection",
+    "duration_seconds": 4.4,
+    "not_a_synthetic_video": true
+  }
+}

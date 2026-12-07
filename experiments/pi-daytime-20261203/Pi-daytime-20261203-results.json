@@ -1,0 +1,804 @@
+{
+  "title": "Three-hour Pi-only performance test while Windows remained online",
+  "date": "2026-12-03",
+  "complete": true,
+  "window_central": {
+    "start": "2026-12-03T10:21:52.005095-06:00",
+    "end": "2026-12-03T13:21:22.034408-06:00"
+  },
+  "pc_helpers_restarted": true,
+  "helper_restart_requested_central": "2026-12-03T13:20:53-06:00",
+  "pc_current_leases": [
+    {
+      "owner": "DRS0003-slot-1",
+      "catalog_id": 41075
+    },
+    {
+      "owner": "DRS0003-slot-2",
+      "catalog_id": 41076
+    },
+    {
+      "owner": "DRS0003-slot-3",
+      "catalog_id": 40892
+    }
+  ],
+  "recovery": {
+    "started_utc": 1796325653,
+    "helper_restart_requested": true,
+    "pi_cleanup_ok": true,
+    "finished_utc": 1796325656
+  },
+  "comparison": {
+    "last_night": {
+      "completed": 38,
+      "hours": 17.456075989935133,
+      "clips_per_hour": 2.176892448332038,
+      "analysis_failures": 0,
+      "database_busy_warnings": 0,
+      "controller": {
+        "requests": 6688,
+        "errors": 0,
+        "median_seconds": 0.006527630495838821,
+        "p95_seconds": 0.08570965297985822,
+        "max_seconds": 0.4288519660476595,
+        "over_two_seconds": 0
+      }
+    },
+    "three_hour_test": {
+      "completed": 6,
+      "hours": 2.9916748090585075,
+      "clips_per_hour": 2.00556557211117,
+      "analysis_failures": 0,
+      "database_busy_warnings": 0,
+      "controller": {
+        "requests": 1160,
+        "errors": 0,
+        "median_seconds": 0.006115585041698068,
+        "p95_seconds": 0.08463082497473806,
+        "max_seconds": 0.35972160403616726,
+        "over_two_seconds": 0
+      }
+    },
+    "clips_per_hour_change_percent": -7.870249922183392
+  },
+  "pc_return_interruption": {
+    "count": 1,
+    "catalog_id": 41072,
+    "job_state_at_audit": "queued",
+    "evidence": "Lease retired at observed PC return; generic LostLease checked against independent PC presence, active worker and queued job."
+  },
+  "memory": {
+    "peak_worker_tree_mib": 1340.49609375,
+    "recorded_memory_guard_stops": 0,
+    "rss_guard_mib": 1536
+  },
+  "cpu_observation": {
+    "mean_core_equivalents": 0.9943465408619591,
+    "mean_percent_of_one_core": 99.4346540861959,
+    "observed_hours": 2.9648797389533783,
+    "scope": "Standby service and descendants; cumulative CPU counters differenced within observed active window"
+  },
+  "operating_conditions": {
+    "peak_temperature_c": 65.731,
+    "minimum_available_mib": 5342.41015625,
+    "peak_sampled_worker_tree_mib": 1340.49609375,
+    "throttling_values": [
+      "throttled=0x0"
+    ],
+    "liveview_active_samples": 0,
+    "recording_active_samples": 0,
+    "settings_unchanged": true,
+    "catalog_read_errors": 0,
+    "journal_read_errors": 0,
+    "minimum_queued_jobs": 120
+  },
+  "monitoring": {
+    "unobserved_seconds": 0,
+    "alerts": []
+  },
+  "production_threads": "1/1/1",
+  "production_cpu_quota": "100%",
+  "runtime_unchanged": true,
+  "audit": {
+    "passed": true,
+    "utc": 1796326019.7368712,
+    "recorder_state": "complete",
+    "completions_verified": 6,
+    "attempts": [
+      {
+        "rowid": 9654,
+        "catalog_id": 41066,
+        "owner": "PI-fallback-slot-1",
+        "status": "accepted",
+        "expires": 1796317907.5089319,
+        "accepted_at": 1796317014.881299
+      },
+      {
+        "rowid": 9655,
+        "catalog_id": 41067,
+        "owner": "PI-fallback-slot-1",
+        "status": "accepted",
+        "expires": 1796319623.2277718,
+        "accepted_at": 1796318747.6674283
+      },
+      {
+        "rowid": 9656,
+        "catalog_id": 41068,
+        "owner": "PI-fallback-slot-1",
+        "status": "accepted",
+        "expires": 1796320749.8121197,
+        "accepted_at": 1796319862.6120055
+      },
+      {
+        "rowid": 9657,
+        "catalog_id": 41069,
+        "owner": "PI-fallback-slot-1",
+        "status": "accepted",
+        "expires": 1796321592.0080805,
+        "accepted_at": 1796320706.7455573
+      },
+      {
+        "rowid": 9658,
+        "catalog_id": 41070,
+        "owner": "PI-fallback-slot-1",
+        "status": "accepted",
+        "expires": 1796323403.5072198,
+        "accepted_at": 1796322515.9463747
+      },
+      {
+        "rowid": 9659,
+        "catalog_id": 41071,
+        "owner": "PI-fallback-slot-1",
+        "status": "accepted",
+        "expires": 1796324974.5649,
+        "accepted_at": 1796324090.057833
+      },
+      {
+        "rowid": 9660,
+        "catalog_id": 41072,
+        "owner": "PI-fallback-slot-1",
+        "status": "retired",
+        "expires": 1796326575.5088804,
+        "accepted_at": null
+      }
+    ],
+    "final_interrupted_catalog_id": 41072,
+    "final_clip_job": {
+      "state": "queued",
+      "updated_at": "2026-12-03 19:21:22"
+    },
+    "current_pc_leases": [
+      {
+        "owner": "DRS0003-slot-1",
+        "catalog_id": 41075
+      },
+      {
+        "owner": "DRS0003-slot-2",
+        "catalog_id": 41076
+      },
+      {
+        "owner": "DRS0003-slot-3",
+        "catalog_id": 40892
+      }
+    ],
+    "controller_health": "ok",
+    "source_pins_verified": 171,
+    "source_config_policy_and_pids_unchanged": true,
+    "production_threads": "1/1/1",
+    "cpu_quota": "100%",
+    "standby": {
+      "version": "1.0.2",
+      "date_updated": "2026-12-01",
+      "state": "standby",
+      "updated_at": 1796326019.6316712,
+      "model_process_started": false
+    },
+    "claims_pause_absent": true,
+    "window_central": {
+      "start": "2026-12-03T10:21:52.005095-06:00",
+      "end": "2026-12-03T13:21:22.034408-06:00"
+    }
+  },
+  "recorder": {
+    "version": "1.2.0",
+    "date_updated": "2026-12-03",
+    "state": "complete",
+    "stop_reason": "PC helper presence returned for five minutes after at least one hour offline",
+    "updated_utc": 1796325983.6205337,
+    "metadata": {
+      "started_utc": 1796314652.8370113,
+      "deadline_utc": 1796332652.8370113,
+      "session": "2026-12-03 three-hour PC-helper pause; Windows online",
+      "planned_pc_pause_hours": 3,
+      "production_threads": "1/1/1",
+      "cpu_quota": "100%",
+      "rss_guard_mib": 1536,
+      "source_pins": 171,
+      "worker_version": "1.0.2",
+      "controller_version": "1.2.135",
+      "helper_version": "1.0.63",
+      "worker_sha": "e1be7d893176e0debcaf0c013081b3233bc3e9ed960a88e94e19ec53b1a8f9e0",
+      "guard_poll_seconds": 2,
+      "rss_record_seconds": 10,
+      "sample_seconds": 30,
+      "stop_after_stable_pc_return_seconds": 300,
+      "minimum_offline_seconds": 3600,
+      "initial_lease_rowid": 9653,
+      "remote_directory": "/home/dan/BlinkDVR/.deployment-checks/pi-daytime-20261203",
+      "configuration_fingerprints": {
+        "/home/dan/BlinkDRS-Controller/.dog-review-pilot.json": "e5b2043d1d16bc89cbda8dff69f02be51264b30aeb1d1349b3a5c0c94632c8ee",
+        "/home/dan/BlinkDRS-Controller/.name-first-review-pilot.json": "e5b2043d1d16bc89cbda8dff69f02be51264b30aeb1d1349b3a5c0c94632c8ee",
+        "/home/dan/BlinkDRS-Controller/.saved-view-review-pilot.json": "e5b2043d1d16bc89cbda8dff69f02be51264b30aeb1d1349b3a5c0c94632c8ee",
+        "/home/dan/BlinkDRS-Controller/.soft-cat-review-pilot.json": "e5b2043d1d16bc89cbda8dff69f02be51264b30aeb1d1349b3a5c0c94632c8ee",
+        "/home/dan/BlinkDRS-Controller/animal_detail_models.py": "aeb6ddaa95e3c4a76f0ecedbdb25c8dc204ebc49d313d93eb00e1bbbadd9d669",
+        "/home/dan/BlinkDRS-Controller/animal_detail_refinement.py": "2dc9eb4d5de60e07e28cac8a37637d35cd2908beee1639a019e1ea14054b2aad",
+        "/home/dan/BlinkDRS-Controller/animal_review_routes.py": "057fc7d5e91a1dda3b1876efa5ed66c50a478c2919af8fb9125bd1b7e087d3d0",
+        "/home/dan/BlinkDRS-Controller/animal_route_runtime.py": "95a5d7958c4218a02af26a33ce472fe756b9182442707b9b58f3329f8c49dfb6",
+        "/home/dan/BlinkDRS-Controller/animal_scene_search.py": "002dcb1405754f43ea1a808c6cfb92d5a42000256f5f3d5857534c87b862bfbe",
+        "/home/dan/BlinkDRS-Controller/animal_track_cleanup.py": "c6723477fd044cf0c33d2b965b1a0dfcfb0387124df3327c1f37f5160a703d16",
+        "/home/dan/BlinkDRS-Controller/animal_type_temporal.py": "2a731187ce5c87faa46b31b4a0e4f818465f7d0d3e9cb2d9b0aba7cc093e312b",
+        "/home/dan/BlinkDRS-Controller/animal_vector_links.py": "f18cda8f921e0dc5d405e5abadac563c9319ab4176cf9d453ecb9ea96a62106a",
+        "/home/dan/BlinkDRS-Controller/archive_io.py": "64a5c8ee6c47e5280080e7ac5f2ac55eab6411fa71897d0c8ba9ef826ffa9215",
+        "/home/dan/BlinkDRS-Controller/archive_maintenance.py": "eb1ed0ed164419009e8971888996afbc22062c1bf77db4a7b4eb5b306cb24fcd",
+        "/home/dan/BlinkDRS-Controller/arm_control.py": "cc8e3fa00f9eb3621b9eb86ed21560a17beb64ce6c2fef085d290f5023b77825",
+        "/home/dan/BlinkDRS-Controller/backfill_clips.py": "0e57175b9ffc3212e01d25a1085ec781b5f8bfb82e10d4a54a97778e7055e9dc",
+        "/home/dan/BlinkDRS-Controller/backfill_identity_candidates.py": "1baccfd485d8dcfab72c58359205dd90de3a33519b80209f6132253a18f4af00",
+        "/home/dan/BlinkDRS-Controller/backfill_metadata.py": "aac7755d42577c74a2e6474beb33d68c59c7d83891f0c874c67b4bee91bd8b1f",
+        "/home/dan/BlinkDRS-Controller/blink_dvr.py": "9628973f8755bc960c458bd6f76ae6bb5bf51780a537e9bcf5939ec51824c08e",
+        "/home/dan/BlinkDRS-Controller/blink_login_manager.py": "1373080063e31ef7940d5654267adb7eb74cd919a17bca2db30f47e173ce83b2",
+        "/home/dan/BlinkDRS-Controller/camera_model.py": "85d33a582707ec9524a811a539258ae0f45d5088ae25df72e3cd5d0fc4ee3eb3",
+        "/home/dan/BlinkDRS-Controller/camera_signals.py": "8b659049383da9a76bbd2e801ffa91f400c7b1f5ce4d0eb55141a5434a7e892f",
+        "/home/dan/BlinkDRS-Controller/capability_matrix.py": "7eb39120e7f773cc98ed0ee3386a720cf3bc88fc88ef3123171d77be5c498be4",
+        "/home/dan/BlinkDRS-Controller/capability_probe.py": "1e9ca0be5d7a2068836a671a11bad3cbf11ecaa6a4121ecc14ab7dd83f5b16b0",
+        "/home/dan/BlinkDRS-Controller/catalog_store.py": "1396f7cbd58f565c448a0302cd3247eb436168c478c68a94f3af9b06a9ecd7a6",
+        "/home/dan/BlinkDRS-Controller/cat_alias_flow.py": "12fcd4966ad417cbdf94cdeed6b960fd2dd5a4da8e6fe172822c5c8cbc5e1018",
+        "/home/dan/BlinkDRS-Controller/cat_crop_placement.py": "fdd154539f0dc11ce9d21a02a84364f8df69e10dfd61246a7a95d030fae59171",
+        "/home/dan/BlinkDRS-Controller/cat_extra.py": "9196e5e02ccbed715e6501b8c746daeec7ecb85a269ebd2795a5f08831be607e",
+        "/home/dan/BlinkDRS-Controller/cat_foreground.py": "82f505cecb24bb51d8d8199274325132bd3fb285361901f3dacdc815aa86d76b",
+        "/home/dan/BlinkDRS-Controller/cat_fragment_alias.py": "397f6c87a6da21b874d4a2cf011930f93ec5945f0d540da88726da36267a8376",
+        "/home/dan/BlinkDRS-Controller/cat_identity_review.py": "67279c86cc20944ea37d309c297ccae62c5ece409fc67be64821f68e631c2e49",
+        "/home/dan/BlinkDRS-Controller/cat_name_preservation.py": "1ce39f59dafff59fe8f936837dced617459e50f1ed47f8282ddef7a2d9c40d65",
+        "/home/dan/BlinkDRS-Controller/cat_name_preservation_config.py": "6af0e93fbb17916a9e45ae08cb8fe0b30e67b73a2d298ffd93dddfcb5a55b719",
+        "/home/dan/BlinkDRS-Controller/cat_name_preservation_policy.py": "496fa89764348c628309fec1cb1cac1a9eea5298039903df142084eba64cec95",
+        "/home/dan/BlinkDRS-Controller/cat_path_candidates.py": "d1c406b64ed167467a77d6f7b050ce5d857001e6fd768fdfec502bc8c1f68702",
+        "/home/dan/BlinkDRS-Controller/cat_path_motion.py": "55affc725f58fbe717e604148805e698be489ec97bed76da7dbc30122f1f49d0",
+        "/home/dan/BlinkDRS-Controller/cat_path_runtime.py": "a408d625011fb0153dc98b3a533351ef3fe49eea13feb8b109d2b234add6b7a0",
+        "/home/dan/BlinkDRS-Controller/cat_presence_policy.py": "4914df0ac13db6a6bc187f8d272737f455370b744d47fa2d26058a7741e58a7d",
+        "/home/dan/BlinkDRS-Controller/cat_proposals.py": "a01d58590c500c54542c8028abfad29423e9c2ad437d5555424e0e95652b76bd",
+        "/home/dan/BlinkDRS-Controller/cat_review_cache.py": "ab24ae94a907f35f31b3cffeb937632e64fccaf9ad2f5b7b65bb409ac1886455",
+        "/home/dan/BlinkDRS-Controller/cat_review_evidence.py": "96324b41b6696f60aafbcd2dca114c2457c9735b866959ad92b8f2a337a6c3d2",
+        "/home/dan/BlinkDRS-Controller/cat_review_policy.py": "64fe4fe064f261e46d14c8874017e708833710a2db2ea848bab02266b2fda230",
+        "/home/dan/BlinkDRS-Controller/cat_review_small.py": "6f0b7d440dabe2b83361079f3f8484fc4565db211596528f9480643d21f31cb2",
+        "/home/dan/BlinkDRS-Controller/cat_type_variants.py": "7229f6ccb4032e397474df1c3e8885c8f502d5e5fd2c2e438ad59fc48b48f6ef",
+        "/home/dan/BlinkDRS-Controller/cat_vector_tracker.py": "14513efb4202f911763b3607200463884f66bb813e7872d64641b0eff88eaf8e",
+        "/home/dan/BlinkDRS-Controller/clip_delete.py": "11592e824897a9e301448e56fb652d9c5dbb1abbecc31254e9672bf8197befa0",
+        "/home/dan/BlinkDRS-Controller/clip_numbers.py": "e4fc171313d1535fbd5a574a58cacce11f68613655ce8e1c50d606b0bb20c683",
+        "/home/dan/BlinkDRS-Controller/clip_playback.py": "94a3a65cc7aab61fd77db3705ba410880790c2d878921aa4b3dabba61001b626",
+        "/home/dan/BlinkDRS-Controller/clip_retention.py": "4a8caca19752ecfb48645a98521652b1c6a89c6dd42cc7aa06a4e5612f5c66a8",
+        "/home/dan/BlinkDRS-Controller/clip_review_probe.py": "5fbf3b9ea358993ad918f589b6d7fcd56907419a5c0577ff41a3dafcc5fd10db",
+        "/home/dan/BlinkDRS-Controller/clip_review_state.py": "cfed31d7fa0a744fae39c4c64cc5db74a71d2a4aacd4fef0d4428d3f0622384c",
+        "/home/dan/BlinkDRS-Controller/clip_sync.py": "267c84cd7b6534f5ee379b853bbca759aa8559d0a79ba54bbdf1a9319117ed30",
+        "/home/dan/BlinkDRS-Controller/cloud_media.py": "09e05057c269631aa3bc9504b91ee3a783f4ccb486d5d28baa515148408a2369",
+        "/home/dan/BlinkDRS-Controller/controller_api.py": "8a25d565c831c41a9fd18a534db57eb6deb777b4bbf8362f07ef4ab291e0a539",
+        "/home/dan/BlinkDRS-Controller/crossing_flow.py": "a9136be18228427f82318523f7e53f2391c7f94c2421031e3f7ee10851468905",
+        "/home/dan/BlinkDRS-Controller/crossing_tracker.py": "4f1987a9c75cc906629f8d9a47c3fb167586af48721115910dda7a5136dd5d4a",
+        "/home/dan/BlinkDRS-Controller/detail_inference.py": "99955a05dc02e2327d3abc397de319ac2b026785d2352651677e3e03b08319f3",
+        "/home/dan/BlinkDRS-Controller/detector_species.py": "5e9cdcb7930d2eb390d29c943eadc5c451c801cf179dbacfa43d861f45b25205",
+        "/home/dan/BlinkDRS-Controller/device_settings.py": "ab4a0bd3a768856337b9711d99f9b6c3e6dc640cdc6563cf4659bd179d4b5b81",
+        "/home/dan/BlinkDRS-Controller/dog_identity.py": "7ed8495eaff72b2dfe083fed582ac3ff5cb8750a634930fd3376fdce2319b2f1",
+        "/home/dan/BlinkDRS-Controller/dog_review_cache.py": "ef87c27d00156c1d26334bf8e4e6592677d82a491dd6548316f5b8fc4b3b81c1",
+        "/home/dan/BlinkDRS-Controller/dog_review_config.py": "a1e2e889952c175a1ff2a26ce8a9bb04e40877f567cc75f0fe719b55ac675e66",
+        "/home/dan/BlinkDRS-Controller/dog_review_evidence.py": "09ce961956d0ab970489a0e5fdb2c0d4578130f43cebb9e623b9408e75047fa8",
+        "/home/dan/BlinkDRS-Controller/dog_review_policy.py": "6b35604ee3a2188c2d6f0dcd9ade7e88bc16a505927261a403ff4fafa3cb8494",
+        "/home/dan/BlinkDRS-Controller/dog_review_revision.py": "ae4fd6d6b970635ebbd86e1aa5c1e4fda714b5ef57b73d6843ed7ae884d6bdd4",
+        "/home/dan/BlinkDRS-Controller/evaluation_holdout.py": "7da4eb5b92d30c4dfd6ad0049b7680ac0cff676d83c95898c191de429f2d7ada",
+        "/home/dan/BlinkDRS-Controller/fault_api.py": "e2e5bbc42dcdaf275ce72a5e1904f8a0066e2a956c8693ef88a00a80670e9e55",
+        "/home/dan/BlinkDRS-Controller/fault_log.py": "25252ebdf84ae2446cd4e941cb72ca4ff04e6c823f6e9fdcc31dffb22d10092e",
+        "/home/dan/BlinkDRS-Controller/first_login.py": "21e5714386817df912f8b16c1b6cdf2904a3e0287310c09c8e69207c0a6d937f",
+        "/home/dan/BlinkDRS-Controller/identity_analysis.py": "24685de9c3b9722beb337d7e16bd699ec966617e9bcd40ba326e54b4a371789e",
+        "/home/dan/BlinkDRS-Controller/identity_api.py": "3ee98c074234cbc951ac24550c949ddcf4e48476ce71232a5b8e5623377847be",
+        "/home/dan/BlinkDRS-Controller/identity_candidates.py": "4d25d37fdd95e257005ebcd8df16c1fc6eca91ec0223a443e0481cf71c235805",
+        "/home/dan/BlinkDRS-Controller/identity_models.py": "92a8e8a2d326334924297613e158dbc24b01a8abe2de05c6c11af3faca71a8f7",
+        "/home/dan/BlinkDRS-Controller/identity_motion_zones.py": "a795f4fa5cdd7b5838d3e8daba1abde051c8a114aa8e7ed03f518ea23f8a87f2",
+        "/home/dan/BlinkDRS-Controller/identity_parallel.py": "580b6e7572dd93fdf29d50cecd9b7111679517e881ecde07aade3c1ffb1e76e1",
+        "/home/dan/BlinkDRS-Controller/identity_paths.py": "0e7cb11aaaf3ab9cf0d731db31a811b22f1c2eac1792f23d5c2a8e0b0dd6e137",
+        "/home/dan/BlinkDRS-Controller/identity_store.py": "22423109651db6de64b9fde5cc6c1cd771dcf960e52eb5dc997933655e7e8f10",
+        "/home/dan/BlinkDRS-Controller/identity_subject_migration.py": "03a153f641d8683324512fdce3979d0362da907e1ec592112234b6968373ea94",
+        "/home/dan/BlinkDRS-Controller/identity_video_decode.py": "60373448e8462ceb97cbaa72aba7d376f944a3fcb3404559f1bd905ee78b80ef",
+        "/home/dan/BlinkDRS-Controller/identity_worker.py": "47ee04dcf098d09c340c7621c1fc826b12769227e103a8032772a8ee44d8b895",
+        "/home/dan/BlinkDRS-Controller/import_catalog.py": "6f2291f90af1986d6258190135226b18febc8f311f212c5875e36c2f9a2ffccf",
+        "/home/dan/BlinkDRS-Controller/learning_archive.py": "083a7121197cdae33d00bc77828ecd1b99d7b3daaa13ac01dc8a9297038574be",
+        "/home/dan/BlinkDRS-Controller/liveview_bridge.py": "18d01a5788ba24807f016e2ca02f683178637aba31bf461c40ef26f34ab8bf5e",
+        "/home/dan/BlinkDRS-Controller/liveview_cooldown_probe.py": "d03faa0e1ab791776cf1559da5829f68fb1ddebaaec069ec58507c6c075b52c5",
+        "/home/dan/BlinkDRS-Controller/liveview_diagnostics.py": "822a1c47a66499734585c6f63bb6b61cd58dc58da34f07e91e50de248a9dd597",
+        "/home/dan/BlinkDRS-Controller/liveview_duration_probe.py": "2917aa19cb72965b0bad4942ddf964e83095dfaf8edf69de24dcb090c2610e87",
+        "/home/dan/BlinkDRS-Controller/liveview_raw.py": "7c1905a6331256e165a5841ad42f4f3f506ea37a6b64cf57750b1385ee0bfacf",
+        "/home/dan/BlinkDRS-Controller/live_recording.before-errors.py": "6e69f867864d700ee77d11eb776cc49cb18eeddcf537fbb5c01bee3f83ac3dd7",
+        "/home/dan/BlinkDRS-Controller/live_recording.py": "1cc511f78779445d2567834db124179d72bb20227a439f7472e0f12276d544dd",
+        "/home/dan/BlinkDRS-Controller/manual_crops.py": "07506809d049a0ff396cb217d60b5e4b1a7c1e5c1660300bf2c28ec98430c80f",
+        "/home/dan/BlinkDRS-Controller/metadata_helper.py": "db985200710bf4562cab511908d3c82792621783069e7a255050e5e0d161402d",
+        "/home/dan/BlinkDRS-Controller/mini_check.py": "ac499156b2653ea33a80e9c440283bb60eef054b026620bbd55429622f980636",
+        "/home/dan/BlinkDRS-Controller/motion_presence_discovery.py": "5e1b40da2eb62b6bde1237cd2bfe5fc4493e138af4e5c1bc98668fe16e2bfd78",
+        "/home/dan/BlinkDRS-Controller/motion_tracker.py": "6aa71c827b332a37c034b69ab37a7aed81ef4caa3ba03516336fd50f29eff710",
+        "/home/dan/BlinkDRS-Controller/motion_zones.py": "d0a797c1f61cfa33545ca219c4f5d8c9ad1cfdfdbde995605d94cf1de6540746",
+        "/home/dan/BlinkDRS-Controller/name_first_evidence.py": "81da022bc6a0eb47518208c466b45179c188c9ae5323086c6725b350189b6a4e",
+        "/home/dan/BlinkDRS-Controller/name_first_review.py": "fe12cbc76a49a41447a298f770063293bf6d5912cce9a13c3eca2e112c0ca8ed",
+        "/home/dan/BlinkDRS-Controller/name_first_review_config.py": "8354e58d395da239e7435a64af7e6aa5e2e995f5d277e16a296e67f44f6bbe18",
+        "/home/dan/BlinkDRS-Controller/native_animal_continuity.py": "b9dc9e43a4003dcac1095795ef2e10f0b51a8c62e69086ff58f6f45773a1e6d9",
+        "/home/dan/BlinkDRS-Controller/native_species_evidence.py": "ec11d4e522c8c20b6c7fb691e5dad92710a9f902b4105902ab15d150f0927197",
+        "/home/dan/BlinkDRS-Controller/network_recovery.py": "68cd9486e2e264a3948cf52a09c26c63b628eae3ea5c84679fd030b7fc7d2e86",
+        "/home/dan/BlinkDRS-Controller/ort_proposals.py": "4c35bd25bc5ac2ac91ba634c5f1bf3a72e21453fc4d821745518feab3281520c",
+        "/home/dan/BlinkDRS-Controller/path_type_support.py": "47e3ebd71367335b197259f977d0c60473fb997cbac0e2f1cd5d2b419d0efb0a",
+        "/home/dan/BlinkDRS-Controller/pc_helper_background.py": "32c2f660b9178adf8f9e605cc5fadaffede6ce516925732d4cdf9f9fc7e7cb56",
+        "/home/dan/BlinkDRS-Controller/pc_helper_bridge.py": "d2d22a4c2d569695f7483383f692d84f9dfc3da8907d72877e99d9b7463dc65e",
+        "/home/dan/BlinkDRS-Controller/pc_helper_client.py": "faec2f4239e95696b392faa95481073193fe00fc68ae91168b70bcf3aa1805a3",
+        "/home/dan/BlinkDRS-Controller/pc_helper_inputs.py": "2fee4fbdb5eb06d0a48b445bd300bca5110cae2b28ff3835c13fcb4fa5aa5a0b",
+        "/home/dan/BlinkDRS-Controller/pc_helper_queue.py": "c3d92b323ad892cf1c2a5cd3838f774b702aff1d9c65a1a1099019210b6b0622",
+        "/home/dan/BlinkDRS-Controller/pc_helper_revisions.py": "05f0edc52743e4cea5cf3c9a2589144b7fa76cf663c83bfe7baf24ff2e579c17",
+        "/home/dan/BlinkDRS-Controller/pc_helper_route_transfer.py": "2d0495901999ce06af5ef6e4fe971b00af3bf02c64f7977a8571e34718e4faa9",
+        "/home/dan/BlinkDRS-Controller/pc_helper_snapshot.py": "79c94c037144d936f30d37b2d67a4bc7b7a3b0c44d8e4a0cf6eda59bbae2e654",
+        "/home/dan/BlinkDRS-Controller/pc_helper_wire.py": "91788b34a2505485429f03b197e7889c8c7b42df24081fdcb367e31576ed98af",
+        "/home/dan/BlinkDRS-Controller/person_animal_correction.py": "5fbdbc6edc9a3905d74bea568d89ce2cd9eb25a582e3287a6c4a20863ea9df39",
+        "/home/dan/BlinkDRS-Controller/person_review_crop.py": "04a07186925784c7b0e7e5964c12ebae03e768fadc32e0d839e69dcb10ccfc2b",
+        "/home/dan/BlinkDRS-Controller/person_scene_search.py": "997c522ca344b2a2e179580e22da101f5931bf2673294b59bbe7a2c551883c25",
+        "/home/dan/BlinkDRS-Controller/pet_feature_cache.py": "5d4166555360250e64b2e4a324b1e0963975e53cc8595bc98564f6705e231851",
+        "/home/dan/BlinkDRS-Controller/portable_video.py": "6414fa19359d1518f3dfb855c5a896e1195f9a91d4b835b9ad2bf77b254cb9d6",
+        "/home/dan/BlinkDRS-Controller/possible_id_zoom.py": "5f4652e6d55208fbeda38096336a47a5f10647e9e05cf3fb2ee41b21fba87ebb",
+        "/home/dan/BlinkDRS-Controller/recording_input.py": "23c16241708bf7b76dfa6d0b4d77dcb3ffb99b0c8a46cf2851c492b5017a3b0d",
+        "/home/dan/BlinkDRS-Controller/recording_relay.py": "7dcc5dc13787e4e3fa4b2bcdd0f97356e87319700c2db397e8f4be86ce3a0234",
+        "/home/dan/BlinkDRS-Controller/reference_photos.py": "568694c6b82a4c6b3777be61f74a6053af464f97ce24baf7ff0fa548403c5961",
+        "/home/dan/BlinkDRS-Controller/refresh_dog_suggestions.py": "f45f1b67fb060e6e4625b6301c7c13fafda92077ea891cc3de11d0a8ba9aa935",
+        "/home/dan/BlinkDRS-Controller/release_info.py": "aa9f2e5b241f50eae0fc7c9ceab8b79e7b79cd61827ef52087e8b3e5b9adfd38",
+        "/home/dan/BlinkDRS-Controller/responsive_blink.py": "7e8859cfc1818f911bd711398f06ada1cd0a1fa492bf03702e51b51acad2f38e",
+        "/home/dan/BlinkDRS-Controller/review_link_core.py": "92c5a2a527ddd0a72845cd86f8f4bda2406f6ec713ddc19b5d983b7672bdb8b3",
+        "/home/dan/BlinkDRS-Controller/review_link_pilot.py": "197f705e9b640bdf5285a52a130332952b6752cbbec1bcc6a9ca9c793fbfd41d",
+        "/home/dan/BlinkDRS-Controller/review_path_policy.py": "1ee5c73dcd0682c789f0eddf1a0f6816f95bb6c783079d49579c356981ae37e3",
+        "/home/dan/BlinkDRS-Controller/ridge_solver.py": "8a78c827d12603723845d01531a2351c82a752b91eb03ccbf92a259a2f302dd1",
+        "/home/dan/BlinkDRS-Controller/route_ambiguous_sources.py": "5791e036c28d98a716f1574218ca280c0b1b7155a345be2774a90d65b35f7c8d",
+        "/home/dan/BlinkDRS-Controller/route_background.py": "d734f96a97ae7a8bb211a522ca9dab32f6724c69285ca141d6d8906bd44b84c5",
+        "/home/dan/BlinkDRS-Controller/route_body_locations.py": "8bd2145447b238ad0f2b50e385ce43783736050ab305d5e5d8fbbc10cf8f7fa6",
+        "/home/dan/BlinkDRS-Controller/route_body_partition.py": "7957fb389bd2dcff360826c13e01b11f7a5b000e3a67bc79cb5691bac473a17a",
+        "/home/dan/BlinkDRS-Controller/route_bridge_search.py": "1233ceca0bcbff7e82c7cda0c8ddaf827c57856ef0554d57e1fe4b643c79c3f2",
+        "/home/dan/BlinkDRS-Controller/route_contained_handoff.py": "80b3558131cb2ddbf26c41a96666ce54fc78b033a95343f44fe0917a55555ef5",
+        "/home/dan/BlinkDRS-Controller/route_endpoint_reid.py": "21f3560a0a52e623c279336617a94cd17b4641898b5909ce88fb0617db479d47",
+        "/home/dan/BlinkDRS-Controller/route_fragment_attach.py": "ce068006ce99d24fffcea5225d66377b0f0cbb74a85ba67867707da920d659a9",
+        "/home/dan/BlinkDRS-Controller/route_joint_assignment.py": "dfa2639788d71dcc9b6a599ca0ffd5110d254227812000c2f6fa8af5d3f5a068",
+        "/home/dan/BlinkDRS-Controller/route_motion_points.py": "d6dadf0574efba1f4376e89f2914f3d26dbc32072187b18c4471e41f8edaed88",
+        "/home/dan/BlinkDRS-Controller/route_motion_views.py": "538c590cb0b5f929d034f677ddf837fb04e1712b56a31bffc20a907c96e440c1",
+        "/home/dan/BlinkDRS-Controller/route_moving_gaps.py": "78210e94a7f8bd2a2f33fe8a916c85a58bdc47595d8a65a4926cc1c123b56435",
+        "/home/dan/BlinkDRS-Controller/route_observed_bridge.py": "9e29f62dd9576638c8f66ba7203b50efd54cd8e2a5fc9de6c81fa8f25a9ed2ea",
+        "/home/dan/BlinkDRS-Controller/route_occlusion_locations.py": "95d352514ebc02b3d6c4050f79dd13dbb66ce92e25d9e05f79e144c30af10500",
+        "/home/dan/BlinkDRS-Controller/route_occlusion_reid.py": "18338ae841557e020a121670d9858ee9b777397560b16dad958e200bc84220c2",
+        "/home/dan/BlinkDRS-Controller/route_oriented_locations.py": "605aa7932ae2ec0d48a77b62b92dd74f75f734a92e6bbe343b0c11a3606f16be",
+        "/home/dan/BlinkDRS-Controller/route_proposal_presence.py": "4ed663c73f2ef967f13103719fbb361507d155e3f4ebf60f751d0d0e69057bb1",
+        "/home/dan/BlinkDRS-Controller/route_reservation_reid.py": "db21696a9973ec66deae8dcef1cf455a9ea9317e528993bf893d2fff29afad08",
+        "/home/dan/BlinkDRS-Controller/route_source_crops.py": "202dd48a61bd3cbdba96b850686397e99705cdcac8abab8efb99d469591d2d61",
+        "/home/dan/BlinkDRS-Controller/route_source_endpoints.py": "144d06cafffc2720c4b51093b707a875e1da859198387e188b580f20fc5820c7",
+        "/home/dan/BlinkDRS-Controller/route_source_graph.py": "6c4bacd4187169769e2864ee6a23878d6223d42fc864d76a49624b5621867ef9",
+        "/home/dan/BlinkDRS-Controller/route_source_reconcile.py": "d183a4816b695e9873d1b8a4953242eefae337a639b12b3305f524c60a1707bb",
+        "/home/dan/BlinkDRS-Controller/route_species.py": "b17053e794e6379546570f6c567770340197864a491f762f11e92ff0e44c308f",
+        "/home/dan/BlinkDRS-Controller/route_static_background.py": "f2abdaa46b42e3c813cbfdb051c2cb1270be868a189d9f1434d28a960fa7d110",
+        "/home/dan/BlinkDRS-Controller/route_type_evidence.py": "1d52b7963be45c037a181b1e74a72db1cea9945baec3403e7441089c9fc1fdd7",
+        "/home/dan/BlinkDRS-Controller/route_weak_singletons.py": "ce2639cc9fa9724ff2ba0135943500f3579085d2e3681e984ca334b78a40d182",
+        "/home/dan/BlinkDRS-Controller/sightings.py": "afed381f519e528c710e4720b8aa50390d666e81ac4c12dbb4abc23226dce107",
+        "/home/dan/BlinkDRS-Controller/sightings_api.py": "016cfc400e8fceca1e45aa4f78d97ea17229275793e3108b9daba502c7d65936",
+        "/home/dan/BlinkDRS-Controller/smart_detect_check.py": "44b32dc81ba39b013a2f62652312d3dc4b7d4bafbc0cd2d06badddd6399f7121",
+        "/home/dan/BlinkDRS-Controller/source_frame_health.py": "3b0d71e952f1cfe3593ed4e4d5e664fbc33907cded36d009db177040d337e671",
+        "/home/dan/BlinkDRS-Controller/species_replay.py": "494cca84a7cda251a1f3b41b409492e2b77bf4cc73aefa2b0f5b79096657353c",
+        "/home/dan/BlinkDRS-Controller/ssd_compiled.py": "b2722b4952e23765b7ed13cacb6e5313f75b79ab1fdd465c54675c43287cd98d",
+        "/home/dan/BlinkDRS-Controller/ssd_postprocess.py": "ce116783a2d39731325375d18fb4ee3deda63d91b4f2362488a6dbe25149a1fe",
+        "/home/dan/BlinkDRS-Controller/ssd_preprocess.py": "d183e06e035510ca87ca38498d4571ef8290ffa26899fd869c2b608b9f7f5388",
+        "/home/dan/BlinkDRS-Controller/ssd_views.py": "1bae6deeb4778aa6453c175b227dbb36d2d682674a03c425ae8f194e4862eaad",
+        "/home/dan/BlinkDRS-Controller/subject_detail_consensus.py": "e4596d1d21ea60d2bcf3b491ebccb7dd734767b56f4056851d9a80c92550556e",
+        "/home/dan/BlinkDRS-Controller/subject_exclusions.py": "50434613d84756897020cfcfa4ec9e83b3a949e489a889b74490414f0eec082e",
+        "/home/dan/BlinkDRS-Controller/subject_type_check.py": "ecfef0f904e21e8d3b8073373cf020de822fee3267e27de2d66ab2cee49df4ec",
+        "/home/dan/BlinkDRS-Controller/subject_type_learning.py": "7b7999930e37f953b760e68f7cc72a61dae5c6040459f4fbc058c4f2e1ae30ac",
+        "/home/dan/BlinkDRS-Controller/watched_probe.py": "b680b27207aae85ab69d2d8e443847cc77cf757ce2090897d73e6dbec46ecbcf",
+        "/home/dan/BlinkDRS-Controller/web_app.py": "a83970202de4b6f35d0accc689f61ac107f03c97b002c94d6e55348d7aa98c94",
+        "/home/dan/BlinkDRS-Controller/working_identity.py": "b00083ae1337e8a12072079e8686fba5d21a0eece5ee2ab185677547ba866e29",
+        "/home/dan/BlinkDRS-Controller/route_frame_store.py": "c4de1b8ac5d185a9f468116656a91ccbee3ea8ad079a3ff2405e2bc06bc19c14",
+        "/home/dan/BlinkDRS-Controller/pi_fallback_worker.py": "e1be7d893176e0debcaf0c013081b3233bc3e9ed960a88e94e19ec53b1a8f9e0",
+        "/home/dan/BlinkDRS-Controller/pi_standby_supervisor.py": "9291d9ffc7d6d19641aa4d452b4bcfc53d7e64a83371b02b1b51b0c74bca64aa",
+        "/home/dan/BlinkDRS-Controller/.pi-standby-policy.json": "f5c070f756b7c0af4cc7f148e922a6068cf12755eca8e7e209a8e1415b29eac8",
+        "/home/dan/.local/share/BlinkDRS/pc-helper/config.json": "e6bcc60eeafab649b66edb95f6470b34627e4ea833d7a852fac6a02079042bd9"
+      },
+      "pc_return_first_seen": 1796325682.0344076
+    },
+    "baseline_comparisons": [
+      {
+        "baseline": {
+          "night": "2026-11-30 to 2026-12-01",
+          "accepted": 17,
+          "hours": 17.161495144168537,
+          "clips_per_hour": 0.9905896809798992,
+          "analysis_failures": 4,
+          "failure_measure": "Explicit animal-analysis errors; full unfinished-lease audit unavailable",
+          "pc_return_interruptions": 1,
+          "database_busy_warnings": 3193,
+          "controller_pc_absent": null,
+          "window_definition": "First Pi worker launch to interruption when PC returned; reconstructed from journal, not a sampled PC-power interval"
+        },
+        "completed_clip_delta": -11,
+        "worker_window_rate_change_percent": 102.46178721822021
+      },
+      {
+        "baseline": {
+          "night": "2026-12-01 to 2026-12-02",
+          "accepted": 6,
+          "hours": 16.392594909270603,
+          "clips_per_hour": 0.36601892703435157,
+          "analysis_failures": 30,
+          "failure_measure": "Unfinished lease attempts before morning PC return",
+          "pc_return_interruptions": 1,
+          "confirmed_memory_guard_events": 15,
+          "database_busy_warnings": 0,
+          "controller_pc_absent": {
+            "requests": 6393,
+            "errors": 0,
+            "median_seconds": 0.008096736040897667,
+            "p95_seconds": 0.08352603891398758,
+            "max_seconds": 0.437046071048826,
+            "over_two_seconds": 0
+          },
+          "window_definition": "First Pi worker launch to morning PC return",
+          "offline_sampled_hours": 16.38344676713149
+        },
+        "completed_clip_delta": 0,
+        "worker_window_rate_change_percent": 447.9403997932991
+      },
+      {
+        "baseline": {
+          "night": "2026-12-02 to 2026-12-03",
+          "accepted": 38,
+          "hours": 17.456075989935133,
+          "clips_per_hour": 2.176892448332038,
+          "analysis_failures": 0,
+          "failure_measure": "Audited terminal attempts, normal PC return excluded",
+          "pc_return_interruptions": 1,
+          "database_busy_warnings": 0,
+          "controller_pc_absent": {
+            "requests": 6688,
+            "errors": 0,
+            "median_seconds": 0.006527630495838821,
+            "p95_seconds": 0.08570965297985822,
+            "max_seconds": 0.4288519660476595,
+            "over_two_seconds": 0
+          }
+        },
+        "completed_clip_delta": -32,
+        "worker_window_rate_change_percent": -7.870249922183392
+      }
+    ],
+    "offline_hours": 2.9803036746051577,
+    "offline_intervals": [
+      {
+        "start": 1796314922.9387412,
+        "end": 1796325652.0319698
+      }
+    ],
+    "offline_completed": 6,
+    "offline_unique_clips": 6,
+    "offline_clips_per_hour": 2.0132176633962993,
+    "matching_worker_window": {
+      "start": 1796314912.005095,
+      "end": 1796325682.0344076,
+      "hours": 2.9916748090585075,
+      "accepted": 6,
+      "clips_per_hour": 2.00556557211117,
+      "provisional": false
+    },
+    "accepted_clips": [
+      {
+        "rowid": 9654,
+        "catalog_id": 41066,
+        "accepted_at": 1796317014.881299
+      },
+      {
+        "rowid": 9655,
+        "catalog_id": 41067,
+        "accepted_at": 1796318747.6674283
+      },
+      {
+        "rowid": 9656,
+        "catalog_id": 41068,
+        "accepted_at": 1796319862.6120055
+      },
+      {
+        "rowid": 9657,
+        "catalog_id": 41069,
+        "accepted_at": 1796320706.7455573
+      },
+      {
+        "rowid": 9658,
+        "catalog_id": 41070,
+        "accepted_at": 1796322515.9463747
+      },
+      {
+        "rowid": 9659,
+        "catalog_id": 41071,
+        "accepted_at": 1796324090.057833
+      }
+    ],
+    "attempts": [
+      {
+        "rowid": 9654,
+        "catalog_id": 41066,
+        "owner": "PI-fallback-slot-1",
+        "status": "accepted",
+        "expires": 1796317907.5089319,
+        "accepted_at": 1796317014.881299,
+        "first_seen_utc": 1796314953.1254375,
+        "last_seen_utc": 1796325982.4354992,
+        "status_history": [
+          {
+            "utc": 1796314953.1254375,
+            "status": "leased"
+          },
+          {
+            "utc": 1796317029.5449398,
+            "status": "accepted"
+          }
+        ],
+        "expired": false,
+        "terminal_seen_utc": 1796317029.5449398,
+        "worker_pid": "1793384",
+        "classification": "completed",
+        "reasons": []
+      },
+      {
+        "rowid": 9655,
+        "catalog_id": 41067,
+        "owner": "PI-fallback-slot-1",
+        "status": "accepted",
+        "expires": 1796319623.2277718,
+        "accepted_at": 1796318747.6674283,
+        "first_seen_utc": 1796317059.5465286,
+        "last_seen_utc": 1796325982.4354992,
+        "status_history": [
+          {
+            "utc": 1796317059.5465286,
+            "status": "leased"
+          },
+          {
+            "utc": 1796318775.6398928,
+            "status": "accepted"
+          }
+        ],
+        "expired": false,
+        "terminal_seen_utc": 1796318775.6398928,
+        "worker_pid": "1796695",
+        "classification": "completed",
+        "reasons": []
+      },
+      {
+        "rowid": 9656,
+        "catalog_id": 41068,
+        "owner": "PI-fallback-slot-1",
+        "status": "accepted",
+        "expires": 1796320749.8121197,
+        "accepted_at": 1796319862.6120055,
+        "first_seen_utc": 1796318805.6416566,
+        "last_seen_utc": 1796325982.4354992,
+        "status_history": [
+          {
+            "utc": 1796318805.6416566,
+            "status": "leased"
+          },
+          {
+            "utc": 1796319891.638968,
+            "status": "accepted"
+          }
+        ],
+        "expired": false,
+        "terminal_seen_utc": 1796319891.638968,
+        "worker_pid": "1799413",
+        "classification": "completed",
+        "reasons": []
+      },
+      {
+        "rowid": 9657,
+        "catalog_id": 41069,
+        "owner": "PI-fallback-slot-1",
+        "status": "accepted",
+        "expires": 1796321592.0080805,
+        "accepted_at": 1796320706.7455573,
+        "first_seen_utc": 1796319921.6408093,
+        "last_seen_utc": 1796325982.4354992,
+        "status_history": [
+          {
+            "utc": 1796319921.6408093,
+            "status": "leased"
+          },
+          {
+            "utc": 1796320734.0265644,
+            "status": "accepted"
+          }
+        ],
+        "expired": false,
+        "terminal_seen_utc": 1796320734.0265644,
+        "worker_pid": "1801248",
+        "classification": "completed",
+        "reasons": []
+      },
+      {
+        "rowid": 9658,
+        "catalog_id": 41070,
+        "owner": "PI-fallback-slot-1",
+        "status": "accepted",
+        "expires": 1796323403.5072198,
+        "accepted_at": 1796322515.9463747,
+        "first_seen_utc": 1796320764.0281897,
+        "last_seen_utc": 1796325982.4354992,
+        "status_history": [
+          {
+            "utc": 1796320764.0281897,
+            "status": "leased"
+          },
+          {
+            "utc": 1796322543.5452857,
+            "status": "accepted"
+          }
+        ],
+        "expired": false,
+        "terminal_seen_utc": 1796322543.5452857,
+        "worker_pid": "1802730",
+        "classification": "completed",
+        "reasons": []
+      },
+      {
+        "rowid": 9659,
+        "catalog_id": 41071,
+        "owner": "PI-fallback-slot-1",
+        "status": "accepted",
+        "expires": 1796324974.5649,
+        "accepted_at": 1796324090.057833,
+        "first_seen_utc": 1796322573.5508428,
+        "last_seen_utc": 1796325982.4354992,
+        "status_history": [
+          {
+            "utc": 1796322573.5508428,
+            "status": "leased"
+          },
+          {
+            "utc": 1796324114.1232193,
+            "status": "accepted"
+          }
+        ],
+        "expired": false,
+        "terminal_seen_utc": 1796324114.1232193,
+        "worker_pid": "1805628",
+        "classification": "completed",
+        "reasons": []
+      },
+      {
+        "rowid": 9660,
+        "catalog_id": 41072,
+        "owner": "PI-fallback-slot-1",
+        "status": "retired",
+        "expires": 1796326575.5088804,
+        "accepted_at": null,
+        "first_seen_utc": 1796324144.1250784,
+        "last_seen_utc": 1796325982.4354992,
+        "status_history": [
+          {
+            "utc": 1796324144.1250784,
+            "status": "leased"
+          },
+          {
+            "utc": 1796325682.0344076,
+            "status": "retired"
+          }
+        ],
+        "expired": false,
+        "terminal_seen_utc": 1796325682.0344076,
+        "worker_pid": "1808079",
+        "classification": "supported_pc_return_interruption",
+        "reasons": [
+          "pc_helper_client.LostLease: PC helper stopping; return unfinished job"
+        ],
+        "return_evidence": "explicit return or PC-presence/active-worker correlation within sampling uncertainty"
+      }
+    ],
+    "attempt_classification_counts": {
+      "completed": 6,
+      "supported_pc_return_interruption": 1
+    },
+    "analysis_failures": 0,
+    "unfinished_attempts_total": 1,
+    "supported_pc_return_interruptions": 1,
+    "unmatched_worker_errors": [],
+    "memory_guard_worker_pids": [],
+    "database_busy_warnings": 0,
+    "database_busy_warnings_all_units": 0,
+    "database_busy_by_unit": {
+      "blink-pi-standby.service": 0,
+      "blink-dvr.service": 0,
+      "blink-identity.service": 0
+    },
+    "controller_pc_absent": {
+      "requests": 1160,
+      "errors": 0,
+      "median_seconds": 0.006115585041698068,
+      "p95_seconds": 0.08463082497473806,
+      "max_seconds": 0.35972160403616726,
+      "over_two_seconds": 0
+    },
+    "controller_all": {
+      "requests": 1226,
+      "errors": 0,
+      "median_seconds": 0.006112085015047342,
+      "p95_seconds": 0.08490717189852148,
+      "max_seconds": 0.35972160403616726,
+      "over_two_seconds": 0
+    },
+    "by_endpoint": {
+      "clips?limit=10": {
+        "requests": 89,
+        "errors": 0,
+        "median_seconds": 0.08351349702570587,
+        "p95_seconds": 0.14666666404809803,
+        "max_seconds": 0.35972160403616726,
+        "over_two_seconds": 0
+      },
+      "health": {
+        "requests": 357,
+        "errors": 0,
+        "median_seconds": 0.006784677971154451,
+        "p95_seconds": 0.08463082497473806,
+        "max_seconds": 0.19984978204593062,
+        "over_two_seconds": 0
+      },
+      "liveview/recording": {
+        "requests": 357,
+        "errors": 0,
+        "median_seconds": 0.004617566941305995,
+        "p95_seconds": 0.07450499199330807,
+        "max_seconds": 0.08592006098479033,
+        "over_two_seconds": 0
+      },
+      "liveview/status": {
+        "requests": 357,
+        "errors": 0,
+        "median_seconds": 0.005002807010896504,
+        "p95_seconds": 0.07882441603578627,
+        "max_seconds": 0.09226110798772424,
+        "over_two_seconds": 0
+      }
+    },
+    "unobserved_seconds": 0,
+    "alerts": [],
+    "operating_conditions": {
+      "peak_temperature_c": 65.731,
+      "minimum_available_mib": 5342.41015625,
+      "peak_sampled_worker_tree_mib": 1340.49609375,
+      "throttling_values": [
+        "throttled=0x0"
+      ],
+      "liveview_active_samples": 0,
+      "recording_active_samples": 0,
+      "settings_unchanged": true,
+      "catalog_read_errors": 0,
+      "journal_read_errors": 0,
+      "minimum_queued_jobs": 120
+    },
+    "limitations": [
+      "PC absence uses the unchanged helper lease/recent-acceptance grace rule, not a physical power sensor.",
+      "Offline exposure counts only contiguous observed false/false intervals; gaps and unknown samples are excluded. Worker-window rates match the historical method separately.",
+      "Failure totals include every terminal nonaccepted lease except separately supported PC-return interruptions. Generic LostLease never establishes a normal return.",
+      "Return attribution has sampling uncertainty; raw leases, journal and two-second guard observations are retained for audit.",
+      "Memory guard status is polled every two seconds, RSS recorded every ten seconds; briefer peaks/events can still be missed.",
+      "Historical first-night failure coverage is explicit errors only; full unfinished-lease totals are unavailable. Its continuous controller-latency baseline is also unavailable.",
+      "Compare rates as observed workloads: clip mix, queue availability, active cameras and network/cloud conditions may differ.",
+      "DB-warning comparisons use standby-unit scope; all three service scopes are additionally reported.",
+      "This collector never claims/requeues clips, changes production settings, starts/stops cameras, or alters recognition, recordings or human confirmations."
+    ]
+  },
+  "limitations": [
+    "Six completed clips and a shorter window do not establish a statistically reliable speed difference from last night.",
+    "Clip mix differs; this is not a paired same-clip benchmark.",
+    "One final incomplete clip was requeued on each PC return and is shown separately from analysis failures.",
+    "Idle controller endpoints were exercised; no active Live View/recording samples occurred.",
+    "One-core quota utilization is distinct from whole-Pi capacity or thermal throttling.",
+    "No recognition changes were made and no new manual recognition-accuracy assessment was performed."
+  ]
+}

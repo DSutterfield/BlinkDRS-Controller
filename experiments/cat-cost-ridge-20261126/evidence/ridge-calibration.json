@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "real_frozen_galleries": true,
+  "results": [
+    {
+      "rows": 1584,
+      "features": 384,
+      "outputs": 3,
+      "old_cpu_seconds": 0.889701885,
+      "new_cpu_seconds": 0.06872450000000008,
+      "max_coefficient_delta": 1.4488410471358293e-14,
+      "max_training_prediction_delta": 1.687538997430238e-14
+    },
+    {
+      "rows": 2000,
+      "features": 384,
+      "outputs": 12,
+      "old_cpu_seconds": 1.7081174360000002,
+      "new_cpu_seconds": 0.08806388799999976,
+      "max_coefficient_delta": 1.8665624601510444e-14,
+      "max_training_prediction_delta": 1.1546319456101628e-14
+    },
+    {
+      "rows": 384,
+      "features": 384,
+      "outputs": 3,
+      "old_cpu_seconds": 0.027325333000000285,
+      "new_cpu_seconds": 0.027652370000000204,
+      "max_coefficient_delta": 0.0,
+      "max_training_prediction_delta": 0.0
+    }
+  ],
+  "old_cpu_seconds": 2.6251446540000005,
+  "new_cpu_seconds": 0.18444075800000004
+}

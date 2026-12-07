@@ -1,0 +1,28 @@
+Three-hour Pi-only test — December 3, 2026
+
+PC stayed online for normal Windows/chat use. Its three analysis helpers were paused after current jobs drained and restarted automatically at 2026-12-03T13:20:53-06:00. All three are model-ready, alive and claiming work; Pi is back in standby with no model process. Recovery task completed and removed itself. No claim pause remains.
+
+Measure                         Last night       Three-hour session
+Completed Pi clips              38               6
+Worker-window hours             17.4561          2.9917
+Completed clips/hour            2.1769           2.0056
+Analysis failures               0                0
+Normal PC-return interruption   1                1
+Database-busy warnings          0                0
+Offline controller requests     6688             1160
+Controller request errors       0                0
+Controller p95 latency          85.7 ms          84.6 ms
+Controller maximum latency      428.9 ms         359.7 ms
+
+Measured analysis window: 2026-12-03T10:21:52.005095-06:00 to 2026-12-03T13:21:22.034408-06:00.
+Throughput was 7.87% lower than last night. With only six clips, different contents and a shorter observation period, this does not establish that leaving Windows online reduced Pi performance. Responsiveness was essentially unchanged, with no failed requests or responses over two seconds.
+
+Audit: six accepted leases match six completion logs; seven total attempts. Final clip 41072 was retired and queued for PC processing when PC helpers returned, not lost or classified as an analysis failure. No other unfinished attempts or unmatched worker errors. No recorded memory-guard stops; peak sampled worker-tree RSS 1340.5 MiB below the original 1536 MiB guard. Peak temperature 65.73C; thermal-throttling flags remained 0x0. No catalog/journal errors or exposure gaps; queue never empty (minimum 120).
+
+The Pi standby cgroup averaged 99.4% of its one-core CPU allowance over 2.965 sampled active hours. This supports CPU saturation at the chosen quota, not exhaustion of all Pi cores. CPU quota-throttling counters must not be mistaken for thermal throttling. I/O counters remain in the raw resource log for follow-up; cached/pipe bytes are not physical disk bytes.
+
+One Pi slot, AI/CV/proposal threads 1/1/1, CPU quota 100%, original memory/reserve guards retained. All 171 source pins/config/policy and Pi service PIDs remained unchanged. No model, threshold, frame or identification changes were made. No active Live View/recording session occurred during the test.
+
+Detailed audited evidence: Pi-daytime-20261203-results.json
+Original recorder output: Pi-daytime-20261203-recorder-raw.json
+Remote run: /home/dan/BlinkDVR/.deployment-checks/pi-daytime-20261203

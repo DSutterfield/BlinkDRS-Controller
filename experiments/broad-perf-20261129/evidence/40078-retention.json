@@ -1,0 +1,8 @@
+{
+  "original_crops": 25,
+  "fresh_crops": 25,
+  "same_source_keys": true,
+  "same_physical_memberships": true,
+  "same_original_jpegs": true,
+  "differences": []
+}

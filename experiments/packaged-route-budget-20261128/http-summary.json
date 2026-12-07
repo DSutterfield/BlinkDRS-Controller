@@ -1,0 +1,78 @@
+{
+  "requests": 220,
+  "failures": [
+    {
+      "method": "GET",
+      "path": "/api/v1/settings/live-recording",
+      "status": 404,
+      "seconds": 0.012392484000883996
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/settings/clip-retention",
+      "status": 404,
+      "seconds": 0.01157155801774934
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/settings/fault-log",
+      "status": 404,
+      "seconds": 0.007880279037635773
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/devices/475399/thumbnail",
+      "status": 404,
+      "seconds": 0.0013394819688983262
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/devices/495157/thumbnail",
+      "status": 404,
+      "seconds": 0.0013914069859310985
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/devices/502865/thumbnail",
+      "status": 404,
+      "seconds": 0.0013790189987048507
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/devices/474785/thumbnail",
+      "status": 404,
+      "seconds": 0.001244500046595931
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/devices/488038/thumbnail",
+      "status": 404,
+      "seconds": 0.0013212040066719055
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/devices/1715180/thumbnail",
+      "status": 404,
+      "seconds": 0.0011873699841089547
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/devices/1744478/thumbnail",
+      "status": 404,
+      "seconds": 0.001125406997743994
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/devices/1841151/thumbnail",
+      "status": 404,
+      "seconds": 0.003919537994079292
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/devices/1768217/thumbnail",
+      "status": 404,
+      "seconds": 0.004168538027442992
+    }
+  ],
+  "fixture_initialization_error_documented": true
+}

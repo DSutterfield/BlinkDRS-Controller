@@ -1,0 +1,52 @@
+[
+  {
+    "catalog_id": 35249,
+    "seconds": 112.65517210098915,
+    "receipt": {
+      "status": "accepted",
+      "duplicate": false
+    },
+    "idempotent_replay": true,
+    "detector_evidence_reused": true
+  },
+  {
+    "catalog_id": 34446,
+    "seconds": 97.55777682398912,
+    "receipt": {
+      "status": "accepted",
+      "duplicate": false
+    },
+    "idempotent_replay": true,
+    "detector_evidence_reused": true
+  },
+  {
+    "catalog_id": 34610,
+    "seconds": 178.79808698699344,
+    "receipt": {
+      "status": "accepted",
+      "duplicate": false
+    },
+    "idempotent_replay": true,
+    "detector_evidence_reused": true
+  },
+  {
+    "catalog_id": 39291,
+    "seconds": 80.16733021399705,
+    "receipt": {
+      "status": "accepted",
+      "duplicate": false
+    },
+    "idempotent_replay": true,
+    "detector_evidence_reused": true
+  },
+  {
+    "catalog_id": 39336,
+    "seconds": 169.12686006200965,
+    "receipt": {
+      "status": "accepted",
+      "duplicate": false
+    },
+    "idempotent_replay": true,
+    "detector_evidence_reused": true
+  }
+]

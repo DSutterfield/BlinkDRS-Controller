@@ -1,0 +1,118 @@
+[
+  {
+    "passed": true,
+    "clip_number": "263120406",
+    "catalog_id": 34446,
+    "seconds": 378.93699999991804,
+    "cpu_seconds": 480.5625,
+    "crops": 7,
+    "cards": {
+      "Cat": 2,
+      "Person": 4
+    },
+    "expected": {
+      "Cat": 2
+    },
+    "count_coverage_passed": true,
+    "physical_memberships_check_pending": true
+  },
+  {
+    "passed": true,
+    "clip_number": "263120407",
+    "catalog_id": 34610,
+    "seconds": 299.5150000001304,
+    "cpu_seconds": 452.71875,
+    "crops": 5,
+    "cards": {
+      "Cat": 2,
+      "Unknown": 1
+    },
+    "expected": {
+      "Cat": 2,
+      "Dog": 1
+    },
+    "count_coverage_passed": false,
+    "physical_memberships_check_pending": true
+  },
+  {
+    "passed": true,
+    "clip_number": "263140319",
+    "catalog_id": 35249,
+    "seconds": 365.98400000017136,
+    "cpu_seconds": 493.84375,
+    "crops": 8,
+    "cards": {
+      "Dog": 2
+    },
+    "expected": {
+      "Dog": 2
+    },
+    "count_coverage_passed": true,
+    "physical_memberships_check_pending": true
+  },
+  {
+    "passed": true,
+    "clip_number": "263300005",
+    "catalog_id": 39291,
+    "seconds": 325.0,
+    "cpu_seconds": 419.703125,
+    "crops": 3,
+    "cards": {
+      "Cat": 1
+    },
+    "expected": {
+      "Cat": 1
+    },
+    "count_coverage_passed": true,
+    "physical_memberships_check_pending": true
+  },
+  {
+    "passed": true,
+    "clip_number": "263300050",
+    "catalog_id": 39336,
+    "seconds": 468.780999999959,
+    "cpu_seconds": 646.734375,
+    "crops": 6,
+    "cards": {
+      "Cat": 3
+    },
+    "expected": {
+      "Cat": 3
+    },
+    "count_coverage_passed": true,
+    "physical_memberships_check_pending": true
+  },
+  {
+    "passed": true,
+    "clip_number": "263320242",
+    "catalog_id": 40078,
+    "seconds": 611.5149999998976,
+    "cpu_seconds": 949.40625,
+    "crops": 25,
+    "cards": {
+      "Person": 1,
+      "Dog": 3,
+      "Cat": 3
+    },
+    "expected": {
+      "Cat": 3,
+      "Dog": 3
+    },
+    "count_coverage_passed": true,
+    "physical_memberships_check_pending": true
+  },
+  {
+    "passed": true,
+    "clip_number": "263320238",
+    "catalog_id": 40074,
+    "seconds": 486.155999999959,
+    "cpu_seconds": 894.1875,
+    "crops": 0,
+    "cards": {},
+    "expected": {
+      "Cat": 1
+    },
+    "count_coverage_passed": false,
+    "physical_memberships_check_pending": true
+  }
+]

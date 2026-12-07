@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "name": "fresh-slot2-0-39291-packet",
+  "catalog_id": 39291,
+  "commit_seconds": 61.87448655097978,
+  "paths": 1,
+  "animal_crops": 3,
+  "confirmations": 1,
+  "person_crops": 0,
+  "actions": [
+    {
+      "actor": "Bella",
+      "kind": "Cat",
+      "crops": 3,
+      "confirmations": 1,
+      "other_paths_unchanged": true,
+      "jpegs_unchanged": true,
+      "rescoring": 0
+    }
+  ],
+  "live_writes": 0
+}

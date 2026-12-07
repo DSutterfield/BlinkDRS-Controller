@@ -1,0 +1,110 @@
+{
+  "passed": true,
+  "utc": 1796241652.9228961,
+  "controller_version": "1.2.135",
+  "helper_version": "1.0.63",
+  "worker_version": "1.0.2",
+  "date_updated": "2026-12-02",
+  "production_threads": "1/1/1",
+  "cpu_quota": "100%",
+  "rss_guard_mib": 1536,
+  "source_pins": 171,
+  "assets_verified": true,
+  "about": {
+    "program_name": "Blink Controller",
+    "version": "1.2.135",
+    "date_updated": "2026-12-02",
+    "api_version": "1"
+  },
+  "backup": "/home/dan/BlinkDVR/.deployment-checks/pi-memory-20261202/paired-deploy",
+  "supervisor_status": {
+    "version": "1.0.2",
+    "date_updated": "2026-12-01",
+    "state": "standby",
+    "updated_at": 1796241650.371867,
+    "model_process_started": false
+  },
+  "paired_pin_manifest_sha256": "4aa4d92849a549a942c01f1290e2af6eda20be6c84afb1b52e51ef7b91187e60",
+  "other_configuration_unchanged": true,
+  "frame_cache_mib_per_bank": 64,
+  "frame_banks": 2,
+  "pi_standby_only": true,
+  "postflight_http": {
+    "n": 120,
+    "errors": 0,
+    "p95_seconds": 0.08394148910883814,
+    "max_seconds": 0.13291016698349267
+  },
+  "pc_leases_resumed": [
+    [
+      "DRS0003-slot-2",
+      40899,
+      1796242723.8797379
+    ],
+    [
+      "DRS0003-slot-1",
+      40898,
+      1796242734.7934215
+    ],
+    [
+      "DRS0003-slot-3",
+      40900,
+      1796242744.332121
+    ]
+  ],
+  "claims_pause_removed": true,
+  "postflight_database_busy_warnings": 0,
+  "services": {
+    "blink-dvr.service": "active",
+    "blink-identity.service": "active",
+    "blink-pi-standby.service": "active"
+  },
+  "pc_slot_owners_resumed": [
+    "DRS0003-slot-1",
+    "DRS0003-slot-2",
+    "DRS0003-slot-3"
+  ],
+  "pc_helper": {
+    "passed": true,
+    "version": "1.0.63",
+    "source_pins": 171,
+    "paired_pin_manifest_sha256": "4aa4d92849a549a942c01f1290e2af6eda20be6c84afb1b52e51ef7b91187e60",
+    "slots": 3,
+    "model_ready_slots": 3,
+    "pid": 17612,
+    "updated_at": 1796241775.5691166,
+    "backup": "C:\\Users\\DanSu\\AppData\\Local\\BlinkDRS\\PCHelper\\backups\\pi-memory-20261202",
+    "utc": 1796241779
+  },
+  "about_control": {
+    "passed": true,
+    "windows": "Program name: BlinkDRS\r\nVersion: 1.1.79\r\nDate updated: 2026-11-30",
+    "controller": "Blink Controller version: 1.2.135\r\nDate updated: 2026-12-02\r\nAPI version: 1",
+    "hidden": true,
+    "installed_assembly": "C:\\Users\\DanSu\\Documents\\Codex\\2026-12-01\\he\\work\\memory-about\\bin\\Debug\\net10.0-windows\\BlinkDRS.dll",
+    "installed_source_assembly": "C:/Users/DanSu/source/repos/BlinkDRS/bin/Release/net10.0-windows/BlinkDRS.dll",
+    "installed_sha256": "3ebb6bd03064b02359664c4df792bfa0ce9a354df1aaedb5a055d61588191eda"
+  },
+  "finish_check": {
+    "passed": true,
+    "utc": 1796241985.2098272,
+    "health": "ok",
+    "controller": "1.2.135",
+    "source_pins": 171,
+    "standby": {
+      "version": "1.0.2",
+      "date_updated": "2026-12-01",
+      "state": "standby",
+      "updated_at": 1796241981.1868062,
+      "model_process_started": false
+    },
+    "claims_pause_absent": true,
+    "private_frame_spool_empty": true,
+    "no_test_analysis_processes": true,
+    "current_pc_owners": [
+      "DRS0003-slot-1",
+      "DRS0003-slot-3",
+      "DRS0003-slot-2"
+    ]
+  }
+}

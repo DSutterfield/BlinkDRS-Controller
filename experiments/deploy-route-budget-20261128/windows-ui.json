@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "live_about": {
+    "windows": "1.1.77",
+    "windows_date": "2026-11-23",
+    "controller": "1.2.125",
+    "controller_date": "2026-11-28"
+  },
+  "copied_review_263320183": {
+    "uninterrupted_playback_finished": true,
+    "actual_windows_confirmations": 3,
+    "paths": [
+      {
+        "kind": "Dog",
+        "crops": 5
+      },
+      {
+        "kind": "Dog",
+        "crops": 7
+      },
+      {
+        "kind": "Cat",
+        "crops": 4
+      }
+    ],
+    "stable_labels": true,
+    "person_untouched": true
+  },
+  "live_reviews_unchanged": true,
+  "private_app_closed": true
+}

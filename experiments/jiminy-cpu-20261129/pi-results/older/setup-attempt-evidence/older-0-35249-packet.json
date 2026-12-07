@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "name": "older-0-35249-packet",
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/dan/BlinkDVR/.deployment-checks/jiminy-cpu-20261129/older/pi-validate.py\", line 57, in <module>\n    try:r=check(f)\n          ~~~~~^^^\n  File \"/home/dan/BlinkDVR/.deployment-checks/jiminy-cpu-20261129/older/pi-validate.py\", line 29, in check\n    zones=json.loads((P/'inputs'/f'{cid}-manifest.json').read_text())['zones'];q=Coordinator(D,P/'archive',cfg['contract'],lambda _:zones,lambda:True,transfer_root=T,max_slots=3);m=q.claim('offline-sustained-copy',cfg['contract'],ttl=1800);assert m and m['catalog_id']==cid;m=q.export(m['token'],T/'outgoing'/m['token']);assert packet['video_sha256']==m['video_sha256'];packet.update(token=m['token'],manifest_sha256=sha(canonical(m)));start=time.monotonic();receipt=q.commit(canonical(packet));assert receipt['status']=='accepted';assert q.commit(canonical(packet))['duplicate'];seconds=time.monotonic()-start\n                                                                                                                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

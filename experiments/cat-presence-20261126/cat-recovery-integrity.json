@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": [
+    "changed crop rejected against original pixels",
+    "certificate rejects changed embedding/geometry/type/human state",
+    "wrong source fingerprint rejected",
+    "missing path member rejected"
+  ],
+  "live_writes": 0
+}

@@ -1,0 +1,107 @@
+{
+  "passed": true,
+  "confirmations": 11,
+  "actions": [
+    {
+      "clip_number": "263140319",
+      "actor": "tan_dog",
+      "members": 5,
+      "one_confirmation": true,
+      "other_animals_unchanged": true,
+      "images_unchanged": true,
+      "no_rescoring": true
+    },
+    {
+      "clip_number": "263140319",
+      "actor": "black_dog",
+      "members": 3,
+      "one_confirmation": true,
+      "other_animals_unchanged": true,
+      "images_unchanged": true,
+      "no_rescoring": true
+    },
+    {
+      "clip_number": "263120406",
+      "actor": "black_white_cat",
+      "members": 1,
+      "one_confirmation": true,
+      "other_animals_unchanged": true,
+      "images_unchanged": true,
+      "no_rescoring": true
+    },
+    {
+      "clip_number": "263120406",
+      "actor": "tabby_cat",
+      "members": 2,
+      "one_confirmation": true,
+      "other_animals_unchanged": true,
+      "images_unchanged": true,
+      "no_rescoring": true
+    },
+    {
+      "clip_number": "263120407",
+      "actor": "edge_dog",
+      "members": 1,
+      "one_confirmation": true,
+      "other_animals_unchanged": true,
+      "images_unchanged": true,
+      "no_rescoring": true
+    },
+    {
+      "clip_number": "263120407",
+      "actor": "black_white_cat",
+      "members": 2,
+      "one_confirmation": true,
+      "other_animals_unchanged": true,
+      "images_unchanged": true,
+      "no_rescoring": true
+    },
+    {
+      "clip_number": "263120407",
+      "actor": "tabby_cat",
+      "members": 2,
+      "one_confirmation": true,
+      "other_animals_unchanged": true,
+      "images_unchanged": true,
+      "no_rescoring": true
+    },
+    {
+      "clip_number": "263300005",
+      "actor": "Bella",
+      "members": 3,
+      "one_confirmation": true,
+      "other_animals_unchanged": true,
+      "images_unchanged": true,
+      "no_rescoring": true
+    },
+    {
+      "clip_number": "263300050",
+      "actor": "Lola",
+      "members": 2,
+      "one_confirmation": true,
+      "other_animals_unchanged": true,
+      "images_unchanged": true,
+      "no_rescoring": true
+    },
+    {
+      "clip_number": "263300050",
+      "actor": "Jiminy",
+      "members": 3,
+      "one_confirmation": true,
+      "other_animals_unchanged": true,
+      "images_unchanged": true,
+      "no_rescoring": true
+    },
+    {
+      "clip_number": "263300050",
+      "actor": "Kushka",
+      "members": 3,
+      "one_confirmation": true,
+      "other_animals_unchanged": true,
+      "images_unchanged": true,
+      "no_rescoring": true
+    }
+  ],
+  "live_writes": 0,
+  "person_crops_remain_separate": true
+}

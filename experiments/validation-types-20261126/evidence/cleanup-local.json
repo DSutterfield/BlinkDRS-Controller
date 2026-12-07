@@ -1,0 +1,9 @@
+{
+  "live_processes_untouched": true,
+  "private_processes": [],
+  "passed": true,
+  "configs": {
+    "candidate": "disabled",
+    "primary": "disabled"
+  }
+}

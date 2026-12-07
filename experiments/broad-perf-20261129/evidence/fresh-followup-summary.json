@@ -1,0 +1,42 @@
+[
+  {
+    "passed": true,
+    "clip_number": "263330255",
+    "catalog_id": 40398,
+    "seconds": 275.6099999998696,
+    "cpu_seconds": 392.28125,
+    "crops": 0,
+    "cards": {},
+    "expected": {
+      "Cat": 1
+    },
+    "count_coverage_passed": false,
+    "physical_memberships_check_pending": true
+  },
+  {
+    "passed": true,
+    "clip_number": "263330207",
+    "catalog_id": 40350,
+    "seconds": 623.7810000001919,
+    "cpu_seconds": 981.484375,
+    "crops": 0,
+    "cards": {},
+    "expected": {
+      "Cat": 1
+    },
+    "count_coverage_passed": false,
+    "physical_memberships_check_pending": true
+  },
+  {
+    "passed": true,
+    "clip_number": "263320194",
+    "catalog_id": 40030,
+    "seconds": 261.64100000006147,
+    "cpu_seconds": 330.046875,
+    "crops": 0,
+    "cards": {},
+    "expected": {},
+    "count_coverage_passed": true,
+    "physical_memberships_check_pending": true
+  }
+]

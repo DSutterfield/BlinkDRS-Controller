@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "test": "Dog declared as Cat",
+      "rejected": true,
+      "reason": "Distant source Type admission mismatch",
+      "seconds": 21.17200000002049
+    },
+    {
+      "test": "Cat inserted into Dog path",
+      "rejected": true,
+      "reason": "Inconsistent review group",
+      "seconds": 0.01500000013038516
+    },
+    {
+      "test": "Person pixels replaced consistently in both envelopes",
+      "rejected": true,
+      "reason": "Source crop differs from recording: 217:Person:[961, 349, 1011, 464]",
+      "seconds": 27.984000000171363
+    }
+  ],
+  "live_writes": 0
+}

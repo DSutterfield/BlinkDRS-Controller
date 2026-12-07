@@ -1,0 +1,17 @@
+{
+  "recordings": [
+    {
+      "clip_number": "263320306",
+      "local_present": 1,
+      "state": "done"
+    },
+    {
+      "clip_number": "263320307",
+      "local_present": 1,
+      "state": "running"
+    }
+  ],
+  "utc": 1795930503.668656,
+  "arrived_during_private_source_validation_tail": true,
+  "after_timed_PC_inference": true
+}

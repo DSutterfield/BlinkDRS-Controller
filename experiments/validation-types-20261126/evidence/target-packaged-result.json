@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "confirmations": 7,
+  "prepare_calls_after_review_started": 0,
+  "other_animal_records_unchanged": true,
+  "all_review_pending_cleared": true,
+  "original_crops_unchanged": true,
+  "actions": [
+    {
+      "catalog_id": 34610,
+      "selected": 45462,
+      "path_key": "44f2a03160b34a8d2ec63137c0481232678f152880a0af66c6a29a7ff779532c",
+      "members": [
+        45462,
+        45463
+      ],
+      "identity_id": null,
+      "subject_type": "Cat",
+      "other_animals_unchanged": true,
+      "reviewed": false
+    },
+    {
+      "catalog_id": 34610,
+      "selected": 45466,
+      "path_key": null,
+      "members": [
+        45466
+      ],
+      "identity_id": null,
+      "subject_type": "Dog",
+      "other_animals_unchanged": true,
+      "reviewed": false
+    },
+    {
+      "catalog_id": 34610,
+      "selected": 45464,
+      "path_key": "604568dd5033dd7f84fefed0f0e68b6e882a6e263303d6dc5bac1162bb3d8d9d",
+      "members": [
+        45464,
+        45465
+      ],
+      "identity_id": null,
+      "subject_type": "Cat",
+      "other_animals_unchanged": true,
+      "reviewed": true
+    },
+    {
+      "catalog_id": 37086,
+      "selected": 45458,
+      "path_key": null,
+      "members": [
+        45458
+      ],
+      "identity_id": null,
+      "subject_type": "Cat",
+      "other_animals_unchanged": true,
+      "reviewed": false
+    },
+    {
+      "catalog_id": 37086,
+      "selected": 45459,
+      "path_key": "394ce9d6f474cc8fc32048adf6db8e15c0309eb026ec7f9719199380b88ddada",
+      "members": [
+        45459,
+        45460
+      ],
+      "identity_id": null,
+      "subject_type": "Cat",
+      "other_animals_unchanged": true,
+      "reviewed": false
+    },
+    {
+      "catalog_id": 37086,
+      "selected": 45461,
+      "path_key": null,
+      "members": [
+        45461
+      ],
+      "identity_id": null,
+      "subject_type": "Cat",
+      "other_animals_unchanged": true,
+      "reviewed": true
+    },
+    {
+      "catalog_id": 39452,
+      "selected": 45455,
+      "path_key": "389e47f7822af2a263f470d7c8934f3632cae66aa7d3ef96b67adf9ff5d37a08",
+      "members": [
+        45455,
+        45456,
+        45457
+      ],
+      "identity_id": null,
+      "subject_type": "Dog",
+      "other_animals_unchanged": true,
+      "reviewed": true
+    }
+  ],
+  "offline_only": true
+}

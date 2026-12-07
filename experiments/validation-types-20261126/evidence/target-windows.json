@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "actual_packaged_executable": true,
+  "controller_connected": true,
+  "target_rows": 3,
+  "observed_target_pending_markers_before": 3,
+  "observed_target_pending_markers_after": 0,
+  "observed_clip_order_unchanged": true,
+  "fixture_other_unreviewed_rows_not_tested": 4,
+  "successful_target_confirmations": 7,
+  "client_faults": [],
+  "server_errors": 0,
+  "requests": 114,
+  "fixture_cloud_disabled": true,
+  "live_writes": 0
+}

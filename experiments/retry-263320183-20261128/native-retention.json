@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "all_16_original_source_crops_retained": true,
+  "original_animal_crops": 13,
+  "extra_dark_dog_crops": 2,
+  "fresh_animal_crops": 15,
+  "animal_confirmations": 3,
+  "original_confirmation_savings": 10,
+  "optional_recovery_difference": "One fewer supplemental dark-dog view than the prior replay; same three animal paths"
+}

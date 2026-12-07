@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "controls": [
+    {
+      "catalog_id": 34446,
+      "identical": {
+        "video_sha256": true,
+        "zones": true,
+        "clip_context_sha256": true,
+        "reference_context_sha256": true,
+        "references_sha256": true
+      }
+    },
+    {
+      "catalog_id": 35417,
+      "identical": {
+        "video_sha256": true,
+        "zones": true,
+        "clip_context_sha256": true,
+        "reference_context_sha256": true,
+        "references_sha256": true
+      }
+    },
+    {
+      "catalog_id": 36565,
+      "identical": {
+        "video_sha256": true,
+        "zones": true,
+        "clip_context_sha256": true,
+        "reference_context_sha256": true,
+        "references_sha256": true
+      }
+    },
+    {
+      "catalog_id": 35249,
+      "identical": {
+        "video_sha256": true,
+        "zones": true,
+        "clip_context_sha256": true,
+        "reference_context_sha256": true,
+        "references_sha256": true
+      }
+    },
+    {
+      "catalog_id": 34610,
+      "identical": {
+        "video_sha256": true,
+        "zones": true,
+        "clip_context_sha256": true,
+        "reference_context_sha256": true,
+        "references_sha256": true
+      }
+    },
+    {
+      "catalog_id": 37086,
+      "identical": {
+        "video_sha256": true,
+        "zones": true,
+        "clip_context_sha256": true,
+        "reference_context_sha256": true,
+        "references_sha256": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "seconds": 2.0,
+    "manual_diagnostic_region": [
+      850,
+      390,
+      1170,
+      710
+    ],
+    "subject": "Cat by chairs",
+    "detections": []
+  },
+  {
+    "seconds": 7.0,
+    "manual_diagnostic_region": [
+      840,
+      260,
+      1160,
+      580
+    ],
+    "subject": "Person",
+    "detections": [
+      {
+        "subject_type": "Person",
+        "confidence": 0.9447258114814758,
+        "box": [
+          121.6294937133789,
+          90.60160827636719,
+          170.677001953125,
+          200.5664825439453
+        ]
+      }
+    ]
+  },
+  {
+    "seconds": 14.0,
+    "manual_diagnostic_region": [
+      410,
+      320,
+      730,
+      640
+    ],
+    "subject": "Dog left of bins",
+    "detections": []
+  }
+]

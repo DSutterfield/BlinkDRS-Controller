@@ -1,0 +1,10 @@
+{
+  "baseline": {
+    "normalize": 11.584233000000001,
+    "bounded_supplemental_seeds": 1.1914792
+  },
+  "candidate-v3": {
+    "normalize": 1.2785687000000001,
+    "bounded_supplemental_seeds": 0.130888
+  }
+}

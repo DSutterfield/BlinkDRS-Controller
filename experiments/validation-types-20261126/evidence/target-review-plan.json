@@ -1,0 +1,84 @@
+[
+  {
+    "catalog_id": 34610,
+    "clip_number": "263120407",
+    "actor": "black_white_cat",
+    "kind": "Cat",
+    "members": [
+      45462,
+      45463
+    ],
+    "path_key": "44f2a03160b34a8d2ec63137c0481232678f152880a0af66c6a29a7ff779532c",
+    "selected": 45462
+  },
+  {
+    "catalog_id": 34610,
+    "clip_number": "263120407",
+    "actor": "edge_dog",
+    "kind": "Dog",
+    "members": [
+      45466
+    ],
+    "path_key": null,
+    "selected": 45466
+  },
+  {
+    "catalog_id": 34610,
+    "clip_number": "263120407",
+    "actor": "tabby_cat",
+    "kind": "Cat",
+    "members": [
+      45464,
+      45465
+    ],
+    "path_key": "604568dd5033dd7f84fefed0f0e68b6e882a6e263303d6dc5bac1162bb3d8d9d",
+    "selected": 45464
+  },
+  {
+    "catalog_id": 37086,
+    "clip_number": "263220071",
+    "actor": "light_cat",
+    "kind": "Cat",
+    "members": [
+      45458
+    ],
+    "path_key": null,
+    "selected": 45458
+  },
+  {
+    "catalog_id": 37086,
+    "clip_number": "263220071",
+    "actor": "black_white",
+    "kind": "Cat",
+    "members": [
+      45459,
+      45460
+    ],
+    "path_key": "394ce9d6f474cc8fc32048adf6db8e15c0309eb026ec7f9719199380b88ddada",
+    "selected": 45459
+  },
+  {
+    "catalog_id": 37086,
+    "clip_number": "263220071",
+    "actor": "stationary_tabby",
+    "kind": "Cat",
+    "members": [
+      45461
+    ],
+    "path_key": null,
+    "selected": 45461
+  },
+  {
+    "catalog_id": 39452,
+    "clip_number": "263300166",
+    "actor": "dog",
+    "kind": "Dog",
+    "members": [
+      45455,
+      45456,
+      45457
+    ],
+    "path_key": "389e47f7822af2a263f470d7c8934f3632cae66aa7d3ef96b67adf9ff5d37a08",
+    "selected": 45455
+  }
+]

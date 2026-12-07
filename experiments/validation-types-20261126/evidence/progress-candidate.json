@@ -1,0 +1,33 @@
+{
+  "round": "candidate",
+  "utc": 1795746986.8946774,
+  "seconds": 585.6391320228577,
+  "accepted": 3,
+  "three_slots_seen": true,
+  "accounting": {
+    "cpu_seconds": 1315.765625,
+    "total_processes": 255,
+    "active_processes": 5,
+    "terminated_processes": 0
+  },
+  "status": {
+    "version": "1.0.50",
+    "state": "running",
+    "pid": 2980,
+    "updated_at": 1795746986.8220582,
+    "slots": {
+      "1": {
+        "pid": 12820,
+        "alive": true
+      },
+      "2": {
+        "pid": 9952,
+        "alive": true
+      },
+      "3": {
+        "pid": 18364,
+        "alive": true
+      }
+    }
+  }
+}

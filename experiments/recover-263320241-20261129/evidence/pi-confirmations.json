@@ -1,0 +1,70 @@
+{
+  "publication": "accepted in isolated native handler",
+  "commit_seconds": 92.44503557198914,
+  "animal_cards": 2,
+  "animal_crops": 7,
+  "person_cards": 1,
+  "actions": [
+    {
+      "type": "Cat",
+      "members": [
+        49733,
+        49734,
+        49735,
+        49736
+      ],
+      "crops": 4,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "type": "Dog",
+      "members": [
+        49737,
+        49738,
+        49739
+      ],
+      "crops": 3,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "type": "Person",
+      "members": [
+        49740
+      ],
+      "crops": 1,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    }
+  ],
+  "unknown_confirmation_alternative": [
+    {
+      "type": "Cat",
+      "crops": 4,
+      "confirmations": 1,
+      "preserved_type": true
+    },
+    {
+      "type": "Dog",
+      "crops": 3,
+      "confirmations": 1,
+      "preserved_type": true
+    },
+    {
+      "type": "Person",
+      "crops": 1,
+      "confirmations": 1,
+      "preserved_type": true
+    }
+  ],
+  "coverage_passed": true,
+  "review_pending_cleared_only_after_all_subjects_confirmed": true,
+  "physical_memberships_visual_check_pending": false,
+  "live_writes": 0,
+  "physical_memberships_visual_check_passed": true,
+  "visual_reference": "Byte-identical crops from visually checked fresh Windows packet"
+}

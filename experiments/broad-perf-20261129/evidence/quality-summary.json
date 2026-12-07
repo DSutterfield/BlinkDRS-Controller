@@ -1,0 +1,187 @@
+{
+  "utc": 1796008027.659727,
+  "all_requested_fresh_inferences_completed": true,
+  "broad_quality_passed": false,
+  "packaged_gate_run": false,
+  "packaged_gate_on_hold": true,
+  "clips": [
+    {
+      "clip_number": "263120406",
+      "catalog_id": 34446,
+      "expected_animals": {
+        "Cat": 2
+      },
+      "status": "passed",
+      "inference_completed": true,
+      "seconds": 378.93699999991804,
+      "cpu_seconds": 480.5625,
+      "actual_subject_cards": {
+        "Cat": 2
+      },
+      "person_cards": 4,
+      "animal_crops": 3,
+      "animal_cards": 2,
+      "native_accepted": true
+    },
+    {
+      "clip_number": "263120407",
+      "catalog_id": 34610,
+      "expected_animals": {
+        "Cat": 2,
+        "Dog": 1
+      },
+      "status": "passed",
+      "inference_completed": true,
+      "seconds": 299.5150000001304,
+      "cpu_seconds": 452.71875,
+      "actual_subject_cards": {
+        "Cat": 2,
+        "Dog": 1
+      },
+      "person_cards": 0,
+      "animal_crops": 5,
+      "animal_cards": 3,
+      "native_accepted": true
+    },
+    {
+      "clip_number": "263140319",
+      "catalog_id": 35249,
+      "expected_animals": {
+        "Dog": 2
+      },
+      "status": "passed",
+      "inference_completed": true,
+      "seconds": 365.98400000017136,
+      "cpu_seconds": 493.84375,
+      "actual_subject_cards": {
+        "Dog": 2
+      },
+      "person_cards": 0,
+      "animal_crops": 8,
+      "animal_cards": 2,
+      "native_accepted": true
+    },
+    {
+      "clip_number": "263300005",
+      "catalog_id": 39291,
+      "expected_animals": {
+        "Cat": 1
+      },
+      "status": "passed",
+      "inference_completed": true,
+      "seconds": 325.0,
+      "cpu_seconds": 419.703125,
+      "actual_subject_cards": {
+        "Cat": 1
+      },
+      "person_cards": 0,
+      "animal_crops": 3,
+      "animal_cards": 1,
+      "native_accepted": true
+    },
+    {
+      "clip_number": "263300050",
+      "catalog_id": 39336,
+      "expected_animals": {
+        "Cat": 3
+      },
+      "status": "passed",
+      "inference_completed": true,
+      "seconds": 468.780999999959,
+      "cpu_seconds": 646.734375,
+      "actual_subject_cards": {
+        "Cat": 3
+      },
+      "person_cards": 0,
+      "animal_crops": 6,
+      "animal_cards": 3,
+      "native_accepted": true
+    },
+    {
+      "clip_number": "263320242",
+      "catalog_id": 40078,
+      "expected_animals": {
+        "Cat": 3,
+        "Dog": 3
+      },
+      "status": "passed",
+      "inference_completed": true,
+      "seconds": 611.5149999998976,
+      "cpu_seconds": 949.40625,
+      "actual_subject_cards": {
+        "Dog": 3,
+        "Cat": 3
+      },
+      "person_cards": 1,
+      "animal_crops": 24,
+      "animal_cards": 6,
+      "native_accepted": true
+    },
+    {
+      "clip_number": "263320238",
+      "catalog_id": 40074,
+      "expected_animals": {
+        "Cat": 1
+      },
+      "status": "failed physical coverage/type count",
+      "inference_completed": true,
+      "seconds": 486.155999999959,
+      "cpu_seconds": 894.1875,
+      "actual_subject_cards": {},
+      "person_cards": 0,
+      "animal_crops": 0,
+      "animal_cards": 0,
+      "native_accepted": true
+    },
+    {
+      "clip_number": "263330255",
+      "catalog_id": 40398,
+      "expected_animals": {
+        "Cat": 1
+      },
+      "status": "failed physical coverage/type count",
+      "inference_completed": true,
+      "seconds": 275.6099999998696,
+      "cpu_seconds": 392.28125,
+      "actual_subject_cards": {},
+      "person_cards": 0,
+      "animal_crops": 0,
+      "animal_cards": 0,
+      "native_accepted": true
+    },
+    {
+      "clip_number": "263330207",
+      "catalog_id": 40350,
+      "expected_animals": {
+        "Cat": 1
+      },
+      "status": "failed physical coverage/type count",
+      "inference_completed": true,
+      "seconds": 623.7810000001919,
+      "cpu_seconds": 981.484375,
+      "actual_subject_cards": {},
+      "person_cards": 0,
+      "animal_crops": 0,
+      "animal_cards": 0,
+      "native_accepted": true
+    },
+    {
+      "clip_number": "263320194",
+      "catalog_id": 40030,
+      "expected_animals": {},
+      "status": "passed empty-scene control",
+      "inference_completed": true,
+      "seconds": 261.64100000006147,
+      "cpu_seconds": 330.046875,
+      "actual_subject_cards": {},
+      "person_cards": 0,
+      "animal_crops": 0,
+      "animal_cards": 0,
+      "native_accepted": true
+    }
+  ],
+  "verified_animal_crops": 49,
+  "verified_animal_confirmations": 17,
+  "verified_saved_actions": 32,
+  "live_changes": false
+}

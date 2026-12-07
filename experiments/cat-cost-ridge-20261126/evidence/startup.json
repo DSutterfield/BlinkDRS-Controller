@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "actual_packaged_executable": true,
+  "controller_connected": true,
+  "clip_list_rows": 2,
+  "requests": 63,
+  "server_errors": 0,
+  "read_only": true,
+  "live_writes": 0,
+  "fixture_cloud_disabled": true,
+  "client_faults": []
+}

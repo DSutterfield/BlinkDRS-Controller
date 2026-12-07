@@ -1,0 +1,13 @@
+{
+  "bytes_read": 15912806400,
+  "decoder_cpu_seconds": 174.359375,
+  "starts": 6,
+  "reads": 621,
+  "peak_cache_bytes": 12441600,
+  "passed": true,
+  "role": "baseline",
+  "clip": 40019,
+  "seconds": 64.35062159993686,
+  "parent_cpu_seconds": 36.4375,
+  "combined_pixel_decoder_cpu_seconds": 210.796875
+}

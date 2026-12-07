@@ -1,0 +1,32 @@
+{
+  "publication": "accepted in isolated native handler",
+  "commit_seconds": 88.78099999995902,
+  "animal_cards": 1,
+  "animal_crops": 2,
+  "person_cards": 0,
+  "actions": [
+    {
+      "type": "Cat",
+      "members": [
+        49733,
+        49734
+      ],
+      "crops": 2,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    }
+  ],
+  "unknown_confirmation_alternative": [
+    {
+      "type": "Cat",
+      "crops": 2,
+      "confirmations": 1,
+      "preserved_type": true
+    }
+  ],
+  "coverage_passed": null,
+  "review_pending_cleared_only_after_all_subjects_confirmed": true,
+  "physical_memberships_visual_check_pending": true,
+  "live_writes": 0
+}

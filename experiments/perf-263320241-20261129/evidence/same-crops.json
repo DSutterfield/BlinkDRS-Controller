@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "same_crops": 8,
+  "same_types": true,
+  "same_memberships": true,
+  "all_original_jpeg_bytes_identical": true
+}

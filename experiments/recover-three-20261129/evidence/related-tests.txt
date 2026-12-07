@@ -1,0 +1,53 @@
+test_conflicting_native_types_do_not_count_as_a_consistent_path (test_cat_path_type.PathTypeTests.test_conflicting_native_types_do_not_count_as_a_consistent_path) ... ok
+test_duplicate_near_time_tiny_and_previously_corrected_views_cannot_vote (test_cat_path_type.PathTypeTests.test_duplicate_near_time_tiny_and_previously_corrected_views_cannot_vote) ... ok
+test_one_known_view_is_not_multiple_independent_views (test_cat_path_type.PathTypeTests.test_one_known_view_is_not_multiple_independent_views) ... ok
+test_policy_is_symmetric_for_dogs (test_cat_path_type.PathTypeTests.test_policy_is_symmetric_for_dogs) ... FAIL
+test_strong_separated_contrary_references_still_correct_wrong_native_types (test_cat_path_type.PathTypeTests.test_strong_separated_contrary_references_still_correct_wrong_native_types) ... ok
+test_two_original_cat_views_preserve_type_across_unknown_review_crop (test_cat_path_type.PathTypeTests.test_two_original_cat_views_preserve_type_across_unknown_review_crop) ... FAIL
+test_high_rank_with_overlapping_cat_dog_examples_is_not_a_veto (test_cat_path_type.ReferenceSeparationTests.test_high_rank_with_overlapping_cat_dog_examples_is_not_a_veto) ... ok
+test_independently_separated_cat_references_still_veto_dog (test_cat_path_type.ReferenceSeparationTests.test_independently_separated_cat_references_still_veto_dog) ... ok
+test_independently_separated_dog_references_still_veto_cat (test_cat_path_type.ReferenceSeparationTests.test_independently_separated_dog_references_still_veto_cat) ... ok
+test_missing_alternative_low_quality_and_missing_second_source_abstain (test_cat_path_type.ReferenceSeparationTests.test_missing_alternative_low_quality_and_missing_second_source_abstain) ... ok
+test_abstention_preserves_independent_crops_without_authorizing_links (test_pc_route_transfer.RouteWireTests.test_abstention_preserves_independent_crops_without_authorizing_links) ... ok
+test_association_budget_stays_bounded (test_pc_route_transfer.RouteWireTests.test_association_budget_stays_bounded) ... ok
+test_bounds_on_geometry_time_proposals_vectors_and_sources (test_pc_route_transfer.RouteWireTests.test_bounds_on_geometry_time_proposals_vectors_and_sources) ... ok
+test_incomplete_job_drops_an_earlier_route_proof (test_pc_route_transfer.RouteWireTests.test_incomplete_job_drops_an_earlier_route_proof) ... ok
+test_legacy_contract_keeps_unknown_and_overlap_guards (test_pc_route_transfer.RouteWireTests.test_legacy_contract_keeps_unknown_and_overlap_guards) ... ok
+test_missing_native_is_rejected_before_source_decode (test_pc_route_transfer.RouteWireTests.test_missing_native_is_rejected_before_source_decode) ... ok
+test_partial_duplicate_or_missing_members_are_rejected (test_pc_route_transfer.RouteWireTests.test_partial_duplicate_or_missing_members_are_rejected) ... ok
+test_replay_flag_off_is_fail_closed (test_pc_route_transfer.RouteWireTests.test_replay_flag_off_is_fail_closed) ... ok
+test_unknown_rendering_cannot_authorize_routes (test_pc_route_transfer.RouteWireTests.test_unknown_rendering_cannot_authorize_routes) ... ok
+test_v2_requires_evidence_and_explicit_contract (test_pc_route_transfer.RouteWireTests.test_v2_requires_evidence_and_explicit_contract) ... ok
+test_v2_roundtrip_preserves_geometry_but_never_imports_capabilities (test_pc_route_transfer.RouteWireTests.test_v2_roundtrip_preserves_geometry_but_never_imports_capabilities) ... ok
+test_outside_frame_is_rejected_without_clamping_source_pixels (test_route_source_crops.SourceCropTests.test_outside_frame_is_rejected_without_clamping_source_pixels) ... ok
+test_store_does_not_retain_a_mutable_frame_reference (test_route_source_crops.SourceCropTests.test_store_does_not_retain_a_mutable_frame_reference) ... ok
+test_stored_jpeg_is_identical_to_original_direct_crop (test_route_source_crops.SourceCropTests.test_stored_jpeg_is_identical_to_original_direct_crop) ... ok
+
+======================================================================
+FAIL: test_policy_is_symmetric_for_dogs (test_cat_path_type.PathTypeTests.test_policy_is_symmetric_for_dogs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users/DanSu/source/repos/BlinkDRS-Controller/tests\test_cat_path_type.py", line 44, in test_policy_is_symmetric_for_dogs
+    self.assertEqual(kind,'Dog');self.assertTrue(audit['retained_multi_view_native_type'])
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Cat' != 'Dog'
+- Cat
++ Dog
+
+
+======================================================================
+FAIL: test_two_original_cat_views_preserve_type_across_unknown_review_crop (test_cat_path_type.PathTypeTests.test_two_original_cat_views_preserve_type_across_unknown_review_crop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users/DanSu/source/repos/BlinkDRS-Controller/tests\test_cat_path_type.py", line 39, in test_two_original_cat_views_preserve_type_across_unknown_review_crop
+    self.assertEqual(kind,'Cat');self.assertTrue(audit['retained_multi_view_native_type']);self.assertEqual(self.rows,before)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Dog' != 'Cat'
+- Dog
++ Cat
+
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.242s
+
+FAILED (failures=2)

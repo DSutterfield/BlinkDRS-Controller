@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "live_source_pins": 162,
+  "pc_slots": 3,
+  "excluded_features_off": true,
+  "services": {
+    "blink-dvr.service": "MainPID=768878\nNRestarts=0\nActiveState=active\n",
+    "blink-identity.service": "MainPID=768896\nNRestarts=0\nActiveState=active\n",
+    "blink-pi-standby.service": "MainPID=769246\nNRestarts=0\nActiveState=active\n"
+  },
+  "cloud": {
+    "blink_cloud_reachable": true,
+    "last_poll_success_at": "2026-11-29T00:26:06.505871+00:00",
+    "archive_available": true,
+    "catalog_available": true
+  }
+}

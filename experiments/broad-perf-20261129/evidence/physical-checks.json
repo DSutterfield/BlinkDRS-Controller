@@ -1,0 +1,103 @@
+{
+  "263120406": {
+    "catalog_id": 34446,
+    "physical_animals": [
+      "tabby Cat",
+      "black-and-white Cat"
+    ],
+    "animal_crops": 3,
+    "animal_cards": 2,
+    "confirmations": 2,
+    "saved_actions": 1,
+    "separation_visual_check": true,
+    "native_named_and_type_only_confirmations": true,
+    "other_animals_and_jpeg_bytes_unchanged": true,
+    "accepted_path_rescoring": 0,
+    "person_observations": 4,
+    "one_confirmation_per_person_claimed": false
+  },
+  "263120407": {
+    "catalog_id": 34610,
+    "physical_animals": [
+      "tabby Cat",
+      "black-and-white Cat",
+      "black Dog by door"
+    ],
+    "animal_crops": 5,
+    "animal_cards": 3,
+    "confirmations": 3,
+    "saved_actions": 2,
+    "separation_visual_check": true,
+    "native_named_and_type_only_confirmations": true,
+    "other_animals_and_jpeg_bytes_unchanged": true,
+    "accepted_path_rescoring": 0,
+    "producer_type_abstention": "Dog crop is intermediate Unknown; controller resolves Dog without manual Type override"
+  },
+  "263140319": {
+    "catalog_id": 35249,
+    "physical_animals": [
+      "light Dog",
+      "black Dog"
+    ],
+    "animal_crops": 8,
+    "animal_cards": 2,
+    "confirmations": 2,
+    "saved_actions": 6,
+    "separation_visual_check": true,
+    "native_named_and_type_only_confirmations": true,
+    "other_animals_and_jpeg_bytes_unchanged": true,
+    "accepted_path_rescoring": 0
+  },
+  "263300005": {
+    "catalog_id": 39291,
+    "physical_animals": [
+      "Bella (Cat)"
+    ],
+    "animal_crops": 3,
+    "animal_cards": 1,
+    "confirmations": 1,
+    "saved_actions": 2,
+    "separation_visual_check": true,
+    "native_named_and_type_only_confirmations": true,
+    "other_animals_and_jpeg_bytes_unchanged": true,
+    "accepted_path_rescoring": 0,
+    "automatic_individual_names_claimed": false
+  },
+  "263300050": {
+    "catalog_id": 39336,
+    "physical_animals": [
+      "Kushka (Cat), light animal right",
+      "Jiminy (Cat), bowl and left foreground",
+      "Lola (Cat), rack"
+    ],
+    "animal_crops": 6,
+    "animal_cards": 3,
+    "confirmations": 3,
+    "saved_actions": 3,
+    "separation_visual_check": true,
+    "native_named_and_type_only_confirmations": true,
+    "other_animals_and_jpeg_bytes_unchanged": true,
+    "accepted_path_rescoring": 0,
+    "automatic_individual_names_claimed": false
+  },
+  "263320242": {
+    "catalog_id": 40078,
+    "physical_animals": [
+      "three distinct Dogs",
+      "cream Cat",
+      "tabby Cat from bucket",
+      "Lola Cat on rack"
+    ],
+    "animal_crops": 24,
+    "animal_cards": 6,
+    "confirmations": 6,
+    "saved_actions": 18,
+    "separation_visual_check": true,
+    "native_named_and_type_only_confirmations": true,
+    "other_animals_and_jpeg_bytes_unchanged": true,
+    "accepted_path_rescoring": 0,
+    "all_25_original_jpegs_types_and_memberships_match_previously_checked_full2": true,
+    "person_cards": 1,
+    "person_confirmations_separate": 1
+  }
+}

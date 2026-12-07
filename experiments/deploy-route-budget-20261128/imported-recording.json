@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "clip_number": "263320295",
+  "catalog_id": 40131,
+  "camera": "Back Door",
+  "captured_at": "2026-11-29T02:34:03+00:00",
+  "after_cutover": false,
+  "downloaded_after_deployment": true,
+  "captured_during_cutover": true,
+  "bytes": 3098552,
+  "range_playback_passed": true,
+  "reviewed_before_playback": false,
+  "analysis": {
+    "worker_available": true,
+    "state": "done",
+    "message": "Analyzed sampled frames; 3 subject appearances. Sampling can miss brief activity.",
+    "worker": {
+      "id": 1,
+      "state": "ready",
+      "message": "Pi reference maintenance ready; clip analysis assigned to PC",
+      "updated_at": "2026-11-29 02:44:02"
+    }
+  },
+  "review_flag_unchanged_after_live_playback": true,
+  "windows_playback_finished": true
+}

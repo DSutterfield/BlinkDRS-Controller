@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "actions": [
+    {
+      "clip_number": "263300050",
+      "actor": "Kushka",
+      "crops": 3,
+      "confirmations": 1,
+      "other_animals_unchanged": true
+    },
+    {
+      "clip_number": "263300050",
+      "actor": "Jiminy",
+      "crops": 3,
+      "confirmations": 1,
+      "other_animals_unchanged": true
+    },
+    {
+      "clip_number": "263300050",
+      "actor": "Lola",
+      "crops": 2,
+      "confirmations": 1,
+      "other_animals_unchanged": true
+    },
+    {
+      "clip_number": "263300005",
+      "actor": "Bella",
+      "crops": 3,
+      "confirmations": 1,
+      "other_animals_unchanged": true
+    }
+  ],
+  "no_rescoring": true,
+  "source_pixels_unchanged": true,
+  "primary_ui_fixture_unmodified": true,
+  "live_writes": 0
+}

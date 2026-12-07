@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "source_pins": 162,
+  "changed_sources": [
+    "cat_path_runtime.py",
+    "path_type_support.py",
+    "pc_helper_background.py",
+    "release_info.py",
+    "source_frame_health.py"
+  ],
+  "windows_files_identical": 18,
+  "windows_version": "1.1.77",
+  "controller_version": "1.2.122",
+  "helper_version": "1.0.50",
+  "model_weights_unchanged": true,
+  "no_new_model_passes": true
+}

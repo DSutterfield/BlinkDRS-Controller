@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "three_slots_seen": true,
+  "accepted": [
+    39336,
+    39291
+  ],
+  "seconds": 597.7483656406403,
+  "accounting": {
+    "cpu_seconds": 1189.6875,
+    "total_processes": 243,
+    "active_processes": 9,
+    "terminated_processes": 0
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "clip_number": "263300166",
+    "state": "failed",
+    "message": "Source validation failed on helper and controller; original retained: ValueError: Source packet inventory could not be verified",
+    "updated_at": "2026-11-27 00:51:08"
+  },
+  {
+    "clip_number": "263280067",
+    "state": "failed",
+    "message": "Source validation failed on helper and controller; original retained: ValueError: Unsupported portable source duration: 1 frames at 200 fps; original retained",
+    "updated_at": "2026-11-25 17:09:28"
+  },
+  {
+    "clip_number": "263280117",
+    "state": "failed",
+    "message": "Source validation failed on helper and controller; original retained: ValueError: Unsupported portable source duration: 1 frames at 200 fps; original retained",
+    "updated_at": "2026-11-25 17:07:43"
+  }
+]

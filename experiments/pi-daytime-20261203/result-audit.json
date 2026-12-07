@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "utc": 1796326019.7368712,
+  "recorder_state": "complete",
+  "completions_verified": 6,
+  "attempts": [
+    {
+      "rowid": 9654,
+      "catalog_id": 41066,
+      "owner": "PI-fallback-slot-1",
+      "status": "accepted",
+      "expires": 1796317907.5089319,
+      "accepted_at": 1796317014.881299
+    },
+    {
+      "rowid": 9655,
+      "catalog_id": 41067,
+      "owner": "PI-fallback-slot-1",
+      "status": "accepted",
+      "expires": 1796319623.2277718,
+      "accepted_at": 1796318747.6674283
+    },
+    {
+      "rowid": 9656,
+      "catalog_id": 41068,
+      "owner": "PI-fallback-slot-1",
+      "status": "accepted",
+      "expires": 1796320749.8121197,
+      "accepted_at": 1796319862.6120055
+    },
+    {
+      "rowid": 9657,
+      "catalog_id": 41069,
+      "owner": "PI-fallback-slot-1",
+      "status": "accepted",
+      "expires": 1796321592.0080805,
+      "accepted_at": 1796320706.7455573
+    },
+    {
+      "rowid": 9658,
+      "catalog_id": 41070,
+      "owner": "PI-fallback-slot-1",
+      "status": "accepted",
+      "expires": 1796323403.5072198,
+      "accepted_at": 1796322515.9463747
+    },
+    {
+      "rowid": 9659,
+      "catalog_id": 41071,
+      "owner": "PI-fallback-slot-1",
+      "status": "accepted",
+      "expires": 1796324974.5649,
+      "accepted_at": 1796324090.057833
+    },
+    {
+      "rowid": 9660,
+      "catalog_id": 41072,
+      "owner": "PI-fallback-slot-1",
+      "status": "retired",
+      "expires": 1796326575.5088804,
+      "accepted_at": null
+    }
+  ],
+  "final_interrupted_catalog_id": 41072,
+  "final_clip_job": {
+    "state": "queued",
+    "updated_at": "2026-12-03 19:21:22"
+  },
+  "current_pc_leases": [
+    {
+      "owner": "DRS0003-slot-1",
+      "catalog_id": 41075
+    },
+    {
+      "owner": "DRS0003-slot-2",
+      "catalog_id": 41076
+    },
+    {
+      "owner": "DRS0003-slot-3",
+      "catalog_id": 40892
+    }
+  ],
+  "controller_health": "ok",
+  "source_pins_verified": 171,
+  "source_config_policy_and_pids_unchanged": true,
+  "production_threads": "1/1/1",
+  "cpu_quota": "100%",
+  "standby": {
+    "version": "1.0.2",
+    "date_updated": "2026-12-01",
+    "state": "standby",
+    "updated_at": 1796326019.6316712,
+    "model_process_started": false
+  },
+  "claims_pause_absent": true,
+  "window_central": {
+    "start": "2026-12-03T10:21:52.005095-06:00",
+    "end": "2026-12-03T13:21:22.034408-06:00"
+  }
+}

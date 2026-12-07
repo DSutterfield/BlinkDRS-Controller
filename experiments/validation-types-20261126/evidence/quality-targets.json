@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "clips": [
+    {
+      "clip_number": "263120407",
+      "animal_crops": 5,
+      "animal_cards": 3,
+      "automatic_names": {
+        "black_white_cat": [],
+        "edge_dog": [],
+        "tabby_cat": []
+      },
+      "issues": [],
+      "passed": true
+    },
+    {
+      "clip_number": "263220071",
+      "animal_crops": 4,
+      "animal_cards": 3,
+      "automatic_names": {
+        "light_cat": [
+          "Kushka"
+        ],
+        "black_white": [
+          "Lola"
+        ],
+        "stationary_tabby": []
+      },
+      "issues": [],
+      "passed": true
+    },
+    {
+      "clip_number": "263300166",
+      "animal_crops": 3,
+      "animal_cards": 1,
+      "automatic_names": {
+        "dog": [
+          "Duke"
+        ]
+      },
+      "issues": [],
+      "passed": true
+    }
+  ],
+  "live_writes": 0
+}

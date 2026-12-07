@@ -1,0 +1,21 @@
+{
+  "utc": 1795748075.9879487,
+  "live_writes": 0,
+  "monitor": {
+    "unit": "blink-offline-cost-monitor-1795746203800693637.service",
+    "state": "ActiveState=inactive"
+  },
+  "private_apis_stopped": [
+    339036
+  ],
+  "candidate": {
+    "active_leases_after": 0,
+    "retired_during_cleanup": 0,
+    "claims_disabled": true
+  },
+  "primary": {
+    "active_leases_after": 0,
+    "retired_during_cleanup": 0,
+    "claims_disabled": true
+  }
+}

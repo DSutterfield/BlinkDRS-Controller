@@ -1,0 +1,15 @@
+{
+  "copied_windows_app_launched": false,
+  "live_changes": false,
+  "checked_at": "2026-11-29T21:07:12.7945483-06:00",
+  "private_configurations_disabled": {
+    "candidate/config.json": true,
+    "baseline-safety/config.json": true,
+    "packaged-prep/private-three-slot-config.json": true
+  },
+  "remaining_private_ffmpeg": [],
+  "remaining_private_python": [],
+  "private_pi_api_started": false,
+  "process_kills": 0,
+  "passed": true
+}

@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "clips": [
+    {
+      "clip_number": "263320183",
+      "catalog_id": 40019,
+      "animal_crops": 16,
+      "animal_cards": 3,
+      "other_person_crops": 3,
+      "issues": [],
+      "passed": true,
+      "empty": false
+    }
+  ],
+  "animal_confirmations": 3,
+  "extra_explicit_reviews": [
+    40019
+  ],
+  "cropped_animal_total": 16
+}

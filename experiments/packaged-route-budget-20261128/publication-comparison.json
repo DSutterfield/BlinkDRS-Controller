@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "source_key_memberships_equal": true,
+  "types_equal": true,
+  "original_jpeg_hashes_equal": true,
+  "receipt": {
+    "catalog_id": 40019,
+    "seconds": 148.15248276601778,
+    "receipt": {
+      "status": "accepted",
+      "duplicate": false
+    },
+    "idempotent_replay": true,
+    "detector_evidence_reused": true
+  },
+  "normal_transfer": true,
+  "saved_detector_evidence": true
+}

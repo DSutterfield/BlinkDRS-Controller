@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "name": "older-0-35249-packet",
+  "error": "AssertionError(('Unannotated/background source', 35249, '210:Cat:[477, 816, 639, 971]', [477, 816, 639, 971]))",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/dan/BlinkDVR/.deployment-checks/jiminy-cpu-20261129/older/pi-validate.py\", line 57, in <module>\n    try:r=check(f)\n          ~~~~~^^^\n  File \"/home/dan/BlinkDVR/.deployment-checks/jiminy-cpu-20261129/older/pi-validate.py\", line 36, in check\n    assert actor in expected|{'person'},('Unannotated/background source',cid,t['key'],t['review_crop_box']);mapped[r['detection_id']]=actor\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('Unannotated/background source', 35249, '210:Cat:[477, 816, 639, 971]', [477, 816, 639, 971])\n"
+}

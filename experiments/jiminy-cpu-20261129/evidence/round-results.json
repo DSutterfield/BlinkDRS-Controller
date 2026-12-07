@@ -1,0 +1,104 @@
+[
+  {
+    "round": "0-candidate",
+    "role": "candidate",
+    "jobs": 3,
+    "started": 1795955107.0959575,
+    "finished": 1795955581.205445,
+    "seconds": 474.10948753356934,
+    "cpu_seconds": 1574.75,
+    "startup_seconds": 13.037053346633911,
+    "slots": [
+      {
+        "passed": true,
+        "role": "candidate",
+        "slot": 1,
+        "seconds": 472.90600000019185,
+        "cpu_seconds": 643.5625,
+        "results": [
+          {
+            "catalog_id": 40019,
+            "index": 0,
+            "slot": 1,
+            "started": 1795955107.1777055,
+            "finished": 1795955579.9743237,
+            "seconds": 472.7423617998138,
+            "cpu_seconds": 643.4375,
+            "packet": "C:\\Users\\DanSu\\Documents\\Codex\\2026-11-03\\good-morning-sage-can-x20\\work\\jiminy-cpu-20261129\\rounds\\0-candidate\\1\\0-40019-packet.json",
+            "packet_sha256": "e5e6b8f3250f8cd58f1471dc7de9aa5e409b18ce898f36208580c21fe7af357e",
+            "receipt": {
+              "status": "accepted",
+              "local_only": true,
+              "source_validation_pending": true
+            }
+          }
+        ],
+        "preprocess_stats": {
+          "owned": 1364,
+          "original": 0,
+          "scalar": 1364
+        }
+      },
+      {
+        "passed": true,
+        "role": "candidate",
+        "slot": 2,
+        "seconds": 283.89100000006147,
+        "cpu_seconds": 350.0625,
+        "results": [
+          {
+            "catalog_id": 39291,
+            "index": 0,
+            "slot": 2,
+            "started": 1795955107.185416,
+            "finished": 1795955390.84365,
+            "seconds": 283.61165859992616,
+            "cpu_seconds": 349.84375,
+            "packet": "C:\\Users\\DanSu\\Documents\\Codex\\2026-11-03\\good-morning-sage-can-x20\\work\\jiminy-cpu-20261129\\rounds\\0-candidate\\2\\0-39291-packet.json",
+            "packet_sha256": "a45b9d5f9906eb714ba3d91dffdfa93c2f559541d161872dbcb88ef2b99e27e4",
+            "receipt": {
+              "status": "accepted",
+              "local_only": true,
+              "source_validation_pending": true
+            }
+          }
+        ],
+        "preprocess_stats": {
+          "owned": 1072,
+          "original": 0,
+          "scalar": 1072
+        }
+      },
+      {
+        "passed": true,
+        "role": "candidate",
+        "slot": 3,
+        "seconds": 446.7819999998901,
+        "cpu_seconds": 581.125,
+        "results": [
+          {
+            "catalog_id": 39336,
+            "index": 0,
+            "slot": 3,
+            "started": 1795955107.1686497,
+            "finished": 1795955553.8132994,
+            "seconds": 446.5785092001315,
+            "cpu_seconds": 580.96875,
+            "packet": "C:\\Users\\DanSu\\Documents\\Codex\\2026-11-03\\good-morning-sage-can-x20\\work\\jiminy-cpu-20261129\\rounds\\0-candidate\\3\\0-39336-packet.json",
+            "packet_sha256": "e7e4d0e4b2307ceffbf99af5bbdaf1353fdce57b0e53b7c6c2a507df9337b88c",
+            "receipt": {
+              "status": "accepted",
+              "local_only": true,
+              "source_validation_pending": true
+            }
+          }
+        ],
+        "preprocess_stats": {
+          "owned": 1252,
+          "original": 0,
+          "scalar": 1252
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "completed_test": true,
+  "coverage_passed": false,
+  "clip_number": "263320241",
+  "expected_animal_cards": 2,
+  "actual_animal_cards": 0,
+  "one_confirmation_per_animal_verified": false,
+  "source_unchanged": true,
+  "live_settings_unchanged": true,
+  "next": "Offline distant-subject discovery; no live requeue"
+}

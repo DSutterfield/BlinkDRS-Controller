@@ -1,0 +1,19 @@
+Pi performance session — December3,2026
+
+User authorized a3-hour Pi-only session now, while leaving Windows online for normal use and chat. Current PC analyses drained completely; no work was cancelled. Only the three BlinkDRS PC background helpers were stopped through the existing control script. Windows and foreground apps remain available.
+
+Pi is actively analyzing catalog41066, one leased Pi slot, unchanged AI/CV/proposal threads1/1/1, CPUQuota100%, RSS guard1536MiB. Recognition code/settings/model weights unchanged. Initial46controller requests succeeded, no alerts. This is setup evidence, not the completed result.
+
+PC helper restart: December3 at13:20:52Central, via one-time Windows Task Scheduler task 'BlinkDRS Pi-only test recovery 20261203'. Its recovery script enables helpers through Control-Helper.ps1, starts the existing helper task, clears only this run's owned claim pause if present, writes recovery-result.json, and removes its own recovery task on success. Task Scheduler execution was verified with a no-op ValidateOnly run; temporary validation task was removed. StartWhenAvailable and bounded retries enabled. Backup PC configuration stays private in the Codex work/pi-daytest-20261203 folder and is not exported here.
+
+Temporary global claims pause was used only for drain and removed before Pi analysis. Independent Pi pause-guard gave it a30-minute expiry and exited after removal. No source/config changes or controller/identity/standby restarts on Pi. A normal PC-return interruption of the final unfinished Pi clip may occur at test end; distinguish it from an analysis failure.
+
+Recorder1.2.0 is an independent Pi SYSTEM service 'blink-pi-daytest-recorder-20261203.service', Userdan, Nice19, CPUQuota20%, IOWeight1. It records completions, canonical lease failures, supported PC-return interruptions, memory guard evidence, busy warnings, controller latency/errors, thermal/available-memory/queue/camera/network conditions. The usual3-minute PC-presence grace preceded Pi startup. Controller HTTP/catalog samples every30seconds; guard polls every2seconds/RSS records every10seconds. Five-hour collection bound includes setup; normally it finalizes five minutes after PC-helper presence returns at the scheduled end.
+Read-only resource sidecar1.0.0, 'blink-pi-daytest-resources-20261203.service', records cgroup CPU/I/O and worker I/O counters every10seconds until shortly after recovery. Cumulative counters require deltas. CPU quota throttling is distinct from thermal throttling; buffered/cache/pipe I/O differs from physical disk I/O. No model or thread experiments applied during this baseline session.
+
+Remote data: /home/dan/BlinkDVR/.deployment-checks/pi-daytime-20261203
+Read comparison.json/comparison.txt, attempts.json, journal.jsonl, samples.jsonl, http-samples.jsonl, guard-samples.jsonl, resources.jsonl, pi-only-start.json, test-window.json, pc-resume-requested.json and any monitor-error.json. Compare clips/hour and responsiveness with the audited17/.9906,6/.3660 and38/2.1769 prior nights, accounting for shorter duration, clip mix and any active camera/review use. Do not call partial-window zero completions a final throughput result.
+
+Local coordinator files: C:/Users/DanSu/Documents/Codex/2026-12-01/he/work/pi-daytest-20261203. status.sh and final-setup-check.sh run through the existing fingerprint-verified Remote.dll helper. recover.ps1 is the concrete recovery action; recovery-result.json is produced at the end. If user requests early return to PC, run that script; it is designed for normal lease fencing rather than forcibly killing Pi work. Do not start duplicate collectors or blindly restore an old catalog/configuration. No Codex recurring automation or message to another person was created.
+
+Outputs/Pi-daytime-20261203-setup.json holds the verified session receipt. No results claimed yet.

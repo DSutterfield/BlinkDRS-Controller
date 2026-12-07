@@ -1,0 +1,8 @@
+{
+  "samples": 317,
+  "errors": [],
+  "median_ms": 6.7936959967482835,
+  "p95_ms": 30.88387500611134,
+  "first_failed": 46,
+  "last_failed": 46
+}

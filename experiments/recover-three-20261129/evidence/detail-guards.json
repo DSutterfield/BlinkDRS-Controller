@@ -1,0 +1,21 @@
+[
+  {
+    "test": "actual neural source packet with feature enabled",
+    "passed": true
+  },
+  {
+    "test": "unknown neural model hash",
+    "passed": true,
+    "rejected": "Unsupported detail path evidence"
+  },
+  {
+    "test": "below existing .10 YOLO proposal floor",
+    "passed": true,
+    "rejected": "Unsupported detail path evidence"
+  },
+  {
+    "test": "new motion details rejected with feature disabled",
+    "passed": true,
+    "rejected": "Motion detail source search is disabled"
+  }
+]

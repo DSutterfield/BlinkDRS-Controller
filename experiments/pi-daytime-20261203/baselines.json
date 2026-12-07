@@ -1,0 +1,53 @@
+[
+  {
+    "night": "2026-11-30 to 2026-12-01",
+    "accepted": 17,
+    "hours": 17.161495144168537,
+    "clips_per_hour": 0.9905896809798992,
+    "analysis_failures": 4,
+    "failure_measure": "Explicit animal-analysis errors; full unfinished-lease audit unavailable",
+    "pc_return_interruptions": 1,
+    "database_busy_warnings": 3193,
+    "controller_pc_absent": null,
+    "window_definition": "First Pi worker launch to interruption when PC returned; reconstructed from journal, not a sampled PC-power interval"
+  },
+  {
+    "night": "2026-12-01 to 2026-12-02",
+    "accepted": 6,
+    "hours": 16.392594909270603,
+    "clips_per_hour": 0.36601892703435157,
+    "analysis_failures": 30,
+    "failure_measure": "Unfinished lease attempts before morning PC return",
+    "pc_return_interruptions": 1,
+    "confirmed_memory_guard_events": 15,
+    "database_busy_warnings": 0,
+    "controller_pc_absent": {
+      "requests": 6393,
+      "errors": 0,
+      "median_seconds": 0.008096736040897667,
+      "p95_seconds": 0.08352603891398758,
+      "max_seconds": 0.437046071048826,
+      "over_two_seconds": 0
+    },
+    "window_definition": "First Pi worker launch to morning PC return",
+    "offline_sampled_hours": 16.38344676713149
+  },
+  {
+    "night": "2026-12-02 to 2026-12-03",
+    "accepted": 38,
+    "hours": 17.456075989935133,
+    "clips_per_hour": 2.176892448332038,
+    "analysis_failures": 0,
+    "failure_measure": "Audited terminal attempts, normal PC return excluded",
+    "pc_return_interruptions": 1,
+    "database_busy_warnings": 0,
+    "controller_pc_absent": {
+      "requests": 6688,
+      "errors": 0,
+      "median_seconds": 0.006527630495838821,
+      "p95_seconds": 0.08570965297985822,
+      "max_seconds": 0.4288519660476595,
+      "over_two_seconds": 0
+    }
+  }
+]

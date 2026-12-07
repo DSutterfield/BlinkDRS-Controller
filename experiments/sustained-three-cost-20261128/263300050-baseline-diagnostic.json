@@ -1,0 +1,38 @@
+{
+  "Kushka": [
+    {
+      "type": "Cat",
+      "path": "d20529d8d362970f4ce53d4f2ae39f21358c38c2ef2585a3044a4f0078f547e3",
+      "key": "0:Cat:[1332, 640, 1398, 693]"
+    },
+    {
+      "type": "Cat",
+      "path": "d20529d8d362970f4ce53d4f2ae39f21358c38c2ef2585a3044a4f0078f547e3",
+      "key": "116:Cat:[1314, 612, 1396, 689]"
+    }
+  ],
+  "Jiminy": [
+    {
+      "type": "Dog",
+      "path": "6a8807f9c57cccfe49d62aa7f637e05c4dd88b7a7692daf4291f3b5260a744d7",
+      "key": "29:Cat:[513, 665, 651, 785]"
+    },
+    {
+      "type": "Dog",
+      "path": "6a8807f9c57cccfe49d62aa7f637e05c4dd88b7a7692daf4291f3b5260a744d7",
+      "key": "145:Dog:[481, 662, 640, 779]"
+    },
+    {
+      "type": "Dog",
+      "path": "6a8807f9c57cccfe49d62aa7f637e05c4dd88b7a7692daf4291f3b5260a744d7",
+      "key": "443:Cat:[63, 671, 192, 702]"
+    }
+  ],
+  "Lola": [
+    {
+      "type": "Cat",
+      "path": null,
+      "key": "116:Cat:[385, 364, 472, 432]"
+    }
+  ]
+}

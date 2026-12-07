@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "health": {
+    "source_sha256": "352bfd6137863c61526b41a48eca202fac38e9c3ca5533fa46a52801a3e96721",
+    "source_frames": 7,
+    "usable_frames": 6,
+    "omitted_tail_frames": [
+      6
+    ]
+  },
+  "frames": [
+    {
+      "index": 0,
+      "pixel_sha256": "cd548a811c1f1150248f5c49bddcb20684e6864d3d7e469774be85d07019ced1"
+    },
+    {
+      "index": 5,
+      "pixel_sha256": "76be4fab6a2f452094e3b5eb1ce74bc420a7725dcf68480071fccca09683b9a4"
+    }
+  ],
+  "interior_corruption_rejected": true,
+  "reason": "Source has damaged or missing frames beyond one corrupt trailing picture; original preserved",
+  "original_unchanged": true
+}

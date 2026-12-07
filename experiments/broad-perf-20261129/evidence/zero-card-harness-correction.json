@@ -1,0 +1,7 @@
+{
+  "catalog_ids": [
+    40074,
+    40398
+  ],
+  "reason": "Remove an inapplicable hardcoded success label from zero-card native reports; no source, packet, or catalog change"
+}

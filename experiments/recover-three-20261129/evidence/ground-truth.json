@@ -1,0 +1,16 @@
+{
+  "source": "Dan's explicit corrections and confirmations, November 29, 2026",
+  "runtime_input": false,
+  "clips": {
+    "263320238": {"catalog_id": 40074, "expected_animals": [{"type": "Cat"}], "expected_animal_cards": 1},
+    "263330255": {"catalog_id": 40398, "expected_animals": [{"type": "Cat"}], "expected_animal_cards": 1},
+    "263330207": {
+      "catalog_id": 40350,
+      "expected_animals": [{"type": "Cat", "name": "Linus", "trajectory": "Lower cage level, then jumps to the upper level"}],
+      "expected_animal_cards": 1,
+      "correction": "Regions 3 and 1 show the same Cat at different times, not two Cats."
+    }
+  },
+  "live_constraints": {"pc_slots": 3, "pi_standby": "unchanged", "automatic_possible_id_zoom": false, "shadow_adjustment": false, "presence_only_recovery_fallback": false},
+  "acceptance": ["An actual detector-supported animal path, not a motion-only background card", "One action completes every crop on each animal path", "Other animals' rows remain unchanged", "No new identity scoring after a human confirmation", "Linus's lower and upper views belong to the same path"]
+}

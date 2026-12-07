@@ -1,0 +1,192 @@
+{
+  "passed": true,
+  "completed_clips": 2,
+  "offline_only": true,
+  "clips": [
+    {
+      "reference_gallery": "pristine Nov24 snapshot, read-only for BOTH clips; test confirmations excluded",
+      "clip_number": "263300050",
+      "recovered_groups": [
+        [
+          "detail:0:387:365:461:430",
+          "detail:240:388:361:451:433"
+        ]
+      ],
+      "rejected": [],
+      "bridge": [
+        {
+          "fragment": "443:Cat:[63, 671, 192, 702]",
+          "owner_count": 1,
+          "support": [
+            {
+              "owner_keys": [
+                "29:Cat:[513, 665, 651, 785]",
+                "145:Dog:[481, 662, 640, 779]"
+              ],
+              "carrier_frame": 408,
+              "forward_points": 0,
+              "reverse_points": 6
+            }
+          ]
+        }
+      ],
+      "decisions": {
+        "('0:Cat:[1332, 640, 1398, 693]', '116:Cat:[1314, 612, 1396, 689]')": {
+          "scored_views": 3,
+          "accepted": "Kushka"
+        },
+        "('145:Dog:[481, 662, 640, 779]', '29:Cat:[513, 665, 651, 785]')": {
+          "scored_views": 7,
+          "accepted": "Jiminy"
+        },
+        "('443:Cat:[63, 671, 192, 702]',)": {
+          "scored_views": 0,
+          "accepted": null
+        }
+      },
+      "candidate_types": [
+        {
+          "key": "detail:0:387:365:461:430",
+          "detector": "COCO:18",
+          "resolved": "Cat"
+        },
+        {
+          "key": "detail:0:394:106:439:182",
+          "detector": "COCO:1",
+          "resolved": "Unknown"
+        },
+        {
+          "key": "detail:0:554:643:656:772",
+          "detector": "COCO:1",
+          "resolved": "Unknown"
+        },
+        {
+          "key": "detail:240:497:649:658:778",
+          "detector": "COCO:18",
+          "resolved": "Unknown"
+        },
+        {
+          "key": "detail:240:388:361:451:433",
+          "detector": "COCO:1",
+          "resolved": "Cat"
+        },
+        {
+          "key": "detail:240:396:106:437:182",
+          "detector": "COCO:1",
+          "resolved": "Unknown"
+        }
+      ],
+      "cards_before_review": [
+        {
+          "type": "Cat",
+          "name": "Kushka",
+          "crops": 2
+        },
+        {
+          "type": "Cat",
+          "name": "Jiminy",
+          "crops": 3
+        },
+        {
+          "type": "Cat",
+          "name": null,
+          "crops": 2
+        }
+      ],
+      "cards": 3,
+      "crop_count": 7,
+      "card_sizes": [
+        2,
+        3,
+        2
+      ],
+      "types": [
+        "Cat",
+        "Cat",
+        "Cat"
+      ],
+      "reference_gallery_unchanged": true,
+      "original_video_unchanged": true,
+      "confirmations": [
+        {
+          "name": "Kushka",
+          "confirmed_crops": 2,
+          "other_animals_unchanged": true
+        },
+        {
+          "name": "Jiminy",
+          "confirmed_crops": 3,
+          "other_animals_unchanged": true
+        },
+        {
+          "name": "Lola",
+          "confirmed_crops": 2,
+          "other_animals_unchanged": true
+        }
+      ],
+      "scoring_stopped": true,
+      "seconds": 113.46603224400315,
+      "live_writes": 0
+    },
+    {
+      "reference_gallery": "pristine Nov24 snapshot, read-only for BOTH clips; test confirmations excluded",
+      "clip_number": "263300005",
+      "recovered_groups": [],
+      "rejected": [
+        {
+          "key": "0:Cat:[1119, 427, 1149, 460]",
+          "reason": "unchanged structure, weak singleton, no independent animal support",
+          "p10": 0.9959400283434015,
+          "minimum": 0.9957448259251003,
+          "samples": 32,
+          "span": 15.002616740088106
+        }
+      ],
+      "bridge": [],
+      "decisions": {
+        "('0:Cat:[1119, 427, 1149, 460]',)": {
+          "scored_views": 2,
+          "accepted": null
+        },
+        "('0:Dog:[1025, 816, 1276, 957]', '30:Cat:[700, 688, 962, 841]', '45:Cat:[654, 617, 831, 748]')": {
+          "scored_views": 6,
+          "accepted": null
+        }
+      },
+      "candidate_types": [
+        {
+          "key": "detail:0:958:809:1280:964",
+          "detector": "COCO:18",
+          "resolved": "Cat"
+        }
+      ],
+      "cards_before_review": [
+        {
+          "type": "Cat",
+          "name": null,
+          "crops": 3
+        }
+      ],
+      "cards": 1,
+      "crop_count": 3,
+      "card_sizes": [
+        3
+      ],
+      "types": [
+        "Cat"
+      ],
+      "reference_gallery_unchanged": true,
+      "original_video_unchanged": true,
+      "confirmations": [
+        {
+          "name": "Bella",
+          "confirmed_crops": 3,
+          "other_animals_unchanged": true
+        }
+      ],
+      "scoring_stopped": true,
+      "seconds": 65.63552362698829,
+      "live_writes": 0
+    }
+  ]
+}

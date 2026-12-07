@@ -1,0 +1,112 @@
+{
+  "passed": false,
+  "round": "candidate",
+  "clips": [
+    {
+      "clip_number": "263140319",
+      "catalog_id": 35249,
+      "expected_animals": 2,
+      "animal_crops": 8,
+      "animal_cards": 2,
+      "issues": [],
+      "unannotated": [],
+      "passed": true,
+      "automatic_names": {
+        "black_dog": [
+          "Duke"
+        ],
+        "tan_dog": [
+          "Stubby"
+        ]
+      }
+    },
+    {
+      "clip_number": "263150093",
+      "catalog_id": 35417,
+      "expected_animals": 2,
+      "animal_crops": 3,
+      "animal_cards": 2,
+      "issues": [],
+      "unannotated": [],
+      "passed": true,
+      "automatic_names": {
+        "black_dog": [
+          "Duke"
+        ],
+        "tan_dog": [
+          "Stubby"
+        ]
+      }
+    },
+    {
+      "clip_number": "263120406",
+      "catalog_id": 34446,
+      "expected_animals": 2,
+      "animal_crops": 3,
+      "animal_cards": 2,
+      "issues": [],
+      "unannotated": [],
+      "passed": true,
+      "automatic_names": {
+        "black_white_cat": [],
+        "tabby_cat": []
+      }
+    },
+    {
+      "clip_number": "263120407",
+      "catalog_id": 34610,
+      "expected_animals": 3,
+      "animal_crops": 5,
+      "animal_cards": 3,
+      "issues": [
+        "Wrong Type edge_dog"
+      ],
+      "unannotated": [],
+      "passed": false,
+      "automatic_names": {
+        "edge_dog": [],
+        "black_white_cat": [],
+        "tabby_cat": []
+      }
+    },
+    {
+      "clip_number": "263190070",
+      "catalog_id": 36565,
+      "expected_animals": 2,
+      "animal_crops": 8,
+      "animal_cards": 2,
+      "issues": [],
+      "unannotated": [],
+      "passed": true,
+      "automatic_names": {
+        "tan_dog": [
+          "Stubby"
+        ],
+        "duke_dog": [
+          "Duke"
+        ]
+      }
+    },
+    {
+      "clip_number": "263220071",
+      "catalog_id": 37086,
+      "expected_animals": 3,
+      "animal_crops": 4,
+      "animal_cards": 3,
+      "issues": [
+        "Background crop retained: 0:Cat:[1665, 769, 1854, 953]",
+        "Wrong Type light_cat"
+      ],
+      "unannotated": [],
+      "passed": false,
+      "automatic_names": {
+        "stationary_tabby": [],
+        "black_white": [
+          "Lola"
+        ],
+        "light_cat": []
+      }
+    }
+  ],
+  "live_writes": 0
+}

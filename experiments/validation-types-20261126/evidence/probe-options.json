@@ -1,0 +1,14 @@
+[
+  {
+    "name": "limited",
+    "code": 0,
+    "stderr": "",
+    "inventory": "#format: frame checksums\n#version: 2\n#hash: SHA256\n#extradata 0,                              42, 9425e368d4bbd0a65dcda0b3c00dee38452888c85daa1aa4fe44a8fbebf6feda\n#software: Lavf63.1.100\n#tb 0: 1/1000\n#media_type 0: video\n#codec_id 0: h264\n#dimensions 0: 1920x1080\n#sar 0: 1/1\n#stream#, dts,        pts, duration,     size, hash\n0,          0,          0,       66,   163762, 74825cb252bc1ea00316ec00db083be6aa4387767fab6f03290a7c7a59785ce5\n0,         66,         66,       67,    34316, 4029ec4073081eb00fd2822d6946d4d4cbbb0c1eac2e7c7fc15ee10774ecebdb\n0,        133,        133,       66,    62367, f7ba5772b91cb245bc79ececa7efd108bafccdcce04a9bc35324fad0851bc992\n0,        199,        199,       67,    46534, 5d796695ac5791766a69e196bb090eaf48171a9496e81a6b0ab4a80001932dc1\n0,        266,        266,       67,    44748, b0fe8f633b516385d06baa927302eb2a8b7e63b2de53df2b10c16ab341dbf595\n0,        333,        333,       66,    42755, e9919d0b5e4ba5e69b83333353f5e8b573b89c55b8cede95a1dce9a8b10f515f\n0,        399,        399,        5,    14886, 434b470d99083d5f7a5c8423c1b1fc8da60ea3382ef84f31baa6506d9bb2f1a9\n"
+  },
+  {
+    "name": "strict",
+    "code": 0,
+    "stderr": "[h264 @ 0x55bc5eec40] error while decoding MB 94 43, bytestream -11\n[h264 @ 0x55bc6c8e10] error while decoding MB 94 43, bytestream -11\n[vist#0:0/h264 @ 0x55bc5f5550] [dec:h264 @ 0x55bc6c8a40] Error submitting packet to decoder: Invalid data found when processing input\n",
+    "inventory": "#format: frame checksums\n#version: 2\n#hash: SHA256\n#software: Lavf63.1.100\n#tb 0: 1/1000\n#media_type 0: video\n#codec_id 0: wrapped_avframe\n#dimensions 0: 1920x1080\n#sar 0: 1/1\n#stream#, dts,        pts, duration,     size, hash\n0,          0,          0,       66,      424, 88d0c8bd5626b7f26a1e75fa1da302245afdba662da1e39aa680918adddc3617\n0,         66,         66,       67,      424, 5399846fbd1238c34ebf78f0ba7783c8680d4b30f8a6009832963e2ff2236c76\n0,        133,        133,       66,      424, fef73d3e7f95657100ced1601a076cc733641a9a259abf6f0c020c021c4eb468\n0,        199,        199,       67,      424, 274a04426fe8cf50edaeb15c83d4036adbf2d0fe37b3efe4e7629fcda59e88b0\n0,        266,        266,       67,      424, d3c7da96f6058c92bea3b4626e6601c7941230a36558eaadedf2b6c888cdcdf7\n0,        333,        333,       66,      424, 53782e7d9c04bcf58ed821d4d51772a8192ca182a4d68e1291c13fd4d8a7e0d7\n"
+  }
+]

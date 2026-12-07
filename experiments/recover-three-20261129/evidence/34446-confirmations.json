@@ -1,0 +1,112 @@
+{
+  "publication": "accepted in isolated native handler",
+  "commit_seconds": 56.093000000109896,
+  "animal_cards": 2,
+  "animal_crops": 3,
+  "person_cards": 4,
+  "actions": [
+    {
+      "type": "Cat",
+      "members": [
+        49733,
+        49734
+      ],
+      "crops": 2,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "type": "Cat",
+      "members": [
+        49735
+      ],
+      "crops": 1,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "type": "Person",
+      "members": [
+        49736
+      ],
+      "crops": 1,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "type": "Person",
+      "members": [
+        49737
+      ],
+      "crops": 1,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "type": "Person",
+      "members": [
+        49738
+      ],
+      "crops": 1,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    },
+    {
+      "type": "Person",
+      "members": [
+        49739
+      ],
+      "crops": 1,
+      "confirmations": 1,
+      "other_rows_and_jpegs_unchanged": true,
+      "rescoring": 0
+    }
+  ],
+  "unknown_confirmation_alternative": [
+    {
+      "type": "Cat",
+      "crops": 2,
+      "confirmations": 1,
+      "preserved_type": true
+    },
+    {
+      "type": "Cat",
+      "crops": 1,
+      "confirmations": 1,
+      "preserved_type": true
+    },
+    {
+      "type": "Person",
+      "crops": 1,
+      "confirmations": 1,
+      "preserved_type": true
+    },
+    {
+      "type": "Person",
+      "crops": 1,
+      "confirmations": 1,
+      "preserved_type": true
+    },
+    {
+      "type": "Person",
+      "crops": 1,
+      "confirmations": 1,
+      "preserved_type": true
+    },
+    {
+      "type": "Person",
+      "crops": 1,
+      "confirmations": 1,
+      "preserved_type": true
+    }
+  ],
+  "coverage_passed": null,
+  "review_pending_cleared_only_after_all_subjects_confirmed": true,
+  "physical_memberships_visual_check_pending": true,
+  "live_writes": 0
+}

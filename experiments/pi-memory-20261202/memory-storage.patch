@@ -1,0 +1,44 @@
+diff --git a/work/deployed-animal-review-routes.py b/work/animal_review_routes_memory.py
+index 9bbc856..485fb14 100644
+--- a/work/deployed-animal-review-routes.py
++++ b/work/animal_review_routes_memory.py
+@@ -381,7 +381,10 @@ def recovery_view(observations,color,presence,cv2,checkpoint=lambda:None):
+ def recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, budget=90., frame_observer=None):
+     flag=os.environ.get('BLINK_ROUTE_SERIAL_ASSOCIATION','0')
+     if flag not in('0','1'):raise ValueError('Serial association must be 0 or 1')
+-    def run():return _recover(video,tracks,data,presence,cv2,checkpoint,budget=budget,frame_observer=frame_observer)
++    def run():
++        from route_frame_store import FrameStores
++        with FrameStores()as stores:
++            return _recover(video,tracks,data,presence,cv2,checkpoint,budget=budget,frame_observer=frame_observer,frame_stores=stores)
+     if flag=='0':return run()
+     previous=cv2.getNumThreads()
+     if previous==1:return run()
+@@ -393,7 +396,7 @@ def recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, budg
+     finally:cv2.setNumThreads(previous)
+ 
+ 
+-def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, budget=90., frame_observer=None):
++def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, budget=90., frame_observer=None,frame_stores=None):
+     """Data are fresh class-neutral location proposals on ORIGINAL pixels.
+ 
+     Presence returns only independent Type evidence, never a name/gallery ID.
+@@ -418,7 +421,7 @@ def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, bud
+             raise TimeoutError('Offline route-association budget reached')
+     fps = data['fps']; reader = ExactFrameReader(video, cv2, checkpoint)
+     from route_source_crops import SourceCrops
+-    frames, color = {}, SourceCrops(cv2)
++    frames, color = frame_stores.bank()if frame_stores is not None else{}, SourceCrops(cv2)
+     try:
+         count = int(reader.capture.get(cv2.CAP_PROP_FRAME_COUNT))
+         if not math.isfinite(fps) or not 0<fps<=120 or not 1<=count<=45*fps or count != data['count'] or abs(reader.capture.get(cv2.CAP_PROP_FPS)-fps) > 1e-6:
+@@ -483,7 +486,8 @@ def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, bud
+     # Improve local contrast only for point tracking. Detection, foreground
+     # masks and published crop bytes all use the original frames.
+     contrast = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
+-    motion_frames = {i: contrast.apply(frame) for i, frame in frames.items()}
++    motion_frames = frame_stores.bank()if frame_stores is not None else{}
++    for i,frame in frames.items():motion_frames[i]=contrast.apply(frame)
+     route_limit=64 if portable_source() else 48
+     routes = []
+     skipped_auxiliary = 0

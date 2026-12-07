@@ -1,0 +1,91 @@
+{
+  "scope": "Offline automatic-detector evidence and copied native-handler replay; unchanged baseline inference stages reused. Full fresh packaged Windows/Pi run pending.",
+  "candidate_controller": "1.2.132",
+  "candidate_helper": "1.0.60",
+  "source_pins": 173,
+  "clips": [
+    {
+      "clip_number": "263320238",
+      "catalog_id": 40074,
+      "expected_animals": 1,
+      "retained_crops": 2,
+      "animal_cards": 1,
+      "confirmations": 1,
+      "physical_memberships_visually_checked": true,
+      "false_background_cards": 0,
+      "mixed_individual_paths": 0,
+      "unknown_cat_alternative_passed": true,
+      "rescoring_after_confirmation": 0,
+      "native_commit_seconds": 88.78099999995902,
+      "source_image_hashes": {
+        "motion-detail:yolo:56:1228:642:1366:714": "716a9932befa100cce39a26bb41667acc5d59c23514523af88e7b16775c9923a",
+        "motion-detail:yolo:69:1200:630:1290:696": "778580a279f8c794c4112f0171f57d91bca6522461d96a2737a5a59bd4abd1b7"
+      }
+    },
+    {
+      "clip_number": "263330255",
+      "catalog_id": 40398,
+      "expected_animals": 1,
+      "retained_crops": 2,
+      "animal_cards": 1,
+      "confirmations": 1,
+      "physical_memberships_visually_checked": true,
+      "false_background_cards": 0,
+      "mixed_individual_paths": 0,
+      "unknown_cat_alternative_passed": true,
+      "rescoring_after_confirmation": 0,
+      "native_commit_seconds": 38.375,
+      "source_image_hashes": {
+        "motion-detail:16:997:498:1108:579": "e298749295d8a34bddde3043de8867d8b3c84078b8feb93c799213ee711ef404",
+        "motion-detail:32:1033:500:1112:573": "8001f76891113f1b676d9caac7f241788b9b3798bb73f497940f20c25d95f248"
+      }
+    },
+    {
+      "clip_number": "263330207",
+      "catalog_id": 40350,
+      "expected_animals": 1,
+      "retained_crops": 4,
+      "animal_cards": 1,
+      "confirmations": 1,
+      "physical_memberships_visually_checked": true,
+      "false_background_cards": 0,
+      "mixed_individual_paths": 0,
+      "unknown_cat_alternative_passed": true,
+      "rescoring_after_confirmation": 0,
+      "native_commit_seconds": 55.28100000019185,
+      "source_image_hashes": {
+        "motion-detail:189:1143:644:1220:692": "cc6963053ae10bcaf245302bc91f45d328b67d04ac2baaef8bd3e221fed8dd94",
+        "motion-detail:201:1159:643:1234:691": "fb555fca40844a1d8ba094f0d9731e74229788627a9febf6dcf0467c72dc6bf3",
+        "motion-detail:208:1185:540:1255:605": "ab0c16816e8355c0bc694bbec9fa941332a0ea90f5ed9b0c5251b0946c801bf0",
+        "motion-detail:213:1214:431:1268:507": "a8b58c21f940202ea73cb2a9d9dea444f892e08e59763205c7ccc649a8b92ebe"
+      }
+    }
+  ],
+  "retained_crops": 8,
+  "confirmations": 3,
+  "confirmations_saved_against_individual_crop_review": 5,
+  "controls": [
+    {
+      "clip_number": "263120406",
+      "kind": "Cat",
+      "animals": 2,
+      "retained_crops": 3,
+      "confirmations": 2,
+      "source_photos_types_and_physical_memberships_identical_to_prior_visually_checked_control": true
+    },
+    {
+      "clip_number": "263140319",
+      "kind": "Dog",
+      "animals": 2,
+      "retained_crops": 8,
+      "confirmations": 2,
+      "source_photos_types_and_physical_memberships_identical_to_prior_visually_checked_control": true
+    }
+  ],
+  "new_continuity_tests_passed": 11,
+  "detail_model_and_feature_guards_passed": 4,
+  "related_tests_passed": 22,
+  "related_test_failures_reproduced_on_unchanged_baseline": 2,
+  "deployed": false,
+  "committed": false
+}

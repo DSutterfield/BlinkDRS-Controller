@@ -1,0 +1,438 @@
+{
+  "optimized": {
+    "passed": true,
+    "round": "candidate",
+    "wall_seconds": 1277.6799845695496,
+    "pc_cpu_seconds": 3706.296875,
+    "accounting": {
+      "cpu_seconds": 3706.296875,
+      "total_processes": 525,
+      "active_processes": 5,
+      "terminated_processes": 0
+    },
+    "accepted": [
+      {
+        "catalog_id": 35249,
+        "slot": "slot-1",
+        "receipt": {
+          "status": "accepted",
+          "duplicate": false
+        }
+      },
+      {
+        "catalog_id": 36565,
+        "slot": "slot-1",
+        "receipt": {
+          "status": "accepted",
+          "duplicate": false
+        }
+      },
+      {
+        "catalog_id": 35417,
+        "slot": "slot-2",
+        "receipt": {
+          "status": "accepted",
+          "duplicate": false
+        }
+      },
+      {
+        "catalog_id": 34446,
+        "slot": "slot-2",
+        "receipt": {
+          "status": "accepted",
+          "duplicate": false
+        }
+      },
+      {
+        "catalog_id": 37086,
+        "slot": "slot-3",
+        "receipt": {
+          "status": "accepted",
+          "duplicate": false
+        }
+      },
+      {
+        "catalog_id": 34610,
+        "slot": "slot-3",
+        "receipt": {
+          "status": "accepted",
+          "duplicate": false
+        }
+      }
+    ],
+    "three_slots_seen": true,
+    "child_pid_changes": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "same_live_thread_settings": true,
+    "pi_rpc_cpu_seconds": 1129.313763,
+    "combined_cpu_seconds": 4835.610638,
+    "commits": [
+      {
+        "utc": 1795742697.6839595,
+        "round": "candidate",
+        "action": "commit",
+        "catalog_id": 34446,
+        "seconds": 175.43789031500637,
+        "cpu_seconds": 173.30837000000002,
+        "max_rss_kib": 546260,
+        "ok": true,
+        "error": null
+      },
+      {
+        "utc": 1795742760.1352172,
+        "round": "candidate",
+        "action": "commit",
+        "catalog_id": 35249,
+        "seconds": 147.47693803400034,
+        "cpu_seconds": 136.926489,
+        "max_rss_kib": 392040,
+        "ok": true,
+        "error": null
+      },
+      {
+        "utc": 1795742808.6241872,
+        "round": "candidate",
+        "action": "commit",
+        "catalog_id": 34610,
+        "seconds": 233.5370852650085,
+        "cpu_seconds": 232.72688,
+        "max_rss_kib": 579052,
+        "ok": true,
+        "error": null
+      },
+      {
+        "utc": 1795743150.9077077,
+        "round": "candidate",
+        "action": "commit",
+        "catalog_id": 35417,
+        "seconds": 108.12181750900345,
+        "cpu_seconds": 134.641546,
+        "max_rss_kib": 613028,
+        "ok": true,
+        "error": null
+      },
+      {
+        "utc": 1795743320.6394382,
+        "round": "candidate",
+        "action": "commit",
+        "catalog_id": 37086,
+        "seconds": 113.36129651300143,
+        "cpu_seconds": 104.599346,
+        "max_rss_kib": 294764,
+        "ok": true,
+        "error": null
+      },
+      {
+        "utc": 1795743424.6338727,
+        "round": "candidate",
+        "action": "commit",
+        "catalog_id": 36565,
+        "seconds": 220.83009093299916,
+        "cpu_seconds": 226.948444,
+        "max_rss_kib": 614872,
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "previous": {
+    "passed": true,
+    "round": "candidate",
+    "wall_seconds": 1546.3328654766083,
+    "pc_cpu_seconds": 4321.015625,
+    "accounting": {
+      "cpu_seconds": 4321.015625,
+      "total_processes": 579,
+      "active_processes": 7,
+      "terminated_processes": 0
+    },
+    "accepted": [
+      {
+        "catalog_id": 37086,
+        "slot": "slot-1",
+        "receipt": {
+          "status": "accepted",
+          "duplicate": false
+        }
+      },
+      {
+        "catalog_id": 34610,
+        "slot": "slot-1",
+        "receipt": {
+          "status": "accepted",
+          "duplicate": false
+        }
+      },
+      {
+        "catalog_id": 36565,
+        "slot": "slot-2",
+        "receipt": {
+          "status": "accepted",
+          "duplicate": false
+        }
+      },
+      {
+        "catalog_id": 35249,
+        "slot": "slot-2",
+        "receipt": {
+          "status": "accepted",
+          "duplicate": false
+        }
+      },
+      {
+        "catalog_id": 34446,
+        "slot": "slot-3",
+        "receipt": {
+          "status": "accepted",
+          "duplicate": false
+        }
+      },
+      {
+        "catalog_id": 35417,
+        "slot": "slot-3",
+        "receipt": {
+          "status": "accepted",
+          "duplicate": false
+        }
+      }
+    ],
+    "three_slots_seen": true,
+    "child_pid_changes": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "same_live_thread_settings": true,
+    "pi_rpc_cpu_seconds": 1173.005299,
+    "pi_commit_cpu_seconds": 1042.520847,
+    "combined_cpu_seconds": 5494.020924,
+    "clips_per_hour": 13.968531926237294,
+    "pi_peak_rpc_rss_mib": 600.44921875,
+    "commit_costs": [
+      {
+        "utc": 1795720971.1613808,
+        "round": "candidate",
+        "action": "commit",
+        "catalog_id": 34446,
+        "seconds": 194.18008880500565,
+        "cpu_seconds": 177.495074,
+        "max_rss_kib": 547524,
+        "ok": true,
+        "error": null
+      },
+      {
+        "utc": 1795721052.8254464,
+        "round": "candidate",
+        "action": "commit",
+        "catalog_id": 35249,
+        "seconds": 177.9489039980108,
+        "cpu_seconds": 143.440497,
+        "max_rss_kib": 391808,
+        "ok": true,
+        "error": null
+      },
+      {
+        "utc": 1795721084.157789,
+        "round": "candidate",
+        "action": "commit",
+        "catalog_id": 34610,
+        "seconds": 271.7523490500025,
+        "cpu_seconds": 242.82857,
+        "max_rss_kib": 578916,
+        "ok": true,
+        "error": null
+      },
+      {
+        "utc": 1795721460.2859647,
+        "round": "candidate",
+        "action": "commit",
+        "catalog_id": 35417,
+        "seconds": 110.70175092699355,
+        "cpu_seconds": 140.128019,
+        "max_rss_kib": 612612,
+        "ok": true,
+        "error": null
+      },
+      {
+        "utc": 1795721642.0747685,
+        "round": "candidate",
+        "action": "commit",
+        "catalog_id": 37086,
+        "seconds": 115.33654784200189,
+        "cpu_seconds": 107.15328199999999,
+        "max_rss_kib": 345500,
+        "ok": true,
+        "error": null
+      },
+      {
+        "utc": 1795721766.8939304,
+        "round": "candidate",
+        "action": "commit",
+        "catalog_id": 36565,
+        "seconds": 222.1299188109988,
+        "cpu_seconds": 231.47540499999997,
+        "max_rss_kib": 614860,
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "installed_baseline": {
+    "passed": true,
+    "round": "baseline",
+    "wall_seconds": 1228.1815774440765,
+    "pc_cpu_seconds": 3705.5,
+    "accounting": {
+      "cpu_seconds": 3705.5,
+      "total_processes": 507,
+      "active_processes": 7,
+      "terminated_processes": 0
+    },
+    "accepted": [
+      {
+        "catalog_id": 34446,
+        "slot": "slot-1",
+        "receipt": {
+          "status": "accepted",
+          "duplicate": false
+        }
+      },
+      {
+        "catalog_id": 35417,
+        "slot": "slot-1",
+        "receipt": {
+          "status": "accepted",
+          "duplicate": false
+        }
+      },
+      {
+        "catalog_id": 36565,
+        "slot": "slot-2",
+        "receipt": {
+          "status": "accepted",
+          "duplicate": false
+        }
+      },
+      {
+        "catalog_id": 35249,
+        "slot": "slot-2",
+        "receipt": {
+          "status": "accepted",
+          "duplicate": false
+        }
+      },
+      {
+        "catalog_id": 34610,
+        "slot": "slot-3",
+        "receipt": {
+          "status": "accepted",
+          "duplicate": false
+        }
+      },
+      {
+        "catalog_id": 37086,
+        "slot": "slot-3",
+        "receipt": {
+          "status": "accepted",
+          "duplicate": false
+        }
+      }
+    ],
+    "three_slots_seen": true,
+    "child_pid_changes": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "same_live_thread_settings": true,
+    "pi_rpc_cpu_seconds": 877.013593,
+    "pi_commit_cpu_seconds": 756.477988,
+    "combined_cpu_seconds": 4582.513593,
+    "clips_per_hour": 17.586976060128638,
+    "pi_peak_rpc_rss_mib": 600.30859375,
+    "commit_costs": [
+      {
+        "utc": 1795719417.59211,
+        "round": "baseline",
+        "action": "commit",
+        "catalog_id": 34446,
+        "seconds": 134.47847584899864,
+        "cpu_seconds": 118.43949700000002,
+        "max_rss_kib": 547056,
+        "ok": true,
+        "error": null
+      },
+      {
+        "utc": 1795719507.127685,
+        "round": "baseline",
+        "action": "commit",
+        "catalog_id": 35249,
+        "seconds": 119.22769453898945,
+        "cpu_seconds": 118.256582,
+        "max_rss_kib": 392128,
+        "ok": true,
+        "error": null
+      },
+      {
+        "utc": 1795719508.7543423,
+        "round": "baseline",
+        "action": "commit",
+        "catalog_id": 34610,
+        "seconds": 175.24812576299882,
+        "cpu_seconds": 175.786551,
+        "max_rss_kib": 578720,
+        "ok": true,
+        "error": null
+      },
+      {
+        "utc": 1795719834.3134978,
+        "round": "baseline",
+        "action": "commit",
+        "catalog_id": 35417,
+        "seconds": 81.1245185709995,
+        "cpu_seconds": 93.083368,
+        "max_rss_kib": 612564,
+        "ok": true,
+        "error": null
+      },
+      {
+        "utc": 1795720001.747599,
+        "round": "baseline",
+        "action": "commit",
+        "catalog_id": 37086,
+        "seconds": 61.17172580899205,
+        "cpu_seconds": 65.713406,
+        "max_rss_kib": 293364,
+        "ok": true,
+        "error": null
+      },
+      {
+        "utc": 1795720153.9546096,
+        "round": "baseline",
+        "action": "commit",
+        "catalog_id": 36565,
+        "seconds": 175.2174951240013,
+        "cpu_seconds": 185.19858399999998,
+        "max_rss_kib": 614716,
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "change_vs_previous_percent": {
+    "wall_seconds": -17.373547889008677,
+    "pc_cpu_seconds": -14.226256124681335,
+    "pi_rpc_cpu_seconds": -3.724751800972026,
+    "combined_cpu_seconds": -11.984124107059923
+  },
+  "change_vs_installed_percent": {
+    "wall_seconds": 4.030218986713874,
+    "pc_cpu_seconds": 0.02150519498043124,
+    "pi_rpc_cpu_seconds": 28.76810257147293,
+    "combined_cpu_seconds": 5.523105166269837
+  },
+  "added_cpu_removed_percent": 72.2331311672138
+}

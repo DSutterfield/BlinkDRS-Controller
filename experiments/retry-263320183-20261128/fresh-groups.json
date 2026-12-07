@@ -1,0 +1,161 @@
+{
+  "video_sha256": "f50e6a62a7de46b3be2b803767aabc2e3c136d2cc2dd3f979f0670e3f5434fce",
+  "groups": [
+    {
+      "path_key": "49880",
+      "kind": [
+        "Person"
+      ],
+      "actors": [
+        "person"
+      ],
+      "members": [
+        {
+          "detection_id": 49880,
+          "source_key": "0:Person:[1216, 378, 1349, 669]",
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "path_key": "a546ae9d3f028fc7a32c3283de7919896dbbecee0d0891b957d8af61541861d4",
+      "kind": [
+        "Dog"
+      ],
+      "actors": [
+        "light_dog"
+      ],
+      "members": [
+        {
+          "detection_id": 49881,
+          "source_key": "0:Dog:[733, 721, 895, 871]",
+          "confirmed": false
+        },
+        {
+          "detection_id": 49882,
+          "source_key": "29:Dog:[257, 776, 508, 977]",
+          "confirmed": false
+        },
+        {
+          "detection_id": 49883,
+          "source_key": "58:Dog:[3, 802, 96, 984]",
+          "confirmed": false
+        },
+        {
+          "detection_id": 49884,
+          "source_key": "319:Dog:[1, 780, 114, 895]",
+          "confirmed": false
+        },
+        {
+          "detection_id": 49885,
+          "source_key": "348:Dog:[618, 715, 862, 889]",
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "path_key": "3a5987086dfdfacaf2a7ca05cf9530056ccb5db6434acaea96903dd232942cf6",
+      "kind": [
+        "Dog"
+      ],
+      "actors": [
+        "dark_dog"
+      ],
+      "members": [
+        {
+          "detection_id": 49886,
+          "source_key": "29:Dog:[1029, 611, 1126, 757]",
+          "confirmed": false
+        },
+        {
+          "detection_id": 49887,
+          "source_key": "58:Dog:[896, 651, 1053, 804]",
+          "confirmed": false
+        },
+        {
+          "detection_id": 49888,
+          "source_key": "87:Dog:[835, 664, 964, 849]",
+          "confirmed": false
+        },
+        {
+          "detection_id": 49889,
+          "source_key": "232:Dog:[1129, 516, 1215, 664]",
+          "confirmed": false
+        },
+        {
+          "detection_id": 49890,
+          "source_key": "motion-animal:192:[1046, 648, 1165, 781]",
+          "confirmed": false
+        },
+        {
+          "detection_id": 49891,
+          "source_key": "motion-animal:168:[902, 666, 1111, 835]",
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "path_key": "96ee3222a89306c9f6d63d3e22b8f8b16f41f75a276fc2d418bcff950168a949",
+      "kind": [
+        "Cat"
+      ],
+      "actors": [
+        "black_white_cat"
+      ],
+      "members": [
+        {
+          "detection_id": 49892,
+          "source_key": "29:Dog:[1147, 588, 1214, 667]",
+          "confirmed": false
+        },
+        {
+          "detection_id": 49893,
+          "source_key": "58:Dog:[1395, 693, 1545, 838]",
+          "confirmed": false
+        },
+        {
+          "detection_id": 49894,
+          "source_key": "87:Dog:[1584, 786, 1722, 881]",
+          "confirmed": false
+        },
+        {
+          "detection_id": 49895,
+          "source_key": "116:Dog:[1677, 830, 1819, 925]",
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "path_key": "49896",
+      "kind": [
+        "Person"
+      ],
+      "actors": [
+        "person"
+      ],
+      "members": [
+        {
+          "detection_id": 49896,
+          "source_key": "319:Person:[1155, 351, 1271, 605]",
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "path_key": "49897",
+      "kind": [
+        "Person"
+      ],
+      "actors": [
+        "person"
+      ],
+      "members": [
+        {
+          "detection_id": 49897,
+          "source_key": "435:Person:[1162, 355, 1275, 605]",
+          "confirmed": false
+        }
+      ]
+    }
+  ]
+}

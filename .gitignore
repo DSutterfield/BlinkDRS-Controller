@@ -38,3 +38,15 @@ experiments/**/*.db
 experiments/**/*.zip
 experiments/**/*.log
 experiments/**/*.jsonl
+
+# Machine-specific Dell identity and service state never belong in source control.
+tools/dell-analyzer/keys/
+tools/dell-analyzer/data/
+tools/dell-analyzer/transport/connection.json
+tools/dell-analyzer/transport/known_hosts
+tools/dell-analyzer/transport/*.exe
+tools/dell-analyzer/config.json
+tools/dell-analyzer/pilot-install.json
+tools/dell-analyzer/server-status.json
+tools/dell-analyzer/startup-check.json
+tools/dell-analyzer/install-receipt.json

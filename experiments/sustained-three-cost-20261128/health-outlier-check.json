@@ -1,0 +1,51 @@
+{
+  "slow_samples": [
+    {
+      "utc": 1795929555.1426919,
+      "load": [
+        "1.50",
+        "3.02",
+        "3.19"
+      ],
+      "memory_kb": {
+        "MemTotal": 8007464,
+        "MemAvailable": 6521524
+      },
+      "health_seconds": 3.8104111480060965,
+      "health": "ok",
+      "cloud": true,
+      "poll": "2026-11-29T05:18:39.479400+00:00",
+      "archive": true,
+      "catalog": true,
+      "latest_clip": 40141,
+      "reviews": 3297,
+      "confirmed": 8456,
+      "jobs": [
+        [
+          "done",
+          5966
+        ],
+        [
+          "failed",
+          49
+        ]
+      ],
+      "accepted_during_test": 0
+    }
+  ],
+  "uncapped_recheck": [
+    {
+      "seconds": 0.07090247503947467,
+      "status": "ok"
+    },
+    {
+      "seconds": 0.01005017600255087,
+      "status": "ok"
+    },
+    {
+      "seconds": 0.009522845037281513,
+      "status": "ok"
+    }
+  ],
+  "monitor_cpu_stat": "usage_usec 432767454\nuser_usec 97555591\nsystem_usec 335211862\nnice_usec 108904000\nnr_periods 17860\nnr_throttled 17049\nthrottled_usec 1190092839\nnr_bursts 0\nburst_usec 0\n"
+}

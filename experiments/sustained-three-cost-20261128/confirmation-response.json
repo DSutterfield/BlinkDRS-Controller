@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "calls": 7,
+  "max_seconds": 2.83537205302855,
+  "reports": [
+    {
+      "catalog_id": 40019,
+      "actor": "light_dog",
+      "crops": 5,
+      "confirmation_seconds": 2.095338808023371,
+      "rescoring": 0,
+      "other_paths_unchanged": true,
+      "jpegs_unchanged": true
+    },
+    {
+      "catalog_id": 40019,
+      "actor": "dark_dog",
+      "crops": 6,
+      "confirmation_seconds": 2.83537205302855,
+      "rescoring": 0,
+      "other_paths_unchanged": true,
+      "jpegs_unchanged": true
+    },
+    {
+      "catalog_id": 40019,
+      "actor": "black_white_cat",
+      "crops": 4,
+      "confirmation_seconds": 1.7108841270091943,
+      "rescoring": 0,
+      "other_paths_unchanged": true,
+      "jpegs_unchanged": true
+    },
+    {
+      "catalog_id": 39291,
+      "actor": "Bella",
+      "crops": 3,
+      "confirmation_seconds": 1.2678525020019151,
+      "rescoring": 0,
+      "other_paths_unchanged": true,
+      "jpegs_unchanged": true
+    },
+    {
+      "catalog_id": 39336,
+      "actor": "Kushka",
+      "crops": 2,
+      "confirmation_seconds": 0.9357136620092206,
+      "rescoring": 0,
+      "other_paths_unchanged": true,
+      "jpegs_unchanged": true
+    },
+    {
+      "catalog_id": 39336,
+      "actor": "Jiminy",
+      "crops": 3,
+      "confirmation_seconds": 1.3095514670130797,
+      "rescoring": 0,
+      "other_paths_unchanged": true,
+      "jpegs_unchanged": true
+    },
+    {
+      "catalog_id": 39336,
+      "actor": "Lola",
+      "crops": 1,
+      "confirmation_seconds": 0.464060416969005,
+      "rescoring": 0,
+      "other_paths_unchanged": true,
+      "jpegs_unchanged": true
+    }
+  ],
+  "full_gallery_copies": true,
+  "live_writes": 0
+}

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "live_config_unchanged": true,
+  "pins": 162,
+  "pc_slots": 3,
+  "supervisor": 12480,
+  "slots": {
+    "1": {
+      "pid": 12648,
+      "alive": true
+    },
+    "2": {
+      "pid": 11468,
+      "alive": true
+    },
+    "3": {
+      "pid": 1204,
+      "alive": true
+    }
+  }
+}

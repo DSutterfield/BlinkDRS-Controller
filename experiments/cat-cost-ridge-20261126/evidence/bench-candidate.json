@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "round": "candidate",
+  "wall_seconds": 1277.6799845695496,
+  "pc_cpu_seconds": 3706.296875,
+  "accounting": {
+    "cpu_seconds": 3706.296875,
+    "total_processes": 525,
+    "active_processes": 5,
+    "terminated_processes": 0
+  },
+  "accepted": [
+    {
+      "catalog_id": 35249,
+      "slot": "slot-1",
+      "receipt": {
+        "status": "accepted",
+        "duplicate": false
+      }
+    },
+    {
+      "catalog_id": 36565,
+      "slot": "slot-1",
+      "receipt": {
+        "status": "accepted",
+        "duplicate": false
+      }
+    },
+    {
+      "catalog_id": 35417,
+      "slot": "slot-2",
+      "receipt": {
+        "status": "accepted",
+        "duplicate": false
+      }
+    },
+    {
+      "catalog_id": 34446,
+      "slot": "slot-2",
+      "receipt": {
+        "status": "accepted",
+        "duplicate": false
+      }
+    },
+    {
+      "catalog_id": 37086,
+      "slot": "slot-3",
+      "receipt": {
+        "status": "accepted",
+        "duplicate": false
+      }
+    },
+    {
+      "catalog_id": 34610,
+      "slot": "slot-3",
+      "receipt": {
+        "status": "accepted",
+        "duplicate": false
+      }
+    }
+  ],
+  "three_slots_seen": true,
+  "child_pid_changes": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+  },
+  "same_live_thread_settings": true
+}

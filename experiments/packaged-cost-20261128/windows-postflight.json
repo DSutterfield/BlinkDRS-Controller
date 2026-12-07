@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "live_config_unchanged": true,
+  "live_pins": 162,
+  "candidate_pins": 162,
+  "live_pc_slots": 3,
+  "helper": "1.0.53",
+  "supervisor": 12480,
+  "slots": {
+    "1": {
+      "pid": 12648,
+      "alive": true
+    },
+    "2": {
+      "pid": 11468,
+      "alive": true
+    },
+    "3": {
+      "pid": 1204,
+      "alive": true
+    }
+  },
+  "private_app_closed": true,
+  "private_tunnel_stopped": true,
+  "private_startup_disabled": true
+}

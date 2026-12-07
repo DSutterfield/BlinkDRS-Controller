@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "scope": "Pi native source/association/detail validation, not PC neural inference",
+  "runs": [
+    {
+      "role": "baseline",
+      "seconds": 124.35535653401166,
+      "parent_cpu_seconds": 69.245343505,
+      "child_cpu_seconds": 80.765118,
+      "total_cpu_seconds": 150.010461505,
+      "type_comparisons": 99,
+      "exact_output_sha256": "5f152cf8508b6f97be69f8fdc89fb4d9034fdb76934eda8a75e6e5fb099cacec",
+      "passed": true
+    },
+    {
+      "role": "candidate",
+      "seconds": 120.87630235694814,
+      "parent_cpu_seconds": 66.757851984,
+      "child_cpu_seconds": 79.93360899999999,
+      "total_cpu_seconds": 146.691460984,
+      "type_comparisons": 53,
+      "exact_output_sha256": "5f152cf8508b6f97be69f8fdc89fb4d9034fdb76934eda8a75e6e5fb099cacec",
+      "passed": true
+    },
+    {
+      "role": "candidate",
+      "seconds": 118.88475455401931,
+      "parent_cpu_seconds": 63.50029950799998,
+      "child_cpu_seconds": 79.31401400000001,
+      "total_cpu_seconds": 142.814313508,
+      "type_comparisons": 53,
+      "exact_output_sha256": "5f152cf8508b6f97be69f8fdc89fb4d9034fdb76934eda8a75e6e5fb099cacec",
+      "passed": true
+    },
+    {
+      "role": "baseline",
+      "seconds": 120.03509175003273,
+      "parent_cpu_seconds": 65.447715786,
+      "child_cpu_seconds": 79.41630099999998,
+      "total_cpu_seconds": 144.86401678599998,
+      "type_comparisons": 99,
+      "exact_output_sha256": "5f152cf8508b6f97be69f8fdc89fb4d9034fdb76934eda8a75e6e5fb099cacec",
+      "passed": true
+    }
+  ],
+  "cpu_change_percent": -1.8206742849076862,
+  "elapsed_change_percent": -1.8942603549286008,
+  "type_comparison_reduction_percent": 46.464646464646464,
+  "full_clip_throughput_gain_established": false,
+  "frame_cache_rejected": true
+}

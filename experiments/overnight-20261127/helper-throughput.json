@@ -1,0 +1,13 @@
+{
+  "accepted_jobs": 61,
+  "median_total_seconds": 359.7,
+  "errors": {
+    "Cat path check requires complete route evidence": 61,
+    "Source crop differs from recording": 9
+  },
+  "slot_counts": {
+    "slot-1": 21,
+    "slot-2": 19,
+    "slot-3": 21
+  }
+}

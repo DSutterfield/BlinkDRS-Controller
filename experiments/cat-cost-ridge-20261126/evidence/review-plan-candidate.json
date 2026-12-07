@@ -1,0 +1,159 @@
+[
+  {
+    "catalog_id": 35249,
+    "actor": "black_dog",
+    "subject_type": "Dog",
+    "members": [
+      45467,
+      45468,
+      45469
+    ],
+    "path_key": "ea944e6264b0777dde18bbb7bafa82e8ee7612bbda36963e9c286136adec56ab",
+    "detection_id": 45467
+  },
+  {
+    "catalog_id": 35249,
+    "actor": "tan_dog",
+    "subject_type": "Dog",
+    "members": [
+      45462,
+      45463,
+      45464,
+      45465,
+      45466
+    ],
+    "path_key": "0785141a7d9322295c87f89c3a2172f07220e883fd03aff5b5e6fc8f99b38aca",
+    "detection_id": 45462
+  },
+  {
+    "catalog_id": 35417,
+    "actor": "black_dog",
+    "subject_type": "Dog",
+    "members": [
+      45478,
+      45479
+    ],
+    "path_key": "5d6685b6dc4110501cdd1f47a825849d7571ea3e9729fa3f62f94370964f7140",
+    "detection_id": 45478
+  },
+  {
+    "catalog_id": 35417,
+    "actor": "tan_dog",
+    "subject_type": "Dog",
+    "members": [
+      45477
+    ],
+    "path_key": null,
+    "detection_id": 45477
+  },
+  {
+    "catalog_id": 34446,
+    "actor": "black_white_cat",
+    "subject_type": "Cat",
+    "members": [
+      45457
+    ],
+    "path_key": null,
+    "detection_id": 45457
+  },
+  {
+    "catalog_id": 34446,
+    "actor": "tabby_cat",
+    "subject_type": "Cat",
+    "members": [
+      45455,
+      45456
+    ],
+    "path_key": "72c3d3372d378a3822b86089887d517ed925205005a7d3d73f708a38a6e34f4b",
+    "detection_id": 45455
+  },
+  {
+    "catalog_id": 34610,
+    "actor": "edge_dog",
+    "subject_type": "Dog",
+    "members": [
+      45474
+    ],
+    "path_key": null,
+    "detection_id": 45474
+  },
+  {
+    "catalog_id": 34610,
+    "actor": "black_white_cat",
+    "subject_type": "Cat",
+    "members": [
+      45470,
+      45471
+    ],
+    "path_key": "44f2a03160b34a8d2ec63137c0481232678f152880a0af66c6a29a7ff779532c",
+    "detection_id": 45470
+  },
+  {
+    "catalog_id": 34610,
+    "actor": "tabby_cat",
+    "subject_type": "Cat",
+    "members": [
+      45472,
+      45473
+    ],
+    "path_key": "604568dd5033dd7f84fefed0f0e68b6e882a6e263303d6dc5bac1162bb3d8d9d",
+    "detection_id": 45472
+  },
+  {
+    "catalog_id": 36565,
+    "actor": "tan_dog",
+    "subject_type": "Dog",
+    "members": [
+      45490,
+      45491,
+      45492
+    ],
+    "path_key": "c72c65f1271fbd1f0a406e2f97ff6f22763a886027a4a0651cd9a922af4d6627",
+    "detection_id": 45490
+  },
+  {
+    "catalog_id": 36565,
+    "actor": "duke_dog",
+    "subject_type": "Dog",
+    "members": [
+      45485,
+      45486,
+      45487,
+      45488,
+      45489
+    ],
+    "path_key": "ee20fc8e4f800902ba0caac022d7fec662db038be48fec950926930122a06c86",
+    "detection_id": 45485
+  },
+  {
+    "catalog_id": 37086,
+    "actor": "stationary_tabby",
+    "subject_type": "Cat",
+    "members": [
+      45484
+    ],
+    "path_key": null,
+    "detection_id": 45484
+  },
+  {
+    "catalog_id": 37086,
+    "actor": "black_white",
+    "subject_type": "Cat",
+    "members": [
+      45482,
+      45483
+    ],
+    "path_key": "394ce9d6f474cc8fc32048adf6db8e15c0309eb026ec7f9719199380b88ddada",
+    "detection_id": 45482
+  },
+  {
+    "catalog_id": 37086,
+    "actor": "light_cat",
+    "subject_type": "Cat",
+    "members": [
+      45481
+    ],
+    "path_key": null,
+    "detection_id": 45481
+  }
+]

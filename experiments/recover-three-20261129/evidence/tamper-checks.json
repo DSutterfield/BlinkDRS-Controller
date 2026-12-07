@@ -1,0 +1,14 @@
+[
+  {
+    "test": "another source photo at unchanged geometry",
+    "rejected": true,
+    "reason": "Source crop differs from recording: motion-detail:16:997:498:1108:579",
+    "seconds": 27.281000000191852
+  },
+  {
+    "test": "client-supplied linked membership",
+    "rejected": true,
+    "reason": "Invalid detail path evidence",
+    "seconds": 0.015999999828636646
+  }
+]

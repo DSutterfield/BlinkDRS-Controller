@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "clip_number": "263320183",
+  "native_animal_crops": 13,
+  "final_animal_crops": 15,
+  "animal_paths": 3,
+  "confirmations": 3,
+  "native_confirmations_saved": 10,
+  "person_crops_separate": 3,
+  "automatic_types_correct": true,
+  "all_native_jpegs_retained": true,
+  "live_writes": 0,
+  "actions": [
+    {
+      "actor": "light_dog",
+      "kind": "Dog",
+      "crops": 5,
+      "confirmation_count": 1,
+      "path_key": "a546ae9d3f028fc7a32c3283de7919896dbbecee0d0891b957d8af61541861d4",
+      "other_animals_unchanged": true,
+      "no_rescoring": true,
+      "jpegs_unchanged": true
+    },
+    {
+      "actor": "dark_dog",
+      "kind": "Dog",
+      "crops": 6,
+      "confirmation_count": 1,
+      "path_key": "3a5987086dfdfacaf2a7ca05cf9530056ccb5db6434acaea96903dd232942cf6",
+      "other_animals_unchanged": true,
+      "no_rescoring": true,
+      "jpegs_unchanged": true
+    },
+    {
+      "actor": "black_white_cat",
+      "kind": "Cat",
+      "crops": 4,
+      "confirmation_count": 1,
+      "path_key": "96ee3222a89306c9f6d63d3e22b8f8b16f41f75a276fc2d418bcff950168a949",
+      "other_animals_unchanged": true,
+      "no_rescoring": true,
+      "jpegs_unchanged": true
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "status": "OFFLINE / NOT DEPLOYED",
+  "files": {
+    "animal_review_routes.py": {
+      "sha256": "8edc992a2ede7f3a8f15ad32a6f07f93332b58dfe7d623c1aabed8dc83ad28ad",
+      "deployed_sha256": "057fc7d5e91a1dda3b1876efa5ed66c50a478c2919af8fb9125bd1b7e087d3d0",
+      "differs_from_deployed": true,
+      "line_endings": "crlf"
+    },
+    "animal_route_runtime.py": {
+      "sha256": "10afa5472138fe8608f15bdfcc25e8140345d4cf816afe8d3249b71a67401006",
+      "deployed_sha256": "95a5d7958c4218a02af26a33ce472fe756b9182442707b9b58f3329f8c49dfb6",
+      "differs_from_deployed": true,
+      "line_endings": "crlf"
+    },
+    "cat_path_runtime.py": {
+      "sha256": "ed022b466d066a17d73e75372c870c348130e2fe65f890d030e51e1483d2208f",
+      "deployed_sha256": "a408d625011fb0153dc98b3a533351ef3fe49eea13feb8b109d2b234add6b7a0",
+      "differs_from_deployed": true,
+      "line_endings": "crlf"
+    },
+    "cat_proposals.py": {
+      "sha256": "222973ec4ad08f70815f1de54d2949b74a76daa43c52213dc8d63742b3772a7a",
+      "deployed_sha256": "a01d58590c500c54542c8028abfad29423e9c2ad437d5555424e0e95652b76bd",
+      "differs_from_deployed": true,
+      "line_endings": "crlf"
+    },
+    "distant_subject_search.py": {
+      "sha256": "fe72c2e78e9e2c378f3025ee6ce560a2ab788184d93e21f9eef7f276e1b3b068",
+      "deployed_sha256": null,
+      "line_endings": "lf"
+    },
+    "motion_detail_paths.py": {
+      "sha256": "fd18c17ee13f862934e7534df419faf1294974b34a57bdf8bdf239cf72534a7f",
+      "deployed_sha256": null,
+      "line_endings": "lf"
+    },
+    "motion_event_details.py": {
+      "sha256": "23d06308c32a66a0462d95742c3905e9c772fd37e0badd3ac82ec4a19b33b340",
+      "deployed_sha256": null,
+      "line_endings": "lf"
+    },
+    "pc_helper_background.py": {
+      "sha256": "98c6ae10ca1329552a080d36b3a4930d95fdcc001bb5528da89893c80adeb472",
+      "deployed_sha256": "32c2f660b9178adf8f9e605cc5fadaffede6ce516925732d4cdf9f9fc7e7cb56",
+      "differs_from_deployed": true,
+      "line_endings": "crlf"
+    },
+    "pc_helper_client.py": {
+      "sha256": "75daf14e4c86ac44b1ab459837930a980b3cdb637a82c10fbedec2eb9f4016ed",
+      "deployed_sha256": "faec2f4239e95696b392faa95481073193fe00fc68ae91168b70bcf3aa1805a3",
+      "differs_from_deployed": true,
+      "line_endings": "crlf"
+    },
+    "pc_helper_route_transfer.py": {
+      "sha256": "ee0e4e9a600c28ad71d80c2d80a2d65a76fcb2af9bb40a46b6995543b2452ac5",
+      "deployed_sha256": "2d0495901999ce06af5ef6e4fe971b00af3bf02c64f7977a8571e34718e4faa9",
+      "differs_from_deployed": true,
+      "line_endings": "crlf"
+    },
+    "pi_fallback_worker.py": {
+      "sha256": "b3366e3602eb3d27f4466cb466d543f5691d97b30a0cab0c136e77be55b474e0",
+      "deployed_sha256": "e1be7d893176e0debcaf0c013081b3233bc3e9ed960a88e94e19ec53b1a8f9e0",
+      "differs_from_deployed": true,
+      "line_endings": "lf"
+    },
+    "pi_standby_catalog_index.py": {
+      "sha256": "093fd8b006d89d2cbdc9d56589362a7b71e4190e499d6232ea2760ec9d7f6bed",
+      "deployed_sha256": "093fd8b006d89d2cbdc9d56589362a7b71e4190e499d6232ea2760ec9d7f6bed",
+      "differs_from_deployed": false,
+      "line_endings": "lf"
+    },
+    "pi_standby_supervisor.py": {
+      "sha256": "9291d9ffc7d6d19641aa4d452b4bcfc53d7e64a83371b02b1b51b0c74bca64aa",
+      "deployed_sha256": "9291d9ffc7d6d19641aa4d452b4bcfc53d7e64a83371b02b1b51b0c74bca64aa",
+      "differs_from_deployed": false,
+      "line_endings": "crlf"
+    },
+    "route_species.py": {
+      "sha256": "a2d6d78a55e9561209fba0c8ca9f00a4fa2951ad3faf5b0f9323dc7ae5988882",
+      "deployed_sha256": "b17053e794e6379546570f6c567770340197864a491f762f11e92ff0e44c308f",
+      "differs_from_deployed": true,
+      "line_endings": "crlf"
+    },
+    "tests/test_association_scope.py": {
+      "sha256": "f511441798b9d2b5f9efc3279892abd13e6cb0fc8af0ee6822a09d45da9efad4",
+      "deployed_sha256": null,
+      "line_endings": "lf"
+    },
+    "tests/test_distant_subject_search.py": {
+      "sha256": "0e509f3172f701d43ba1942d0da0acc36242071e41fdba2b1148c6565fd4176e",
+      "deployed_sha256": null,
+      "line_endings": "crlf"
+    },
+    "tests/test_motion_detail_paths.py": {
+      "sha256": "32d557a519b01fe6ac44b3899b601eb318c1d48ac7af8ad9688f99033ce5ad6c",
+      "deployed_sha256": null,
+      "line_endings": "mixed",
+      "crlf_lines": [
+        61,
+        62
+      ]
+    }
+  }
+}

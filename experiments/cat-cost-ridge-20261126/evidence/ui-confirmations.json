@@ -1,0 +1,57 @@
+[
+  {
+    "catalog_id": 39336,
+    "selected": 45471,
+    "path_key": "a1a4a987a2ad69eb4bbadaa800a16d387f8983144cb63a31fa622315b401d422",
+    "members": [
+      45471,
+      45472,
+      45473
+    ],
+    "identity_id": 1,
+    "subject_type": "Cat",
+    "other_animals_unchanged": true,
+    "reviewed": false
+  },
+  {
+    "catalog_id": 39336,
+    "selected": 45474,
+    "path_key": "6a8807f9c57cccfe49d62aa7f637e05c4dd88b7a7692daf4291f3b5260a744d7",
+    "members": [
+      45474,
+      45475,
+      45476
+    ],
+    "identity_id": 14,
+    "subject_type": "Cat",
+    "other_animals_unchanged": true,
+    "reviewed": false
+  },
+  {
+    "catalog_id": 39336,
+    "selected": 45477,
+    "path_key": "a470d798fe7707c6560c09d4ceb73b28bf690144dc589cd31a4133f5c127e301",
+    "members": [
+      45477,
+      45478
+    ],
+    "identity_id": 8,
+    "subject_type": "Cat",
+    "other_animals_unchanged": true,
+    "reviewed": true
+  },
+  {
+    "catalog_id": 39291,
+    "selected": 45468,
+    "path_key": "ac4f06626dd82c0c259fc63d3a2e6b41cecbdc79356c74ef3d65e152043d86a4",
+    "members": [
+      45468,
+      45469,
+      45470
+    ],
+    "identity_id": 9,
+    "subject_type": "Cat",
+    "other_animals_unchanged": true,
+    "reviewed": true
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "utc": 1795910392.2254536,
+  "live_source_pins": 162,
+  "controller": {
+    "program_name": "Blink Controller",
+    "version": "1.2.124",
+    "date_updated": "2026-11-28",
+    "api_version": "1"
+  },
+  "helper": "1.0.52",
+  "pc_slots": 3,
+  "excluded_features_off": true,
+  "standby_idle": true,
+  "services": {
+    "blink-dvr.service": "MainPID=768878\nNRestarts=0\nActiveState=active\n",
+    "blink-identity.service": "MainPID=768896\nNRestarts=0\nActiveState=active\n",
+    "blink-pi-standby.service": "MainPID=769246\nNRestarts=0\nActiveState=active\n"
+  },
+  "cloud_poll": "2026-11-28T23:59:13.515408+00:00"
+}

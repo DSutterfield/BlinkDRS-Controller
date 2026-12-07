@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "name": "2-candidate-slot3-0-39336-packet",
+  "error": "AssertionError(('Wrong type/prior confirmation', 'Jiminy', 'Dog'))",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/dan/BlinkDVR/.deployment-checks/sustained-three-cost-20261128/pi-validate.py\", line 66, in <module>\n    try:r=check(f)\n          ~~~~~^^^\n  File \"/home/dan/BlinkDVR/.deployment-checks/sustained-three-cost-20261128/pi-validate.py\", line 41, in check\n    animal[actor].append(r);kind='Dog'if'dog'in actor else'Cat';assert r['subject_type']==kind and not r['confirmed'],('Wrong type/prior confirmation',actor,r['subject_type'])\n                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('Wrong type/prior confirmation', 'Jiminy', 'Dog')\n"
+}

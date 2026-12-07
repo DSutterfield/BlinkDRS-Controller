@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "scope": "Standalone planned-frame pixel rendering; not integrated in application",
+  "baseline": [
+    {
+      "bytes_read": 15912806400,
+      "decoder_cpu_seconds": 174.359375,
+      "starts": 6,
+      "reads": 621,
+      "peak_cache_bytes": 12441600,
+      "passed": true,
+      "role": "baseline",
+      "clip": 40019,
+      "seconds": 64.35062159993686,
+      "parent_cpu_seconds": 36.4375,
+      "combined_pixel_decoder_cpu_seconds": 210.796875
+    },
+    {
+      "bytes_read": 15912806400,
+      "decoder_cpu_seconds": 169.6875,
+      "starts": 6,
+      "reads": 621,
+      "peak_cache_bytes": 12441600,
+      "passed": true,
+      "role": "baseline",
+      "clip": 40019,
+      "seconds": 55.49198900000192,
+      "parent_cpu_seconds": 33.859375,
+      "combined_pixel_decoder_cpu_seconds": 203.546875
+    }
+  ],
+  "prototype": [
+    {
+      "bytes_read": 3888000000,
+      "decoder_cpu_seconds": 53.46875,
+      "starts": 6,
+      "reads": 621,
+      "peak_cache_bytes": 12441600,
+      "passed": true,
+      "role": "candidate",
+      "clip": 40019,
+      "seconds": 41.058420800138265,
+      "parent_cpu_seconds": 22.1875,
+      "combined_pixel_decoder_cpu_seconds": 75.65625
+    },
+    {
+      "bytes_read": 3888000000,
+      "decoder_cpu_seconds": 54.875,
+      "starts": 6,
+      "reads": 621,
+      "peak_cache_bytes": 12441600,
+      "passed": true,
+      "role": "candidate",
+      "clip": 40019,
+      "seconds": 41.20748209999874,
+      "parent_cpu_seconds": 22.390625,
+      "combined_pixel_decoder_cpu_seconds": 77.265625
+    }
+  ],
+  "cat_pixel_controls": [
+    {
+      "bytes_read": 2139955200,
+      "decoder_cpu_seconds": 34.046875,
+      "starts": 5,
+      "reads": 341,
+      "peak_cache_bytes": 12441600,
+      "passed": true,
+      "role": "candidate",
+      "clip": 39291,
+      "seconds": 28.149928400060162,
+      "parent_cpu_seconds": 13.625,
+      "combined_pixel_decoder_cpu_seconds": 47.671875
+    },
+    {
+      "bytes_read": 3751142400,
+      "decoder_cpu_seconds": 56.78125,
+      "starts": 7,
+      "reads": 601,
+      "peak_cache_bytes": 12441600,
+      "passed": true,
+      "role": "candidate",
+      "clip": 39336,
+      "seconds": 46.97766439989209,
+      "parent_cpu_seconds": 22.28125,
+      "combined_pixel_decoder_cpu_seconds": 79.0625
+    }
+  ],
+  "stage_cpu_reduction_percent": 63.092993438419185,
+  "pipe_byte_reduction_percent": 75.56684910086004,
+  "all_requested_pixel_hashes_identical": true,
+  "application_source_changed": false,
+  "whole_clip_throughput_gain_established": false
+}

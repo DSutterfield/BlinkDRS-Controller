@@ -1,0 +1,69 @@
+--- a/animal_review_routes.py
++++ b/animal_review_routes.py
+@@ -474,7 +474,12 @@
+     # every candidate within this bounded experimental resource allowance;
+     # exclusive joins and all-pairs separation vetoes below are unchanged.
+     route_limit=64 if portable_source() else 48
+-    if not routes or len(routes) > route_limit:
++    if not routes:
++        # A completed source scan with no motion routes is a valid result,
++        # including stationary animals and empty clips. Retain native crops;
++        # the controller repeats this scan and may run the bounded detail pass.
++        return tracks, dict(no_motion_routes=True,route_count=0)
++    if len(routes) > route_limit:
+         return tracks, dict(abstained='unsupported route count',route_count=len(routes),route_limit=route_limit)
+     # Extrapolated point boxes can drift onto background during occlusion.
+     # A separation veto must use TWO independently observed animals at the
+--- a/pc_helper_background.py
++++ b/pc_helper_background.py
+@@ -1,7 +1,7 @@
+-"""BlinkDRS PC helper 1.0.50, 2026-11-26: up to three independent, supervised background slots."""
++"""BlinkDRS PC helper 1.0.51, 2026-11-27: up to three independent, supervised background slots."""
+ import os,sys,json,time,uuid,subprocess,threading,logging,gc,re,shutil
+ from pathlib import Path
+-VERSION='1.0.50'
++VERSION='1.0.51'
+ def atomic_json(path,data):
+     path=Path(path);stage=path.with_name(path.name+'.'+uuid.uuid4().hex+'.partial');stage.write_text(json.dumps(data,indent=2));os.replace(stage,path)
+ class Transport:
+--- a/pc_helper_route_transfer.py
++++ b/pc_helper_route_transfer.py
+@@ -164,20 +164,25 @@
+     for t in tracks:
+         if t['subject_type'] not in ('Cat','Dog','Unknown'):continue
+         if 'crop_seconds' not in t or 'review_crop_box' not in t:raise ValueError('Missing route crop geometry')
+-        images=[(t['crop_seconds'],t['review_crop_box'],t['crop_jpeg'],t['key'])]
++        # Motion-generated review pictures are retained at source resolution
++        # by SourceCrops/route_motion_views; native detector previews are 256px.
++        # Select the producer's exact format, never accept either opportunistically.
++        original=(t.get('detector_model')=='motion-animal-location-v1' and
++                  t['key'].startswith(('motion-animal:','motion-path-view:')))
++        images=[(t['crop_seconds'],t['review_crop_box'],t['crop_jpeg'],t['key'],original)]
+         for v in t.get('views',[]):
+             if 'box' not in v:raise ValueError('Missing source view geometry')
+-            images.append((v['seconds'],v['box'],v['crop_jpeg'],t['key']+':view'))
+-        for at,coordinates,jpeg_bytes,key in images:
++            images.append((v['seconds'],v['box'],v['crop_jpeg'],t['key']+':view',False))
++        for at,coordinates,jpeg_bytes,key,original in images:
+             index=round(at*fps)
+             if not 0<=index<count:raise ValueError('Source crop time outside recording')
+-            pending.setdefault(index,[]).append((coordinates,jpeg_bytes,key))
++            pending.setdefault(index,[]).append((coordinates,jpeg_bytes,key,original))
+     def verify(index,image):
+-        for coordinates,jpeg_bytes,key in pending.get(index,[]):
++        for coordinates,jpeg_bytes,key,original in pending.get(index,[]):
+             a,b,c,d=coordinates
+             if any(type(n) is not int for n in (a,b,c,d)) or not 0<=a<c<=image.shape[1] or not 0<=b<d<=image.shape[0]:raise ValueError('Source crop outside recording')
+             from portable_video import preview as source_preview
+-            crop=image[b:d,a:c];preview=source_preview(cv2,crop)
++            crop=image[b:d,a:c];preview=crop if original else source_preview(cv2,crop)
+             ok,jpeg=cv2.imencode('.jpg',preview,[cv2.IMWRITE_JPEG_QUALITY,85])
+             if not ok or jpeg.tobytes()!=jpeg_bytes:raise ValueError('Source crop differs from recording: '+key)
+         pending.pop(index,None)
+--- a/release_info.py
++++ b/release_info.py
+@@ -1,2 +1,2 @@
+-VERSION = "1.2.122"
+-UPDATED = "2026-11-26"
++VERSION = "1.2.123"
++UPDATED = "2026-11-27"

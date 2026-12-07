@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "repository_matches_tested_bundle": true,
+  "rollback_hashes_equal": true,
+  "changed_files": 6,
+  "pins": 162
+}

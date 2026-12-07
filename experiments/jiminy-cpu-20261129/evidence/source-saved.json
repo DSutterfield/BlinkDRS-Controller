@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "baseline_guard_pins": 162,
+  "changed": [
+    "route_species.py",
+    "pc_helper_route_transfer.py",
+    "release_info.py",
+    "pc_helper_background.py"
+  ],
+  "controller": "1.2.127",
+  "helper": "1.0.55",
+  "date": "2026-11-29",
+  "deployed": false
+}

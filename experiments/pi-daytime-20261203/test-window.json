@@ -1,0 +1,8 @@
+{
+  "recovery_task": "BlinkDRS Pi-only test recovery 20261203",
+  "recovery_due_central": "2026-12-03T13:20:52.3028921-06:00",
+  "recovery_due_utc": 1796325652,
+  "planned_pause_hours": 3.0,
+  "test_window_start_utc": 1796314852,
+  "windows_online": true
+}

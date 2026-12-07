@@ -1,0 +1,26 @@
+{
+  "clip_number": "263320241",
+  "video_sha256": "59c83d0d4443715352d5e2b112f6a9f8f5c727932737e54a85a30e48d132c7df",
+  "whole_analysis_seconds": 852.3909999998286,
+  "detector_search_seconds": 542.3589999999385,
+  "detector_calls": 1218,
+  "person_corroboration_calls": 6,
+  "animal_crops": 7,
+  "animal_confirmations": 2,
+  "person_crops": 1,
+  "person_confirmations": 1,
+  "confirmations_saved": 5,
+  "source_pins": 171,
+  "changed_runtime_files": [
+    "animal_review_routes.py",
+    "animal_route_runtime.py",
+    "distant_subject_search.py",
+    "pc_helper_background.py",
+    "pc_helper_route_transfer.py",
+    "release_info.py",
+    "route_species.py"
+  ],
+  "deployed": false,
+  "live_requeue": false,
+  "live_writes": 0
+}

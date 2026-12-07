@@ -1,0 +1,384 @@
+--- /dev/null
++++ b/cat_path_runtime.py
+@@ -0,0 +1,156 @@
++"""Source-bound animal detail paths, candidate 0.2.0, 2026-11-26.
++Opt-in only. Model weights, Type/identity gates and human decisions are unchanged.
++"""
++from pathlib import Path
++from contextlib import closing
++from dataclasses import dataclass
++import hashlib,json,math,os,sqlite3,time
++import numpy as np
++FLAG='BLINK_CAT_PRESENCE_PATHS'
++ISSUER=object()
++@dataclass(frozen=True)
++class Decision:
++ issuer: object
++ members: tuple
++ fingerprint: str
++ revision: int
++ identity_id: int
++
++def collect(video,models,checkpoint=lambda:None):
++ from portable_video import Reader,preview
++ from animal_detail_models import DetailAnimalDetector,MODEL_FILE
++ from identity_worker import overlap
++ from identity_motion_zones import permits
++ from PIL import Image
++ base=getattr(models,'models',models);cv2=base.cv2
++ detail=getattr(base,'_cat_path_detail',None)
++ if detail is None:
++  detail=DetailAnimalDetector(base,Path(base.model_dir if hasattr(base,'model_dir')else Path(__file__).parent/'ai-models')/MODEL_FILE);base._cat_path_detail=detail
++ reader=Reader(video,cv2,checkpoint);saved=[];started=time.monotonic()
++ try:
++  fps=reader.capture.get(cv2.CAP_PROP_FPS);count=int(reader.capture.get(cv2.CAP_PROP_FRAME_COUNT))
++  for at in sorted({0,min(count-1,round(fps*8))}):
++   checkpoint();image=reader.read(at);h,w=image.shape[:2];size=512;items=[]
++   xs=sorted(set(range(0,max(1,w-size+1),384))|{max(0,w-size)});ys=sorted(set(range(0,max(1,h-size+1),384))|{max(0,h-size)})
++   for y in ys:
++    for x in xs:
++     checkpoint()
++     if time.monotonic()-started>300:raise TimeoutError('Cat path detail search incomplete')
++     tensor=detail.transform(Image.fromarray(cv2.cvtColor(image[y:y+size,x:x+size],cv2.COLOR_BGR2RGB)))
++     with base.torch.inference_mode():raw=detail.detector([tensor])[0]
++     for label,score,box in zip(raw['labels'],raw['scores'],raw['boxes']):
++      label=int(label);score=float(score)
++      if label not in(1,17,18)or score<.3:continue
++      a,b,c,d=box.tolist();items.append(dict(subject_type={1:'Person',17:'Cat',18:'Dog'}[label],confidence=score,box=[a+x,b+y,c+x,d+y]))
++   unique=[]
++   for item in sorted(items,key=lambda d:-d['confidence']):
++    if any(overlap(item['box'],q['box'])>.35 for q in unique):continue
++    unique.append(item)
++   for d in unique:
++    if not permits(base,d['box'],image.shape):continue
++    a,b,c,e=map(int,d['box']);box=[max(0,a),max(0,b),min(w,c),min(h,e)];a,b,c,e=box
++    if min(c-a,e-b)<16:continue
++    v,m,q=base.animal_type_embedding(image[b:e,a:c]);ok,jpeg=cv2.imencode('.jpg',preview(cv2,image[b:e,a:c]),[cv2.IMWRITE_JPEG_QUALITY,85])
++    if not ok:raise ValueError('Detail source JPEG failed')
++    saved.append(dict(key=f'detail:{at}:{a}:{b}:{c}:{e}',subject_type=d['subject_type'],confidence=d['confidence'],first_seen_seconds=at/fps,last_seen_seconds=at/fps,crop_seconds=at/fps,box=box,first_box=box,review_crop_box=box,crop_jpeg=jpeg.tobytes(),embedding=v,embedding_model=m,quality_score=q,detector_model=detail.version,views=[]))
++   if len(saved)>64:raise ValueError('Too many detail path candidates')
++ finally:reader.close()
++ return saved
++
++def replay(video,tracks,data,candidates,db,cid,fingerprint,checkpoint=lambda:None):
++ from portable_video import Reader
++ from pc_helper_route_transfer import source_crop_validator
++ from animal_review_routes import group_for,signature,eligible
++ from cat_presence_policy import geometry,route,recover_stationary,screen_static,certify
++ from subject_type_learning import load_references
++ from subject_type_check import prepare_references,resolve_animal_type
++ from name_first_evidence import prepare
++ from name_first_review import references
++ from pc_helper_revisions import identity_revision
++ from crossing_flow import trace
++ import cv2
++ if os.environ.get(FLAG)!='1':raise ValueError('Cat presence replay disabled')
++ if hashlib.sha256(Path(video).read_bytes()).hexdigest()!=fingerprint:raise ValueError('Cat path source changed')
++ fps=data['fps'];count=data['count'];groups={}
++ for t in tracks:
++  keys=tuple(group_for(t,tracks)or[t['key']]);groups.setdefault(keys,[]).append(dict(t))
++ tracks=[t for group in groups.values()for t in group]
++ for t in tracks:t.pop('_review_link_keys',None);t.pop('_animal_route_certificate',None)
++ validator=source_crop_validator(candidates+tracks,fps,count,cv2);at_patch={c['key']:round(c['crop_seconds']*fps)for c in candidates+tracks};patches={key:[]for key in at_patch};grays={}
++ wanted=sorted(set(range(0,count,2))|set(validator.pending)|{count-1});reader=Reader(video,cv2,checkpoint)
++ try:
++  for at in wanted:
++   checkpoint();image=reader.read(at);validator(at,image);gray=cv2.cvtColor(image,cv2.COLOR_BGR2GRAY);grays[at]=cv2.resize(gray,(gray.shape[1]//2,gray.shape[0]//2))
++   if at%max(1,round(fps*.5))<2 or at==count-1 or at in at_patch.values():
++    for c in candidates+tracks:
++     x,y,r,b=c['review_crop_box'];patches[c['key']].append((at,gray[y:b,x:r].copy()))
++ finally:reader.close()
++ if validator.pending:raise ValueError('Cat path source crops missing')
++ def structure(item):
++  seq=patches[item['key']];target=at_patch[item['key']];anchor=min(seq,key=lambda r:abs(r[0]-target))[1].astype(float);a=anchor-anchor.mean();values=[]
++  for at,im in seq:
++   v=im.astype(float)-im.mean();values.append(float(np.sum(a*v)/max(1e-9,np.linalg.norm(a)*np.linalg.norm(v))))
++  return dict(p10=float(np.percentile(values,10)),minimum=min(values),samples=len(seq),span=(seq[-1][0]-seq[0][0])/fps)
++ decisions={}
++ with closing(sqlite3.connect(Path(db).as_uri()+'?mode=ro',uri=True))as c:
++  c.row_factory=sqlite3.Row;c.execute('BEGIN');revision=identity_revision(c);model=next((t['embedding_model']for t in tracks+candidates if t.get('embedding')),None)
++  if model is None:return tracks
++  ref=prepare_references(load_references(db,model,cid,read_only=True));scorer=prepare(c,next(t for t in tracks+candidates if t.get('embedding')),cid,references(c,model,cid))
++  for candidate in candidates:
++   candidate['seconds']=candidate['crop_seconds'];candidate['resolved_type']=resolve_animal_type(ref,'Dog',candidate['embedding'],candidate['embedding_model'])
++  for keys,members in groups.items():
++   views=[dict(t,seconds=t['crop_seconds'])for t in members]+[v for t in members for v in t.get('views',[])];seen=set()
++   for view in sorted(views,key=lambda v:v['seconds']):
++    if not view.get('embedding'):continue
++    stamp=(view['seconds'],tuple(view['embedding']))
++    if stamp in seen:continue
++    seen.add(stamp);hit=scorer.pooled_match(view)if scorer else None
++    if hit:
++     if all(eligible(t)for t in members):
++      decisions[keys]=hit['identity_id']
++      for t in members:t['subject_type']=hit['kind']
++     break
++ validated=list(groups.values());recovered=recover_stationary(tracks,candidates,structure)
++ for group in recovered:tracks.extend(group);validated.append(group)
++ bridges=[]
++ for group in list(validated):
++  if len(group)!=1 or group[0].get('embedding')or group[0]['subject_type']!='Unknown':continue
++  t=group[0];end=round(t['first_seen_seconds']*fps);owners=[]
++  carriers=[q for q in data['proposals']if 0<(end-q['frame'])/fps<=3 and geometry(q['box'],t['first_box'])[0]<=2]
++  if not carriers:continue
++  indices=sorted(set(i for i in grays if min(q['frame']for q in carriers)<=i<=end)|{end}|{q['frame']for q in carriers});missing=[i for i in indices if i not in grays]
++  if missing:
++   reader=Reader(video,cv2,checkpoint)
++   try:
++    for i in missing:
++     checkpoint();im=reader.read(i);grays[i]=cv2.cvtColor(cv2.resize(im,(im.shape[1]//2,im.shape[0]//2)),cv2.COLOR_BGR2GRAY)
++   finally:reader.close()
++  frames=[grays[i]for i in indices];lookup={v:i for i,v in enumerate(indices)}
++  for carrier in carriers:
++   checkpoint();f=trace(frames,lookup[carrier['frame']],carrier['box'],lookup[end],t['first_box']);r=trace(frames,lookup[end],t['first_box'],lookup[carrier['frame']],carrier['box'])
++   if max(f.get('count',0),r.get('count',0))<3:continue
++   for owner in validated:
++    if owner is group:continue
++    views=[dict(o,seconds=o['crop_seconds'])for o in owner]+[v for o in owner for v in o.get('views',[])];last=max(views,key=lambda v:v['seconds']);seed=dict(frame=round(last['seconds']*fps),box=last['box'])
++    if route(seed,data['proposals'],carrier,fps)and not any(owner is v for v in owners):owners.append(owner)
++  if len(owners)==1 and owners[0][0]['subject_type']in('Cat','Dog'):
++   t['subject_type']=owners[0][0]['subject_type'];owners[0].append(t);validated.remove(group);bridges.append(t['key'])
++ for group in validated:
++  if len(group)>1:certify(group,fingerprint)
++  identities={iid for keys,iid in decisions.items()if any(t['key']in keys for t in group)}
++  if len(identities)==1:
++   decision=Decision(ISSUER,tuple(sorted(signature(t)for t in group)),fingerprint,revision,next(iter(identities)))
++   for t in group:t['_cat_path_decision']=decision
++ tracks,rejected=screen_static(tracks,candidates,structure)
++ if hashlib.sha256(Path(video).read_bytes()).hexdigest()!=fingerprint:raise ValueError('Cat path source changed during replay')
++ return tracks
++
++def qualified(conn,item,observations,fingerprint):
++ from animal_review_routes import signature,group_for
++ from pc_helper_revisions import identity_revision
++ d=item.get('_cat_path_decision')
++ if not isinstance(d,Decision)or d.issuer is not ISSUER or d.fingerprint!=fingerprint or d.revision!=identity_revision(conn):return None
++ keys=group_for(item,observations)or[item['key']];by={t['key']:t for t in observations}
++ if any(k not in by for k in keys)or tuple(sorted(signature(by[k])for k in keys))!=d.members:return None
++ row=conn.execute('SELECT subject_type FROM identities WHERE identity_id=?AND active=1',(d.identity_id,)).fetchone()
++ return d.identity_id if row and row[0]==item['subject_type']else None
+--- /dev/null
++++ b/cat_presence_policy.py
+@@ -0,0 +1,78 @@
++"""Offline-only cat presence/background experiment 0.1.0, 2026-11-26.
++No clip numbers, expected names, target coordinates or learning in the policy.
++"""
++import math,hashlib
++import numpy as np
++def geometry(a,b):
++ area=lambda r:max(0,r[2]-r[0])*max(0,r[3]-r[1])
++ da=math.hypot(a[2]-a[0],a[3]-a[1]);db=math.hypot(b[2]-b[0],b[3]-b[1]);d=math.hypot((a[0]+a[2]-b[0]-b[2])/2,(a[1]+a[3]-b[1]-b[3])/2)/max(da,db,1)
++ inter=max(0,min(a[2],b[2])-max(a[0],b[0]))*max(0,min(a[3],b[3])-max(a[1],b[1]));coverage=inter/max(1,min(area(a),area(b)));ratio=area(b)/max(1,area(a));return d,coverage,ratio
++def edge(left,right,fps):
++ dt=(right['frame']-left['frame'])/fps
++ if not 0<dt<=3:return None
++ d,cover,ratio=geometry(left['box'],right['box'])
++ if not .1<=ratio<=10:return None
++ stationary=cover>=.7 and d<=.35
++ if not stationary and (dt>2 or d>.6+.2*dt):return None
++ return d+.15*abs(math.log(ratio))+.08*dt
++def route(seed,nodes,target,fps):
++ n=[seed]+[v for v in nodes if seed['frame']<v['frame']<=target['frame']];n.sort(key=lambda v:v['frame']);cost=[float('inf')]*len(n);cost[0]=0.;prev=[None]*len(n)
++ for j in range(1,len(n)):
++  for i in range(j):
++   if not math.isfinite(cost[i]):continue
++   e=edge(n[i],n[j],fps)
++   if e is not None and cost[i]+e<cost[j]:cost[j]=cost[i]+e;prev[j]=i
++ targets=[i for i,v in enumerate(n)if v is target]
++ if not targets or not math.isfinite(cost[targets[0]]):return None
++ j=targets[0];chain=[]
++ while j is not None:chain.append({k:n[j][k]for k in ('frame','box')});j=prev[j]
++ return dict(cost=cost[targets[0]],chain=chain[::-1])
++
++def protected(t):
++ return bool(t.get('confirmed')or t.get('analysis_excluded')or t.get('identity_id')is not None)
++
++def recover_stationary(tracks,candidates,structure):
++ # Existing conservative Cat/Dog type gate has already classified each view.
++ usable=[c for c in candidates if c['confidence']>=.3 and c.get('resolved_type')in('Cat','Dog')and c.get('quality_score',0)>=.2]
++ pairs=[]
++ for i,a in enumerate(usable):
++  matches=[]
++  for b in usable[i+1:]:
++   if a['resolved_type']!=b['resolved_type']or not .5<=b['seconds']-a['seconds']<=8:continue
++   distance,coverage,ratio=geometry(a['box'],b['box'])
++   if coverage>=.6 and distance<=.25 and .5<=ratio<=2:matches.append(b)
++  # Simultaneous alternatives cannot be collapsed to one route.
++  if len({b['seconds']for b in matches})!=len(matches):continue
++  for b in matches:
++   competitors=[q for q in usable if q is not a and q['seconds']==a['seconds']and q['resolved_type']==a['resolved_type']and geometry(q['box'],b['box'])[1]>=.6]
++   if competitors:continue
++   if min(structure(a)['p10'],structure(b)['p10'])>=.95:continue
++   if any(geometry(c['box'],t.get('review_crop_box',t['box']))[1]>=.4 for c in(a,b)for t in tracks):continue
++   pairs.append((a,b))
++ selected=[];used=set()
++ for a,b in pairs:
++  if a['key']in used or b['key']in used:continue
++  used.update((a['key'],b['key']));group=[]
++  for c in(a,b):
++   group.append(dict(key=c['key'],subject_type=c['resolved_type'],confidence=c['confidence'],first_seen_seconds=c['seconds'],last_seen_seconds=c['seconds'],crop_seconds=c['seconds'],box=c['box'],first_box=c['box'],review_crop_box=c['box'],crop_jpeg=c['crop_jpeg'],embedding=c['embedding'],embedding_model=c['embedding_model'],quality_score=c['quality_score'],detector_model='offline-detail-presence-v0.1.0',views=[]))
++  selected.append(group)
++ return selected
++
++def screen_static(tracks,candidates,structure):
++ kept=[];rejected=[]
++ for t in tracks:
++  if (protected(t)or t.get('_review_link_keys')or t.get('confidence',1)>=.75 or t['first_seen_seconds']!=t['last_seen_seconds']or t['subject_type']not in('Cat','Dog','Unknown')):
++   kept.append(t);continue
++  corroborated=any(c['confidence']>=.3 and c.get('resolved_type')in('Cat','Dog')and abs(c['seconds']-t.get('crop_seconds',t['first_seen_seconds']))>=.5 and geometry(c['box'],t['review_crop_box'])[1]>=.4 for c in candidates)
++  stats=structure(dict(t,seconds=t.get('crop_seconds',t['first_seen_seconds']),box=t['review_crop_box']))
++  if not corroborated and stats['samples']>=6 and stats['span']>=3 and stats['p10']>=.99:
++   rejected.append(dict(key=t['key'],reason='unchanged structure, weak singleton, no independent animal support',**stats))
++  else:kept.append(t)
++ return kept,rejected
++
++def certify(group,fingerprint):
++ from animal_review_routes import Certificate,ISSUER,signature
++ if not 2<=len(group)<=16 or any(protected(t)for t in group)or len({t['subject_type']for t in group})!=1:raise ValueError('Unsafe offline group')
++ keys=sorted(t['key']for t in group);proof=Certificate(ISSUER,tuple(sorted(signature(t)for t in group)),fingerprint)
++ for t in group:t.update(_animal_route_certificate=proof,_review_link_keys=keys)
++ return keys
+--- a/identity_analysis.py
++++ b/identity_analysis.py
+@@ -1,3 +1,4 @@
++import os
+ """Transactional analysis queue and model-specific, human-confirmed reference gallery."""
+ import hashlib
+ import json
+@@ -262,6 +263,13 @@
+                 item['_dog_review_revision']=revision
+             prepared.append((item,None,None,[]))
+             continue
++        if os.environ.get('BLINK_CAT_PRESENCE_PATHS')=='1':
++            from cat_path_runtime import qualified
++            initial_id=qualified(conn,source,review_observations,fingerprint)
++            if initial_id is not None:
++                prepared.append((item,initial_id,None,[]))
++                if group:path_decisions[group]=(None,initial_id,None)
++                continue
+         if item['subject_type'] == 'Unknown':
+             iid, similarity = None, None
+         elif item['subject_type'] == 'Dog':
+--- a/identity_models.py
++++ b/identity_models.py
+@@ -78,6 +78,7 @@
+         self.torch, self.cv2 = torch, cv2
+         configure_cpu_threads(torch, cv2)
+         folder = Path(folder)
++        self.model_dir = folder
+         detector_file = folder/'ssdlite320_mobilenet_v3_large_coco-a79551df.pth'
+         self.ssd_batch_size, floor = ssd_configuration()
+         self.detector = ssdlite320_mobilenet_v3_large(
+--- a/pc_helper_background.py
++++ b/pc_helper_background.py
+@@ -1,7 +1,7 @@
+-"""BlinkDRS PC helper 1.0.43: up to three independent, supervised background slots."""
++"""BlinkDRS PC helper 1.0.45, 2026-11-26: up to three independent, supervised background slots."""
+ import os,sys,json,time,uuid,subprocess,threading,logging,gc,re,shutil
+ from pathlib import Path
+-VERSION='1.0.44'
++VERSION='1.0.45'
+ def atomic_json(path,data):
+     path=Path(path);stage=path.with_name(path.name+'.'+uuid.uuid4().hex+'.partial');stage.write_text(json.dumps(data,indent=2));os.replace(stage,path)
+ class Transport:
+@@ -118,6 +118,7 @@
+                 BLINK_ROUTE_SERIAL_ASSOCIATION='1'if serial_association else'0',
+                 BLINK_CROSSING_TRACKER='0',BLINK_POSSIBLE_ID_ZOOM='0',
+                 BLINK_DOG_REVIEW_PILOT='1',BLINK_NAME_FIRST_PILOT='1',BLINK_SAVED_VIEW_REVIEW_PILOT='1')
++    environment['BLINK_CAT_PRESENCE_PATHS']='1'if config.get('cat_presence_paths')is True else'0'
+     if passive:environment.update(OMP_WAIT_POLICY='PASSIVE',KMP_BLOCKTIME='0')
+     return environment
+ 
+--- a/pc_helper_client.py
++++ b/pc_helper_client.py
+@@ -30,7 +30,12 @@
+     if sha(Path(video).read_bytes())!=manifest['video_sha256']:raise ValueError('Input changed during analysis')
+     from pc_helper_route_transfer import CONTRACT
+     if manifest['contract']==CONTRACT:
+-        return encode(manifest,observations,route_evidence=getattr(models,'_animal_route_transfer',None))
++        proof=getattr(models,'_animal_route_transfer',None)
++        if os.environ.get('BLINK_CAT_PRESENCE_PATHS')=='1':
++            if proof is None:raise ValueError('Cat path check requires complete route evidence')
++            from cat_path_runtime import collect
++            proof['details']=collect(video,models,checkpoint)
++        return encode(manifest,observations,route_evidence=proof)
+     return encode(manifest,observations)
+ def run_one(transport,models,workspace,contract,owner,heartbeat_interval=30,stop_check=lambda:False):
+     """Transport exposes rpc/download/upload; SSH authentication stays outside.
+--- a/pc_helper_queue.py
++++ b/pc_helper_queue.py
+@@ -219,7 +219,7 @@
+                         from pc_helper_route_transfer import replay
+                         video=path_in(self.archive,conn.execute('SELECT video_path FROM clips WHERE id=?',(cid,)).fetchone()[0])
+                         refs=path_in(self.transfer_root,'outgoing/'+packet['token']+'/references.sqlite')
+-                        replayed=replay(packet,observations,manifest,video,refs)
++                        replayed=replay(packet,observations,manifest,video,refs,identity_db=self.db)
+                     observations=replayed
+                 scoring_revision=identity_revision(conn)
+                 from identity_analysis import prepare_detections,publish_prepared
+--- a/pc_helper_route_transfer.py
++++ b/pc_helper_route_transfer.py
+@@ -8,15 +8,30 @@
+ from pc_helper_wire import canonical,sha,number,text,vector,box,geometry,encode_rows,decode
+ from source_frame_health import scoped_decode
+ 
+-CONTRACT='animal-route-replay-v3'
++CONTRACT='animal-route-replay-v4'
+ 
+ def pack_evidence(proof):
+     from portable_video import RENDERING
+-    return dict(native=encode_rows(proof['native'],True),data=proof['data'],presence=proof['presence'],model=proof['model'],rendering=RENDERING)
++    result=dict(native=encode_rows(proof['native'],True),data=proof['data'],presence=proof['presence'],model=proof['model'],rendering=RENDERING)
++    result['details']=encode_rows(proof.get('details',[]),True)
++    return result
+ 
+ def validate_evidence(proof):
+     from portable_video import RENDERING
+-    if not isinstance(proof,dict) or set(proof)!= {'native','data','presence','model','rendering'} or proof['rendering']!=RENDERING:raise ValueError('Missing/unsupported route evidence rendering')
++    if not isinstance(proof,dict) or set(proof)!= {'native','data','presence','model','rendering','details'} or proof['rendering']!=RENDERING:raise ValueError('Missing/unsupported route evidence rendering')
++    details=proof['details']
++    if not isinstance(details,list)or len(details)>64 or any('_review_link_keys'in t for t in details):raise ValueError('Invalid detail path evidence')
++    decode(canonical(dict(schema=1,token='detail',manifest_sha256='detail',video_sha256='detail',contract='detail',observations=details)))
++    _,detail_rows=decode(canonical(dict(schema=1,token='detail',manifest_sha256='detail',video_sha256='detail',contract='detail',observations=details)))
++    MODEL_SHA256='fb6a3cc702b1df54c18a44b26708cd083614211062d0c36d2ca7bf9270df3533'
++    for source,target in zip(details,detail_rows):
++        geometry(source,target,target['first_seen_seconds'],target['last_seen_seconds'])
++        if (target['detector_model']!='fasterrcnn-mobilenet-v3-large-fpn:'+MODEL_SHA256 or
++                target['subject_type']not in('Cat','Dog','Person')or target['confidence']<.3 or target['views']or
++                target['first_seen_seconds']!=target['last_seen_seconds']or
++                target['crop_seconds']!=target['first_seen_seconds']or
++                target.get('embedding')is not None and(target['embedding_model']!=proof['model']or len(target['embedding'])!=384)):
++            raise ValueError('Unsupported detail path evidence')
+     model=text(proof['model'])
+     if not model.startswith('dinov2-small-cls-v1:'):raise ValueError('Unsupported route feature model')
+     native=proof['native']
+@@ -54,7 +69,7 @@
+     return tracks
+ 
+ @scoped_decode
+-def replay(packet,observations,manifest,video,references):
++def replay(packet,observations,manifest,video,references,*,identity_db=None):
+     """Return controller-created groups, after replay on pinned ORIGINAL pixels."""
+     if os.environ.get('BLINK_ANIMAL_REVIEW_ROUTES')!='1' or manifest['contract']!=CONTRACT:raise ValueError('Route replay is disabled')
+     from portable_video import enabled
+@@ -111,6 +126,13 @@
+     if audit.get('abstained') or audit.get('disabled'):raise ValueError('Controller route replay abstained')
+     if canonical(encode_rows(expected,True))!=canonical(encode_rows(observations,True)):raise ValueError('Controller route membership/evidence mismatch')
+     if sha(Path(video).read_bytes())!=manifest['video_sha256']:raise ValueError('Recording changed during route replay')
++    if proof['details']:
++        if identity_db is None:raise ValueError('Cat path reference catalog unavailable')
++        stub=dict(schema=1,token='detail',manifest_sha256='detail',video_sha256='detail',contract='detail',observations=proof['details'])
++        _,details=decode(canonical(stub))
++        for source,target in zip(proof['details'],details):geometry(source,target,target['first_seen_seconds'],target['last_seen_seconds'])
++        from cat_path_runtime import replay as cat_replay
++        expected=cat_replay(video,expected,proof['data'],details,identity_db,manifest['catalog_id'],manifest['video_sha256'])
+     return expected
+ 
+ @scoped_decode
+--- a/release_info.py
++++ b/release_info.py
+@@ -1,2 +1,2 @@
+-VERSION = "1.2.116"
+-UPDATED = "2026-11-25"
++VERSION = "1.2.117"
++UPDATED = "2026-11-26"

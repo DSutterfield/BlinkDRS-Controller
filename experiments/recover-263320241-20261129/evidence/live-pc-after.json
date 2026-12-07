@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "utc": 1795996280.3524334,
+  "config_sha256": "f191951f02964a762080124e777dc75ae42c1187707777a70433f9568850024f",
+  "same_supervisor_and_three_slots": true,
+  "source_pins": 170,
+  "status": {
+    "version": "1.0.57",
+    "state": "running",
+    "pid": 20636,
+    "updated_at": 1795996280.305967,
+    "slots": {
+      "1": {
+        "pid": 20728,
+        "alive": true
+      },
+      "2": {
+        "pid": 20716,
+        "alive": true
+      },
+      "3": {
+        "pid": 3588,
+        "alive": true
+      }
+    }
+  },
+  "live_writes": 0
+}

@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "source_pins": 171,
+  "same_path_memberships_as_fresh_windows_packet": true,
+  "same_original_jpeg_bytes": true,
+  "fingerprints": [
+    {
+      "key": "87:Cat:[992, 490, 1016, 542]",
+      "type": "Cat",
+      "sha256": "369d22e04df5acf61a4fc373e262516051e8bca7ebe080fff7263e1bdf12c565"
+    },
+    {
+      "key": "95:Cat:[988, 490, 1034, 534]",
+      "type": "Cat",
+      "sha256": "6d7892e7edb1e9cbec3ccaa71f746e1b3308ab1faac22a5ba9c2b4c9a3a0da15"
+    },
+    {
+      "key": "369:Cat:[964, 496, 1036, 530]",
+      "type": "Cat",
+      "sha256": "8dc0c029cfb97a922860dcc6f753d66f90f7efa392fd7094bebe3b7c29756a55"
+    },
+    {
+      "key": "377:Cat:[952, 498, 1018, 524]",
+      "type": "Cat",
+      "sha256": "aaf02d995b5e41df0e64a12c76f266cfeebfc820e7161be241e15721c9a2edfe"
+    },
+    {
+      "key": "420:Dog:[553, 444, 575, 473]",
+      "type": "Dog",
+      "sha256": "e53c186dcfdccf14858cabb65c992ab4cb8bbad83208b16e6ca3d9176e9cca78"
+    },
+    {
+      "key": "427:Dog:[553, 444, 577, 473]",
+      "type": "Dog",
+      "sha256": "8796caf88afbf4b1a2cf651bff045dec68c907ac4cdddb997ed1c7dd05896ceb"
+    },
+    {
+      "key": "435:Dog:[552, 445, 580, 473]",
+      "type": "Dog",
+      "sha256": "9ed175b2d7632c033ba4f436ff564fa3c5de5536e3ef868ccde31761585ae5e7"
+    },
+    {
+      "key": "217:Person:[961, 349, 1011, 464]",
+      "type": "Person",
+      "sha256": "c1c1faf1f6fbaf0d43e90f3dafe11f267f6e58da22f6625266a804fd2ee9ac0e"
+    }
+  ],
+  "live_writes": 0
+}

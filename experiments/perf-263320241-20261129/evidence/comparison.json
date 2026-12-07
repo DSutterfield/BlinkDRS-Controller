@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "baseline": {
+    "seconds": 837.936999999918,
+    "worker_cpu_seconds": 1589.578125,
+    "detector_calls": 1218
+  },
+  "candidate": {
+    "seconds": 659.6100000001024,
+    "worker_cpu_seconds": 1225.671875,
+    "detector_calls": 849
+  },
+  "elapsed_reduction_percent": 21.28167153375887,
+  "worker_cpu_reduction_percent": 22.893259807535415,
+  "same_original_crops": 8,
+  "same_types_and_paths": true,
+  "animal_confirmations": 2,
+  "person_confirmations": 1,
+  "live_unchanged": true,
+  "deployed": false
+}

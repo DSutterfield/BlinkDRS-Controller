@@ -1,0 +1,13 @@
+{
+  "bytes_read": 2139955200,
+  "decoder_cpu_seconds": 34.046875,
+  "starts": 5,
+  "reads": 341,
+  "peak_cache_bytes": 12441600,
+  "passed": true,
+  "role": "candidate",
+  "clip": 39291,
+  "seconds": 28.149928400060162,
+  "parent_cpu_seconds": 13.625,
+  "combined_pixel_decoder_cpu_seconds": 47.671875
+}

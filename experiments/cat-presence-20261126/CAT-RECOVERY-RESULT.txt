@@ -1,0 +1,28 @@
+Offline cat recovery results, 2026-11-26
+
+PASS: copied videos + real controller publication/path-confirmation methods, private catalog cat-recovery-04/catalog.sqlite on Pi. Not a packaged Windows/helper transfer check; identification is NOT deployed.
+
+263300050: three separate Cat cards, seven retained crops.
+Kushka: 2 crops, qualified automatic name, 1 confirmation.
+Jiminy: 3 crops including formerly Unknown trailing fragment, qualified automatic name, 1 confirmation.
+Lola: 2 newly recovered original-pixel crops on rack, typed Cat, automatic name abstained, 1 test confirmation as Lola finishes both crops.
+
+263300005: one Cat card, three Bella crops, 1 test confirmation as Bella finishes all three. Automatic name abstained. False gate-object singleton removed; no new false card added.
+
+Total: 4 confirmations cover 10 retained crops; 6 fewer actions than confirming those crops separately. Existing baseline was five cards but missed Lola and duplicated Jiminy. New result is four cards representing all four real cats across the two clips.
+
+No mixing observed: each confirmation changed only its own path; all other clip_detections rows remained byte-for-byte equal. Review pending remained until all paths were human-confirmed. No identity analysis restarted during confirmation. Scoring stops at first qualified automatic path name.
+
+Recovery uses ordinary-confidence detector locations (Dog or Person can propose a location), the existing conservative independent-reference Cat/Dog gate, two separated consistent footprints and structural change. The new source locations are selected without expected names or hand-picked boxes. Lola is retained as Cat without forcing her name.
+
+The false-card guard uses brightness-normalized temporal structure: this fixed object had p10 correlation 0.99594 across 32 source samples over 15 seconds. It was a weak singleton with no independent animal support. Confirmed/accepted crops, linked paths, strong detections, and independently supported animals are protected.
+
+Pristine Nov24 reference gallery opened read-only for BOTH clips. Test confirmations do not teach the control. Gallery and original video hashes unchanged. Packet/manifest/video hashes verified; original JPEG crops re-rendered and matched exactly with pinned FFmpeg9. Altered crop, embedding, geometry, Type, source fingerprint and missing membership rejected by existing source/certificate guards.
+
+Ten targeted policy tests passed: static rejection, human/accepted protection, motion/short-evidence preservation, independent stationary-cat support, two-view recovery, conflicting Type refusal, weak-proposal refusal, ambiguity refusal, separation of simultaneous animals, no duplicate of existing animal.
+
+Live verified during test: three PC slots alive with accepted receipts; 158 paired source pins and all asset/settings pins unchanged. Automatic zoom, shadow adjustment, and 35931 recovery fallback all OFF. Pi standby idle; no model child or Pi analysis lease. Cloud healthy, natural recording 263300091 imported; backlog 5 queued + 3 running, 45 existing failures.
+
+Files: offline_cat_recovery.py (0.1.0); run-cat-recovery.py; test_offline_cat_recovery.py; cat-recovery-result.json; cat-recovery-integrity.json; cat-windows-postflight.json; cat-live-postflight.json.
+
+Next: integrate this draft into the helper/controller route-transfer pipeline and run packaged Windows/Pi checks plus older crossing controls before considering deployment. The prototype is not a wire-protocol bypass and has not altered installed source or lowered identity/Type thresholds. No commit requested.

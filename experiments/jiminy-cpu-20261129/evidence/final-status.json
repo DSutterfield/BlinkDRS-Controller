@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "source_pins": 162,
+  "tests": 151,
+  "clips": 6,
+  "animal_crops": 40,
+  "confirmations": 14,
+  "saved_confirmations": 26,
+  "live_slots": 3,
+  "deployed": false,
+  "private_tests_stopped": true
+}

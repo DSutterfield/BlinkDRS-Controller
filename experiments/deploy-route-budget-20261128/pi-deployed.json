@@ -1,0 +1,16 @@
+{
+  "deployed": true,
+  "utc": 1795919755.8139858,
+  "about": {
+    "program_name": "Blink Controller",
+    "version": "1.2.125",
+    "date_updated": "2026-11-28",
+    "api_version": "1"
+  },
+  "pins": 162,
+  "protected_unchanged": true,
+  "pc_slots": 3,
+  "claims_paused": true,
+  "standby_stopped_until_pc_ready": true,
+  "excluded_features_off": true
+}

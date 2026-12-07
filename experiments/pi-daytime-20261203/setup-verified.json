@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "utc": 1796315056.699298,
+  "active_leases": [
+    [
+      "PI-fallback-slot-1",
+      41066
+    ]
+  ],
+  "recorder_state": "measuring_pc_absent",
+  "controller": {
+    "requests": 46,
+    "errors": 0,
+    "median_seconds": 0.006511075946036726,
+    "p95_seconds": 0.11508643196430057,
+    "max_seconds": 0.2926202230155468,
+    "over_two_seconds": 0
+  },
+  "production_threads": "1/1/1",
+  "production_cpu_quota": "100%",
+  "source_and_settings_unchanged": true,
+  "resource_samples": 6,
+  "last_resource": {
+    "utc": 1796315051.3706656,
+    "cpu_stat": {
+      "usage_usec": 62665717722,
+      "user_usec": 60206705566,
+      "system_usec": 2459012155,
+      "nice_usec": 60948656000,
+      "nr_periods": 632087,
+      "nr_throttled": 187423,
+      "throttled_usec": 25519665323,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "io_stat": "8:0 rbytes=4096 wbytes=0 rios=1 wios=0 dbytes=0 dios=0\n",
+    "supervisor": {
+      "version": "1.0.2",
+      "date_updated": "2026-12-01",
+      "state": "analyzing",
+      "updated_at": 1796314908.9543602,
+      "worker_pid": 1793384
+    },
+    "worker_io": {
+      "rchar": 2954288744,
+      "wchar": 535881140,
+      "syscr": 193366,
+      "syscw": 45345,
+      "read_bytes": 4096,
+      "write_bytes": 536363008,
+      "cancelled_write_bytes": 1007616
+    }
+  },
+  "test_window": {
+    "recovery_task": "BlinkDRS Pi-only test recovery 20261203",
+    "recovery_due_central": "2026-12-03T13:20:52.3028921-06:00",
+    "recovery_due_utc": 1796325652,
+    "planned_pause_hours": 3.0,
+    "test_window_start_utc": 1796314852,
+    "windows_online": true
+  },
+  "remote_directory": "/home/dan/BlinkDVR/.deployment-checks/pi-daytime-20261203"
+}

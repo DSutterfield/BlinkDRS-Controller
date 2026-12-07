@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "source_pins": 162,
+  "source_files_backed_up": 162,
+  "catalog_backup": "/home/dan/BlinkDVR/.deployment-checks/deploy-route-budget-20261128/backup-pi/catalog.sqlite",
+  "catalog_bytes": 1457205248,
+  "catalog_sha256": "9bbdc20e402408be245987e6974cc66fb17450d03176d7e06c505c6433e3d671",
+  "sqlite_quick_check": "ok",
+  "do_not_restore_over_later_reviews": true,
+  "utc": 1795919419.5021222
+}

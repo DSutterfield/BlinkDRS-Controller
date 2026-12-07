@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "live_config_unchanged": true,
+  "live_source_pins": 162,
+  "candidate_source_pins": 162,
+  "live_pc_slots": 3,
+  "helper": "1.0.52",
+  "supervisor_pid": 12656,
+  "slots": {
+    "1": {
+      "pid": 18480,
+      "alive": true
+    },
+    "2": {
+      "pid": 10132,
+      "alive": true
+    },
+    "3": {
+      "pid": 17044,
+      "alive": true
+    }
+  }
+}

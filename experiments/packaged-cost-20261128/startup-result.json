@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "three_models_ready": true,
+  "status": {
+    "version": "1.0.54",
+    "state": "running",
+    "pid": 3960,
+    "updated_at": 1795925342.8465984,
+    "slots": {
+      "1": {
+        "pid": 14192,
+        "alive": true
+      },
+      "2": {
+        "pid": 17936,
+        "alive": true
+      },
+      "3": {
+        "pid": 8260,
+        "alive": true
+      }
+    }
+  },
+  "private_claims_paused": true,
+  "seconds": 20.019939184188843,
+  "private_disabled": true,
+  "supervisor_exit": 0
+}

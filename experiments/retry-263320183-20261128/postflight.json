@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "clip_number": "263320183",
+  "accepted_owner": "DRS0003-slot-2",
+  "accepted_at": 1795921385.2554848,
+  "seconds_since_requeue": 771.5839431285858,
+  "animal_paths": 3,
+  "animal_crops": 15,
+  "confirmations_on_copy": 3,
+  "live_confirmed_crops": 0,
+  "live_reviewed": false,
+  "live_config_unchanged": true,
+  "source_pins": 162,
+  "pc_slots": 3,
+  "excluded_features_off": true,
+  "services": {
+    "blink-dvr.service": "MainPID=821596\nNRestarts=0\nActiveState=active\n",
+    "blink-identity.service": "MainPID=821631\nNRestarts=0\nActiveState=active\n",
+    "blink-pi-standby.service": "MainPID=821867\nNRestarts=0\nActiveState=active\n"
+  },
+  "cloud_reachable": true,
+  "utc": 1795921437.9229946
+}

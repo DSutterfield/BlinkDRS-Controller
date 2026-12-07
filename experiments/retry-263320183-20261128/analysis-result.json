@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "seconds": 753.1479380259989,
+  "status": {
+    "worker_available": true,
+    "state": "done",
+    "message": "Analyzed sampled frames; 18 subject appearances. Sampling can miss brief activity.",
+    "worker": {
+      "id": 1,
+      "state": "ready",
+      "message": "Pi reference maintenance ready; clip analysis assigned to PC",
+      "updated_at": "2026-11-29 03:03:03"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+[
+  {
+    "round": "0-baseline",
+    "minutes": 17.005831531683604,
+    "cpu_seconds": 3467.78125,
+    "owned_preprocess": [
+      {
+        "owned": 2436,
+        "original": 0
+      },
+      {
+        "owned": 2616,
+        "original": 0
+      },
+      {
+        "owned": 2324,
+        "original": 0
+      }
+    ]
+  },
+  {
+    "round": "1-candidate",
+    "minutes": 16.37257551352183,
+    "cpu_seconds": 3376.40625,
+    "owned_preprocess": [
+      {
+        "owned": 2436,
+        "original": 0,
+        "scalar": 2436
+      },
+      {
+        "owned": 2616,
+        "original": 0,
+        "scalar": 2616
+      },
+      {
+        "owned": 2324,
+        "original": 0,
+        "scalar": 2324
+      }
+    ]
+  },
+  {
+    "round": "2-candidate",
+    "minutes": 14.937494579950968,
+    "cpu_seconds": 3088.34375,
+    "owned_preprocess": [
+      {
+        "owned": 2436,
+        "original": 0,
+        "scalar": 2436
+      },
+      {
+        "owned": 2616,
+        "original": 0,
+        "scalar": 2616
+      },
+      {
+        "owned": 2324,
+        "original": 0,
+        "scalar": 2324
+      }
+    ]
+  },
+  {
+    "round": "3-baseline",
+    "minutes": 14.704714334011078,
+    "cpu_seconds": 3147.625,
+    "owned_preprocess": [
+      {
+        "owned": 2436,
+        "original": 0
+      },
+      {
+        "owned": 2616,
+        "original": 0
+      },
+      {
+        "owned": 2324,
+        "original": 0
+      }
+    ]
+  }
+]

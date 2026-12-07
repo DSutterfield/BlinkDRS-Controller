@@ -1,0 +1,30 @@
+{
+  "clip_number": "263320238",
+  "same_video_reference_bytes_and_zones": true,
+  "original": {
+    "controller": "1.2.130",
+    "helper": "1.0.58",
+    "subject_crops": 0,
+    "cards": {},
+    "calls": 768,
+    "search_seconds": 449.5629999998491,
+    "whole_seconds": 707.4069999998901,
+    "worker_cpu_seconds": 1127.6875
+  },
+  "optimized": {
+    "controller": "1.2.131",
+    "helper": "1.0.59",
+    "subject_crops": 0,
+    "cards": {},
+    "calls": 525,
+    "search_seconds": 242.2180000001099,
+    "whole_seconds": 486.155999999959,
+    "worker_cpu_seconds": 894.1875
+  },
+  "both_searches_miss": true,
+  "pruning_regression_demonstrated_in_this_control": false,
+  "original_subject_requires_physical_inspection": false,
+  "whole_clip_speed_comparison_controlled": false,
+  "reason": "Resident model/cache order differs; compare recovery and detector-call count, do not claim paired whole-clip speed/CPU gains from these timings",
+  "model_source_only_no_live_changes": true
+}

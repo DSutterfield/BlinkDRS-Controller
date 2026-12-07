@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "unrelated_development_delta_preserved": true,
+  "local_ar_sha": "8edc992a2ede7f3a8f15ad32a6f07f93332b58dfe7d623c1aabed8dc83ad28ad",
+  "deployed_ar_sha": "057fc7d5e91a1dda3b1876efa5ed66c50a478c2919af8fb9125bd1b7e087d3d0",
+  "files": [
+    "animal_review_routes.py",
+    "route_frame_store.py",
+    "pi_fallback_worker.py",
+    "pc_helper_background.py",
+    "release_info.py",
+    "tests/test_association_scope.py"
+  ],
+  "backup": "C:\\Users\\DanSu\\Documents\\Codex\\2026-12-01\\he\\work\\local-source-before-memory",
+  "original_line_endings_preserved": true,
+  "normalized_delta": [
+    {
+      "tag": "insert",
+      "baseline": [
+        793,
+        793
+      ],
+      "local": [
+        793,
+        795
+      ]
+    },
+    {
+      "tag": "replace",
+      "baseline": [
+        820,
+        821
+      ],
+      "local": [
+        822,
+        823
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "seconds": 837.936999999918,
+  "worker_cpu_seconds": 1589.578125,
+  "observations": 8,
+  "types": [
+    "Cat",
+    "Cat",
+    "Cat",
+    "Cat",
+    "Dog",
+    "Dog",
+    "Dog",
+    "Person"
+  ],
+  "detector_search_seconds": 505.875,
+  "detector_calls": 1218,
+  "cache_hits": 0,
+  "person_calls": 6
+}

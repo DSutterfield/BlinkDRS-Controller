@@ -1,0 +1,164 @@
+{
+  "40019": {
+    "packets": 8,
+    "distinct_outputs": 1,
+    "runs": [
+      {
+        "round": "0-baseline",
+        "slot": 1,
+        "index": 0,
+        "normalized_sha256": "be948ecbf8474ac356c275ab49bf616357af3b8a494fc452287e706b3df8bafd"
+      },
+      {
+        "round": "0-baseline",
+        "slot": 2,
+        "index": 1,
+        "normalized_sha256": "be948ecbf8474ac356c275ab49bf616357af3b8a494fc452287e706b3df8bafd"
+      },
+      {
+        "round": "1-candidate",
+        "slot": 1,
+        "index": 0,
+        "normalized_sha256": "be948ecbf8474ac356c275ab49bf616357af3b8a494fc452287e706b3df8bafd"
+      },
+      {
+        "round": "1-candidate",
+        "slot": 2,
+        "index": 1,
+        "normalized_sha256": "be948ecbf8474ac356c275ab49bf616357af3b8a494fc452287e706b3df8bafd"
+      },
+      {
+        "round": "2-candidate",
+        "slot": 1,
+        "index": 1,
+        "normalized_sha256": "be948ecbf8474ac356c275ab49bf616357af3b8a494fc452287e706b3df8bafd"
+      },
+      {
+        "round": "2-candidate",
+        "slot": 2,
+        "index": 0,
+        "normalized_sha256": "be948ecbf8474ac356c275ab49bf616357af3b8a494fc452287e706b3df8bafd"
+      },
+      {
+        "round": "3-baseline",
+        "slot": 1,
+        "index": 1,
+        "normalized_sha256": "be948ecbf8474ac356c275ab49bf616357af3b8a494fc452287e706b3df8bafd"
+      },
+      {
+        "round": "3-baseline",
+        "slot": 2,
+        "index": 0,
+        "normalized_sha256": "be948ecbf8474ac356c275ab49bf616357af3b8a494fc452287e706b3df8bafd"
+      }
+    ]
+  },
+  "39291": {
+    "packets": 8,
+    "distinct_outputs": 1,
+    "runs": [
+      {
+        "round": "0-baseline",
+        "slot": 1,
+        "index": 1,
+        "normalized_sha256": "c5581c5fc8d5843ed8d423942aec64dacd74a3cba11d7c0adc52d645ed5b779c"
+      },
+      {
+        "round": "0-baseline",
+        "slot": 3,
+        "index": 0,
+        "normalized_sha256": "c5581c5fc8d5843ed8d423942aec64dacd74a3cba11d7c0adc52d645ed5b779c"
+      },
+      {
+        "round": "1-candidate",
+        "slot": 1,
+        "index": 1,
+        "normalized_sha256": "c5581c5fc8d5843ed8d423942aec64dacd74a3cba11d7c0adc52d645ed5b779c"
+      },
+      {
+        "round": "1-candidate",
+        "slot": 3,
+        "index": 0,
+        "normalized_sha256": "c5581c5fc8d5843ed8d423942aec64dacd74a3cba11d7c0adc52d645ed5b779c"
+      },
+      {
+        "round": "2-candidate",
+        "slot": 1,
+        "index": 0,
+        "normalized_sha256": "c5581c5fc8d5843ed8d423942aec64dacd74a3cba11d7c0adc52d645ed5b779c"
+      },
+      {
+        "round": "2-candidate",
+        "slot": 3,
+        "index": 1,
+        "normalized_sha256": "c5581c5fc8d5843ed8d423942aec64dacd74a3cba11d7c0adc52d645ed5b779c"
+      },
+      {
+        "round": "3-baseline",
+        "slot": 1,
+        "index": 0,
+        "normalized_sha256": "c5581c5fc8d5843ed8d423942aec64dacd74a3cba11d7c0adc52d645ed5b779c"
+      },
+      {
+        "round": "3-baseline",
+        "slot": 3,
+        "index": 1,
+        "normalized_sha256": "c5581c5fc8d5843ed8d423942aec64dacd74a3cba11d7c0adc52d645ed5b779c"
+      }
+    ]
+  },
+  "39336": {
+    "packets": 8,
+    "distinct_outputs": 1,
+    "runs": [
+      {
+        "round": "0-baseline",
+        "slot": 2,
+        "index": 0,
+        "normalized_sha256": "fa179cf0be0a11a8cba817c8740f8f78a202f13939370329257ee98510f51a24"
+      },
+      {
+        "round": "0-baseline",
+        "slot": 3,
+        "index": 1,
+        "normalized_sha256": "fa179cf0be0a11a8cba817c8740f8f78a202f13939370329257ee98510f51a24"
+      },
+      {
+        "round": "1-candidate",
+        "slot": 2,
+        "index": 0,
+        "normalized_sha256": "fa179cf0be0a11a8cba817c8740f8f78a202f13939370329257ee98510f51a24"
+      },
+      {
+        "round": "1-candidate",
+        "slot": 3,
+        "index": 1,
+        "normalized_sha256": "fa179cf0be0a11a8cba817c8740f8f78a202f13939370329257ee98510f51a24"
+      },
+      {
+        "round": "2-candidate",
+        "slot": 2,
+        "index": 1,
+        "normalized_sha256": "fa179cf0be0a11a8cba817c8740f8f78a202f13939370329257ee98510f51a24"
+      },
+      {
+        "round": "2-candidate",
+        "slot": 3,
+        "index": 0,
+        "normalized_sha256": "fa179cf0be0a11a8cba817c8740f8f78a202f13939370329257ee98510f51a24"
+      },
+      {
+        "round": "3-baseline",
+        "slot": 2,
+        "index": 1,
+        "normalized_sha256": "fa179cf0be0a11a8cba817c8740f8f78a202f13939370329257ee98510f51a24"
+      },
+      {
+        "round": "3-baseline",
+        "slot": 3,
+        "index": 0,
+        "normalized_sha256": "fa179cf0be0a11a8cba817c8740f8f78a202f13939370329257ee98510f51a24"
+      }
+    ]
+  }
+}

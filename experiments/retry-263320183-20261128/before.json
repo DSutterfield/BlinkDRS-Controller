@@ -1,0 +1,9 @@
+{
+  "clip_number": "263320183",
+  "catalog_id": 40019,
+  "state": "failed",
+  "message": "PC helper returned job: ValueError: Cat path check requires complete route evidence",
+  "confirmed": 0,
+  "reviewed": false,
+  "utc": 1795920613.4541452
+}

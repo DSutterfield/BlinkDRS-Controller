@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "final_guarded_fresh_inference_matches_initial": true,
+  "groups": [
+    {
+      "type": [
+        "Cat"
+      ],
+      "crops": 2,
+      "keys": [
+        "0:Cat:[1332, 640, 1398, 693]",
+        "116:Cat:[1314, 612, 1396, 689]"
+      ]
+    },
+    {
+      "type": [
+        "Cat"
+      ],
+      "crops": 3,
+      "keys": [
+        "145:Dog:[481, 662, 640, 779]",
+        "29:Cat:[513, 665, 651, 785]",
+        "443:Cat:[63, 671, 192, 702]"
+      ]
+    },
+    {
+      "type": [
+        "Cat"
+      ],
+      "crops": 1,
+      "keys": [
+        "116:Cat:[385, 364, 472, 432]"
+      ]
+    }
+  ]
+}

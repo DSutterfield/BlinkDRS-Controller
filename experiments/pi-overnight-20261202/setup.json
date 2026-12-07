@@ -1,0 +1,112 @@
+{
+  "title": "Pi overnight throughput recorder armed",
+  "night": "December 2–3, 2026 (America/Chicago)",
+  "state": "waiting_for_pc_offline",
+  "service": {
+    "unit": "blink-pi-overnight-20261202.service",
+    "scope": "system",
+    "user": "dan",
+    "independent_of_pc_and_ssh": true,
+    "collector_cpu_quota_percent": 20,
+    "production_cpu_quota_percent": 100,
+    "production_threads": "1/1/1",
+    "recorder_version": "1.1.0",
+    "date_updated": "2026-12-02",
+    "utc": 1796242659.1666348,
+    "recorder_sha256": "03887947c303060f770783a72119b16a9694bb194de981b8a61d3c7c1052e105"
+  },
+  "remote_directory": "/home/dan/BlinkDVR/.deployment-checks/pi-throughput-20261202/overnight-20261202",
+  "measurement": "Completed clips and clips/hour, all terminal unfinished analyses, supported PC-return interruptions, memory-guard evidence, DB-busy warnings, offline-only controller latency/errors",
+  "production_threads": "1/1/1",
+  "production_cpu_quota_percent": 100,
+  "production_rss_guard_mib": 1536,
+  "recognition_settings_unchanged": true,
+  "production_services_restarted": false,
+  "collector_read_only": true,
+  "baselines": [
+    {
+      "night": "2026-11-30 to 2026-12-01",
+      "accepted": 17,
+      "hours": 17.161495144168537,
+      "clips_per_hour": 0.9905896809798992,
+      "analysis_failures": 4,
+      "failure_measure": "Explicit animal-analysis errors; full unfinished-lease audit unavailable",
+      "pc_return_interruptions": 1,
+      "database_busy_warnings": 3193,
+      "controller_pc_absent": null,
+      "window_definition": "First Pi worker launch to interruption when PC returned; reconstructed from journal, not a sampled PC-power interval"
+    },
+    {
+      "night": "2026-12-01 to 2026-12-02",
+      "accepted": 6,
+      "hours": 16.392594909270603,
+      "clips_per_hour": 0.36601892703435157,
+      "analysis_failures": 30,
+      "failure_measure": "Unfinished lease attempts before morning PC return",
+      "pc_return_interruptions": 1,
+      "confirmed_memory_guard_events": 15,
+      "database_busy_warnings": 0,
+      "controller_pc_absent": {
+        "requests": 6393,
+        "errors": 0,
+        "median_seconds": 0.008096736040897667,
+        "p95_seconds": 0.08352603891398758,
+        "max_seconds": 0.437046071048826,
+        "over_two_seconds": 0
+      },
+      "window_definition": "First Pi worker launch to morning PC return",
+      "offline_sampled_hours": 16.38344676713149
+    }
+  ],
+  "regression": {
+    "passed": true,
+    "generic_lostlease_not_normal_return": true,
+    "memory_precedes_coincident_return": true,
+    "return_requires_independent_evidence": true,
+    "all_terminal_aborts_counted": true,
+    "unknown_exposure_excluded": true,
+    "completions_in_monitoring_gaps_excluded": true,
+    "two_prior_nights_compared": true,
+    "warning_scopes_separate": true,
+    "offline_http_only": true,
+    "stable_return_gate": true
+  },
+  "live_preflight": {
+    "sampled_at_utc": 1796243142.6169288,
+    "controller": {
+      "requests": 56,
+      "errors": 0,
+      "median_seconds": 0.007441596942953765,
+      "p95_seconds": 0.1043618549592793,
+      "max_seconds": 0.20587616506963968,
+      "over_two_seconds": 0
+    },
+    "operating_conditions": {
+      "peak_temperature_c": 64.27,
+      "minimum_available_mib": 5852.23828125,
+      "peak_sampled_worker_tree_mib": 0.0,
+      "throttling_values": [
+        "throttled=0x0"
+      ],
+      "liveview_active_samples": 0,
+      "recording_active_samples": 0,
+      "settings_unchanged": true,
+      "catalog_read_errors": 0,
+      "journal_read_errors": 0,
+      "minimum_queued_jobs": null
+    },
+    "alerts": []
+  },
+  "completion": "After at least one hour of PC-helper absence, finalize when PC-helper presence has returned for five minutes; maximum collection 30 hours.",
+  "limitations": [
+    "PC absence uses the unchanged helper lease/recent-acceptance grace rule, not a physical power sensor.",
+    "Offline exposure counts only contiguous observed false/false intervals; gaps and unknown samples are excluded. Worker-window rates match the historical method separately.",
+    "Failure totals include every terminal nonaccepted lease except separately supported PC-return interruptions. Generic LostLease never establishes a normal return.",
+    "Return attribution has sampling uncertainty; raw leases, journal and two-second guard observations are retained for audit.",
+    "Memory guard status is polled every two seconds, RSS recorded every ten seconds; briefer peaks/events can still be missed.",
+    "Historical first-night failure coverage is explicit errors only; full unfinished-lease totals are unavailable. Its continuous controller-latency baseline is also unavailable.",
+    "Compare rates as observed workloads: clip mix, queue availability, active cameras and network/cloud conditions may differ.",
+    "DB-warning comparisons use standby-unit scope; all three service scopes are additionally reported.",
+    "This collector never claims/requeues clips, changes production settings, starts/stops cameras, or alters recognition, recordings or human confirmations."
+  ]
+}

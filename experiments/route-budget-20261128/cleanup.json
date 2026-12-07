@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "private_units_stopped": true,
+  "units": {
+    "blink-offline-route-budget-20261128-controls-2.service": "Result=success\nMemoryPeak=[not set]\nCPUUsageNSec=[not set]\nActiveState=inactive\n",
+    "blink-offline-route-budget-final-20261128-controls.service": "Result=success\nMemoryPeak=[not set]\nCPUUsageNSec=[not set]\nActiveState=inactive\n",
+    "blink-offline-route-budget-main-20261128.service": "Result=success\nMemoryPeak=[not set]\nCPUUsageNSec=[not set]\nActiveState=inactive\n"
+  }
+}

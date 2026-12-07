@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "utc": 1795996281.5224695,
+  "services": {
+    "blink-dvr.service": "MainPID=1039968\nNRestarts=0\nActiveState=active\n",
+    "blink-identity.service": "MainPID=1039994\nNRestarts=0\nActiveState=active\n",
+    "blink-pi-standby.service": "MainPID=1040473\nNRestarts=0\nActiveState=active\n"
+  },
+  "live_config_and_policy_unchanged": true,
+  "standby": {
+    "version": "1.0.1",
+    "date_updated": "2026-11-26",
+    "state": "standby",
+    "updated_at": 1795996271.8977795,
+    "model_process_started": false
+  },
+  "three_excluded_features_off": true,
+  "live_clip_analysis_unchanged": true,
+  "live_requeue": false
+}

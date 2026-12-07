@@ -1,0 +1,322 @@
+--- a/portable_video.py
++++ b/portable_video.py
+@@ -1,4 +1,4 @@
+-"""Opt-in, exact cross-platform source rendering. Never accepts pixel tolerances."""
++"""Exact source rendering 1.0.1, 2026-12-06; optional replay-local frame reuse."""
+ import os,subprocess,shutil,tempfile,math,re
+ from contextvars import ContextVar
+ from functools import wraps
+@@ -148,6 +148,9 @@
+                     self._stop();raise ValueError('Planned source frame could not be decoded')
+                 parts.append(chunk);remaining-=len(chunk)
+             pixels=b''.join(parts)
++            from replay_frame_cache import reader_cache
++            shared=reader_cache(self)
++            if shared is not None:shared.put(at,pixels)
+             if scope is not None and at in(0,endpoint)and at not in scope['frames']and scope['bytes']+len(pixels)<=64*1024**2:
+                 scope['frames'][at]=pixels;scope['bytes']+=len(pixels)
+             self._plan_pos+=1
+@@ -173,6 +176,14 @@
+         if type(index) is not int or index<0:raise ValueError('Invalid portable frame index')
+         if index>=self.health.usable_frames:raise ValueError('Frame is outside the verified source prefix')
+         self._reading_started=True
++        from replay_frame_cache import reader_cache
++        shared=reader_cache(self)
++        if shared is not None:
++            pixels=shared.get(index)
++            if pixels is not None:
++                if self.checkpoint:self.checkpoint()
++                import numpy as np
++                return np.frombuffer(pixels,dtype=np.uint8).reshape(self.height,self.width,3)
+         if self._plan is not None and index not in self._plan_set:
+             # A dynamic caller may ask for more; restart the original renderer.
+             self._stop();self._plan=None;self._plan_set=None;self._selector=None
+@@ -194,6 +205,7 @@
+                 if not chunk:raise ValueError('Portable source frame could not be decoded')
+                 chunks.append(chunk);remaining-=len(chunk)
+             pixels=b''.join(chunks)
++            if shared is not None:shared.put(self.next_index,pixels)
+             if scope is not None and self.next_index in(0,min(self.health.usable_frames-1,round(self.capture.get(self.cv2.CAP_PROP_FPS)*8)))and self.next_index not in scope['frames']and scope['bytes']+len(pixels)<=64*1024**2:
+                 scope['frames'][self.next_index]=pixels;scope['bytes']+=len(pixels)
+             self.next_index+=1
+--- a/pc_helper_route_transfer.py
++++ b/pc_helper_route_transfer.py
+@@ -71,8 +71,11 @@
+             raise ValueError('Presence feature mismatch')
+     return tracks
+ 
++from replay_frame_cache import replay_frames
++
+ @scoped_decode
+ @scoped_decode
++@replay_frames
+ def replay(packet,observations,manifest,video,references,*,identity_db=None):
+     """Return controller-created groups, after replay on pinned ORIGINAL pixels."""
+     if os.environ.get('BLINK_ANIMAL_REVIEW_ROUTES')!='1' or manifest['contract']!=CONTRACT:raise ValueError('Route replay is disabled')
+--- a/identity_candidates.py
++++ b/identity_candidates.py
+@@ -1,4 +1,4 @@
+-"""Household-specific candidate ranking. Cats remain possibilities, never confirmations."""
++"""Candidate ranking 1.0.1, 2026-12-06: fresh-row keyed preparation reuse."""
+ import hashlib,json,math
+ _CACHE={}
+ def rank_candidates(conn,kind,model,vector,exclude_clip=None,*,prepared_head=False):
+@@ -9,18 +9,20 @@
+   FROM identity_samples s JOIN identities i USING(identity_id) LEFT JOIN clip_detections d USING(detection_id)
+   WHERE i.active=1 AND i.subject_type=? AND s.model_version=? AND s.quality_score>=.2
+   AND (s.detection_id IS NULL OR (d.confirmed=1 AND d.catalog_id NOT IN (SELECT catalog_id FROM evaluation_excluded_clips))) ORDER BY s.sample_id LIMIT2000'''.replace('LIMIT2000','LIMIT 2000'),(kind,model)))
+- rows=[]
+- for row in raw:
+-  if exclude_clip is not None and row['catalog_id']==exclude_clip:continue
+-  try:v=normalized(json.loads(row['embedding']))
+-  except (TypeError,ValueError):continue
+-  if len(v)==384:rows.append((row,np.array(v)))
+- names=sorted({r['identity_id'] for r,v in rows})
+- if len(names)<2 or len(rows)<6:return []
+- key=hashlib.sha256(repr([(r['sample_id'],r['identity_id'],r['catalog_id'],r['embedding'],r['name']) for r,v in rows]).encode()).hexdigest()
++ raw=[r for r in raw if exclude_clip is None or r['catalog_id']!=exclude_clip]
++ # Always query current eligibility/data first. Cache only deterministic
++ # preparation, never catalog decisions, and retain the original math/order.
++ key=hashlib.sha256(repr([(r['sample_id'],r['identity_id'],r['catalog_id'],r['embedding'],r['name'])for r in raw]).encode()).hexdigest()
+  cachekey=(kind,model,key)
+  if cachekey in _CACHE:head=_CACHE[cachekey]
+  else:
++  rows=[]
++  for row in raw:
++   try:v=normalized(json.loads(row['embedding']))
++   except (TypeError,ValueError):continue
++   if len(v)==384:rows.append((row,np.array(v)))
++  names=sorted({r['identity_id'] for r,v in rows})
++  if len(names)<2 or len(rows)<6:return []
+   from collections import Counter
+   counts=Counter((r['identity_id'],r['catalog_id'] if r['catalog_id'] is not None else 'photo:'+str(r['sample_id'])) for r,v in rows)
+   sources={n:len({source for identity,source in counts if identity==n}) for n in names};w=np.array([1/(sources[r['identity_id']]*counts[(r['identity_id'],r['catalog_id'] if r['catalog_id'] is not None else 'photo:'+str(r['sample_id']))]) for r,v in rows]);w*=len(w)/w.sum()
+--- a/animal_review_routes.py
++++ b/animal_review_routes.py
+@@ -486,7 +486,8 @@
+     # Improve local contrast only for point tracking. Detection, foreground
+     # masks and published crop bytes all use the original frames.
+     contrast = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
+-    motion_frames = frame_stores.bank()if frame_stores is not None else{}
++    # Exact hot-bank budget 1.0.0, 2026-12-06; calculations/order unchanged.
++    motion_frames = frame_stores.bank('motion')if frame_stores is not None else{}
+     for i,frame in frames.items():motion_frames[i]=contrast.apply(frame)
+     route_limit=64 if portable_source() else 48
+     routes = []
+--- a/route_frame_store.py
++++ b/route_frame_store.py
+@@ -1,4 +1,4 @@
+-"""Exact bounded route-frame storage 1.0.0, 2026-12-02.
++"""Exact bounded route-frame storage 1.1.0, 2026-12-06.
+ 
+ The default remains ordinary in-memory dictionaries. Pi may spool immutable
+ grayscale arrays to private temporary files, keeping only a bounded LRU in RSS.
+@@ -9,23 +9,33 @@
+ from pathlib import Path
+ import hashlib,os,tempfile
+ import numpy as np
+-VERSION='1.0.0'
+-UPDATED='2026-12-02'
++VERSION='1.1.0'
++UPDATED='2026-12-06'
+ 
+ class ExactFrameMap(MutableMapping):
+-    def __init__(self,limit_bytes,directory=None):
++    def __init__(self,limit_bytes,directory=None,*,lazy=False):
+         self.limit_bytes=limit_bytes
+         self.directory=tempfile.TemporaryDirectory(prefix='blink-route-frames-',dir=directory)
+         self.root=Path(self.directory.name)
+         self.entries=OrderedDict();self.cache=OrderedDict();self.cache_bytes=0
+-        self.peak_cache_bytes=0;self.loads=0;self.closed=False
++        self.peak_cache_bytes=0;self.loads=0;self.closed=False;self.lazy=lazy;self.writes=0;self.written_bytes=0
++    def _persist(self,key,array):
++        shape,size,digest=self.entries[key]
++        if digest is not None:return
++        view=memoryview(array);file=self.root/(str(key)+'.gray');stage=file.with_suffix('.partial')
++        with stage.open('wb')as stream:
++            if stream.write(view)!=array.nbytes:raise OSError('Incomplete frame write')
++        os.replace(stage,file);self.entries[key]=(shape,size,hashlib.sha256(view).digest());self.writes+=1;self.written_bytes+=size
+     def _remember(self,key,array):
+         previous=self.cache.pop(key,None)
+         if previous is not None:self.cache_bytes-=previous.nbytes
+         if array.nbytes<=self.limit_bytes:
+             self.cache[key]=array;self.cache_bytes+=array.nbytes
+         while self.cache_bytes>self.limit_bytes:
+-            _,old=self.cache.popitem(last=False);self.cache_bytes-=old.nbytes
++            old_key,old=next(iter(self.cache.items()))
++            if self.lazy:self._persist(old_key,old)
++            self.cache.popitem(last=False);self.cache_bytes-=old.nbytes
++        if array.nbytes>self.limit_bytes and self.lazy:self._persist(key,array)
+         self.peak_cache_bytes=max(self.peak_cache_bytes,self.cache_bytes)
+         return array
+     def __setitem__(self,key,value):
+@@ -33,18 +43,16 @@
+         if type(key)is not int or not 0<=key<5400:raise ValueError('Invalid frame index')
+         source=np.asarray(value)
+         if source.dtype!=np.uint8 or source.ndim!=2:raise ValueError('Expected exact uint8 grayscale frame')
+-        array=np.array(source,copy=True,order='C');view=memoryview(array)
+-        file=self.root/(str(key)+'.gray');stage=file.with_suffix('.partial')
+-        with stage.open('wb')as stream:
+-            if stream.write(view)!=array.nbytes:raise OSError('Incomplete frame write')
+-        os.replace(stage,file)
+-        self.entries[key]=(array.shape,array.nbytes,hashlib.sha256(view).digest())
++        array=np.array(source,copy=True,order='C')
++        self.entries[key]=(array.shape,array.nbytes,None)
++        if not self.lazy:self._persist(key,array)
+         array.flags.writeable=False;self._remember(key,array)
+     def __getitem__(self,key):
+         if self.closed:raise ValueError('Frame store closed')
+         if key in self.cache:
+             array=self.cache.pop(key);self.cache[key]=array;return array
+         shape,size,digest=self.entries[key];file=self.root/(str(key)+'.gray')
++        if digest is None:raise ValueError('Unspilled frame cache entry unavailable')
+         if file.stat().st_size!=size:raise ValueError('Stored source frame length changed')
+         array=np.fromfile(file,dtype=np.uint8)
+         if array.nbytes!=size or hashlib.sha256(memoryview(array)).digest()!=digest:
+@@ -54,7 +62,7 @@
+     def __delitem__(self,key):
+         del self.entries[key];old=self.cache.pop(key,None)
+         if old is not None:self.cache_bytes-=old.nbytes
+-        (self.root/(str(key)+'.gray')).unlink()
++        (self.root/(str(key)+'.gray')).unlink(missing_ok=True)
+     def __iter__(self):return iter(self.entries)
+     def __len__(self):return len(self.entries)
+     def __contains__(self,key):return key in self.entries
+@@ -66,16 +74,24 @@
+ class FrameStores:
+     def __init__(self):
+         value=os.environ.get('BLINK_ROUTE_FRAME_CACHE_MB','0')
+-        if value not in('0','32','64','96','128'):raise ValueError('Invalid exact frame-cache budget')
++        if value not in('0','32','64','96','128','256'):raise ValueError('Invalid exact frame-cache budget')
+         self.limit=int(value)*1024**2;self.banks=[]
++        motion=os.environ.get('BLINK_ROUTE_MOTION_CACHE_MB',value)
++        if motion not in('0','32','64','96','128','256','512'):raise ValueError('Invalid exact motion-frame cache budget')
++        self.motion_limit=int(motion)*1024**2
++        lazy=os.environ.get('BLINK_ROUTE_LAZY_MOTION_SPILL','0')
++        if lazy not in('0','1'):raise ValueError('Invalid exact motion-frame spill mode')
++        self.lazy_motion=lazy=='1'
+         self.directory=os.environ.get('BLINK_ROUTE_FRAME_SPOOL_DIR')or None
+         if self.limit and self.directory:
+             path=Path(self.directory)
+             if path.is_symlink():raise ValueError('Frame spool root must not be a symlink')
+             path.mkdir(parents=True,exist_ok=True)
+-    def bank(self):
+-        if not self.limit:return {}
+-        bank=ExactFrameMap(self.limit,self.directory);self.banks.append(bank);return bank
++    def bank(self,role=None):
++        if role not in(None,'motion'):raise ValueError('Unknown frame bank role')
++        limit=self.motion_limit if role=='motion' else self.limit
++        if not limit:return {}
++        bank=ExactFrameMap(limit,self.directory,lazy=self.lazy_motion and role=='motion');self.banks.append(bank);return bank
+     def __enter__(self):return self
+     def __exit__(self,*exc):
+         try:
+@@ -87,4 +103,4 @@
+                 try:
+                     import ctypes
+                     trim=ctypes.CDLL(None).malloc_trim;trim.argtypes=[ctypes.c_size_t];trim.restype=ctypes.c_int;trim(0)
+-                except(AttributeError,OSError):pass
++                except(AttributeError,OSError,TypeError):pass
+--- /dev/null
++++ b/replay_frame_cache.py
+@@ -0,0 +1,100 @@
++"""Exact replay-local source frame reuse 1.1.0, 2026-12-06.
++
++Only original renderer bytes are retained, never decoded helper evidence.
++256MiB RAM and1GiB spill bounds; no reuse across replay attempts.
++"""
++from pathlib import Path
++from contextvars import ContextVar
++from collections import OrderedDict
++from functools import wraps
++import hashlib,os,tempfile
++VERSION='1.1.0';UPDATED='2026-12-06'
++_scope=ContextVar('pi_exact_replay_frames',default=None)
++
++class FrameCache:
++ def __init__(self,path,wanted,ram=256*1024**2,disk=1024*1024**2,directory=None):
++  self.path=str(Path(path).resolve());self.wanted=frozenset(wanted);self.key=None
++  self.ram=ram;self.disk=disk;self.entries={};self.hot=OrderedDict();self.hot_bytes=0;self.disk_bytes=0
++  self.temp=tempfile.TemporaryDirectory(prefix='blink-replay-original-',dir=directory);self.root=Path(self.temp.name)
++  self.hits=0;self.stored=0
++ def put(self,index,pixels):
++  if index not in self.wanted or index in self.entries:return
++  pixels=bytes(pixels);size=len(pixels);victims=[];freed=0
++  if size<=self.ram:
++   for key,value in self.hot.items():
++    if self.hot_bytes-freed+size<=self.ram:break
++    victims.append((key,value));freed+=len(value)
++   if self.disk_bytes+freed>self.disk:return
++   for key,value in victims:
++    self.spill(key,value);self.hot.pop(key);self.hot_bytes-=len(value)
++   self.entries[index]=(size,hashlib.sha256(pixels).digest(),None);self.hot[index]=pixels;self.hot_bytes+=size
++  else:
++   if self.disk_bytes+size>self.disk:return
++   self.entries[index]=(size,hashlib.sha256(pixels).digest(),None);self.spill(index,pixels)
++  self.stored+=1
++ def spill(self,index,pixels):
++  file=self.root/(str(index)+'.bgr')
++  with file.open('xb')as f:
++   if f.write(pixels)!=len(pixels):raise OSError('Incomplete replay-frame write')
++  size,digest,_=self.entries[index];self.entries[index]=(size,digest,file.stat().st_mtime_ns);self.disk_bytes+=size
++ def get(self,index):
++  if index not in self.entries:return None
++  pixels=self.hot.get(index)
++  if pixels is None:
++   size,digest,mtime=self.entries[index];file=self.root/(str(index)+'.bgr');stamp=file.stat()
++   if stamp.st_size!=size or stamp.st_mtime_ns!=mtime:raise ValueError('Replay frame bytes changed')
++   pixels=file.read_bytes()
++   if len(pixels)!=size or hashlib.sha256(pixels).digest()!=digest:raise ValueError('Replay frame bytes changed')
++   # A sequential second pass must not evict its unread warm frames.
++  self.hits+=1;return pixels
++ def close(self):
++  self.hot.clear();self.entries.clear();self.hot_bytes=0;self.temp.cleanup()
++
++def replay_frames(function):
++ @wraps(function)
++ def wrapped(packet,observations,manifest,video,*args,**kwargs):
++  if os.environ.get('BLINK_PI_REPLAY_FRAME_CACHE')!='1':return function(packet,observations,manifest,video,*args,**kwargs)
++  proof=packet.get('route_evidence')or{}
++  if not isinstance(proof,dict):return function(packet,observations,manifest,video,*args,**kwargs)
++  if not proof.get('details'):return function(packet,observations,manifest,video,*args,**kwargs)
++  data=proof.get('data')or{}
++  if not isinstance(data,dict):return function(packet,observations,manifest,video,*args,**kwargs)
++  count=data.get('count');fps=data.get('fps')
++  if type(count)is not int or not 1<=count<=5400 or not isinstance(fps,(int,float))or not .01<=fps<=120:
++   return function(packet,observations,manifest,video,*args,**kwargs)
++  # These are performance hints only. Every source/crop/route check still runs.
++  step=max(1,round(fps*.5));wanted={i for i in range(0,count,2)if i%step<2}|{0,count-1,min(count-1,round(fps*8))}
++  items=list(observations)+list(proof.get('details')or[])+list(proof.get('native')or[])
++  if any(not isinstance(i,dict)or not isinstance(i.get('views',[]),list)for i in items):return function(packet,observations,manifest,video,*args,**kwargs)
++  for item in items:
++   for v in [item]+list(item.get('views')or[]):
++    if not isinstance(v,dict):continue
++    t=v.get('crop_seconds',v.get('seconds'))
++    if isinstance(t,(int,float))and 0<=t<count/fps:wanted.add(round(t*fps))
++  proposals=data.get('proposals')or[]
++  if not isinstance(proposals,list):return function(packet,observations,manifest,video,*args,**kwargs)
++  proposal_frames={q['frame']for q in proposals if isinstance(q,dict)and type(q.get('frame'))is int and 0<=q['frame']<count}
++  # Newly recovered detail candidates can need dense bridge frames later.
++  # Retain a conservative original-pixel superset; no bridge is authorized here.
++  for item in items:
++   if item.get('embedding'):continue
++   for t in(item.get('first_seen_seconds'),item.get('crop_seconds')):
++    if type(t)not in(int,float)or not 0<=t<count/fps:continue
++    end=round(t*fps);start=max(0,int(__import__('math').ceil(end-3*fps)))
++    wanted.update(i for i in range(start,end+1)if i%2==0)
++    wanted.add(end);wanted.update(i for i in proposal_frames if start<=i<=end)
++  wanted={i for i in wanted if 0<=i<count}
++  cache=FrameCache(video,wanted,directory=os.environ.get('BLINK_ROUTE_FRAME_SPOOL_DIR')or None);token=_scope.set(cache)
++  try:return function(packet,observations,manifest,video,*args,**kwargs)
++  finally:
++   try:cache.close()
++   finally:_scope.reset(token)
++ return wrapped
++
++def reader_cache(reader):
++ cache=_scope.get()
++ if cache is None or cache.path!=str(Path(reader.path).resolve()):return None
++ h=reader.health;exe=Path(reader.executable).resolve();stamp=exe.stat()
++ key=(h.source_sha256,h.source_frames,h.usable_frames,str(exe),stamp.st_size,stamp.st_mtime_ns,reader.width,reader.height,reader.capture.get(reader.cv2.CAP_PROP_FPS))
++ if cache.key is None:cache.key=key
++ return cache if cache.key==key else None

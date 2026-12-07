@@ -1,0 +1,12 @@
+[
+  {
+    "catalog_id": 40019,
+    "seconds": 139.22666574898176,
+    "receipt": {
+      "status": "accepted",
+      "duplicate": false
+    },
+    "idempotent_replay": true,
+    "detector_evidence_reused": true
+  }
+]

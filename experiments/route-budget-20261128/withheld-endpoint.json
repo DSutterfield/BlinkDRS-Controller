@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "normal_edge_links": 1,
+  "clear_return_endpoint_feature_withheld": true,
+  "abstained_without_clear_endpoint": true,
+  "owners_unchanged": true,
+  "no_wrong_animal_join": true,
+  "source_pixels_changed": false
+}

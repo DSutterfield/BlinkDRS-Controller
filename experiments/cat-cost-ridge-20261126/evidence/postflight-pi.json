@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "services_unchanged": {
+    "blink-dvr.service": [
+      "MainPID=87001",
+      "NRestarts=0",
+      "ActiveState=active"
+    ],
+    "blink-identity.service": [
+      "MainPID=87026",
+      "NRestarts=0",
+      "ActiveState=active"
+    ],
+    "blink-pi-standby.service": [
+      "MainPID=235723",
+      "NRestarts=0",
+      "ActiveState=active"
+    ]
+  },
+  "health": {
+    "status": "ok",
+    "controller": "blink-controller",
+    "api_version": "1",
+    "blink_connected": true,
+    "internet_reachable": true,
+    "network_recovery": {
+      "state": "recovered",
+      "message": "The Pi's internet connection is restored.",
+      "internet_reachable": true,
+      "updated_at": 1795744681.829083
+    },
+    "blink_cloud_reachable": true,
+    "last_poll_success_at": "2026-11-27T01:56:38.839557+00:00",
+    "last_poll_error": null,
+    "archive_available": true,
+    "archive_mount_present": true,
+    "archive_path": "/home/dan/BlinkDVR",
+    "disk_total_bytes": 3936786309120,
+    "disk_used_bytes": 86187978752,
+    "disk_free_bytes": 3650544029696,
+    "catalog_available": true,
+    "camera_count": 13
+  },
+  "jobs": {
+    "done": 5693,
+    "failed": 46
+  },
+  "latest": [
+    "263300170",
+    "2026-11-27T01:22:19+00:00",
+    "done"
+  ],
+  "source_pins": 158,
+  "max_slots": 3,
+  "three_excluded_features_off": true,
+  "live_writes": 0
+}

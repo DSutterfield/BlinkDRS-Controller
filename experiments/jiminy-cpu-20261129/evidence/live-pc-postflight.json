@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "live_config_sha256": "ac5f09217909d51451b0ce33a80076559c8357ece9e5adc794216d1045b33fa7",
+  "unchanged_since_prior_test": true,
+  "supervisor": 12480,
+  "slots": [
+    1204,
+    11468,
+    12648
+  ],
+  "source_pins": 162
+}

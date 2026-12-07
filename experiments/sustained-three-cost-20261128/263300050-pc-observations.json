@@ -1,0 +1,68 @@
+[
+  {
+    "key": "0:Cat:[1332, 640, 1398, 693]",
+    "subject_type": "Cat",
+    "confidence": 0.5541715025901794,
+    "first_seen_seconds": 0.0,
+    "last_seen_seconds": 0.0,
+    "_review_link_keys": [
+      "0:Cat:[1332, 640, 1398, 693]",
+      "116:Cat:[1314, 612, 1396, 689]"
+    ]
+  },
+  {
+    "key": "29:Cat:[513, 665, 651, 785]",
+    "subject_type": "Dog",
+    "confidence": 0.7721256613731384,
+    "first_seen_seconds": 0.9652123893805309,
+    "last_seen_seconds": 2.895637168141593,
+    "_review_link_keys": [
+      "145:Dog:[481, 662, 640, 779]",
+      "29:Cat:[513, 665, 651, 785]",
+      "443:Cat:[63, 671, 192, 702]"
+    ]
+  },
+  {
+    "key": "116:Cat:[1314, 612, 1396, 689]",
+    "subject_type": "Cat",
+    "confidence": 0.5560718178749084,
+    "first_seen_seconds": 3.8608495575221236,
+    "last_seen_seconds": 3.8608495575221236,
+    "_review_link_keys": [
+      "0:Cat:[1332, 640, 1398, 693]",
+      "116:Cat:[1314, 612, 1396, 689]"
+    ]
+  },
+  {
+    "key": "116:Cat:[385, 364, 472, 432]",
+    "subject_type": "Cat",
+    "confidence": 0.40213096141815186,
+    "first_seen_seconds": 3.8608495575221236,
+    "last_seen_seconds": 3.8608495575221236,
+    "_review_link_keys": null
+  },
+  {
+    "key": "145:Dog:[481, 662, 640, 779]",
+    "subject_type": "Dog",
+    "confidence": 0.7326439619064331,
+    "first_seen_seconds": 4.826061946902654,
+    "last_seen_seconds": 13.512973451327433,
+    "_review_link_keys": [
+      "145:Dog:[481, 662, 640, 779]",
+      "29:Cat:[513, 665, 651, 785]",
+      "443:Cat:[63, 671, 192, 702]"
+    ]
+  },
+  {
+    "key": "443:Cat:[63, 671, 192, 702]",
+    "subject_type": "Dog",
+    "confidence": 0.7495836615562439,
+    "first_seen_seconds": 14.744451327433628,
+    "last_seen_seconds": 14.744451327433628,
+    "_review_link_keys": [
+      "145:Dog:[481, 662, 640, 779]",
+      "29:Cat:[513, 665, 651, 785]",
+      "443:Cat:[63, 671, 192, 702]"
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+# Offline analysis cost: 263320183 — November 28, 2026
+
+Result: two exact-computation optimizations pass fresh inference, native controller publication and one-confirmation-per-animal tests on private copies. NOT deployed or committed.
+
+Changes: memoize nearest seed distances during the existing greedy selection, preserving selected evidence and order. For owned CPU float32 SSD inputs with the pinned uniform 0.5 normalization, use scalar subtract/divide kernels; all other cases keep the existing guarded implementation. No model, sampling, route threshold, thread-count, cache-size, integrity-check or recovery-budget change.
+
+Performance, profiled isolated helper under three normally active live slots (model load/compile excluded): adjacent unchanged baseline 416.1 seconds wall / 612.8 CPU-seconds; candidate runs 385.7 / 558.2 and 328.3 / 499.9. Observed candidate wall improvement 7–21%, CPU 9–18%, but normal live workload makes timings variable. Initial diagnostic baseline was 292.7 / 446.9 under lighter conditions: these measurements do not establish a guaranteed throughput gain, nor compare directly with the previous 737-second live lease. Targeted normalization plus seed selection fell from 12.8 to 1.4 seconds in the first candidate comparison. All neural inference counts unchanged; final packet byte-identical to baseline.
+
+Quality: 18 crops, including 15 animal crops across three distinct paths: light Dog5, dark Dog6, Cat4. Three Person crops remain separate. All 16 original native crops and their JPEGs retained. Native Coordinator accepted the fresh packet from source video and rejected no integrity guards; repeated submission was idempotent. Three native assign_identity calls on the copied catalog finished all three animals; other paths and images unchanged, rescoring zero. This checks path completion/type, not correct individual-name recognition or actual Windows clicks. Compared with individually confirming all 15 animal crops, saves 12 confirmations; original 13 native animal crops would save 10.
+
+140 final regressions passed, including new empty-anchor/tie-distance ordering and scalar FP32 parity, stride, default/nondefault normalization, ownership/model-fence/cache tests. One preliminary test attempt encountered sandbox TEMP database permissions; rerun in a private workspace TEMP directory passed.
+
+Rejected: pruning seemingly redundant bridge searches split the Cat's first crop, so fully reverted. A larger feature cache added no hits; fewer proposal threads slowed inference. Neither included. Only animal_review_routes.py and ssd_preprocess.py differ from deployed source in this candidate. Two seed regressions and three scalar regressions saved to repository tests.
+
+Postflight: live PC config and all162 installed pins unchanged; same supervisor/three worker PIDs. Pi source pins unchanged, C1.2.125/H1.0.53, DVR/identity/standby active with unchanged PIDs and zero restarts; Cloud reachable. Automatic zoom, shadow adjustment and 35931 recovery fallback remain OFF. No live queue/review/config writes, restarts or deployment this task.
+
+Next: packaged Windows/Pi regression/load check with older crossing/shadow controls before deployment; bump affected component versions before building a deployable bundle. Prepared Pi private source-validation scripts were not run during this task; the native publication check here ran on Windows with the pinned decoder. Existing deployed changes in the working tree are preserved. Do not restore old catalogs over current reviews.

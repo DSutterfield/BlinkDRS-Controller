@@ -1,0 +1,25 @@
+{
+  "completed": true,
+  "deployed": false,
+  "committed": false,
+  "physical_path_confirmations_passed": true,
+  "animal_crops": 31,
+  "animals": 14,
+  "confirmations": 14,
+  "confirmations_saved_vs_crop_by_crop": 17,
+  "startup_passed": true,
+  "three_private_slots_passed": true,
+  "pi_standby_completion_and_real_handoff_passed": true,
+  "strict_typing_background_gate_passed": false,
+  "all_owned_test_processes_stopped": true,
+  "live_helpers_unchanged": true,
+  "excluded_features_off": true,
+  "performance": {
+    "wall_seconds": 25.904255028366798,
+    "pc_cpu_seconds": 16.61086560518148,
+    "pi_rpc_cpu_seconds": 33.749956484425894,
+    "combined_cpu_seconds": 19.890990228427686,
+    "clips_per_hour": -20.574566778962666
+  },
+  "recommendation": "Keep identification offline; reduce added cost before controlled deployment. Retain historical Unknown/background cases as follow-up controls."
+}

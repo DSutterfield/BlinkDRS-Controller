@@ -1,0 +1,18 @@
+#format: frame checksums
+#version: 2
+#hash: SHA256
+#extradata 0,                              42, 9425e368d4bbd0a65dcda0b3c00dee38452888c85daa1aa4fe44a8fbebf6feda
+#software: Lavf63.1.100
+#tb 0: 1/1000
+#media_type 0: video
+#codec_id 0: h264
+#dimensions 0: 1920x1080
+#sar 0: 1/1
+#stream#, dts,        pts, duration,     size, hash
+0,          0,          0,       66,   163762, 74825cb252bc1ea00316ec00db083be6aa4387767fab6f03290a7c7a59785ce5
+0,         66,         66,       67,    34316, 4029ec4073081eb00fd2822d6946d4d4cbbb0c1eac2e7c7fc15ee10774ecebdb
+0,        133,        133,       66,    62367, f7ba5772b91cb245bc79ececa7efd108bafccdcce04a9bc35324fad0851bc992
+0,        199,        199,       67,    46534, 5d796695ac5791766a69e196bb090eaf48171a9496e81a6b0ab4a80001932dc1
+0,        266,        266,       67,    44748, b0fe8f633b516385d06baa927302eb2a8b7e63b2de53df2b10c16ab341dbf595
+0,        333,        333,       66,    42755, e9919d0b5e4ba5e69b83333353f5e8b573b89c55b8cede95a1dce9a8b10f515f
+0,        399,        399,        5,    14886, 434b470d99083d5f7a5c8423c1b1fc8da60ea3382ef84f31baa6506d9bb2f1a9
