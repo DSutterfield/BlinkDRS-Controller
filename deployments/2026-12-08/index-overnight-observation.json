@@ -1,0 +1,43 @@
+{
+  "component": "overnight_observer",
+  "version": "1.0.0",
+  "date_updated": "2026-12-08",
+  "utc": 1796755757.563643,
+  "config": {
+    "version": "1.0.0",
+    "date_updated": "2026-12-08",
+    "timezone": "America/Chicago",
+    "db": "/home/dan/BlinkDVR/blink_catalog.db",
+    "window_start_local": "2026-12-08T20:00:00-06:00",
+    "window_end_local": "2026-12-09T07:16:48.192515-06:00",
+    "window_start_utc": 1796781600.0,
+    "window_end_utc": 1796822208.192515,
+    "stop_utc": 1796824800.0,
+    "pi_threads": 1,
+    "dell_workers": 3,
+    "read_only": true,
+    "sampling_seconds": 60,
+    "latency_path": "Pi loopback; separate from prior morning LAN probes",
+    "baseline_overnight_memory_latency_series_available": false
+  },
+  "observer_sha256": "aff21715c91c1defa01b5dc274b457c096c14082c69dbdc68923bc4a9e31baa2",
+  "service_sha256": "a96951ea31902a8fb666ea080bf26db64f37cc58365d672b69761af6213f30fb",
+  "service_path": "/etc/systemd/system/blink-index-overnight-20261208.service",
+  "service_status": "MainPID=25770\nNRestarts=0\nActiveState=active\n",
+  "last_sample": {
+    "utc": 1796755742.8228464,
+    "in_window": false,
+    "health_ok": true
+  },
+  "archive_directory": "/home/dan/BlinkDVR/.deployment-checks/index-overnight-20261208",
+  "production_settings_unchanged": true,
+  "read_only_catalog": true,
+  "automation_id": "0803100d-ecfa-4c5d-8111-7f38cd453ebf",
+  "baseline_note": "Frozen audit: 171 Dell accepted; 15.1595/hour; 9 failed; 24 returned attempts; 0 database-busy warnings. Prior overnight memory/latency series unavailable.",
+  "observer_repository_path": "tools/observations/overnight_index_observer.py",
+  "service_repository_path": "deploy/observations/blink-index-overnight-20261208.service",
+  "observer_line_endings": "CRLF",
+  "service_line_endings": "CRLF",
+  "followup_local": "2026-12-09T08:00:00-06:00",
+  "followup_schedule_verified": true
+}

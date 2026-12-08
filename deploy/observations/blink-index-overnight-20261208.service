@@ -1,0 +1,20 @@
+# BlinkDRS one-night observer 1.0.0, updated 2026-12-08.
+[Unit]
+Description=BlinkDRS matched overnight index observation (ends 2026-12-09 08:00 CST)
+After=network-online.target blink-dvr.service
+RequiresMountsFor=/home/dan/BlinkDVR
+[Service]
+Type=simple
+User=dan
+ExecStart=/usr/bin/python3 -B /home/dan/BlinkDVR/.deployment-checks/index-overnight-20261208/observer.py --config /home/dan/BlinkDVR/.deployment-checks/index-overnight-20261208/observer-config.json
+Restart=on-failure
+RestartSec=30
+RuntimeMaxSec=22h
+CPUQuota=10%
+CPUQuotaPeriodSec=1s
+Nice=19
+MemoryMax=128M
+MemorySwapMax=0
+IOWeight=1
+[Install]
+WantedBy=multi-user.target
