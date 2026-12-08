@@ -37,7 +37,7 @@
   "observer_repository_path": "tools/observations/overnight_index_observer.py",
   "service_repository_path": "deploy/observations/blink-index-overnight-20261208.service",
   "observer_line_endings": "CRLF",
-  "service_line_endings": "CRLF",
+  "service_line_endings": "LF with terminal CRLF",
   "followup_local": "2026-12-09T08:00:00-06:00",
   "followup_schedule_verified": true
 }
