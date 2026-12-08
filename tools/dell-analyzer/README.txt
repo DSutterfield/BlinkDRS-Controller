@@ -1,4 +1,4 @@
-BlinkDRS permanent Dell analyzer 1.1.1 - December 6, 2026
+BlinkDRS permanent Dell analyzer 1.1.2 - December 8, 2026
 
 Run ONLY on Dell DRS01_SVR, in DanSu's normal Windows account.
 Open SharedFiles > Dell-Analyzer-Service and double-click Install-Dell-Analyzer.cmd.
@@ -49,9 +49,26 @@ lease and exact bytes while Live View blocks Pi acceptance. Heartbeats continue;
 source/review/expiry fences remain. Fresh scoring retries count actual Pi RPC
 time toward the existing30minute work budget rather than idle gate/view waits.
 A bounded2second claim handoff follows acceptance; heavy Pi actions remain
-serialized. Monitor remains1.1.1, pinned inference/runtime remains1.0.63.
+serialized. Monitor remained1.1.1, pinned inference/runtime remains1.0.63.
 
 Transport 1.1.3, December 7, 2026: fresh queued-claim tickets take priority
 between serialized Pi validations; stale tickets expire. Pi scoring fence
 1.2.136 revalidates actual pinned inputs and scoring-gallery eligibility
 instead of rescoring for unrelated new recordings. Recognition unchanged.
+
+Monitor1.1.2 / transport1.1.6, December8,2026: transient helper-status
+sharing violations report stale telemetry and retry without tearing down healthy
+workers. Real child exits and configuration/resource safety checks remain active.
+Commit replay uses a bounded512MiB exact motion-frame bank with lazy spill;
+ordinary frames remain64MiB. Matching retains its180second allowance. Exact
+review-picture source loading has a separate cumulative120second allowance;
+cancellation remains active during reads, and the existing900second Pi commit
+RPC limit remains. Total validation wall time can therefore be longer than the
+old association wall limit. No source/recognition check, pixel, model, threshold,
+route operation/order or publication fence is removed. Pi remains one thread.
+These flags apply only to Dell commit replay; Dell inference and Pi fallback
+retain their prior budgets and thread/recognition settings.
+
+Transport1.1.6 also centralizes version/date metadata so wrapper status, RPC
+events and wait records report the installed component consistently. This
+logging-only correction follows a safe drain; analysis behavior is unchanged.

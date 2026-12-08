@@ -1,4 +1,4 @@
-# Permanent Dell analyzer installer 1.1.1, 2026-12-06.
+# Permanent Dell analyzer installer 1.1.2, 2026-12-08.
 $ErrorActionPreference='Stop'
 $package=$PSScriptRoot
 $taskName='BlinkDRS Dell Analyzer'
@@ -7,7 +7,7 @@ $old=Join-Path $env:LOCALAPPDATA 'BlinkDRS/DellPilot'
 $owned=$false
 function Save-Json($path,$value){$temp=$path+'.install.partial';[IO.File]::WriteAllText($temp,($value|ConvertTo-Json -Depth 40));Move-Item -LiteralPath $temp -Destination $path -Force}
 function Receipt($state,$extra=@{}){
- $value=[ordered]@{version='1.1.1';date_updated='2026-12-06';state=$state;utc=[DateTimeOffset]::UtcNow.ToUnixTimeSeconds();computer=$env:COMPUTERNAME;root=$root;task=$taskName}
+ $value=[ordered]@{version='1.1.2';date_updated='2026-12-08';state=$state;utc=[DateTimeOffset]::UtcNow.ToUnixTimeSeconds();computer=$env:COMPUTERNAME;root=$root;task=$taskName}
  foreach($key in $extra.Keys){$value[$key]=$extra[$key]}
  Save-Json (Join-Path $package 'install-receipt.json') $value
 }
@@ -74,13 +74,13 @@ try {
  }
  $cfg.enabled=$false;$cfg.data=Join-Path $root 'data'
  Save-Json (Join-Path $root 'config.json') $cfg
- Save-Json (Join-Path $root 'pilot-install.json') ([ordered]@{run_id='Dell-analyzer-service-20261206';version='1.1.1';date_updated='2026-12-06';runtime=$runtime;root=$root;task=$taskName;principal='LOCAL SERVICE';package=$package})
+ Save-Json (Join-Path $root 'pilot-install.json') ([ordered]@{run_id='Dell-analyzer-service-20261206';version='1.1.2';date_updated='2026-12-08';runtime=$runtime;root=$root;task=$taskName;principal='LOCAL SERVICE';package=$package})
  $trigger=New-ScheduledTaskTrigger -AtStartup
  $trigger.Delay='PT30S'
  $action=New-ScheduledTaskAction -Execute (Join-Path $runtime 'python/pythonw.exe') -Argument ('-B "'+(Join-Path $root 'server_runner.py')+'"') -WorkingDirectory $root
  $principal=New-ScheduledTaskPrincipal -UserId 'S-1-5-19' -LogonType ServiceAccount -RunLevel Limited
  $settings=New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1)
- Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Settings $settings -Principal $principal -Description 'BlinkDRS Dell analyzer 1.1.1; three workers, Torch/OpenCV/proposal 1/1/1; no interactive sign-in required.'|Out-Null
+ Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Settings $settings -Principal $principal -Description 'BlinkDRS Dell analyzer 1.1.2; three workers, Torch/OpenCV/proposal 1/1/1; no interactive sign-in required.'|Out-Null
  Start-ScheduledTask -TaskName $taskName
  Receipt 'qualifying_unattended_account' @{principal='LOCAL SERVICE';analyzer_enabled=$false}
  Write-Host 'Installed. Checking three models and the Pi connection under LOCAL SERVICE. No clips will be claimed.'

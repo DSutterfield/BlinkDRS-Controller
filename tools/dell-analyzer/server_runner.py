@@ -1,4 +1,4 @@
-"""Unattended Dell analyzer supervisor 1.1.1, 2026-12-06."""
+"""Unattended Dell analyzer supervisor 1.1.2, 2026-12-08."""
 from pathlib import Path
 import os,sys,json,time,subprocess,ctypes,shutil,traceback,hashlib
 ROOT=Path(__file__).resolve().parent
@@ -8,12 +8,24 @@ INSTALL=json.loads((ROOT/'pilot-install.json').read_text())
 RUNTIME=Path(INSTALL['runtime']);PY=RUNTIME/'python/python.exe'
 sys.path.insert(0,str(RUNTIME/'source'))
 from pc_helper_background import WindowsJobs
-from json_atomic import atomic_json
+from json_atomic import atomic_json,read_helper_status
 NO_WINDOW=0x08000000
 
 def read(name):return json.loads((ROOT/name).read_text(encoding='utf-8-sig'))
 def write(name,value):atomic_json(ROOT/name,value)
-def status(state,**values):write('server-status.json',dict(version='1.1.1',utc=time.time(),pid=os.getpid(),state=state,**values))
+def status(state,**values):write('server-status.json',dict(version='1.1.2',utc=time.time(),pid=os.getpid(),state=state,**values))
+_metadata_warnings={}
+def metadata_warning(operation,error):
+ kind=error.get('kind')if isinstance(error,dict)else type(error).__name__
+ key=(operation,kind);now=time.monotonic()
+ if now-_metadata_warnings.get(key,-1e30)>=60:
+  _metadata_warnings[key]=now
+  print(time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'WARNING metadata',operation,kind,'; process control continues',flush=True)
+
+def telemetry_status(**values):
+ try:status(**values)
+ except OSError as exc:metadata_warning('server-status write',exc)
+
 def invoke(args,timeout):
  jobs=WindowsJobs();child=None
  try:
@@ -46,8 +58,8 @@ def main():
  active=cfg['enabled']
  if not active:models=invoke([PY,'-B',ROOT/'analyzer_wrapper.py','--qualify'],480)
  else:models={'state':'verified by stock model loading before each slot claims'}
- write('startup-check.json',dict(version='1.1.1',passed=True,utc=time.time(),boot_utc=boot_utc,session_id=0,principal='LOCAL SERVICE',thread_check=thread_check,connection_check=connection_check,models=models,claims_during_qualification=0))
- jobs=WindowsJobs();child=None;last_start=0;out=None
+ write('startup-check.json',dict(version='1.1.2',passed=True,utc=time.time(),boot_utc=boot_utc,session_id=0,principal='LOCAL SERVICE',thread_check=thread_check,connection_check=connection_check,models=models,claims_during_qualification=0))
+ jobs=WindowsJobs();child=None;last_start=0;out=None;last_helper=None;last_helper_success=None
  try:
   while True:
    cfg=read('config.json');memory=Memory();memory.length=ctypes.sizeof(memory);assert ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(memory))
@@ -55,16 +67,20 @@ def main():
    if cfg['enabled']and(memory.available<2*1024**3 or free<15*1024**3):
     cfg['enabled']=False;write('config.json',cfg);write('safety-stop.json',dict(utc=time.time(),reason='Memory below2GiB or free disk below15GiB'))
    if child is not None and child.poll()is not None:
-    write('last-helper-exit.json',dict(utc=time.time(),returncode=child.returncode));child=None
+    exited=dict(utc=time.time(),returncode=child.returncode);child=None;last_helper=None;last_helper_success=None
     if out:out.close();out=None
+    try:write('last-helper-exit.json',exited)
+    except OSError as exc:metadata_warning('last-helper-exit write',exc)
    if cfg['enabled']and child is None and time.monotonic()-last_start>30:
     log=ROOT/'runner-console.log'
     if log.exists()and log.stat().st_size>8*1024**2:log.replace(ROOT/'runner-console.previous.log')
     out=log.open('ab');child=subprocess.Popen([str(PY),'-B',str(ROOT/'analyzer_wrapper.py'),'--config',str(ROOT/'config.json')],stdout=out,stderr=subprocess.STDOUT,creationflags=NO_WINDOW,cwd=ROOT);jobs.add(child.pid);last_start=time.monotonic()
-   helper=None
-   try:helper=read('data/status.json')
-   except FileNotFoundError:pass
-   status('enabled'if cfg['enabled']else'waiting_for_handover',boot_utc=boot_utc,session_id=0,helper_pid=child.pid if child else None,helper=helper,available_bytes=memory.available,free_disk_bytes=free)
+   helper,error=read_helper_status(ROOT/'data/status.json')
+   if error is None and ((child is not None and helper.get('pid')!=child.pid)or(child is None and helper.get('state')=='running')):
+    error=dict(kind='HelperStatusOwnerMismatch',errno=None)
+   if error is None:last_helper=helper;last_helper_success=time.time()
+   else:metadata_warning('helper-status read',error)
+   telemetry_status(state='enabled'if cfg['enabled']else'waiting_for_handover',boot_utc=boot_utc,session_id=0,helper_pid=child.pid if child else None,helper=last_helper,helper_status_read=dict(stale=error is not None,error=error,last_success_utc=last_helper_success),available_bytes=memory.available,free_disk_bytes=free)
    time.sleep(5)
  finally:
   jobs.close()

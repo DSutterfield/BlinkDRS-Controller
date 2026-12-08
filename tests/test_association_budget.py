@@ -19,7 +19,7 @@ class AssociationBudgetTests(unittest.TestCase):
   with patch.dict(os.environ,BLINK_ANIMAL_REVIEW_ROUTES='1',BLINK_PORTABLE_SOURCE='1'),patch('animal_review_routes.time.monotonic',side_effect=lambda:self.clock),patch('identity_video_decode.ExactFrameReader',self.Reader),patch('route_motion_points.trace',side_effect=trace):
    return routes.recover(self.path,[],data,lambda _:dict(),cv2,checkpoint,budget=1,frame_observer=observer)
  def test_verified_source_loading_does_not_consume_association_budget(self):
-  _,audit=self.run_case();self.assertEqual(audit['abstained'],'unsupported route count');self.assertTrue(self.closed)
+  _,audit=self.run_case();self.assertTrue(audit['no_motion_routes']);self.assertTrue(self.closed)
  def test_actual_association_still_times_out(self):
   with self.assertRaisesRegex(TimeoutError,'route-association budget'):self.run_case(delay=2.)
   self.assertTrue(self.closed)

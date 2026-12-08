@@ -1,7 +1,9 @@
-"""BlinkDRS Dell analyzer wrapper 1.1.3, 2026-12-07: pinned recognition; queued claims and retained results."""
+"""BlinkDRS Dell analyzer wrapper 1.1.6, 2026-12-08: pinned recognition; queued claims and retained results."""
 import sys,json,multiprocessing,subprocess,os,time,hashlib,ctypes
 from contextlib import contextmanager
 from pathlib import Path
+VERSION='1.1.6'
+UPDATED='2026-12-08'
 ROOT=Path(__file__).resolve().parent
 INSTALL=json.loads((ROOT/'pilot-install.json').read_text())
 sys.path.insert(0,str(Path(INSTALL['runtime'])/'source'))
@@ -30,7 +32,9 @@ def prepare_rpc_script(args):
  assert request['action']in('claim','heartbeat','commit','release','cancel')
  assert text.count('-p CPUQuota=150% ')==1 and text.count('OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ')==1
  text=text.replace('-p CPUQuota=150% ','-p CPUQuota=100% ',1)
- text=text.replace('OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ','OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 BLINK_ROUTE_FRAME_CACHE_MB=64 BLINK_ROUTE_FRAME_SPOOL_DIR=/home/dan/BlinkDVR/.analyzer-frame-spool/dell ',1)
+ cache='BLINK_ROUTE_FRAME_CACHE_MB=64 BLINK_ROUTE_FRAME_SPOOL_DIR=/home/dan/BlinkDVR/.analyzer-frame-spool/dell '
+ if request['action']=='commit':cache+='BLINK_ROUTE_MOTION_CACHE_MB=512 BLINK_ROUTE_LAZY_MOTION_SPILL=1 BLINK_ROUTE_SOURCE_IO_SECONDS=120 '
+ text=text.replace('OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ','OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 '+cache,1)
  path.write_text(text,newline='\n');return request
 @contextmanager
 def validation_gate(request):
@@ -83,7 +87,7 @@ class PilotTransport(BaseTransport):
    nonlocal scoring_retries
    if phase=='retrying_fresh_scoring':scoring_retries+=1
    helper.logging.info('Completed analysis %s: %s; saved packet and lease retained',request['token'],phase)
-   try:retry_metadata_json(ROOT/('data/transport-wait-'+str(os.getpid())+'.json'),dict(version='1.1.3',utc=time.time(),token=request['token'],phase=phase))
+   try:retry_metadata_json(ROOT/('data/transport-wait-'+str(os.getpid())+'.json'),dict(version=VERSION,utc=time.time(),token=request['token'],phase=phase))
    except OSError:pass  # Observation must never invalidate a valid result.
   def invoke():
    nonlocal wait,service_seconds,result
@@ -111,7 +115,7 @@ class PilotTransport(BaseTransport):
   except Exception as exc:error=type(exc).__name__+': '+str(exc)[:500];raise
   finally:
    if request:
-    event=dict(version='1.1.3',utc=time.time(),started_utc=start_utc,action=request['action'],token=request.get('token'),owner=request.get('owner'),gate_wait_seconds=wait,pi_service_seconds=service_seconds,scoring_retries=scoring_retries,controller_pause_count=paused_count,controller_pause_seconds=paused_seconds,total_seconds=time.monotonic()-started,error=error,request_reason=request.get('reason'))
+    event=dict(version=VERSION,utc=time.time(),started_utc=start_utc,action=request['action'],token=request.get('token'),owner=request.get('owner'),gate_wait_seconds=wait,pi_service_seconds=service_seconds,scoring_retries=scoring_retries,controller_pause_count=paused_count,controller_pause_seconds=paused_seconds,total_seconds=time.monotonic()-started,error=error,request_reason=request.get('reason'))
     if result is not None:
      try:
       response=json.loads(result.stdout);event['server_ok']=response.get('ok');event['server_error']=response.get('error');payload=response.get('result')
@@ -159,5 +163,5 @@ if __name__=='__main__':
    jobs.close()
    for child in children:child.join(10)
  else:
-  retry_metadata_json(ROOT/'wrapper-status.json',dict(version='1.1.3',date_updated='2026-12-07',pid=os.getpid(),started_utc=time.time()))
+  retry_metadata_json(ROOT/'wrapper-status.json',dict(version=VERSION,date_updated=UPDATED,pid=os.getpid(),started_utc=time.time()))
   helper.main()

@@ -1,0 +1,42 @@
+BlinkDRS route-budget and Dell status recovery — December 8, 2026
+
+Release: controller1.2.137; Dell monitor1.1.2 and transport1.1.6; unchanged inference1.0.63 and Windows UI1.1.85. Pi remains one thread; Dell has three workers with Torch/OpenCV/proposal1/1/1.
+
+Route failure cause and fix
+The 64MiB grayscale motion bank repeatedly reread the same exact frames. On clip42081 the old bank performed18,620 motion loads and about80seconds of frame reads before timing out. A bounded512MiB motion bank with lazy spill eliminates those rereads for the tested clips; ordinary grayscale storage stays64MiB.
+Longer clip41968 then exposed a second cost: review-picture source decoding was charged to the same wall clock as point matching. Matching still has180seconds. Only opening/reading exact review-picture source images receives a separate cumulative120second allowance. Cancellation and the source deadline are checked during decoding; matching/feature work remains charged to matching. The existing900second commit RPC, one-core quota and configured1536MiB/no-swap settings remain. Private replay additionally enforces a1536MiB process-tree RSS/512MiB reserve guard. Total validation wall time may be longer than the old association wall limit. All original source/pixel/crop, reference, route math/order, recognition, human-review and publication checks remain.
+The new cache/allowance flags are injected only for Dell commit replay. Dell inference and Pi fallback retain their previous budgets and thread/recognition settings. No decoder change, approximate image cache, model change or identity-scoring prototype was deployed.
+
+Private validation:
+  Clip41968: PASS; wall332.8s; matching144.1s; source-picture loading73.0s; peak process-tree RSS835.7MiB; canonical evidence SHA256 77ae1ace7f76f0b67b8167165d85ddae0bae3f93ac48f80879a73baf6192f655.
+  Clip42148: PASS; wall247.0s; matching126.3s; source-picture loading1.4s; peak process-tree RSS862.4MiB; canonical evidence SHA256 7093ba0e3013e39023125ede1430a285633ebf6ebea0605c1dc83024f83d6c2d.
+  Clip42081: PASS; wall216.8s; matching123.8s; source-picture loading0.0s; peak process-tree RSS641.5MiB; canonical evidence SHA256 9ba7fbaba2915e1ffb846000c1d101781626dde954e83eefe518187336530419.
+All three recovered canonical results exactly match the retained original Dell observations, including crops and routes. The original video hash, every pinned reference row/policy and complete reference context were verified. Original reference snapshot files had been reclaimed; private tests used frozen schema-prepared copies whose consumed reference inputs matched exactly. This was a private-test exception only. Production reference-file hash checks were unchanged, and recovery uses fresh ordinary leases/snapshots.
+Earlier private candidates were rejected before Pi deployment: motion caching alone and selective RGB reuse still timed out on41968; the RGB hints missed frame773. A sparse-decoder idea was canceled because the pinned renderer lacks its optional filter. The final release uses bounded stage accounting and no RGB cache. An initial fixture-integrity rejection was also preserved as a failed setup, not counted as a passing replay.
+83 focused final repository regressions passed on Windows;71 passed on Pi. These include actual matching/source deadlines, cumulative source limits, cancellation, source corruption, unchanged default timing, source/crop/publication fences, exact lazy storage and native Windows status-file contention. Historical174file runtime export was verified byte-exact. The new runtime has175files and172helper source pins; the three additional runtime-only files are unchanged fallback components. A stale existing no-motion budget-test assertion was corrected to the already-deployed no_motion_routes contract.
+
+Dell status recovery
+Transient helper-status read failures now retry briefly, retain the last successful payload and explicitly mark it stale. They do not close the Windows process job. Optional telemetry-write errors also preserve healthy workers. Child exit detection, strict configuration/startup pin checks and low-resource safety stops remain active. A live exclusive status-file lock produced stale telemetry then recovered, with unchanged monitor/helper/all three worker PIDs. The administrator restart passed noninteractive account, connection, thread and model qualification. The first fresh trials used transport bundle1.1.5; its old telemetry literals reported1.1.4 despite correct functional/package hashes. Transport1.1.6 centralizes version/date labels and is reloaded after those jobs drain, with unchanged analysis behavior.
+
+Live recovery and responsiveness
+Fresh retries queued after transactional human-review/source checks: [41954, 41968, 42069, 42081, 42087, 42096, 42121, 42123, 42148, 42274].
+Target IDs accepted through normal production verification: [41968, 42148, 42274].
+Current target states: [(41954, 'queued'), (41968, 'done'), (42069, 'queued'), (42081, 'running'), (42087, 'queued'), (42096, 'queued'), (42121, 'running'), (42123, 'running'), (42148, 'done'), (42274, 'done')]
+Remaining failed targets: []
+Sampled live process-tree RSS peak: 895.3MiB; health p95: 102.23484504967928ms; failed health probes: 0.
+Database-busy warnings after rollout: [('blink-dvr.service', 0), ('blink-identity.service', 0), ('blink-pi-standby.service', 0)]
+Kernel memory cgroup controller available during sampled live work: False. A configured MemoryMax is not a verified kernel hard cap when that controller is unavailable; the explicit private RSS/reserve guard and live measurements are the memory evidence here.
+Dell RPC database-busy warnings: 0; returned analysis attempts: 0; scoring retries: 0. Kernel OOM records: 0.
+Retry eligibility required the matching route-budget failure, present source, no review, no detection rows and no rejected evidence. The still-queued42274 retry observed during drain was also eligible for priority if unchanged. Transient attempt counts and media/evidence were preserved. Existing lease retirement follows the normal retry trigger; no expired packet or token was retagged or revived.
+Pi fallback had three stale source fingerprints. Release pairing updates those and its launch policy fingerprint while preserving every non-pin policy flag, model and resource/thread setting. Only the idle fallback supervisor and idle controller were restarted; backups are retained on both devices. Laptop helpers remain disabled.
+
+Scope of evidence: these are controlled replay and live recovery results. A later overnight sample is needed to measure sustained accepted clips/hour. No Windows UI playback/filter change was made in this release.
+
+Release reconstruction
+The working repository reconstructed all175deployed Pi files byte-for-byte before
+commit, including the captured line endings. The release export utility defaults
+to deployed-pi-1.2.137-20261208 and deployments/2026-12-08/pi-runtime.json.
+Use --manifest deployments/2026-12-08/dell-code.json for the10Dell code/document
+files. Both require --output <new-folder>. For a historical release, supply both
+its --revision and --manifest. Models, credentials, databases and per-machine
+settings are external; the runtime/code manifests contain no private media.

@@ -415,10 +415,10 @@ def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, bud
     from route_motion_points import trace, support
     from cat_vector_tracker import coverage, center, diagonal
     digest = hashlib.sha256(Path(video).read_bytes()).hexdigest()
-    def check():
-        checkpoint()
-        if time.monotonic()-started>budget:
-            raise TimeoutError('Offline route-association budget reached')
+    from route_association_budget import AssociationBudget
+    source_budget=os.environ.get('BLINK_ROUTE_SOURCE_IO_SECONDS','0')
+    if source_budget not in('0','120'):raise ValueError('Invalid route source-picture allowance')
+    check=AssociationBudget(budget,checkpoint,source_seconds=int(source_budget))
     fps = data['fps']; reader = ExactFrameReader(video, cv2, checkpoint)
     from route_source_crops import SourceCrops
     frames, color = frame_stores.bank()if frame_stores is not None else{}, SourceCrops(cv2)
@@ -447,7 +447,7 @@ def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, bud
     # Source inventory, geometry, decode and crop validation have their own
     # bounds and cancellation checkpoints. Do not spend the association budget
     # on that I/O before any trajectories can be compared.
-    started = time.monotonic()
+    check.restart()
     background = np.median(np.stack([frames[i] for i in range(0, count, max(1, round(fps*.5)))]), axis=0).astype(np.uint8)
     crop_motion={}
     for t in tracks:
@@ -486,7 +486,7 @@ def _recover(video, tracks, data, presence, cv2, checkpoint=lambda: None, *, bud
     # Improve local contrast only for point tracking. Detection, foreground
     # masks and published crop bytes all use the original frames.
     contrast = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
-    motion_frames = frame_stores.bank()if frame_stores is not None else{}
+    motion_frames = frame_stores.bank('motion')if frame_stores is not None else{}
     for i,frame in frames.items():motion_frames[i]=contrast.apply(frame)
     route_limit=64 if portable_source() else 48
     routes = []

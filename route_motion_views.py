@@ -4,6 +4,8 @@ This cannot discover an animal or create a review card. Low-detail pictures
 are retained for display without supplying identity features.
 """
 import numpy as np
+VERSION="1.0.1"
+UPDATED="2026-12-08"
 
 
 def recover(video,native,owners,routes,frames,background,motion_frames,presence,cv2,fps,checkpoint,blocked_sources=()):
@@ -17,6 +19,10 @@ def recover(video,native,owners,routes,frames,background,motion_frames,presence,
                and list(meta['box'])==list(t['review_crop_box'])]
         if found:histories[t['key']]=found[0]
     reader=None
+    def source_image(seed):
+        nonlocal reader
+        if reader is None:reader=ExactFrameReader(video,cv2,checkpoint)
+        return reader.read(seed)
     try:
         for t in native:
             if t['key']in blocked_sources:continue
@@ -65,8 +71,8 @@ def recover(video,native,owners,routes,frames,background,motion_frames,presence,
                     n,_=support(points,other_at,other['review_crop_box'])
                     if n>=3:competing=True;break
                 if competing:continue
-                if reader is None:reader=ExactFrameReader(video,cv2,checkpoint)
-                image=reader.read(seed);h,w=image.shape[:2]
+                load=getattr(checkpoint,'source_load',lambda read:read())
+                image=load(lambda:source_image(seed));h,w=image.shape[:2]
                 a,b,c,d=box;dx=(c-a)*.35;dy=(d-b)*.5
                 crop_box=[max(0,round(a-dx)),max(0,round(b-dy)),min(w,round(c+dx)),min(h,round(d+dy))]
                 if area(crop_box)>4*area(t['review_crop_box']):continue
