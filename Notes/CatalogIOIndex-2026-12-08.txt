@@ -1,0 +1,40 @@
+BlinkDRS catalog I/O improvement - December 8, 2026
+
+Catalog index profile 1.0.0. Controller 1.2.137, Dell monitor 1.1.2 / transport 1.1.6 and inference 1.0.63 remain unchanged. Pi retains one effective AI/OpenCV/proposal thread and its enforced 1536 MiB/no-swap/one-core validation limit; standby remains 1792 MiB. Dell continues with three workers.
+
+The cause and change
+SQLite scanned the image-bearing identity_evidence table to find confirmed, unnamed Cat/Dog reference features. The first cold lookup returned only 164 rows while reading about 543 MiB physically. Warm caches hid much of the disk cost. The final fix is a 16 KiB partial covering index on detection metadata, restricted to confirmed rows whose identity_id IS NULL:
+CREATE INDEX catalog_confirmed_unassigned_lookup
+ON clip_detections(subject_type,identity_id,detection_id,catalog_id)
+WHERE confirmed=1 AND identity_id IS NULL;
+Queries now start with the small eligible metadata set and fetch evidence only for those matches. Predicates, ordering, caps, vectors, thresholds and scoring math are unchanged. No model, decoder, route budget, cache-size setting, reference eligibility or human-review/publication fence was changed. This is catalog configuration, so no application/helper reinstall, source-pin update or service restart was needed.
+
+Measured lookup improvement
+Cold Cat lookup: 126.511 s -> 12.256 s; physical reads 569548800 -> 10805248 bytes (543.16 -> 10.30 MiB; 98.1% less).
+Warm Cat lookup: 3.619 s -> 1.905 s; logical read bytes 246553546 -> 8285132.
+All four representative query outputs match exactly, in the same order:164 Cat references,43 Dog references and 207 publication unknown-reference rows. Full publication-context hashes match too.
+Tests used the same frozen catalog, one thread,25% CPU quota, low CPU/I/O priority and 1536 MiB/no-swap cap. Only the private file's cache was evicted; live/global caches were not flushed. Original baseline results were reused for the narrower candidate because its frozen row data and workload were unchanged. Background production load differed, so single-run wall times are illustrative; reduced reads and exact result comparisons provide stronger evidence.
+The broader prototype also accelerated this lookup but introduced a temporary sort in general Type-reference loading. It was rejected before deployment. The final identity_id IS NULL restriction preserves the original Person/Cat/Dog Type-reference plans exactly. Its build took 0.095 s on the private copy; production DDL and commit took 0.015 s.
+
+Recognition and retention verification
+Complete scoring for the seven recovered observations from 42148 and five from 41968 matches byte-for-byte against the saved baseline, including scores, suggestions, views and review decisions. The same 82 and 73 SQL statements execute; no work is skipped. The test uses exact previously verified recovered observations, a fixed full reference catalog and an unpublished synthetic target(-1); it performs no publication or live row writes.
+All 2304 pinned Type-reference row hashes, the selected 384-reference pool and 2304 support vectors match exactly for both clips. New helper snapshots inherit the small index while retaining those original Type-loading plans. Scoring times are not a fair speed benchmark because the private test quota was raised from 25% to 50% mid-baseline; production limits remained unchanged.
+All three in-flight jobs 42255,42282 and 42283 finished naturally before deployment. They remained done throughout the change. Only new claims were paused, with an owned recovery timer. The index operation made zero application data-row changes and left protected identity/Type/review revision counters unchanged. All 172 runtime source pins verified. No job, lease, completed result, recording, profile or human-confirmed crop was reset or deleted.
+
+Backup and deployment
+A fresh consistent catalog backup at /home/dan/BlinkDVR/.deployment-checks/catalog-io-20261208/catalog-before-deploy.sqlite passed PRAGMA quick_check. It contains 1769136128 bytes; copy plus integrity verification took 826.5 s. It is private and excluded from Git. The backup used an established WAL read snapshot while normal controller recording/ingestion continued. Its disposable checker received 768 MiB file-cache headroom; production memory settings were untouched.
+Only the index was applied. Schema version advanced 710 -> 711; all services stayed running. Fresh live readback verified the covering-index plan and returned 164 references in 0.495 s with warm data. The Recorded Clips API 20-row checks succeeded in 118 and 95 ms after deployment; earlier 235 and 445 ms samples ran during backup, so they are responsiveness checks rather than a controlled UI speed comparison.
+Normal Dell claims resumed after removing only the owned marker. The recovery timer was stopped.
+Live verification window: 759.0 s after normal claims resumed. Clips 42285 and 42286 were accepted and their catalog jobs are done. Slots subsequently claimed 42287 and 42288; other analysis remained in flight. This is workflow acceptance, not an overnight throughput estimate.
+No analysis log errors, RPC failures, scoring retries, database-busy warnings, kernel OOM events, storage errors or memory-reserve guard failures were observed. Across 249 Pi resource samples, measured commit cgroup peak was 694.4 MiB, below the 1536 MiB cap. Actual scopes retained memory.max=1610612736, memory.swap.max=0, cpu.max=100000 100000 and AI/OpenCV/proposal environment 1/1/1. Different clips prevent a direct memory comparison with earlier pilots.
+Independent laptop-side health requests: 151 samples, zero failures, median 10.9 ms, p95 29.8 ms and maximum 35.4 ms. The Pi sampler's own 5% CPU quota contributes scheduling delay to its p95 103.9 ms / maximum 1098.2 ms; the independent laptop timings better represent controller latency. During live validation the 20-row Recorded Clips API checks passed in 97 and 76 ms.
+Controller, identity, standby and SMB PIDs remained 1091/1095/1097/1143 with zero restarts. Dell helper 7252 and workers 2660/12524/7940 remain alive and unchanged. Three source videos reported their preexisting corrupt final-frame condition; original videos were retained and existing verified-prefix analysis policy was unchanged. These warnings are separate from analysis failures.
+All owned measurement/test units and the recovery timer are stopped. The claim pause is absent. Normal Dell analysis continues with three workers, and Pi remains at one thread. Final Blink/internet, archive and catalog health checks pass.
+
+Limits and rollback
+This removes a specific avoidable scan. Full publication-context calculation and source-frame/scoring work still take time; the lookup ratio is not a whole-clip throughput multiplier. A sustained clips/hour comparison requires a longer sample.
+To remove the change, safely drain analysis, verify the saved index definition, and DROP INDEX catalog_confirmed_unassigned_lookup. Do not restore an older full catalog over newer reviews merely to remove the index. No VACUUM, journal-mode change, media migration or global cache flush was performed.
+
+Qualification notes
+Two early incremental backup attempts restarted as live writes arrived; incomplete private copies were retained and excluded. A local WAL concurrency test verified the corrected BEGIN plus initial read snapshot. An early direct query probe selected an AST label instead of SQL for one statement; it was excluded. Plan verification used fresh/uncached statements after DDL to avoid stale EXPLAIN output. Raw private catalogs, packets and scored outputs remain outside Git; only the SQL, sanitized profile and this audit are versioned.
+SQLite backup behavior: https://sqlite.org/c3ref/backup_finish.html

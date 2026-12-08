@@ -1,0 +1,1511 @@
+{
+  "component": "catalog_io_index",
+  "version": "1.0.0",
+  "date_updated": "2026-12-08",
+  "release_tag": "catalog-io-index-1.0.0-20261208",
+  "application_runtime_tag": "deployed-pi-1.2.137-20261208",
+  "application_code_unchanged": true,
+  "controller_version": "1.2.137",
+  "dell_monitor": "1.1.2",
+  "dell_transport": "1.1.6",
+  "inference": "1.0.63",
+  "pi_threads": 1,
+  "dell_workers": 3,
+  "production_resource_limits_unchanged": true,
+  "sql_encoding": "ASCII / LF",
+  "deployment": {
+    "component": "catalog_io_index",
+    "version": "1.0.0",
+    "date_updated": "2026-12-08",
+    "utc": 1796753509.1508656,
+    "sql_sha256": "7e91ec4ef941a386f9d89b29cd8030f56a29cf873f5216e2446a081cca0687bf",
+    "config_sha256": "c29a6f61d298052b580b7ba1327a74c8e1c58f4a735e93a9b8de2198e72ea55c",
+    "source_pins_verified": 172,
+    "backup": "catalog-before-deploy.sqlite",
+    "application_code_unchanged": true,
+    "passed": true,
+    "applied_utc": 1796753509.1822293,
+    "ddl_commit_seconds": 0.014869902999635087,
+    "schema_version_before": 710,
+    "schema_version_after": 711,
+    "sql_definition": "CREATE INDEX catalog_confirmed_unassigned_lookup\nON clip_detections(subject_type,identity_id,detection_id,catalog_id)\nWHERE confirmed=1 AND identity_id IS NULL",
+    "sql_data_changes": 0,
+    "protected_revision_counters_unchanged": true,
+    "drained_jobs": [
+      {
+        "catalog_id": 42255,
+        "state": "done",
+        "message": "Analyzed sampled frames; 2 subject appearances. Sampling can miss brief activity."
+      },
+      {
+        "catalog_id": 42282,
+        "state": "done",
+        "message": "Analyzed sampled frames; 4 subject appearances. Sampling can miss brief activity."
+      },
+      {
+        "catalog_id": 42283,
+        "state": "done",
+        "message": "Analyzed sampled frames; 10 subject appearances. Sampling can miss brief activity."
+      }
+    ],
+    "service_restarts": 0
+  },
+  "backup": {
+    "passed": true,
+    "quick_check_ok": true,
+    "source_snapshot_pinned": true,
+    "seconds": 826.4680321349997,
+    "bytes": 1769136128
+  },
+  "private_index_build": {
+    "seconds": 0.09481407000021136,
+    "index_bytes": 16384
+  },
+  "query_benchmark": [
+    {
+      "arm": "baseline-cold",
+      "queries": [
+        {
+          "module": "cat_review_evidence.py",
+          "seconds": 126.51132557600022,
+          "rows": 164,
+          "sha256": "5e2743cfbe59e476216b8780ae8fb7b146dadcbeeacecda73c6d2cacb12844d9",
+          "read_bytes": 569548800,
+          "rchar": 246553537,
+          "plan": [
+            [
+              3,
+              0,
+              0,
+              "SCAN e"
+            ],
+            [
+              12,
+              0,
+              0,
+              "SEARCH d USING INTEGER PRIMARY KEY (rowid=?)"
+            ],
+            [
+              19,
+              0,
+              0,
+              "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+            ],
+            [
+              37,
+              0,
+              0,
+              "LIST SUBQUERY 2"
+            ],
+            [
+              39,
+              37,
+              0,
+              "CO-ROUTINE evaluation_excluded_clips"
+            ],
+            [
+              43,
+              39,
+              0,
+              "SCAN c"
+            ],
+            [
+              45,
+              39,
+              0,
+              "SCAN h"
+            ],
+            [
+              69,
+              37,
+              0,
+              "SCAN evaluation_excluded_clips"
+            ]
+          ]
+        },
+        {
+          "module": "pc_helper_inputs.py",
+          "seconds": 2.041282189999947,
+          "rows": 207,
+          "sha256": "d83d78bc3434a51249ac068672c26a1e5ac3a429aa4e00f51c0a542bfe9562fd",
+          "read_bytes": 8192,
+          "rchar": 12085608,
+          "plan": [
+            [
+              4,
+              0,
+              0,
+              "SCAN d"
+            ],
+            [
+              16,
+              0,
+              0,
+              "LIST SUBQUERY 1"
+            ],
+            [
+              18,
+              16,
+              0,
+              "CO-ROUTINE evaluation_excluded_clips"
+            ],
+            [
+              22,
+              18,
+              0,
+              "SCAN c"
+            ],
+            [
+              24,
+              18,
+              0,
+              "SCAN h"
+            ],
+            [
+              48,
+              16,
+              0,
+              "SCAN evaluation_excluded_clips"
+            ],
+            [
+              71,
+              0,
+              0,
+              "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+            ],
+            [
+              80,
+              0,
+              0,
+              "SEARCH e USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          ]
+        },
+        {
+          "module": "name-first-cat",
+          "seconds": 3.703827242999978,
+          "rows": 164,
+          "sha256": "5e2743cfbe59e476216b8780ae8fb7b146dadcbeeacecda73c6d2cacb12844d9",
+          "read_bytes": 0,
+          "rchar": 246545352,
+          "plan": [
+            [
+              3,
+              0,
+              0,
+              "SCAN e"
+            ],
+            [
+              12,
+              0,
+              0,
+              "SEARCH d USING INTEGER PRIMARY KEY (rowid=?)"
+            ],
+            [
+              23,
+              0,
+              0,
+              "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+            ],
+            [
+              35,
+              0,
+              0,
+              "LIST SUBQUERY 2"
+            ],
+            [
+              37,
+              35,
+              0,
+              "CO-ROUTINE evaluation_excluded_clips"
+            ],
+            [
+              41,
+              37,
+              0,
+              "SCAN c"
+            ],
+            [
+              43,
+              37,
+              0,
+              "SCAN h"
+            ],
+            [
+              67,
+              35,
+              0,
+              "SCAN evaluation_excluded_clips"
+            ]
+          ]
+        },
+        {
+          "module": "name-first-dog",
+          "seconds": 3.5887497230000918,
+          "rows": 43,
+          "sha256": "ee83f7feaabadcd027408ba50db1dddd59daf652bdcc131c58aa6463a59ae670",
+          "read_bytes": 0,
+          "rchar": 245566999,
+          "plan": [
+            [
+              3,
+              0,
+              0,
+              "SCAN e"
+            ],
+            [
+              12,
+              0,
+              0,
+              "SEARCH d USING INTEGER PRIMARY KEY (rowid=?)"
+            ],
+            [
+              23,
+              0,
+              0,
+              "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+            ],
+            [
+              35,
+              0,
+              0,
+              "LIST SUBQUERY 2"
+            ],
+            [
+              37,
+              35,
+              0,
+              "CO-ROUTINE evaluation_excluded_clips"
+            ],
+            [
+              41,
+              37,
+              0,
+              "SCAN c"
+            ],
+            [
+              43,
+              37,
+              0,
+              "SCAN h"
+            ],
+            [
+              67,
+              35,
+              0,
+              "SCAN evaluation_excluded_clips"
+            ]
+          ]
+        }
+      ],
+      "publication_context": "02466875f5b501de56d29f635575a93b23be5dc4026cf72faf262c44d484f15b",
+      "publication_seconds": 36.90212448200009,
+      "publication_read_bytes": 113266688
+    },
+    {
+      "arm": "baseline-warm",
+      "queries": [
+        {
+          "module": "cat_review_evidence.py",
+          "seconds": 3.6188411410003027,
+          "rows": 164,
+          "sha256": "5e2743cfbe59e476216b8780ae8fb7b146dadcbeeacecda73c6d2cacb12844d9",
+          "read_bytes": 0,
+          "rchar": 246553546,
+          "plan": [
+            [
+              3,
+              0,
+              0,
+              "SCAN e"
+            ],
+            [
+              12,
+              0,
+              0,
+              "SEARCH d USING INTEGER PRIMARY KEY (rowid=?)"
+            ],
+            [
+              19,
+              0,
+              0,
+              "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+            ],
+            [
+              37,
+              0,
+              0,
+              "LIST SUBQUERY 2"
+            ],
+            [
+              39,
+              37,
+              0,
+              "CO-ROUTINE evaluation_excluded_clips"
+            ],
+            [
+              43,
+              39,
+              0,
+              "SCAN c"
+            ],
+            [
+              45,
+              39,
+              0,
+              "SCAN h"
+            ],
+            [
+              69,
+              37,
+              0,
+              "SCAN evaluation_excluded_clips"
+            ]
+          ]
+        },
+        {
+          "module": "pc_helper_inputs.py",
+          "seconds": 2.0950336470000366,
+          "rows": 207,
+          "sha256": "d83d78bc3434a51249ac068672c26a1e5ac3a429aa4e00f51c0a542bfe9562fd",
+          "read_bytes": 0,
+          "rchar": 12085611,
+          "plan": [
+            [
+              4,
+              0,
+              0,
+              "SCAN d"
+            ],
+            [
+              16,
+              0,
+              0,
+              "LIST SUBQUERY 1"
+            ],
+            [
+              18,
+              16,
+              0,
+              "CO-ROUTINE evaluation_excluded_clips"
+            ],
+            [
+              22,
+              18,
+              0,
+              "SCAN c"
+            ],
+            [
+              24,
+              18,
+              0,
+              "SCAN h"
+            ],
+            [
+              48,
+              16,
+              0,
+              "SCAN evaluation_excluded_clips"
+            ],
+            [
+              71,
+              0,
+              0,
+              "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+            ],
+            [
+              80,
+              0,
+              0,
+              "SEARCH e USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          ]
+        },
+        {
+          "module": "name-first-cat",
+          "seconds": 3.6098286610003925,
+          "rows": 164,
+          "sha256": "5e2743cfbe59e476216b8780ae8fb7b146dadcbeeacecda73c6d2cacb12844d9",
+          "read_bytes": 0,
+          "rchar": 246545355,
+          "plan": [
+            [
+              3,
+              0,
+              0,
+              "SCAN e"
+            ],
+            [
+              12,
+              0,
+              0,
+              "SEARCH d USING INTEGER PRIMARY KEY (rowid=?)"
+            ],
+            [
+              23,
+              0,
+              0,
+              "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+            ],
+            [
+              35,
+              0,
+              0,
+              "LIST SUBQUERY 2"
+            ],
+            [
+              37,
+              35,
+              0,
+              "CO-ROUTINE evaluation_excluded_clips"
+            ],
+            [
+              41,
+              37,
+              0,
+              "SCAN c"
+            ],
+            [
+              43,
+              37,
+              0,
+              "SCAN h"
+            ],
+            [
+              67,
+              35,
+              0,
+              "SCAN evaluation_excluded_clips"
+            ]
+          ]
+        },
+        {
+          "module": "name-first-dog",
+          "seconds": 3.7780225090000386,
+          "rows": 43,
+          "sha256": "ee83f7feaabadcd027408ba50db1dddd59daf652bdcc131c58aa6463a59ae670",
+          "read_bytes": 0,
+          "rchar": 245567001,
+          "plan": [
+            [
+              3,
+              0,
+              0,
+              "SCAN e"
+            ],
+            [
+              12,
+              0,
+              0,
+              "SEARCH d USING INTEGER PRIMARY KEY (rowid=?)"
+            ],
+            [
+              23,
+              0,
+              0,
+              "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+            ],
+            [
+              35,
+              0,
+              0,
+              "LIST SUBQUERY 2"
+            ],
+            [
+              37,
+              35,
+              0,
+              "CO-ROUTINE evaluation_excluded_clips"
+            ],
+            [
+              41,
+              37,
+              0,
+              "SCAN c"
+            ],
+            [
+              43,
+              37,
+              0,
+              "SCAN h"
+            ],
+            [
+              67,
+              35,
+              0,
+              "SCAN evaluation_excluded_clips"
+            ]
+          ]
+        }
+      ],
+      "publication_context": "02466875f5b501de56d29f635575a93b23be5dc4026cf72faf262c44d484f15b",
+      "publication_seconds": 8.205279258000246,
+      "publication_read_bytes": 0
+    },
+    {
+      "arm": "narrow-indexed-cold",
+      "queries": [
+        {
+          "module": "cat_review_evidence.py",
+          "seconds": 12.25560888400014,
+          "rows": 164,
+          "sha256": "5e2743cfbe59e476216b8780ae8fb7b146dadcbeeacecda73c6d2cacb12844d9",
+          "read_bytes": 10805248,
+          "rchar": 8285126,
+          "plan": [
+            [
+              3,
+              0,
+              0,
+              "SEARCH d USING COVERING INDEX catalog_confirmed_unassigned_lookup (subject_type=? AND identity_id=?)"
+            ],
+            [
+              11,
+              0,
+              0,
+              "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+            ],
+            [
+              25,
+              0,
+              0,
+              "LIST SUBQUERY 2"
+            ],
+            [
+              27,
+              25,
+              0,
+              "CO-ROUTINE evaluation_excluded_clips"
+            ],
+            [
+              31,
+              27,
+              0,
+              "SCAN c"
+            ],
+            [
+              33,
+              27,
+              0,
+              "SCAN h"
+            ],
+            [
+              57,
+              25,
+              0,
+              "SCAN evaluation_excluded_clips"
+            ],
+            [
+              78,
+              0,
+              0,
+              "SEARCH e USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          ]
+        },
+        {
+          "module": "pc_helper_inputs.py",
+          "seconds": 2.9570401170003606,
+          "rows": 207,
+          "sha256": "d83d78bc3434a51249ac068672c26a1e5ac3a429aa4e00f51c0a542bfe9562fd",
+          "read_bytes": 1011712,
+          "rchar": 8714601,
+          "plan": [
+            [
+              4,
+              0,
+              0,
+              "SEARCH d USING COVERING INDEX catalog_confirmed_unassigned_lookup (subject_type=? AND identity_id=?)"
+            ],
+            [
+              26,
+              0,
+              0,
+              "LIST SUBQUERY 1"
+            ],
+            [
+              28,
+              26,
+              0,
+              "CO-ROUTINE evaluation_excluded_clips"
+            ],
+            [
+              32,
+              28,
+              0,
+              "SCAN c"
+            ],
+            [
+              34,
+              28,
+              0,
+              "SCAN h"
+            ],
+            [
+              58,
+              26,
+              0,
+              "SCAN evaluation_excluded_clips"
+            ],
+            [
+              81,
+              0,
+              0,
+              "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+            ],
+            [
+              90,
+              0,
+              0,
+              "SEARCH e USING INTEGER PRIMARY KEY (rowid=?)"
+            ],
+            [
+              109,
+              0,
+              0,
+              "USE TEMP B-TREE FOR ORDER BY"
+            ]
+          ]
+        },
+        {
+          "module": "name-first-cat",
+          "seconds": 1.9835067759995582,
+          "rows": 164,
+          "sha256": "5e2743cfbe59e476216b8780ae8fb7b146dadcbeeacecda73c6d2cacb12844d9",
+          "read_bytes": 0,
+          "rchar": 8260553,
+          "plan": [
+            [
+              3,
+              0,
+              0,
+              "SEARCH d USING COVERING INDEX catalog_confirmed_unassigned_lookup (subject_type=? AND identity_id=?)"
+            ],
+            [
+              12,
+              0,
+              0,
+              "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+            ],
+            [
+              24,
+              0,
+              0,
+              "LIST SUBQUERY 2"
+            ],
+            [
+              26,
+              24,
+              0,
+              "CO-ROUTINE evaluation_excluded_clips"
+            ],
+            [
+              30,
+              26,
+              0,
+              "SCAN c"
+            ],
+            [
+              32,
+              26,
+              0,
+              "SCAN h"
+            ],
+            [
+              56,
+              24,
+              0,
+              "SCAN evaluation_excluded_clips"
+            ],
+            [
+              79,
+              0,
+              0,
+              "SEARCH e USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          ]
+        },
+        {
+          "module": "name-first-dog",
+          "seconds": 2.0087908550003704,
+          "rows": 43,
+          "sha256": "ee83f7feaabadcd027408ba50db1dddd59daf652bdcc131c58aa6463a59ae670",
+          "read_bytes": 0,
+          "rchar": 5565975,
+          "plan": [
+            [
+              3,
+              0,
+              0,
+              "SEARCH d USING COVERING INDEX catalog_confirmed_unassigned_lookup (subject_type=? AND identity_id=?)"
+            ],
+            [
+              12,
+              0,
+              0,
+              "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+            ],
+            [
+              24,
+              0,
+              0,
+              "LIST SUBQUERY 2"
+            ],
+            [
+              26,
+              24,
+              0,
+              "CO-ROUTINE evaluation_excluded_clips"
+            ],
+            [
+              30,
+              26,
+              0,
+              "SCAN c"
+            ],
+            [
+              32,
+              26,
+              0,
+              "SCAN h"
+            ],
+            [
+              56,
+              24,
+              0,
+              "SCAN evaluation_excluded_clips"
+            ],
+            [
+              79,
+              0,
+              0,
+              "SEARCH e USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          ]
+        }
+      ],
+      "publication_context": "02466875f5b501de56d29f635575a93b23be5dc4026cf72faf262c44d484f15b",
+      "publication_seconds": 39.5945043440006,
+      "publication_read_bytes": 117022720
+    },
+    {
+      "arm": "narrow-indexed-warm",
+      "queries": [
+        {
+          "module": "cat_review_evidence.py",
+          "seconds": 1.9052177029998347,
+          "rows": 164,
+          "sha256": "5e2743cfbe59e476216b8780ae8fb7b146dadcbeeacecda73c6d2cacb12844d9",
+          "read_bytes": 0,
+          "rchar": 8285132,
+          "plan": [
+            [
+              3,
+              0,
+              0,
+              "SEARCH d USING COVERING INDEX catalog_confirmed_unassigned_lookup (subject_type=? AND identity_id=?)"
+            ],
+            [
+              11,
+              0,
+              0,
+              "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+            ],
+            [
+              25,
+              0,
+              0,
+              "LIST SUBQUERY 2"
+            ],
+            [
+              27,
+              25,
+              0,
+              "CO-ROUTINE evaluation_excluded_clips"
+            ],
+            [
+              31,
+              27,
+              0,
+              "SCAN c"
+            ],
+            [
+              33,
+              27,
+              0,
+              "SCAN h"
+            ],
+            [
+              57,
+              25,
+              0,
+              "SCAN evaluation_excluded_clips"
+            ],
+            [
+              78,
+              0,
+              0,
+              "SEARCH e USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          ]
+        },
+        {
+          "module": "pc_helper_inputs.py",
+          "seconds": 2.6193810400000075,
+          "rows": 207,
+          "sha256": "d83d78bc3434a51249ac068672c26a1e5ac3a429aa4e00f51c0a542bfe9562fd",
+          "read_bytes": 0,
+          "rchar": 8714604,
+          "plan": [
+            [
+              4,
+              0,
+              0,
+              "SEARCH d USING COVERING INDEX catalog_confirmed_unassigned_lookup (subject_type=? AND identity_id=?)"
+            ],
+            [
+              26,
+              0,
+              0,
+              "LIST SUBQUERY 1"
+            ],
+            [
+              28,
+              26,
+              0,
+              "CO-ROUTINE evaluation_excluded_clips"
+            ],
+            [
+              32,
+              28,
+              0,
+              "SCAN c"
+            ],
+            [
+              34,
+              28,
+              0,
+              "SCAN h"
+            ],
+            [
+              58,
+              26,
+              0,
+              "SCAN evaluation_excluded_clips"
+            ],
+            [
+              81,
+              0,
+              0,
+              "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+            ],
+            [
+              90,
+              0,
+              0,
+              "SEARCH e USING INTEGER PRIMARY KEY (rowid=?)"
+            ],
+            [
+              109,
+              0,
+              0,
+              "USE TEMP B-TREE FOR ORDER BY"
+            ]
+          ]
+        },
+        {
+          "module": "name-first-cat",
+          "seconds": 1.8981251799996244,
+          "rows": 164,
+          "sha256": "5e2743cfbe59e476216b8780ae8fb7b146dadcbeeacecda73c6d2cacb12844d9",
+          "read_bytes": 0,
+          "rchar": 8260556,
+          "plan": [
+            [
+              3,
+              0,
+              0,
+              "SEARCH d USING COVERING INDEX catalog_confirmed_unassigned_lookup (subject_type=? AND identity_id=?)"
+            ],
+            [
+              12,
+              0,
+              0,
+              "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+            ],
+            [
+              24,
+              0,
+              0,
+              "LIST SUBQUERY 2"
+            ],
+            [
+              26,
+              24,
+              0,
+              "CO-ROUTINE evaluation_excluded_clips"
+            ],
+            [
+              30,
+              26,
+              0,
+              "SCAN c"
+            ],
+            [
+              32,
+              26,
+              0,
+              "SCAN h"
+            ],
+            [
+              56,
+              24,
+              0,
+              "SCAN evaluation_excluded_clips"
+            ],
+            [
+              79,
+              0,
+              0,
+              "SEARCH e USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          ]
+        },
+        {
+          "module": "name-first-dog",
+          "seconds": 1.8897014189997208,
+          "rows": 43,
+          "sha256": "ee83f7feaabadcd027408ba50db1dddd59daf652bdcc131c58aa6463a59ae670",
+          "read_bytes": 0,
+          "rchar": 5565978,
+          "plan": [
+            [
+              3,
+              0,
+              0,
+              "SEARCH d USING COVERING INDEX catalog_confirmed_unassigned_lookup (subject_type=? AND identity_id=?)"
+            ],
+            [
+              12,
+              0,
+              0,
+              "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+            ],
+            [
+              24,
+              0,
+              0,
+              "LIST SUBQUERY 2"
+            ],
+            [
+              26,
+              24,
+              0,
+              "CO-ROUTINE evaluation_excluded_clips"
+            ],
+            [
+              30,
+              26,
+              0,
+              "SCAN c"
+            ],
+            [
+              32,
+              26,
+              0,
+              "SCAN h"
+            ],
+            [
+              56,
+              24,
+              0,
+              "SCAN evaluation_excluded_clips"
+            ],
+            [
+              79,
+              0,
+              0,
+              "SEARCH e USING INTEGER PRIMARY KEY (rowid=?)"
+            ]
+          ]
+        }
+      ],
+      "publication_context": "02466875f5b501de56d29f635575a93b23be5dc4026cf72faf262c44d484f15b",
+      "publication_seconds": 8.705912849000015,
+      "publication_read_bytes": 0
+    }
+  ],
+  "quality": {
+    "query_rows_and_publication_context_exact": true,
+    "baseline_scoring": [
+      {
+        "arm": "baseline",
+        "catalog_id": 42148,
+        "unpublished_target": -1,
+        "observations": 7,
+        "prepared": 7,
+        "seconds": 343.0777090400002,
+        "cpu_seconds": 65.78746378299999,
+        "sql_statements": 82,
+        "prepared_sha256": "242e1ad9c0254e0b9604ede9351e5c52000016406be4aaea8a9ea3f0ba35142f"
+      },
+      {
+        "arm": "baseline",
+        "catalog_id": 41968,
+        "unpublished_target": -1,
+        "observations": 5,
+        "prepared": 5,
+        "seconds": 147.21723192399986,
+        "cpu_seconds": 64.750221554,
+        "sql_statements": 73,
+        "prepared_sha256": "b0883bc1513a3dc689b3d2c2fdd0929391b5cd79c57f59f274659905573234ed"
+      }
+    ],
+    "indexed_scoring": [
+      {
+        "arm": "indexed",
+        "catalog_id": 42148,
+        "unpublished_target": -1,
+        "observations": 7,
+        "prepared": 7,
+        "seconds": 115.39986516099998,
+        "cpu_seconds": 57.672576027000005,
+        "sql_statements": 82,
+        "prepared_sha256": "242e1ad9c0254e0b9604ede9351e5c52000016406be4aaea8a9ea3f0ba35142f"
+      },
+      {
+        "arm": "indexed",
+        "catalog_id": 41968,
+        "unpublished_target": -1,
+        "observations": 5,
+        "prepared": 5,
+        "seconds": 118.19690713799991,
+        "cpu_seconds": 59.095606488,
+        "sql_statements": 73,
+        "prepared_sha256": "b0883bc1513a3dc689b3d2c2fdd0929391b5cd79c57f59f274659905573234ed"
+      }
+    ],
+    "scoring_exact": {
+      "passed": true,
+      "exact_scoring_comparisons": 2,
+      "threads": 1,
+      "no_publication": true,
+      "no_live_catalog_writes": true
+    },
+    "type_references": {
+      "arm": "indexed",
+      "reference_guard_sha256": "42741fb913271776569e2a5d268d6d8c5654273818a1a3eb2c2717eb54b92efc",
+      "guard_rows": 2304,
+      "pools": [
+        {
+          "catalog_id": 42148,
+          "selected": 384,
+          "support": 2304,
+          "sha256": "0523095d22340dbe9d9adba1a70b08eff772f96842b3b022b4791e385c03c6e1"
+        },
+        {
+          "catalog_id": 41968,
+          "selected": 384,
+          "support": 2304,
+          "sha256": "0523095d22340dbe9d9adba1a70b08eff772f96842b3b022b4791e385c03c6e1"
+        }
+      ],
+      "seconds": 97.31176058700021
+    },
+    "type_reference_exact": {
+      "passed": true,
+      "guard_exact": true,
+      "selected_and_support_vectors_exact": true,
+      "compared_clips": 2
+    },
+    "type_plans": {
+      "passed": true,
+      "type_reference_plans_unchanged": true,
+      "plans": {
+        "Person": [
+          [
+            7,
+            0,
+            0,
+            "SCAN t"
+          ],
+          [
+            18,
+            0,
+            0,
+            "SEARCH d USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          [
+            24,
+            0,
+            0,
+            "LIST SUBQUERY 1"
+          ],
+          [
+            26,
+            24,
+            0,
+            "CO-ROUTINE evaluation_excluded_clips"
+          ],
+          [
+            30,
+            26,
+            0,
+            "SCAN c"
+          ],
+          [
+            32,
+            26,
+            0,
+            "SCAN h"
+          ],
+          [
+            56,
+            24,
+            0,
+            "SCAN evaluation_excluded_clips"
+          ],
+          [
+            81,
+            0,
+            0,
+            "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+          ]
+        ],
+        "Cat": [
+          [
+            7,
+            0,
+            0,
+            "SCAN t"
+          ],
+          [
+            18,
+            0,
+            0,
+            "SEARCH d USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          [
+            24,
+            0,
+            0,
+            "LIST SUBQUERY 1"
+          ],
+          [
+            26,
+            24,
+            0,
+            "CO-ROUTINE evaluation_excluded_clips"
+          ],
+          [
+            30,
+            26,
+            0,
+            "SCAN c"
+          ],
+          [
+            32,
+            26,
+            0,
+            "SCAN h"
+          ],
+          [
+            56,
+            24,
+            0,
+            "SCAN evaluation_excluded_clips"
+          ],
+          [
+            81,
+            0,
+            0,
+            "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+          ]
+        ],
+        "Dog": [
+          [
+            7,
+            0,
+            0,
+            "SCAN t"
+          ],
+          [
+            18,
+            0,
+            0,
+            "SEARCH d USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          [
+            24,
+            0,
+            0,
+            "LIST SUBQUERY 1"
+          ],
+          [
+            26,
+            24,
+            0,
+            "CO-ROUTINE evaluation_excluded_clips"
+          ],
+          [
+            30,
+            26,
+            0,
+            "SCAN c"
+          ],
+          [
+            32,
+            26,
+            0,
+            "SCAN h"
+          ],
+          [
+            56,
+            24,
+            0,
+            "SCAN evaluation_excluded_clips"
+          ],
+          [
+            81,
+            0,
+            0,
+            "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+          ]
+        ]
+      }
+    }
+  },
+  "live_smoke": {
+    "query_seconds": 0.4950043569997433,
+    "query_rows": 164,
+    "query_plan": [
+      [
+        3,
+        0,
+        0,
+        "SEARCH d USING COVERING INDEX catalog_confirmed_unassigned_lookup (subject_type=? AND identity_id=?)"
+      ],
+      [
+        11,
+        0,
+        0,
+        "USING ROWID SEARCH ON TABLE subject_analysis_exclusions FOR IN-OPERATOR"
+      ],
+      [
+        25,
+        0,
+        0,
+        "LIST SUBQUERY 2"
+      ],
+      [
+        27,
+        25,
+        0,
+        "CO-ROUTINE evaluation_excluded_clips"
+      ],
+      [
+        31,
+        27,
+        0,
+        "SCAN c"
+      ],
+      [
+        33,
+        27,
+        0,
+        "SCAN h"
+      ],
+      [
+        57,
+        25,
+        0,
+        "SCAN evaluation_excluded_clips"
+      ],
+      [
+        78,
+        0,
+        0,
+        "SEARCH e USING INTEGER PRIMARY KEY (rowid=?)"
+      ]
+    ],
+    "services": {
+      "blink-dvr": "MainPID=1091\nNRestarts=0\nCPUQuotaPerSecUSec=infinity\nMemoryMax=infinity\nActiveState=active\n",
+      "blink-identity": "MainPID=1095\nNRestarts=0\nCPUQuotaPerSecUSec=3s\nMemoryMax=5033164800\nActiveState=active\n",
+      "blink-pi-standby": "MainPID=1097\nNRestarts=0\nCPUQuotaPerSecUSec=1s\nMemoryMax=1879048192\nActiveState=active\n"
+    },
+    "controller_version": "1.2.137"
+  },
+  "scope": "Read-only workload on a fixed private catalog plus live verification; no sustained clips/hour estimate",
+  "live_verification": {
+    "start_utc": 1796753536.1608324,
+    "end_utc": 1796754295.1220295,
+    "accepted": [
+      {
+        "catalog_id": 42285,
+        "owner": "DRS01_SVR-slot-1",
+        "status": "accepted",
+        "accepted_at": 1796753972.3790426
+      },
+      {
+        "catalog_id": 42286,
+        "owner": "DRS01_SVR-slot-2",
+        "status": "accepted",
+        "accepted_at": 1796754120.3209112
+      }
+    ],
+    "new_claims": [
+      42288,
+      42287
+    ],
+    "analysis_log_errors": 0,
+    "rpc_errors": 0,
+    "scoring_retries": 0,
+    "database_busy_warnings": 0,
+    "kernel_oom_events": 0,
+    "storage_errors": 0,
+    "resource_samples": 249,
+    "commit_samples": 121,
+    "unsafe_memory_samples": 0,
+    "commit_cgroup_peak_mib": 694.3828125,
+    "independent_laptop_health": {
+      "samples": 151,
+      "errors": 0,
+      "p50_ms": 10.9033000189811,
+      "p95_ms": 29.795999987982213,
+      "max_ms": 35.35379993263632
+    },
+    "pi_sampler_health_p95_ms": 103.87575900040247,
+    "pi_sampler_health_max_ms": 1098.2168029995591,
+    "sampled_commit": {
+      "tree_rss": 366047232,
+      "memory_budget_ok": true,
+      "memory_controller_available": true,
+      "pid": 22301,
+      "rss": 272781312,
+      "environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "BLINK_ROUTE_FRAME_CACHE_MB": "64",
+        "BLINK_ROUTE_MOTION_CACHE_MB": "512",
+        "BLINK_ROUTE_LAZY_MOTION_SPILL": "1",
+        "BLINK_ROUTE_SOURCE_IO_SECONDS": "120",
+        "BLINK_AI_THREADS": "1",
+        "BLINK_AI_CV_THREADS": "1",
+        "BLINK_PROPOSAL_THREADS": "1"
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p22301-i22302.scope",
+      "limits": {
+        "memory.current": "316542976",
+        "memory.peak": "728113152",
+        "memory.high": "max",
+        "memory.max": "1610612736",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "cpu.max": "100000 100000"
+      }
+    },
+    "controller_services": {
+      "blink-dvr": "MainPID=1091\nNRestarts=0\nCPUQuotaPerSecUSec=infinity\nMemoryMax=infinity\nActiveState=active\n",
+      "blink-identity": "MainPID=1095\nNRestarts=0\nCPUQuotaPerSecUSec=3s\nMemoryMax=5033164800\nActiveState=active\n",
+      "blink-pi-standby": "MainPID=1097\nNRestarts=0\nCPUQuotaPerSecUSec=1s\nMemoryMax=1879048192\nActiveState=active\n",
+      "smbd": "MainPID=1143\nNRestarts=0\nCPUQuotaPerSecUSec=infinity\nMemoryMax=infinity\nActiveState=active\n"
+    },
+    "final_health": {
+      "status": "ok",
+      "blink_connected": true,
+      "internet_reachable": true,
+      "archive_available": true,
+      "catalog_available": true,
+      "camera_count": 13
+    },
+    "dell_readiness": {
+      "utc": 1796754401.965337,
+      "monitor": "1.1.2",
+      "transport": "1.1.6",
+      "helper_pid": 7252,
+      "slots": {
+        "1": {
+          "pid": 2660,
+          "alive": true
+        },
+        "2": {
+          "pid": 12524,
+          "alive": true
+        },
+        "3": {
+          "pid": 7940,
+          "alive": true
+        }
+      },
+      "enabled": true,
+      "source_pins": 172
+    },
+    "existing_corrupt_footer_warnings": 3,
+    "cleanup": {
+      "measurement_units_stopped": true,
+      "claims_pause_removed": true,
+      "recovery_timer_inactive": true
+    },
+    "api_before": [
+      {
+        "endpoint": "health",
+        "status": 200,
+        "seconds": 0.0581990999635309,
+        "bytes": 606
+      },
+      {
+        "endpoint": "clips?limit=20",
+        "status": 200,
+        "seconds": 0.44538679998368025,
+        "bytes": 10888
+      },
+      {
+        "endpoint": "clips?limit=20",
+        "status": 200,
+        "seconds": 0.23554590006824583,
+        "bytes": 10888
+      }
+    ],
+    "api_after": [
+      {
+        "endpoint": "health",
+        "status": 200,
+        "seconds": 0.041001400095410645,
+        "bytes": 606
+      },
+      {
+        "endpoint": "clips?limit=20",
+        "status": 200,
+        "seconds": 0.11801600002218038,
+        "bytes": 10894
+      },
+      {
+        "endpoint": "clips?limit=20",
+        "status": 200,
+        "seconds": 0.0952030000044033,
+        "bytes": 10894
+      }
+    ],
+    "api_under_live_load": [
+      {
+        "endpoint": "health",
+        "status": 200,
+        "seconds": 0.061656500096432865,
+        "bytes": 606
+      },
+      {
+        "endpoint": "clips?limit=20",
+        "status": 200,
+        "seconds": 0.09719500003848225,
+        "bytes": 10911
+      },
+      {
+        "endpoint": "clips?limit=20",
+        "status": 200,
+        "seconds": 0.07637999998405576,
+        "bytes": 10911
+      }
+    ]
+  },
+  "sql_repository_path": "deploy/catalog-confirmed-unassigned-lookup-1.0.0.sql"
+}
