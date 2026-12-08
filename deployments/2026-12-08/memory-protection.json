@@ -1,0 +1,202 @@
+{
+  "configuration_version": "1.0.0",
+  "date_updated": "2026-12-08",
+  "profile": {
+    "version": "1.0.0",
+    "date_updated": "2026-12-08",
+    "utc": 1796748025.1215732,
+    "boot_argument_added": "cgroup_enable=memory",
+    "preserved_original_tokens": true,
+    "config_txt_unchanged": true,
+    "backup_sha256": {
+      "config.txt": "90a446821551a9df109ec1a77a79f6518fe974517d982d371c5e9efd6bbc98c3",
+      "cmdline.txt": "9f48b6029cdce2dbf4164a03fe99169b71f97ba78c4128959d11d80f1ab901ea"
+    },
+    "cmdline_current_sha256": "3e4d3c1dd749ddb9ab9227ef08fe30df97174a20e4f70426cd3fca520c8d3b96",
+    "kernel_memory_controller_available": true,
+    "backup_directory": "/home/dan/BlinkDVR/.deployment-checks/memory-protection-20261208/boot-backup",
+    "restore_requires_idle_and_reboot": true
+  },
+  "reboot": {
+    "drained": true,
+    "memory_controller_enabled": true,
+    "verified_new_boot": true
+  },
+  "unchanged_components": {
+    "controller": "1.2.137",
+    "dell_transport": "1.1.6",
+    "dell_monitor": "1.1.2",
+    "inference": "1.0.63",
+    "windows_ui": "1.1.85"
+  },
+  "effective_pi_threads": 1,
+  "dell_workers": 3,
+  "production_caps": {
+    "validation_max_mib": 1536,
+    "standby_max_mib": 1792,
+    "swap_mib": 0,
+    "cpu_cores": 1,
+    "persistent_soft_cap_added": false
+  },
+  "isolated_probes": [
+    {
+      "kind": "soft",
+      "result": {
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "MemoryPeak": "72630272",
+        "MemoryHigh": "67108864",
+        "MemoryMax": "167772160",
+        "ActiveState": "active",
+        "SubState": "exited"
+      },
+      "health_max_ms": 44.82808600005228
+    },
+    {
+      "kind": "hard",
+      "result": {
+        "Result": "oom-kill",
+        "ExecMainStatus": "9",
+        "MemoryPeak": "100663296",
+        "MemoryHigh": "infinity",
+        "MemoryMax": "100663296",
+        "ActiveState": "failed",
+        "SubState": "failed"
+      },
+      "health_max_ms": 9.463798000012957
+    }
+  ],
+  "stock_models": {
+    "utc": 1796747632.6576967,
+    "passed": true,
+    "torch_threads": 1,
+    "cv_threads": 1,
+    "proposal_threads": 1,
+    "source_pins_verified": 172,
+    "model_assets_verified": 12,
+    "models_loaded_without_claims": true,
+    "cgroup": {
+      "memory.current": "529358848",
+      "memory.peak": "563191808",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memory.high": "1744830464",
+      "memory.max": "1879048192",
+      "memory.swap.max": "0",
+      "cpu.max": "100000 100000"
+    },
+    "policy_thread_values": {
+      "route_ai_threads": 2,
+      "proposal_ai_threads": 3
+    },
+    "effective_threads_forced_one_like_stock_fallback": true
+  },
+  "private_replays": [
+    {
+      "catalog_id": 42148,
+      "passed": true,
+      "wall_seconds": 240.518037253,
+      "budget_clock": {
+        "association_seconds": 123.52763233199994,
+        "source_seconds": 1.6887550390001707
+      },
+      "route_sha256": "7093ba0e3013e39023125ede1430a285633ebf6ebea0605c1dc83024f83d6c2d",
+      "preboot_evidence_exact": true,
+      "cgroup_final_not_retained": true,
+      "collector_reporting_error_only": true
+    },
+    {
+      "catalog_id": 41968,
+      "passed": true,
+      "wall_seconds": 315.08499532099995,
+      "budget_clock": {
+        "association_seconds": 134.4833295049998,
+        "source_seconds": 68.90056927900014
+      },
+      "route_sha256": "77ae1ace7f76f0b67b8167165d85ddae0bae3f93ac48f80879a73baf6192f655",
+      "preboot_evidence_exact": true,
+      "kernel_limits": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "MemoryPeak": "1476747264",
+        "ActiveState": "active",
+        "SubState": "exited"
+      },
+      "cgroup_final": {
+        "memory.current": "535584768",
+        "memory.peak": "1476747264",
+        "memory.events": "low 0\nhigh 50\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "memory.high": "1476395008",
+        "memory.max": "1610612736",
+        "memory.swap.max": "0",
+        "cpu.max": "100000 100000"
+      },
+      "rss_peak": 875892736
+    }
+  ],
+  "live_verification": {
+    "accepted_catalog_id": 42096,
+    "accepted_at_utc": 1796749498.791203,
+    "next_normal_claim": 42277,
+    "analysis_failures": 0,
+    "rpc_errors": 0,
+    "scoring_retries": 0,
+    "database_busy_warnings": 0,
+    "kernel_oom_events": 0,
+    "controller_services_restarts": 0,
+    "dell_worker_pids_unchanged": true,
+    "live_cgroup_peak_mib": 1134.06640625,
+    "pi_sampler_samples": 272,
+    "pi_sampler_health_p95_ms": 102.51199300000735,
+    "pi_sampler_health_max_ms": 1100.3335460000017,
+    "laptop_health": {
+      "samples": 138,
+      "errors": 0,
+      "p50_ms": 24.964099982753396,
+      "p95_ms": 36.29620000720024,
+      "max_ms": 112.84119996707886
+    },
+    "sampled_real_scope": {
+      "tree_rss": 747630592,
+      "memory_budget_ok": true,
+      "memory_controller_available": true,
+      "pid": 9049,
+      "rss": 747560960,
+      "environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "BLINK_ROUTE_FRAME_CACHE_MB": "64",
+        "BLINK_ROUTE_MOTION_CACHE_MB": "512",
+        "BLINK_ROUTE_LAZY_MOTION_SPILL": "1",
+        "BLINK_ROUTE_SOURCE_IO_SECONDS": "120",
+        "BLINK_AI_THREADS": "1",
+        "BLINK_AI_CV_THREADS": "1",
+        "BLINK_PROPOSAL_THREADS": "1"
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/run-p9049-i9050.scope",
+      "limits": {
+        "memory.current": "1188687872",
+        "memory.peak": "1189154816",
+        "memory.high": "max",
+        "memory.max": "1610612736",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "cpu.max": "100000 100000"
+      }
+    },
+    "cleanup": {
+      "utc": 1796749614.8947647,
+      "live_start_utc": 1796748482.3825397,
+      "kernel_oom_events_since_live_start": 0,
+      "kernel_storage_error_lines": [],
+      "claims_pause_exists": false,
+      "owned_test_units": "",
+      "recovery_timer_state": "inactive"
+    },
+    "other_warnings": [
+      "2026-12-08 10:49:24,999 WARNING Source video video.mp4 has one corrupt final frame (796); analyzing the verified prefix only; original retained"
+    ],
+    "scope": "Controlled qualification plus one normal accepted clip; not an overnight throughput study",
+    "sampled_real_scope_catalog_id": 42096
+  }
+}

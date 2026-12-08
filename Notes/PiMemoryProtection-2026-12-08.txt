@@ -1,0 +1,35 @@
+BlinkDRS Pi memory protection â€” December 8, 2026
+
+Configuration release 1.0.0. Controller1.2.137, Dell monitor1.1.2/transport1.1.6, inference1.0.63 and UI1.1.85 remain unchanged. Pi effective Torch/OpenCV/proposal threads remain1/1/1; Dell retains three workers. No recognition thresholds, models, source pins, route budgets, cache sizes or human-reviewed data were changed.
+
+Cause and deployment
+The Pi kernel supported memory cgroups but the firmware-provided command line disabled them. Existing MemoryMax properties were present in systemd configuration but unenforced. Append only cgroup_enable=memory to /boot/firmware/cmdline.txt; config.txt and all existing command-line tokens are preserved. The kernel now exposes memory in the cgroup v2 controller list, and memory.current/max/events are available.
+Both boot files were backed up before editing, with SHA256 verification, on the archive and laptop. Raw boot files contain machine identifiers and are deliberately excluded from Git. Pi backup: /home/dan/BlinkDVR/.deployment-checks/memory-protection-20261208/boot-backup. Local backup: work/memory-protection-20261208/boot-backup-{config,cmdline}.txt.
+New claims were paused while all three owned jobs finished naturally. No active leases, Live View or recording remained before the scheduled reboot. Archive, SMB, Blink/cloud/internet, catalog and all three Blink services returned healthy after reboot.
+
+Production protection
+The existing limits now take effect: Dell Pi-side validation scopes have1536MiB MemoryMax, no swap and a one-core quota; Pi standby has1792MiB MemoryMax, no swap and a one-core quota. The existing legacy identity service limit5033164800bytes and its separate policy remain unchanged. The controller itself has no new memory cap. Existing process-tree RSS/reserve guards remain in place. No persistent soft limit was added: private replays additionally test1408MiB MemoryHigh below the existing1536MiB hard cap.
+MemoryHigh reclaims/throttles; MemoryMax is a last-resort boundary that can abort an over-limit analysis. The cap protects the rest of the machine rather than making unlimited memory available. Kernel accounting includes file cache, so its usage is higher than process RSS.
+
+Limit qualification
+A bounded allocator in its own disposable unit crossed64MiB MemoryHigh, backed off, and exited successfully (peak72630272bytes). A separate allocator reached its96MiB hard cap and was killed inside that unit (peak100663296bytes). This deliberate OOM is not an analysis failure. Controller, identity and standby PIDs stayed unchanged through both tests; maximum sampled health latency44.83ms.
+An initial sustained soft-pressure probe hit its45second runtime guard; the corrected probe explicitly releases memory after pressure. An initial stock-model harness incorrectly checked legacy policy values rather than the fallback's effective overrides; corrected qualification loaded all unchanged stock models with effective1/1/1 threads, verified172source pins and12model assets, with peak563191808bytes and zero OOM events.
+
+Recognition and responsiveness
+  Clip42148: PASS; wall240.5s; matching123.5s; source-picture loading1.7s; canonical SHA256 7093ba0e3013e39023125ede1430a285633ebf6ebea0605c1dc83024f83d6c2d; byte-exact preboot comparison.
+  Clip41968: PASS; wall315.1s; matching134.5s; source-picture loading68.9s; canonical SHA256 77ae1ace7f76f0b67b8167165d85ddae0bae3f93ac48f80879a73baf6192f655; byte-exact preboot comparison. Kernel memory peak1408.34MiB, memory.events: low 0; high 50; max 0; oom 0; oom_kill 0; oom_group_kill 0.
+The private fixtures preserve the original source hash, pinned reference rows/policy and full reference context. As documented in the earlier route-budget audit, original reference snapshot files had already been reclaimed, so private replay uses frozen schema-prepared copies with exactly equivalent consumed inputs. Production reference integrity and publication checks remain unchanged.
+The first replay's recognition comparison succeeded, but the collector attempted to read a cgroup after systemd removed it. That reporting error is retained and is not counted as an analysis failure; subsequent sampling persists counters before exit. First-case final cgroup counters were not retained.
+Live processing resumed normally after removing only the owned claim pause. Clip42096 was accepted and its catalog job is done (four subject appearances). Slot2 subsequently claimed42277, confirming forward progress. Clips41954 and42069 remain in flight; no active work was stopped.
+Live scope inspection verified actual memory.max=1610612736, memory.swap.max=0 and cpu.max=100000 100000, plus effective Torch/OpenCV/proposal1/1/1 and unchanged64/512MiB cache flags. Maximum observed live cgroup memory peak1134.07MiB. Across272Pi-side resource samples, no RSS/reserve guard failures or health errors occurred. No analysis errors, scoring retries, RPC failures, kernel OOM events or database-busy warnings were recorded in the sample. Controller/identity/standby PIDs stayed1091/1095/1097 with zero restarts; Dell helper7252 and workers2660/12524/7940 stayed alive and unchanged.
+Independent laptop-side health sampling: 138requests, zero failures, median25.0ms, p9536.3ms, maximum112.8ms. The Pi sampler itself runs under a5%CPU quota; its p95102.5ms and maximum1100.3ms include its own scheduling delay, so the independent laptop timings are the clearer controller latency measurement.
+The live clip already had one corrupt final source frame; existing policy analyzed the verified prefix and retained the original. Its total helper time was948.1s, including513.5s for the Pi commit transport. Disk waits on the1.65GiB live catalog were observed during commit; memory.events remained zero for the hard limit. Enabling memory protection does not resolve that separate I/O latency. This sample does not establish sustained clips/hour or an overnight failure rate.
+All owned disposable test units, timers and samplers are stopped. New claims remain enabled; Dell continues three workers and Pi remains one thread. No jobs or reviewed results were reset. Full boot backups and raw private evidence remain outside Git. The deployment profile and this audit are versioned separately from unchanged application code.
+
+Rollback
+After safely draining analysis and confirming no Live View or recording, restore only the backed-up cmdline.txt to /boot/firmware/cmdline.txt and reboot. config.txt is unchanged and does not need restoration. Removing the appended argument disables this protection again on this firmware/kernel configuration. Backups should be retained; do not restore an older boot file across unrelated future boot changes without comparing them.
+
+Sources
+Raspberry Pi maintainer explanation: https://github.com/raspberrypi/linux/issues/6980
+systemd memory controls: https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html
+This deployment was verified on the actual Pi, including cgroup v2 counters and a deliberately isolated limit breach. No additional package, kernel, firmware or Windows update was installed.
