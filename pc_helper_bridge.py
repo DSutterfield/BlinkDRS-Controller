@@ -1,4 +1,4 @@
-"""Fingerprint-pinned SSH queue RPC for test sandboxes and configured production."""
+"""Controller bridge 1.2.138, 2026-12-09: trusted validation-cache switch."""
 import argparse,json,sys,re,os,shutil
 from pathlib import Path
 from pc_helper_queue import Coordinator,path_in,ReferenceChanged,ScoringDeferred
@@ -40,6 +40,13 @@ def dispatch(root,request):
     elif config.get('test_only') is not True:raise ValueError('Explicit test sandbox required')
     for name,digest in config.get('source_sha256',{}).items():
         if Path(name).name!=name or sha(Path(__file__).with_name(name).read_bytes())!=digest:raise ValueError('Controller helper source changed')
+    # Operator-owned server config controls validation caching; never packet data.
+    cache_mb=config.get('validation_frame_cache_mb',0) if live else 0
+    if type(cache_mb)is not int or cache_mb not in(0,128):raise ValueError('Invalid server validation cache setting')
+    os.environ['BLINK_ROUTE_VALIDATION_CACHE_MB']=str(cache_mb)
+    audit=config.get('validation_cache_audit_directory','') if live else ''
+    if not isinstance(audit,str):raise ValueError('Invalid validation cache audit setting')
+    os.environ['BLINK_ROUTE_VALIDATION_CACHE_AUDIT_DIR']=audit
     # Pause new leases for updates without cancelling inference or commit.
     if request.get('action')=='claim' and (root/'claims-paused').exists():return None
     db=Path(config['db']) if live else path_in(root,config['db']);archive=Path(config['archive']) if live else path_in(root,config['archive'])

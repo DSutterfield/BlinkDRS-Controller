@@ -1,7 +1,9 @@
-"""Opt-in, exact cross-platform source rendering. Never accepts pixel tolerances."""
+"""Exact source rendering 1.1.0, 2026-12-09: attempt-scoped validation cache."""
 import os,subprocess,shutil,tempfile,math,re
 from contextvars import ContextVar
 from functools import wraps
+VERSION="1.1.0"
+UPDATED="2026-12-09"
 from pathlib import Path
 
 _endpoints=ContextVar('portable_endpoint_frames',default=None)
@@ -25,6 +27,108 @@ def endpoint_scope(reader):
     if scope['key']is None:scope['key']=key
     return scope if scope['key']==key else None
 from pathlib import Path
+
+"""Attempt-local exact-pixel cache internals, 1.0.0, 2026-12-09."""
+from contextlib import contextmanager
+import hashlib,threading
+
+_VALIDATION_CACHE_BYTES = 128 * 1024**2
+_validation_cache = ContextVar('portable_validation_frames', default=None)
+
+def _file_stamp(path):
+    s=path.stat()
+    return (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+
+def _digest_file(path):
+    h=hashlib.sha256()
+    with path.open('rb')as stream:
+        for block in iter(lambda:stream.read(1024*1024),b''):h.update(block)
+    return h.hexdigest()
+
+class ValidationFrameCache:
+    """Exact immutable BGR suffix; never a source/renderer verification bypass."""
+    def __init__(self,path,indices,source_sha256,limit_bytes=_VALIDATION_CACHE_BYTES):
+        if type(limit_bytes)is not int or not 1<=limit_bytes<=_VALIDATION_CACHE_BYTES:raise ValueError('Invalid validation frame-cache bound')
+        if not isinstance(source_sha256,str)or not re.fullmatch('[a-f0-9]{64}',source_sha256):raise ValueError('Invalid validation source digest')
+        from itertools import islice
+        values=list(islice(iter(indices),5401))
+        if len(values)>5400 or any(type(i)is not int or not 0<=i<5400 for i in values):raise ValueError('Invalid validation frame indices')
+        self.path=Path(path);self.resolved=str(self.path.resolve());self.source_sha256=source_sha256
+        self.owner_thread=threading.get_ident();self.source_stamp=_file_stamp(self.path)
+        if _digest_file(self.path)!=source_sha256 or _file_stamp(self.path)!=self.source_stamp:raise ValueError('Validation frame source changed')
+        self.indices=frozenset(values);self.limit_bytes=limit_bytes;self.frames={};self.bytes=0;self.binding=None;self.renderer=None;self.renderer_stamp=None;self.renderer_digest=None;self.closed=False;self.disabled=False
+        self.stats=dict(version='1.0.0',limit_bytes=limit_bytes,planned_indices=len(self.indices),hits=0,misses=0,evictions=0,stored_frames=0,peak_bytes=0,completed=False,frames_cleared=False,allocation_fallbacks=0)
+    def _check_source(self):
+        if self.closed:raise ValueError('Validation frame cache closed')
+        if _file_stamp(self.path)!=self.source_stamp:raise ValueError('Validation frame source changed')
+    def check(self,reader):
+        if threading.get_ident()!=self.owner_thread:return False
+        self._check_source()
+        if str(Path(reader.path).resolve())!=self.resolved:return False
+        if reader.health.source_sha256!=self.source_sha256:raise ValueError('Validation source fingerprint changed')
+        renderer=Path(reader.executable);stamp=_file_stamp(renderer)
+        key=(reader.health.source_frames,reader.health.usable_frames,reader.width,reader.height,reader.capture.get(reader.cv2.CAP_PROP_FPS),str(renderer.resolve()),stamp)
+        if self.binding is None:
+            if any(i>=reader.health.usable_frames for i in self.indices):raise ValueError('Validation cache index outside source prefix')
+            self.binding=key;self.renderer=renderer;self.renderer_stamp=stamp
+            self.renderer_digest=_digest_file(renderer);self.stats['renderer_sha256']=self.renderer_digest
+            if _file_stamp(renderer)!=stamp:raise ValueError('Validation renderer changed')
+        elif key!=self.binding:raise ValueError('Validation renderer or source geometry changed')
+        return True
+    def get(self,index,reader):
+        if not self.check(reader):return None
+        if self.disabled:self.stats['misses']+=1;return None
+        value=self.frames.get(index)
+        if value is None:self.stats['misses']+=1;return None
+        self.stats['hits']+=1
+        import numpy as np
+        try:return np.frombuffer(value,dtype=np.uint8).reshape(reader.height,reader.width,3)
+        except MemoryError:self.disable_for_pressure();return None
+    def disable_for_pressure(self):
+        self.frames.clear();self.bytes=0;self.disabled=True;self.stats['allocation_fallbacks']+=1;self.stats['disabled_reason']='allocation_pressure'
+    def remember(self,index,image,reader):
+        if not self.check(reader)or self.disabled or index not in self.indices or index in self.frames:return
+        shape=(reader.height,reader.width,3)
+        if image.shape!=shape or image.dtype.name!='uint8':raise ValueError('Unexpected validation source pixels')
+        size=image.nbytes
+        if size>self.limit_bytes:return
+        if self.bytes+size>self.limit_bytes and self.frames and index<=min(self.frames):return
+        while self.bytes+size>self.limit_bytes and self.frames:
+            key=min(self.frames);self.bytes-=len(self.frames.pop(key));self.stats['evictions']+=1
+        try:data=image.tobytes(order='C')
+        except MemoryError:self.disable_for_pressure();return
+        if len(data)!=size:raise ValueError('Incomplete validation source frame')
+        try:self.frames[index]=data
+        except MemoryError:self.disable_for_pressure();return
+        self.bytes+=size;self.stats['stored_frames']+=1;self.stats['peak_bytes']=max(self.stats['peak_bytes'],self.bytes)
+    def finish(self):
+        self._check_source()
+        if _digest_file(self.path)!=self.source_sha256 or _file_stamp(self.path)!=self.source_stamp:raise ValueError('Validation frame source changed')
+        if self.renderer is not None and (_file_stamp(self.renderer)!=self.renderer_stamp or _digest_file(self.renderer)!=self.renderer_digest):raise ValueError('Validation renderer changed')
+        self.stats['completed']=True
+    def close(self):
+        self.frames.clear();self.bytes=0;self.closed=True;self.stats['frames_cleared']=True
+
+@contextmanager
+def validation_frames(path,indices,source_sha256):
+    """One replay lifetime. Nested/helper analyses allocate no second cache."""
+    if _validation_cache.get()is not None or _endpoints.get()is not None:
+        token=_validation_cache.set(None)
+        try:yield None
+        finally:_validation_cache.reset(token)
+        return
+    try:cache=ValidationFrameCache(path,indices,source_sha256)
+    except MemoryError:
+        token=_validation_cache.set(None)
+        try:yield None
+        finally:_validation_cache.reset(token)
+        return
+    token=_validation_cache.set(cache)
+    try:
+        yield cache
+        cache.finish()
+    finally:
+        cache.close();_validation_cache.reset(token)
 
 RENDERING='ffmpeg-bitexact-bgr24-linear-exact-v1'
 def enabled():return os.environ.get('BLINK_PORTABLE_SOURCE')=='1'
@@ -94,7 +198,7 @@ def frame_selector(indices):
 
 class Reader:
     def __init__(self,path,cv2,checkpoint=None):
-        self.path=str(path);self.cv2=cv2;self.checkpoint=checkpoint
+        self.path=str(path);self.cv2=cv2;self.checkpoint=checkpoint;self._closed=False
         self.capture=cv2.VideoCapture(self.path)
         self.width=int(self.capture.get(cv2.CAP_PROP_FRAME_WIDTH));self.height=int(self.capture.get(cv2.CAP_PROP_FRAME_HEIGHT))
         if not self.capture.isOpened() or not 1<=self.width<=4096 or not 1<=self.height<=4096:
@@ -170,6 +274,20 @@ class Reader:
         """Borrow immutable decoded pixels for read-only motion processing."""
         return self._read(index)
     def _read(self,index):
+        if getattr(self,'_closed',False):raise ValueError('Portable reader closed')
+        cache=_validation_cache.get()
+        if cache is None:return self._read_source(index)
+        # Keep native bounds/plan/cancellation semantics even on a cache hit.
+        if type(index)is not int or index<0:raise ValueError('Invalid portable frame index')
+        if index>=self.health.usable_frames:raise ValueError('Frame is outside the verified source prefix')
+        self._reading_started=True
+        if self._plan is not None and index not in self._plan_set:
+            self._stop();self._plan=None;self._plan_set=None;self._selector=None;self.next_index=0;self.last_frame=None
+        if self.checkpoint:self.checkpoint()
+        value=cache.get(index,self)
+        if value is not None:return value
+        value=self._read_source(index);cache.remember(index,value,self);return value
+    def _read_source(self,index):
         if type(index) is not int or index<0:raise ValueError('Invalid portable frame index')
         if index>=self.health.usable_frames:raise ValueError('Frame is outside the verified source prefix')
         self._reading_started=True
@@ -201,4 +319,5 @@ class Reader:
         self.last_frame=np.frombuffer(pixels,dtype=np.uint8).reshape(self.height,self.width,3)
         return self.last_frame
     def close(self):
+        self._closed=True
         self._stop();self.capture.release();self.last_frame=None

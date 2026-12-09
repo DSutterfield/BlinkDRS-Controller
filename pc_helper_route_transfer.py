@@ -1,4 +1,4 @@
-"""Opt-in v2 route evidence: replay association locally, never import capabilities.
+"""Controller route transfer 1.2.138, 2026-12-09: scoped exact-frame cache.
 
 Detector proposals/feature vectors have the same trust boundary as ordinary PC
 inference. Membership, source pixels, Type ranking and publication fences do not.
@@ -71,9 +71,72 @@ def validate_evidence(proof):
             raise ValueError('Presence feature mismatch')
     return tracks
 
-@scoped_decode
+def validation_cache_indices(packet,observations):
+ from pc_helper_wire import decode,canonical,geometry
+ from pc_helper_route_transfer import validate_evidence,source_crop_validator
+ from cat_presence_policy import geometry as proximity
+ import cv2
+ proof=packet['route_evidence'];validate_evidence(proof);data=proof['data'];fps=data['fps'];count=data['count']
+ stub=dict(schema=1,token='detail',manifest_sha256='detail',video_sha256='detail',contract='detail',observations=proof['details']);_,details=decode(canonical(stub))
+ for source,target in zip(proof['details'],details):geometry(source,target,target['first_seen_seconds'],target['last_seen_seconds'])
+ validator=source_crop_validator(details+observations,fps,count,cv2);at_patch={round(t['crop_seconds']*fps)for t in details+observations};legacy=set(range(0,count,2))|set(validator.pending)|{count-1};patch={at for at in legacy if at%max(1,round(fps*.5))<2 or at==count-1 or at in at_patch};flow=set()
+ # Conservatively plan every eligible Unknown, including grouped ones. This
+ # chooses cache candidates only; the native algorithm still chooses all reads.
+ for t in observations:
+  if t.get('embedding')or t['subject_type']!='Unknown':continue
+  end=round(t['first_seen_seconds']*fps);carriers=[q for q in data['proposals']if 0<(end-q['frame'])/fps<=3 and proximity(q['box'],t['first_box'])[0]<=2]
+  if carriers:
+   flow.update(at for at in legacy if min(q['frame']for q in carriers)<=at<=end);flow.update([end]);flow.update(q['frame']for q in carriers)
+ return patch|set(validator.pending)|flow
+
+
+def _cache_audit(packet,manifest,metrics,started,error):
+    directory=os.environ.get('BLINK_ROUTE_VALIDATION_CACHE_AUDIT_DIR')
+    if not directory:return
+    try:
+        import json,time,uuid,logging
+        root=Path(directory).resolve();base=Path('/home/dan/BlinkDVR/.deployment-checks').resolve()
+        if not root.is_relative_to(base)or root==base:raise ValueError('Invalid cache audit directory')
+        token=packet.get('token','')
+        if not re.fullmatch('[a-f0-9]{32}',token):raise ValueError('Invalid cache audit token')
+        root.mkdir(parents=True,exist_ok=True)
+        record=dict(pid=os.getpid(),component='validation-frame-cache',version='1.0.0',token=token,catalog_id=manifest['catalog_id'],started_utc=started,finished_utc=time.time(),metrics=metrics,error=error)
+        try:
+            group=Path('/proc/self/cgroup').read_text().split('0::',1)[1].strip();cg=Path('/sys/fs/cgroup')/group.lstrip('/')
+            record['cgroup']=group;record['resources']={n:(cg/n).read_text().strip()for n in ('memory.current','memory.peak','memory.max','memory.swap.max','memory.events','cpu.max')}
+        except (OSError,IndexError):pass
+        target=root/(token+'-'+uuid.uuid4().hex+'.json');temporary=target.with_suffix('.partial');temporary.write_text(json.dumps(record));temporary.replace(target)
+    except Exception:
+        import logging
+        logging.warning('Optional validation cache audit write deferred')
+
 @scoped_decode
 def replay(packet,observations,manifest,video,references,*,identity_db=None):
+    value=os.environ.get('BLINK_ROUTE_VALIDATION_CACHE_MB','0')
+    if value not in('0','128'):raise ValueError('Invalid validation frame-cache setting')
+    if value=='0':return _replay(packet,observations,manifest,video,references,identity_db=identity_db)
+    import time
+    started=time.time();metrics={'enabled':False};error=None;scope=None
+    try:
+        proof=packet.get('route_evidence')
+        if proof is not None and not isinstance(proof,dict):raise ValueError('Invalid route evidence')
+        if proof is None or not proof.get('details'):
+            metrics['skipped_reason']='no_detail_rows'
+            return _replay(packet,observations,manifest,video,references,identity_db=identity_db)
+        indices=validation_cache_indices(packet,observations)
+        from portable_video import validation_frames
+        with validation_frames(video,indices,manifest['video_sha256'])as scope:
+            if scope is not None:metrics=scope.stats;metrics['enabled']=True
+            else:metrics['skipped_reason']='nested_or_unavailable'
+            return _replay(packet,observations,manifest,video,references,identity_db=identity_db)
+    except BaseException as exc:
+        error=type(exc).__name__;raise
+    finally:
+        _cache_audit(packet,manifest,metrics,started,error)
+
+@scoped_decode
+@scoped_decode
+def _replay(packet,observations,manifest,video,references,*,identity_db=None):
     """Return controller-created groups, after replay on pinned ORIGINAL pixels."""
     if os.environ.get('BLINK_ANIMAL_REVIEW_ROUTES')!='1' or manifest['contract']!=CONTRACT:raise ValueError('Route replay is disabled')
     from portable_video import enabled

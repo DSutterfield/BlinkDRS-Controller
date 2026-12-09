@@ -1,24 +1,24 @@
 {
-  "version": "1.1.3",
-  "date_updated": "2026-12-07",
+  "version": "1.1.6",
+  "date_updated": "2026-12-09",
   "components": {
-    "monitor": "1.1.1",
-    "transport": "1.1.3",
+    "monitor": "1.1.2",
+    "transport": "1.1.6",
     "inference": "1.0.63",
-    "controller": "1.2.136"
+    "controller": "1.2.138"
   },
   "files": {
-    "analyzer_wrapper.py": "379c5e7609a453d58e0a829b6433d5ca3dd4dc44d00a47eb27dab952a6fd6293",
+    "analyzer_wrapper.py": "bfa90ab94125d79a9477b8fca69da8b4abdf6778c9b875a3f5679a89ac1e7ffb",
     "claim_priority.py": "888524b2dd5e921a391b3cf2f54436055f1f89b184b293209c65ece49c15f9d9",
     "controller_wait.py": "a8b37be1fe630433410fafc87c627f70e122d1b417a7a72161f6eec7ec3f8b14",
-    "expected-config.json": "1edf495c0202d26f7c501d2dd7aad02e3d04d699ad44578b0df6220678a84f6d",
+    "expected-config.json": "30693aa3d8ba117b854b0989aee0f6afb79724eccb9dc03a045698d2b4aeb471",
     "Install-Dell-Analyzer.cmd": "50bf626445d90543112d69325d82b2b32eab96d8c3118de5f82e282e0910d396",
-    "Install-Dell-Analyzer.ps1": "3e731a001b11847342807181537386079f2ffbc21b0e5f71534f03b35b43a3bb",
-    "json_atomic.py": "59d2a6a38c73088369eb5489e614eccda4a519889ddf58ac44e802f323e925d8",
-    "README.txt": "bdc754ec0f7f7f552df450b23bfd196caeceb29daf6c876f5814a79adc396730",
+    "Install-Dell-Analyzer.ps1": "5da29b1b1deed9a62f2ddbe59738858768ec6b5ebe1c0fd24baeee08c5589c47",
+    "json_atomic.py": "ed150eae472c4329c60ee33419c916fea0ca5a0617d14643429bc732e1d08012",
+    "README.txt": "bf375117576a4f31e75922e19301a89b590c45f91339c4b59f26b3dbbf2750f3",
     "Restart-Dell-Analyzer.cmd": "261318436320368ce357298777a9f2b11f57eb4127efdc6e050e44a7562c25cf",
-    "Restart-Dell-Analyzer.ps1": "9820d09e70f1e7f6d6ba8f1fe7ab8cbabea2903fc24598171faadd2131afbf32",
-    "server_runner.py": "4596366b5d401d5adb926559a67b124e1cadab8535210993d3c539c38a4b8f0c",
+    "Restart-Dell-Analyzer.ps1": "4efbbff13a987f7befb9f75271559e995370e57356e2cd9682c635dade7d4519",
+    "server_runner.py": "4860d1e4489f270303166d8f1d86a071c3b21d881cb91296c8f8e0365b7edc8c",
     "transport-hashes.json": "fd88254c4cdf03b079363d0dedbf8557f990f40bfcc2d16ff7d68c0caf26a9ba"
   }
 }

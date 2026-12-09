@@ -1,0 +1,70 @@
+BlinkDRS 128 MiB frame-cache hardening and controlled pilot — December 9, 2026
+
+Controller 1.2.138; Pi one thread; Dell three workers, Torch/OpenCV/proposal 1/1/1.
+
+The cache passed correctness, memory and responsiveness qualification and remains enabled at 128 MiB. This pilot did not establish a live throughput improvement: it accepted 5 clips versus 9 in control, with a fresh-start boundary, a different camera mix and a substantial post-replay delay.
+
+QUALIFICATION
+Windows regressions: 106 passed. Pi regressions: 103 passed.
+All four paired clip comparisons matched complete reconstructed observations, prepared scoring, and every requested frame/order exactly. No recognition threshold, proposal, frame-selection, crop/evidence/reference/publication fence changed.
+
+Clip | Baseline total | Hardened total | Baseline detail | Hardened detail (seconds)
+42513 | 250.44 | 241.87 | 49.68 | 32.27
+42503 | 232.04 | 219.72 | 49.54 | 35.22
+42511 | 211.47 | 202.77 | 50.13 | 36.24
+42069 | 432.57 | 407.33 | 91.16 | 64.19
+
+The three Water Bowl baselines are earlier same-day authoritative replays under live load;42069 is a fresh serialized off/on pair. Its private route budget was240s to complete qualification. Production remains180s. Timing drift, route content and competing live validation limit direct performance conclusions. Full source/renderer hashes and original snapshot/publication fences remain required. The old prepared reference snapshot differs in whole-file SHA, with every pinned row/policy, complete reference context and own-clip context proved equal before private-only manifest adaptation.
+
+LIVE 30-MINUTE WINDOWS
+Metric | Cache-off control | Cache-on pilot
+Accepted clips | 9 | 5
+Accepted clips/hour | 18.0 | 10.0
+Accepted camera mix | {'Water Bowl': 5, 'Back Door': 2, 'Catio': 2} | {'Back Door': 3, 'Catio': 2}
+Source duration metadata (ms) | {'n': 9, 'median': 15040, 'p95': 15040, 'max': 15040} | {'n': 5, 'median': 15040, 'p95': 15040, 'max': 15040}
+New terminal failed jobs | 0 | 0
+Returned attempts | 0 | 0
+RPC errors | {} | {}
+Scoring retries | 0 | 0
+Database-busy production warnings | 0 | 0
+RPC database-busy events | 0 | 0
+Dell slot database-busy warnings | 0 | 0
+Kernel OOM messages | 0 | 0
+Validation observed cgroup peak MiB | 857.0 | 826.3
+Validation observed process RSS peak MiB | 517.8 | 637.5
+Host available memory minimum MiB | 5921.9 | 5959.4
+Temperature maximum C | 57.5 | 58.9
+Accepted jobs over10minutes | [42660] | [42671, 42669, 42672, 42673]
+Accepted jobs over12minutes | [] | [42669, 42672, 42673]
+
+Accepted pilot clips with cache hits, successful final verification and cleared storage: 5; cache-enabled accepted clips:5. Peak owned pixel storage:124.585MiB. Cache allocation fallbacks:0. Guard disabled cache:False; reason:None.
+
+CONTROLLER RESPONSE (seconds; median/p95/max)
+health: control 0.006/0.019/0.270, failures0; pilot 0.006/0.016/0.236, failures0
+liveview/status: control 0.004/0.011/0.028, failures0; pilot 0.005/0.013/0.033, failures0
+liveview/recording: control 0.004/0.012/0.029, failures0; pilot 0.004/0.012/0.029, failures0
+clips?limit=20: control 0.112/0.158/0.217, failures0; pilot 0.107/0.188/0.234, failures0
+Laptop LAN health: 0.026/0.038/0.095, failures0, n=177
+Laptop LAN clips?limit=20: 0.112/0.230/0.427, failures0, n=177
+Laptop LAN liveview/status: 0.020/0.035/0.047, failures0, n=177
+Laptop LAN liveview/recording: 0.018/0.034/0.050, failures0, n=177
+
+The control window excludes all private Pi replay computation. Both windows count authoritative acceptance timestamps, including jobs begun before each window. The control is a rolling window with work already in flight; the pilot begins after a full drain and fresh worker restart, so it includes a start-up boundary penalty. They also contain different live clips; a30-minute clips/hour difference is observational, not a same-workload speedup estimate. A completed local replay is not counted as an accepted clip. Cgroup peaks are observed per-job scope values, not an overnight host peak. UI responsiveness is represented by controller API/LAN probes, not a human usability test or a camera-streaming test. No camera Live View was started solely for this test. Busy counts cover captured service journals, RPC errors and Dell slot logs; successful RPC stderr is not retained by the current transport, so nonfatal bridge-only stderr warnings may be absent.
+
+SLOW-CLIP BREAKDOWN
+control clip42660: end-to-end650.1s; Pi service238.04699999999866s; single-Pi-gate wait0.014999999999417923s; scoring retries0; replayNones; post-replay acceptance gapNones.
+pilot clip42671: end-to-end681.3s; Pi service172.79699999999866s; single-Pi-gate wait196.54699999999866s; scoring retries0; replay164.46832728385925s; post-replay acceptance gap2.00018572807312s.
+pilot clip42669: end-to-end1148.2s; Pi service415.23399999999674s; single-Pi-gate wait307.4690000000046s; scoring retries0; replay178.1548080444336s; post-replay acceptance gap231.71837663650513s.
+pilot clip42672: end-to-end839.1s; Pi service217.1559999999954s; single-Pi-gate wait344.15699999999924s; scoring retries0; replay163.85232496261597s; post-replay acceptance gap47.83267521858215s.
+pilot clip42673: end-to-end843.9s; Pi service176.3440000000046s; single-Pi-gate wait309.32799999999406s; scoring retries0; replay152.8230803012848s; post-replay acceptance gap18.546554565429688s.
+
+FINAL STATE
+The pilot-only audit setting has been cleared. Final live cgroup limits, source pins, service health and five accepted cache-hit/cleanup receipts were verified.
+Cache configuration at audit:128MiB. Claims paused:False. Source pins:172, all exact:True. Pi worker one-thread limits verified:True. Dell enabled:True, workers:3, Torch:1, proposal:1; source/controller package metadata coherent.
+Identity/SMB PIDs were verified unchanged across deployment; controller and idle standby restarted only after lease/LiveView/recording drain. Original sources/config/policy/drop-in and Dell metadata were backed up. Existing analysis was allowed to finish; no catalog reset, forced requeue or packet deletion was performed.
+
+ARTIFACTS
+Full numeric report: BlinkDRS-Frame-Cache-Pilot-20261209.json
+Whitelisted private raw evidence and digests: work/frame-cache-pilot-20261209/evidence.zip and evidence-manifest.json
+Pi private archive: /home/dan/BlinkDVR/.deployment-checks/frame-cache-pilot-20261209
+Recognition inputs, media, model assets and credentials are excluded from the repository.

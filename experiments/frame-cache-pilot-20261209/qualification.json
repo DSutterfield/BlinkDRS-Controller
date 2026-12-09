@@ -1,0 +1,27 @@
+[
+  {
+    "catalog_id": 42513,
+    "arm": "hardened",
+    "run_id": "hard-42513"
+  },
+  {
+    "catalog_id": 42503,
+    "arm": "hardened",
+    "run_id": "hard-42503"
+  },
+  {
+    "catalog_id": 42511,
+    "arm": "hardened",
+    "run_id": "hard-42511"
+  },
+  {
+    "catalog_id": 42069,
+    "arm": "baseline",
+    "run_id": "base-42069"
+  },
+  {
+    "catalog_id": 42069,
+    "arm": "hardened",
+    "run_id": "hard-42069"
+  }
+]

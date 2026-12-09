@@ -1,0 +1,1128 @@
+{
+  "version": "1.0.0",
+  "date_updated": "2026-12-09",
+  "controller": "1.2.138",
+  "pi_threads": 1,
+  "dell_workers": 3,
+  "cache_limit_mib": 128,
+  "windows_tests": 106,
+  "pi_tests": {
+    "tests": 103,
+    "success": true,
+    "failures": 0,
+    "errors": 0
+  },
+  "qualification": {
+    "error": null,
+    "results": [
+      {
+        "catalog_id": 42513,
+        "run_id": "hard-42513",
+        "arm": "hardened",
+        "passed": true,
+        "total_seconds": 241.8722478240088,
+        "replay_seconds": 224.28336761399987,
+        "error": null,
+        "retained_observations_exact": false,
+        "recovered_sha256": "7c4f42c0e9b55e7977a3f401fe858489d5164c95f307726d3360f6bb473954ec",
+        "prepared_sha256": "be0497f617382ae32e18f01f138aed42cedd7e24e27eaf1fcd178b49300e5a16",
+        "rss_peak_bytes": 679755776,
+        "kernel_memory_peak_bytes": 879714304,
+        "verified_limits": {
+          "memory.max": "1610612736",
+          "memory.swap.max": "0",
+          "cpu.max": "100000 100000"
+        },
+        "unit_result": "success",
+        "unit_exit": "0",
+        "baseline_quality_exact": true,
+        "hardened_cache": {
+          "version": "1.0.0",
+          "limit_bytes": 134217728,
+          "planned_indices": 47,
+          "hits": 21,
+          "misses": 478,
+          "evictions": 26,
+          "stored_frames": 47,
+          "peak_bytes": 130636800,
+          "completed": true,
+          "frames_cleared": true,
+          "allocation_fallbacks": 0,
+          "enabled": true,
+          "renderer_sha256": "bcc9c1270ab90322ef773e499b0a29df23611061f93181e6af8786664adda15e"
+        }
+      },
+      {
+        "catalog_id": 42503,
+        "run_id": "hard-42503",
+        "arm": "hardened",
+        "passed": true,
+        "total_seconds": 219.7223095389927,
+        "replay_seconds": 200.3664942549949,
+        "error": null,
+        "retained_observations_exact": false,
+        "recovered_sha256": "db9abf7f2ec847e53c8160322dbf40ccaa69bbac790b3ddf9bacc88249e2393c",
+        "prepared_sha256": "6760463609a5795b29b9249cc38ee8bbc997ee612fe4a9124a6c97ff887a566b",
+        "rss_peak_bytes": 682057728,
+        "kernel_memory_peak_bytes": 882913280,
+        "verified_limits": {
+          "memory.max": "1610612736",
+          "memory.swap.max": "0",
+          "cpu.max": "100000 100000"
+        },
+        "unit_result": "success",
+        "unit_exit": "0",
+        "baseline_quality_exact": true,
+        "hardened_cache": {
+          "version": "1.0.0",
+          "limit_bytes": 134217728,
+          "planned_indices": 84,
+          "hits": 21,
+          "misses": 478,
+          "evictions": 63,
+          "stored_frames": 84,
+          "peak_bytes": 130636800,
+          "completed": true,
+          "frames_cleared": true,
+          "allocation_fallbacks": 0,
+          "enabled": true,
+          "renderer_sha256": "bcc9c1270ab90322ef773e499b0a29df23611061f93181e6af8786664adda15e"
+        }
+      },
+      {
+        "catalog_id": 42511,
+        "run_id": "hard-42511",
+        "arm": "hardened",
+        "passed": true,
+        "total_seconds": 202.766768150992,
+        "replay_seconds": 188.39882686399505,
+        "error": null,
+        "retained_observations_exact": false,
+        "recovered_sha256": "23a1b5cb59bcfd8a1a834b6c8da52bdeeb6ee4faa56ba5632e08cbe923441d22",
+        "prepared_sha256": "cf395a9d5861b5d3f0b80fcb94569ef9cf1a2930a7c719f62ffac070bb488893",
+        "rss_peak_bytes": 664428544,
+        "kernel_memory_peak_bytes": 863920128,
+        "verified_limits": {
+          "memory.max": "1610612736",
+          "memory.swap.max": "0",
+          "cpu.max": "100000 100000"
+        },
+        "unit_result": "success",
+        "unit_exit": "0",
+        "baseline_quality_exact": true,
+        "hardened_cache": {
+          "version": "1.0.0",
+          "limit_bytes": 134217728,
+          "planned_indices": 80,
+          "hits": 21,
+          "misses": 511,
+          "evictions": 59,
+          "stored_frames": 80,
+          "peak_bytes": 130636800,
+          "completed": true,
+          "frames_cleared": true,
+          "allocation_fallbacks": 0,
+          "enabled": true,
+          "renderer_sha256": "bcc9c1270ab90322ef773e499b0a29df23611061f93181e6af8786664adda15e"
+        }
+      },
+      {
+        "catalog_id": 42069,
+        "run_id": "base-42069",
+        "arm": "baseline",
+        "passed": true,
+        "total_seconds": 432.5707589369995,
+        "replay_seconds": 420.2276507429924,
+        "error": null,
+        "retained_observations_exact": true,
+        "recovered_sha256": "ad0e435d72c30a6fc2cfbe605018322b851e22448e4f855cbeb980ec7b31dac5",
+        "prepared_sha256": "3ffce3dc63facbf62f03551df7405084b6ae13f7212db0c0ad5ebb3c1c2ba596",
+        "rss_peak_bytes": 788303872,
+        "kernel_memory_peak_bytes": 1229893632,
+        "verified_limits": {
+          "memory.max": "1610612736",
+          "memory.swap.max": "0",
+          "cpu.max": "100000 100000"
+        },
+        "unit_result": "success",
+        "unit_exit": "0",
+        "hardened_cache": null
+      },
+      {
+        "catalog_id": 42069,
+        "run_id": "hard-42069",
+        "arm": "hardened",
+        "passed": true,
+        "total_seconds": 407.3261103279947,
+        "replay_seconds": 389.9001320099924,
+        "error": null,
+        "retained_observations_exact": true,
+        "recovered_sha256": "ad0e435d72c30a6fc2cfbe605018322b851e22448e4f855cbeb980ec7b31dac5",
+        "prepared_sha256": "3ffce3dc63facbf62f03551df7405084b6ae13f7212db0c0ad5ebb3c1c2ba596",
+        "rss_peak_bytes": 919076864,
+        "kernel_memory_peak_bytes": 1346961408,
+        "verified_limits": {
+          "memory.max": "1610612736",
+          "memory.swap.max": "0",
+          "cpu.max": "100000 100000"
+        },
+        "unit_result": "success",
+        "unit_exit": "0",
+        "baseline_quality_exact": true,
+        "hardened_cache": {
+          "version": "1.0.0",
+          "limit_bytes": 134217728,
+          "planned_indices": 68,
+          "hits": 21,
+          "misses": 948,
+          "evictions": 47,
+          "stored_frames": 68,
+          "peak_bytes": 130636800,
+          "completed": true,
+          "frames_cleared": true,
+          "allocation_fallbacks": 0,
+          "enabled": true,
+          "renderer_sha256": "bcc9c1270ab90322ef773e499b0a29df23611061f93181e6af8786664adda15e"
+        }
+      }
+    ],
+    "started_utc": 1796841992.56218,
+    "completed_utc": 1796843523.8554137,
+    "samples": 367,
+    "production_settings_changed": false
+  },
+  "qualification_transition": {
+    "window_start_utc": 1796841945.7148964,
+    "window_end_utc": 1796844091.489781,
+    "accepted": 8,
+    "new_failed_jobs": []
+  },
+  "control": {
+    "seconds": 1800.0,
+    "window_start_utc": 1796840145.7148964,
+    "window_end_utc": 1796841945.7148964,
+    "accepted": 9,
+    "accepted_per_hour": 18.0,
+    "new_failed_jobs": [],
+    "dell": {
+      "utc": 1796845918.8147004,
+      "bounded_window": [
+        1796840145.7148964,
+        1796841945.7148964
+      ],
+      "rpc_accepted": 9,
+      "returned_attempts": 0,
+      "errors": {},
+      "database_busy": 0,
+      "scoring_retries": 0,
+      "partial_lines": 0,
+      "slot_database_busy_warnings": 0,
+      "log_utc_offset_seconds": 21600
+    },
+    "journal": {
+      "production": {
+        "records": 1312,
+        "database_busy": 0,
+        "oom": 0,
+        "busy_messages": []
+      },
+      "kernel": {
+        "records": 0,
+        "database_busy": 0,
+        "oom": 0,
+        "busy_messages": []
+      }
+    },
+    "api_seconds": {
+      "health": {
+        "n": 179,
+        "median": 0.00595765799516812,
+        "p95": 0.018732509997789748,
+        "max": 0.2697721000004094,
+        "failures": 0
+      },
+      "liveview/status": {
+        "n": 179,
+        "median": 0.004371420000097714,
+        "p95": 0.011147679993882775,
+        "max": 0.028089988001738675,
+        "failures": 0
+      },
+      "liveview/recording": {
+        "n": 179,
+        "median": 0.004008921008789912,
+        "p95": 0.011918576012249105,
+        "max": 0.028662821991019882,
+        "failures": 0
+      },
+      "clips?limit=20": {
+        "n": 36,
+        "median": 0.1119855894939974,
+        "p95": 0.1580058110121172,
+        "max": 0.2170050029963022,
+        "failures": 0
+      }
+    },
+    "lan_api_seconds": {
+      "health": {
+        "n": 0,
+        "failures": 0
+      },
+      "clips?limit=20": {
+        "n": 0,
+        "failures": 0
+      },
+      "liveview/status": {
+        "n": 0,
+        "failures": 0
+      },
+      "liveview/recording": {
+        "n": 0,
+        "failures": 0
+      }
+    },
+    "host_available_min_mib": 5921.88671875,
+    "temperature_max_c": 57.452,
+    "validation_observed_cgroup_peak_mib": 856.953125,
+    "validation_observed_rss_peak_mib": 517.8203125,
+    "database_sample_errors": 0,
+    "camera_mix": {
+      "Water Bowl": 5,
+      "Back Door": 2,
+      "Catio": 2
+    },
+    "source_duration_ms": {
+      "n": 9,
+      "median": 15040,
+      "p95": 15040,
+      "max": 15040
+    },
+    "accepted_jobs": [
+      {
+        "metadata": {
+          "id": 42652,
+          "device_name_snapshot": "Water Bowl",
+          "duration_ms": 13164,
+          "file_size_bytes": 2661575
+        },
+        "catalog_id": 42652,
+        "accepted_utc": 1796840222.125095,
+        "owner": "DRS01_SVR-slot-2",
+        "end_to_end_seconds": 518.848541021347,
+        "gate_wait_seconds": 95.67199999999866,
+        "pi_service_seconds": 119.03100000000268,
+        "rpc_total_seconds": 214.71899999999732,
+        "replay_seconds": null,
+        "post_replay_to_accepted_seconds": null,
+        "scoring_retries": 0,
+        "cache": []
+      },
+      {
+        "metadata": {
+          "id": 42653,
+          "device_name_snapshot": "Back Door",
+          "duration_ms": 15040,
+          "file_size_bytes": 2867957
+        },
+        "catalog_id": 42653,
+        "accepted_utc": 1796840454.6620615,
+        "owner": "DRS01_SVR-slot-3",
+        "end_to_end_seconds": 520.427880525589,
+        "gate_wait_seconds": 40.25,
+        "pi_service_seconds": 214.59300000000076,
+        "rpc_total_seconds": 254.84300000000076,
+        "replay_seconds": null,
+        "post_replay_to_accepted_seconds": null,
+        "scoring_retries": 0,
+        "cache": []
+      },
+      {
+        "metadata": {
+          "id": 42654,
+          "device_name_snapshot": "Back Door",
+          "duration_ms": 7365,
+          "file_size_bytes": 1472397
+        },
+        "catalog_id": 42654,
+        "accepted_utc": 1796840560.7842667,
+        "owner": "DRS01_SVR-slot-1",
+        "end_to_end_seconds": 456.9591348171234,
+        "gate_wait_seconds": 152.32800000000134,
+        "pi_service_seconds": 99.75,
+        "rpc_total_seconds": 252.10900000000402,
+        "replay_seconds": null,
+        "post_replay_to_accepted_seconds": null,
+        "scoring_retries": 0,
+        "cache": []
+      },
+      {
+        "metadata": {
+          "id": 42655,
+          "device_name_snapshot": "Water Bowl",
+          "duration_ms": 15040,
+          "file_size_bytes": 2860366
+        },
+        "catalog_id": 42655,
+        "accepted_utc": 1796840776.4367855,
+        "owner": "DRS01_SVR-slot-2",
+        "end_to_end_seconds": 535.6462666988373,
+        "gate_wait_seconds": 39.65699999999924,
+        "pi_service_seconds": 183.13999999999942,
+        "rpc_total_seconds": 222.81199999999808,
+        "replay_seconds": null,
+        "post_replay_to_accepted_seconds": null,
+        "scoring_retries": 0,
+        "cache": []
+      },
+      {
+        "metadata": {
+          "id": 42656,
+          "device_name_snapshot": "Water Bowl",
+          "duration_ms": 15040,
+          "file_size_bytes": 2858268
+        },
+        "catalog_id": 42656,
+        "accepted_utc": 1796840998.9947329,
+        "owner": "DRS01_SVR-slot-3",
+        "end_to_end_seconds": 421.415518283844,
+        "gate_wait_seconds": 0.0,
+        "pi_service_seconds": 138.25,
+        "rpc_total_seconds": 138.25,
+        "replay_seconds": null,
+        "post_replay_to_accepted_seconds": null,
+        "scoring_retries": 0,
+        "cache": []
+      },
+      {
+        "metadata": {
+          "id": 42657,
+          "device_name_snapshot": "Catio",
+          "duration_ms": 15040,
+          "file_size_bytes": 2863833
+        },
+        "catalog_id": 42657,
+        "accepted_utc": 1796841173.2822785,
+        "owner": "DRS01_SVR-slot-1",
+        "end_to_end_seconds": 579.116760969162,
+        "gate_wait_seconds": 152.26599999999598,
+        "pi_service_seconds": 157.3440000000046,
+        "rpc_total_seconds": 309.6100000000006,
+        "replay_seconds": null,
+        "post_replay_to_accepted_seconds": null,
+        "scoring_retries": 0,
+        "cache": []
+      },
+      {
+        "metadata": {
+          "id": 42658,
+          "device_name_snapshot": "Catio",
+          "duration_ms": 15040,
+          "file_size_bytes": 2878078
+        },
+        "catalog_id": 42658,
+        "accepted_utc": 1796841361.6614192,
+        "owner": "DRS01_SVR-slot-2",
+        "end_to_end_seconds": 567.3376734256744,
+        "gate_wait_seconds": 91.71800000000076,
+        "pi_service_seconds": 171.45300000000134,
+        "rpc_total_seconds": 263.1869999999981,
+        "replay_seconds": null,
+        "post_replay_to_accepted_seconds": null,
+        "scoring_retries": 0,
+        "cache": []
+      },
+      {
+        "metadata": {
+          "id": 42659,
+          "device_name_snapshot": "Water Bowl",
+          "duration_ms": 15040,
+          "file_size_bytes": 2880261
+        },
+        "catalog_id": 42659,
+        "accepted_utc": 1796841492.5035188,
+        "owner": "DRS01_SVR-slot-3",
+        "end_to_end_seconds": 475.8452410697937,
+        "gate_wait_seconds": 54.32800000000134,
+        "pi_service_seconds": 113.76600000000326,
+        "rpc_total_seconds": 168.0940000000046,
+        "replay_seconds": null,
+        "post_replay_to_accepted_seconds": null,
+        "scoring_retries": 0,
+        "cache": []
+      },
+      {
+        "metadata": {
+          "id": 42660,
+          "device_name_snapshot": "Water Bowl",
+          "duration_ms": 15040,
+          "file_size_bytes": 2866603
+        },
+        "catalog_id": 42660,
+        "accepted_utc": 1796841841.0374105,
+        "owner": "DRS01_SVR-slot-1",
+        "end_to_end_seconds": 650.1012785434723,
+        "gate_wait_seconds": 0.014999999999417923,
+        "pi_service_seconds": 238.04699999999866,
+        "rpc_total_seconds": 238.06199999999808,
+        "replay_seconds": null,
+        "post_replay_to_accepted_seconds": null,
+        "scoring_retries": 0,
+        "cache": []
+      }
+    ],
+    "slow_over_10_minutes": [
+      42660
+    ],
+    "slow_over_12_minutes": [],
+    "accepted_cache_enabled": 0,
+    "accepted_cache_hit_completed": 0,
+    "cache_max_mib": 0.0,
+    "cache_allocation_fallbacks": 0,
+    "pi_service_seconds": {
+      "n": 9,
+      "median": 157.3440000000046,
+      "p95": 238.04699999999866,
+      "max": 238.04699999999866
+    },
+    "gate_wait_seconds": {
+      "n": 9,
+      "median": 54.32800000000134,
+      "p95": 152.32800000000134,
+      "max": 152.32800000000134
+    },
+    "end_to_end_seconds": {
+      "n": 9,
+      "median": 520.427880525589,
+      "p95": 650.1012785434723,
+      "max": 650.1012785434723
+    }
+  },
+  "pilot": {
+    "seconds": 1800.0,
+    "window_start_utc": 1796844091.489781,
+    "window_end_utc": 1796845891.489781,
+    "accepted": 5,
+    "accepted_per_hour": 10.0,
+    "new_failed_jobs": [],
+    "dell": {
+      "utc": 1796845918.8342505,
+      "bounded_window": [
+        1796844091.489781,
+        1796845891.489781
+      ],
+      "rpc_accepted": 5,
+      "returned_attempts": 0,
+      "errors": {},
+      "database_busy": 0,
+      "scoring_retries": 0,
+      "partial_lines": 0,
+      "slot_database_busy_warnings": 0,
+      "log_utc_offset_seconds": 21600
+    },
+    "journal": {
+      "production": {
+        "records": 1951,
+        "database_busy": 0,
+        "oom": 0,
+        "busy_messages": []
+      },
+      "kernel": {
+        "records": 0,
+        "database_busy": 0,
+        "oom": 0,
+        "busy_messages": []
+      }
+    },
+    "api_seconds": {
+      "health": {
+        "n": 179,
+        "median": 0.005685234005795792,
+        "p95": 0.016372957994462922,
+        "max": 0.23623934100032784,
+        "failures": 0
+      },
+      "liveview/status": {
+        "n": 179,
+        "median": 0.0048869379970710725,
+        "p95": 0.013017036995734088,
+        "max": 0.033005657998728566,
+        "failures": 0
+      },
+      "liveview/recording": {
+        "n": 179,
+        "median": 0.004312456992920488,
+        "p95": 0.0116425949963741,
+        "max": 0.02895562699995935,
+        "failures": 0
+      },
+      "clips?limit=20": {
+        "n": 35,
+        "median": 0.10706585300795268,
+        "p95": 0.18839197600027546,
+        "max": 0.2340588989900425,
+        "failures": 0
+      }
+    },
+    "lan_api_seconds": {
+      "health": {
+        "n": 177,
+        "median": 0.026450800010934472,
+        "p95": 0.038269200013019145,
+        "max": 0.0953463000478223,
+        "failures": 0
+      },
+      "clips?limit=20": {
+        "n": 177,
+        "median": 0.11230549996253103,
+        "p95": 0.22989650000818074,
+        "max": 0.42695339990314096,
+        "failures": 0
+      },
+      "liveview/status": {
+        "n": 177,
+        "median": 0.02004590001888573,
+        "p95": 0.034660100005567074,
+        "max": 0.04722330009099096,
+        "failures": 0
+      },
+      "liveview/recording": {
+        "n": 177,
+        "median": 0.017951800022274256,
+        "p95": 0.033562000025995076,
+        "max": 0.05024090001825243,
+        "failures": 0
+      }
+    },
+    "host_available_min_mib": 5959.41796875,
+    "temperature_max_c": 58.913,
+    "validation_observed_cgroup_peak_mib": 826.27734375,
+    "validation_observed_rss_peak_mib": 637.4765625,
+    "database_sample_errors": 0,
+    "camera_mix": {
+      "Back Door": 3,
+      "Catio": 2
+    },
+    "source_duration_ms": {
+      "n": 5,
+      "median": 15040,
+      "p95": 15040,
+      "max": 15040
+    },
+    "accepted_jobs": [
+      {
+        "metadata": {
+          "id": 42670,
+          "device_name_snapshot": "Back Door",
+          "duration_ms": 15040,
+          "file_size_bytes": 2863457
+        },
+        "catalog_id": 42670,
+        "accepted_utc": 1796844656.3918996,
+        "owner": "DRS01_SVR-slot-1",
+        "end_to_end_seconds": 507.63849329948425,
+        "gate_wait_seconds": 0.01600000000325963,
+        "pi_service_seconds": 199.32799999999406,
+        "rpc_total_seconds": 199.36000000000058,
+        "replay_seconds": 155.96893978118896,
+        "post_replay_to_accepted_seconds": 38.78456354141235,
+        "scoring_retries": 0,
+        "cache": [
+          {
+            "metrics": {
+              "version": "1.0.0",
+              "limit_bytes": 134217728,
+              "planned_indices": 36,
+              "hits": 21,
+              "misses": 467,
+              "evictions": 15,
+              "stored_frames": 36,
+              "peak_bytes": 130636800,
+              "completed": true,
+              "frames_cleared": true,
+              "allocation_fallbacks": 0,
+              "enabled": true,
+              "renderer_sha256": "bcc9c1270ab90322ef773e499b0a29df23611061f93181e6af8786664adda15e"
+            },
+            "error": null,
+            "resources": {
+              "memory.current": "457519104",
+              "memory.peak": "856477696",
+              "memory.max": "1610612736",
+              "memory.swap.max": "0",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+              "cpu.max": "100000 100000"
+            },
+            "started_utc": 1796844461.6383963,
+            "finished_utc": 1796844617.607336
+          }
+        ]
+      },
+      {
+        "metadata": {
+          "id": 42671,
+          "device_name_snapshot": "Back Door",
+          "duration_ms": 15040,
+          "file_size_bytes": 2863177
+        },
+        "catalog_id": 42671,
+        "accepted_utc": 1796844847.08179,
+        "owner": "DRS01_SVR-slot-3",
+        "end_to_end_seconds": 681.2818846702576,
+        "gate_wait_seconds": 196.54699999999866,
+        "pi_service_seconds": 172.79699999999866,
+        "rpc_total_seconds": 369.3439999999973,
+        "replay_seconds": 164.46832728385925,
+        "post_replay_to_accepted_seconds": 2.00018572807312,
+        "scoring_retries": 0,
+        "cache": [
+          {
+            "metrics": {
+              "version": "1.0.0",
+              "limit_bytes": 134217728,
+              "planned_indices": 40,
+              "hits": 21,
+              "misses": 471,
+              "evictions": 19,
+              "stored_frames": 40,
+              "peak_bytes": 130636800,
+              "completed": true,
+              "frames_cleared": true,
+              "allocation_fallbacks": 0,
+              "enabled": true,
+              "renderer_sha256": "bcc9c1270ab90322ef773e499b0a29df23611061f93181e6af8786664adda15e"
+            },
+            "error": null,
+            "resources": {
+              "memory.current": "445177856",
+              "memory.peak": "857767936",
+              "memory.max": "1610612736",
+              "memory.swap.max": "0",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+              "cpu.max": "100000 100000"
+            },
+            "started_utc": 1796844680.613277,
+            "finished_utc": 1796844845.0816042
+          }
+        ]
+      },
+      {
+        "metadata": {
+          "id": 42669,
+          "device_name_snapshot": "Catio",
+          "duration_ms": 15040,
+          "file_size_bytes": 2855725
+        },
+        "catalog_id": 42669,
+        "accepted_utc": 1796845278.91976,
+        "owner": "DRS01_SVR-slot-2",
+        "end_to_end_seconds": 1148.2134397029877,
+        "gate_wait_seconds": 307.4690000000046,
+        "pi_service_seconds": 415.23399999999674,
+        "rpc_total_seconds": 722.7030000000013,
+        "replay_seconds": 178.1548080444336,
+        "post_replay_to_accepted_seconds": 231.71837663650513,
+        "scoring_retries": 0,
+        "cache": [
+          {
+            "metrics": {
+              "version": "1.0.0",
+              "limit_bytes": 134217728,
+              "planned_indices": 42,
+              "hits": 21,
+              "misses": 473,
+              "evictions": 21,
+              "stored_frames": 42,
+              "peak_bytes": 130636800,
+              "completed": true,
+              "frames_cleared": true,
+              "allocation_fallbacks": 0,
+              "enabled": true,
+              "renderer_sha256": "bcc9c1270ab90322ef773e499b0a29df23611061f93181e6af8786664adda15e"
+            },
+            "error": null,
+            "resources": {
+              "memory.current": "443658240",
+              "memory.peak": "866414592",
+              "memory.max": "1610612736",
+              "memory.swap.max": "0",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+              "cpu.max": "100000 100000"
+            },
+            "started_utc": 1796844869.0465753,
+            "finished_utc": 1796845047.2013834
+          }
+        ]
+      },
+      {
+        "metadata": {
+          "id": 42672,
+          "device_name_snapshot": "Catio",
+          "duration_ms": 15040,
+          "file_size_bytes": 2870930
+        },
+        "catalog_id": 42672,
+        "accepted_utc": 1796845514.2321692,
+        "owner": "DRS01_SVR-slot-1",
+        "end_to_end_seconds": 839.0728213787079,
+        "gate_wait_seconds": 344.15699999999924,
+        "pi_service_seconds": 217.1559999999954,
+        "rpc_total_seconds": 561.3279999999941,
+        "replay_seconds": 163.85232496261597,
+        "post_replay_to_accepted_seconds": 47.83267521858215,
+        "scoring_retries": 0,
+        "cache": [
+          {
+            "metrics": {
+              "version": "1.0.0",
+              "limit_bytes": 134217728,
+              "planned_indices": 36,
+              "hits": 21,
+              "misses": 467,
+              "evictions": 15,
+              "stored_frames": 36,
+              "peak_bytes": 130636800,
+              "completed": true,
+              "frames_cleared": true,
+              "allocation_fallbacks": 0,
+              "enabled": true,
+              "renderer_sha256": "bcc9c1270ab90322ef773e499b0a29df23611061f93181e6af8786664adda15e"
+            },
+            "error": null,
+            "resources": {
+              "memory.current": "456261632",
+              "memory.peak": "865550336",
+              "memory.max": "1610612736",
+              "memory.swap.max": "0",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+              "cpu.max": "100000 100000"
+            },
+            "started_utc": 1796845302.547169,
+            "finished_utc": 1796845466.399494
+          }
+        ]
+      },
+      {
+        "metadata": {
+          "id": 42673,
+          "device_name_snapshot": "Back Door",
+          "duration_ms": 15040,
+          "file_size_bytes": 2860883
+        },
+        "catalog_id": 42673,
+        "accepted_utc": 1796845708.6786318,
+        "owner": "DRS01_SVR-slot-3",
+        "end_to_end_seconds": 843.880735874176,
+        "gate_wait_seconds": 309.32799999999406,
+        "pi_service_seconds": 176.3440000000046,
+        "rpc_total_seconds": 485.6869999999981,
+        "replay_seconds": 152.8230803012848,
+        "post_replay_to_accepted_seconds": 18.546554565429688,
+        "scoring_retries": 0,
+        "cache": [
+          {
+            "metrics": {
+              "version": "1.0.0",
+              "limit_bytes": 134217728,
+              "planned_indices": 42,
+              "hits": 21,
+              "misses": 473,
+              "evictions": 21,
+              "stored_frames": 42,
+              "peak_bytes": 130636800,
+              "completed": true,
+              "frames_cleared": true,
+              "allocation_fallbacks": 0,
+              "enabled": true,
+              "renderer_sha256": "bcc9c1270ab90322ef773e499b0a29df23611061f93181e6af8786664adda15e"
+            },
+            "error": null,
+            "resources": {
+              "memory.current": "457768960",
+              "memory.peak": "858767360",
+              "memory.max": "1610612736",
+              "memory.swap.max": "0",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+              "cpu.max": "100000 100000"
+            },
+            "started_utc": 1796845537.308997,
+            "finished_utc": 1796845690.1320772
+          }
+        ]
+      }
+    ],
+    "slow_over_10_minutes": [
+      42671,
+      42669,
+      42672,
+      42673
+    ],
+    "slow_over_12_minutes": [
+      42669,
+      42672,
+      42673
+    ],
+    "accepted_cache_enabled": 5,
+    "accepted_cache_hit_completed": 5,
+    "cache_max_mib": 124.5849609375,
+    "cache_allocation_fallbacks": 0,
+    "pi_service_seconds": {
+      "n": 5,
+      "median": 199.32799999999406,
+      "p95": 415.23399999999674,
+      "max": 415.23399999999674
+    },
+    "gate_wait_seconds": {
+      "n": 5,
+      "median": 307.4690000000046,
+      "p95": 344.15699999999924,
+      "max": 344.15699999999924
+    },
+    "end_to_end_seconds": {
+      "n": 5,
+      "median": 839.0728213787079,
+      "p95": 1148.2134397029877,
+      "max": 1148.2134397029877
+    }
+  },
+  "pilot_guard": {
+    "utc": 1796845898.5414152,
+    "cache_disabled": false,
+    "reason": null,
+    "samples": 181,
+    "observed_cgroup_peak_bytes": 866414592,
+    "never_cancelled_jobs": true,
+    "monitor_error": null,
+    "observer_complete": true
+  },
+  "postflight": {
+    "utc": 1796845915.5419753,
+    "claims_paused": false,
+    "services": {
+      "blink-dvr": "MainPID=223437\nNRestarts=0\nActiveState=active\n",
+      "blink-identity": "MainPID=1095\nNRestarts=0\nActiveState=active\n",
+      "blink-pi-standby": "MainPID=223432\nNRestarts=0\nActiveState=active\n",
+      "smbd": "MainPID=1143\nNRestarts=0\nActiveState=active\n"
+    },
+    "cache_mb": 128,
+    "about": {
+      "version": "1.2.138",
+      "date_updated": "2026-12-09"
+    },
+    "health": {
+      "status": "ok",
+      "blink_connected": true,
+      "blink_cloud_reachable": true,
+      "internet_reachable": true,
+      "catalog_available": true,
+      "last_poll_error": null
+    },
+    "source_pins": 172,
+    "source_hashes_exact": true,
+    "max_slots": 3,
+    "pi_worker_one_thread": true
+  },
+  "dell_postflight": {
+    "utc": 1796845919.0640795,
+    "enabled": true,
+    "workers": 3,
+    "torch_threads": 1,
+    "proposal_threads": 1,
+    "helper_pid": 2040,
+    "slots": {
+      "1": {
+        "pid": 5876,
+        "alive": true
+      },
+      "2": {
+        "pid": 1244,
+        "alive": true
+      },
+      "3": {
+        "pid": 1156,
+        "alive": true
+      }
+    },
+    "status_age_seconds": 3.4845335483551025,
+    "monitor_pid": 6764,
+    "monitor_state": "enabled",
+    "package_hashes_verified": 12,
+    "components": {
+      "monitor": "1.1.2",
+      "transport": "1.1.6",
+      "inference": "1.0.63",
+      "controller": "1.2.138"
+    }
+  },
+  "quality_comparisons": [
+    {
+      "catalog_id": 42513,
+      "baseline_total_seconds": 250.43727747899538,
+      "cache_total_seconds": 241.8722478240088,
+      "baseline_detail_seconds": 49.67907899299462,
+      "cache_detail_seconds": 32.26657806400908,
+      "reconstructed_observations_exact": true,
+      "prepared_scoring_exact": true,
+      "requested_frames_and_order_exact": true,
+      "cache": {
+        "version": "1.0.0",
+        "limit_bytes": 134217728,
+        "planned_indices": 47,
+        "hits": 21,
+        "misses": 478,
+        "evictions": 26,
+        "stored_frames": 47,
+        "peak_bytes": 130636800,
+        "completed": true,
+        "frames_cleared": true,
+        "allocation_fallbacks": 0,
+        "enabled": true,
+        "renderer_sha256": "bcc9c1270ab90322ef773e499b0a29df23611061f93181e6af8786664adda15e"
+      }
+    },
+    {
+      "catalog_id": 42503,
+      "baseline_total_seconds": 232.03731005500595,
+      "cache_total_seconds": 219.7223095389927,
+      "baseline_detail_seconds": 49.540467686005286,
+      "cache_detail_seconds": 35.21565134699631,
+      "reconstructed_observations_exact": true,
+      "prepared_scoring_exact": true,
+      "requested_frames_and_order_exact": true,
+      "cache": {
+        "version": "1.0.0",
+        "limit_bytes": 134217728,
+        "planned_indices": 84,
+        "hits": 21,
+        "misses": 478,
+        "evictions": 63,
+        "stored_frames": 84,
+        "peak_bytes": 130636800,
+        "completed": true,
+        "frames_cleared": true,
+        "allocation_fallbacks": 0,
+        "enabled": true,
+        "renderer_sha256": "bcc9c1270ab90322ef773e499b0a29df23611061f93181e6af8786664adda15e"
+      }
+    },
+    {
+      "catalog_id": 42511,
+      "baseline_total_seconds": 211.4662618470029,
+      "cache_total_seconds": 202.766768150992,
+      "baseline_detail_seconds": 50.13090519599791,
+      "cache_detail_seconds": 36.23971538200567,
+      "reconstructed_observations_exact": true,
+      "prepared_scoring_exact": true,
+      "requested_frames_and_order_exact": true,
+      "cache": {
+        "version": "1.0.0",
+        "limit_bytes": 134217728,
+        "planned_indices": 80,
+        "hits": 21,
+        "misses": 511,
+        "evictions": 59,
+        "stored_frames": 80,
+        "peak_bytes": 130636800,
+        "completed": true,
+        "frames_cleared": true,
+        "allocation_fallbacks": 0,
+        "enabled": true,
+        "renderer_sha256": "bcc9c1270ab90322ef773e499b0a29df23611061f93181e6af8786664adda15e"
+      }
+    },
+    {
+      "catalog_id": 42069,
+      "baseline_total_seconds": 432.5707589369995,
+      "cache_total_seconds": 407.3261103279947,
+      "baseline_detail_seconds": 91.16223976699985,
+      "cache_detail_seconds": 64.19481772200379,
+      "reconstructed_observations_exact": true,
+      "prepared_scoring_exact": true,
+      "requested_frames_and_order_exact": true,
+      "cache": {
+        "version": "1.0.0",
+        "limit_bytes": 134217728,
+        "planned_indices": 68,
+        "hits": 21,
+        "misses": 948,
+        "evictions": 47,
+        "stored_frames": 68,
+        "peak_bytes": 130636800,
+        "completed": true,
+        "frames_cleared": true,
+        "allocation_fallbacks": 0,
+        "enabled": true,
+        "renderer_sha256": "bcc9c1270ab90322ef773e499b0a29df23611061f93181e6af8786664adda15e"
+      }
+    }
+  ],
+  "evidence_sha256": {
+    "qualification-status.json": "cf3a72a6d4c66002bbc6dbbd48dbea50f73fc80b755415119b7ab3dc55e2ff8f",
+    "qualification-completion.json": "74118bbb3ba93a5226addddae67a455d4f93d0ee41aef2db8d1aa2b975b1f021",
+    "qualification-candidate-hashes.json": "5cc6e9bb4a6e2b756e87a68d67d2bd0c788318dd02ea04bc9f636563f0fc5f8c",
+    "pi-unit-result.json": "ca8e36a710f71169794fbb280d3a5d331c67f0e2fd176676b59e3e7e6438ed43",
+    "pi-tests.txt": "ec52183a5e0bc6a41c76d18d7a1238465b05bc55ec63d84f7846b089865042f2",
+    "pi-deploy-result.json": "c66c126a2becfb16e6ce5c3a8f007a6be33618293a3e58fa35997dc66b8b1cd3",
+    "postflight.json": "9a68b00886c16e8d8d9efcc676acc8b748773e63eec43938273cad4a799bc3a8",
+    "qualification-transition.json": "d22830286279353eaa0a21f0931a88bbb994132f44e040bd150730ef215062a7",
+    "qualification-samples.jsonl": "43121582776327d838a0d0813c26d2bfa99eb44b52b4e8c57626fdf24b46577e",
+    "control/cutoff-snapshot.json": "7defb00ca96d6e22fe678b5d310fd94645344fb71b27e3ecb20bf0c4243a3f63",
+    "control/complete.json": "322b084d956b3031c15617180ee7be734817db7cf05d7e0c33cfa4b589717636",
+    "control/samples.jsonl": "3aeb4611cdf65bcfdf7dd26972b3835cb2254bb77e7c7f26eb6ed912d11b7b68",
+    "control/production-journal.jsonl": "5c78ed46639561d95504076b3410cb9e2c5481a4cb1b8bed2f3e909412739942",
+    "control/postflight.json": "0db9ea7ecbef1527f94fd6ced13f0978c26659fea505d854f219a2a7eb4dae8a",
+    "control/accepted-observations.jsonl": "cff8b1d1b008b504345b325e225dbfd6af7dbeff9abceb0c3f5018dd1e831e7b",
+    "control/kernel-journal.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "control/last-sample.json": "8031a8e02350edf02b2a7541a0aa07b4241e7129e00cba4cb62b01d8cc188694",
+    "control/config.json": "f0658b20109a7492b3153a8c963f1de6296af71c47a1bd95a0253d0ba7b6fa1b",
+    "control/setup.json": "90ae9b08d4256505279b6194b2048844e42517d25eefd0624328ac2a82deceea",
+    "pilot/cutoff-snapshot.json": "ca66ea7f947f844d1b300630fe73968f3472dbb924c425a13aa00dc4ab3ba91b",
+    "pilot/complete.json": "0bce7082cce1274ca6e9b1d6b8f7ca906c8c8b22105082cb26bf7fe95bdd8a1d",
+    "pilot/samples.jsonl": "e9579359e7b6ca76f3a22b757f481c3ce53135332c8a39c5509c539b2fa366c4",
+    "pilot/guard-result.json": "8b40a1dcb84af032fae94a607928d8cbcad4a76eea12974b50602ff23a47cae1",
+    "pilot/production-journal.jsonl": "5ad760366b815c45c68a554fc1708969c9d3963c7ed5561c7ad3f710afe668e2",
+    "pilot/postflight.json": "291ba97bb072f0b1675fd2461156fc9649c8ed582dd482488651f7b7a4dfe110",
+    "pilot/accepted-observations.jsonl": "fa0c3debd35862857521991394e501e5fa2931390a9a74b38885ac10903c5e5a",
+    "pilot/kernel-journal.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pilot/claims-resumed.json": "a3c3c8ae3eee66df8b5f0c7c757d971b619afc1c9ba91e7defc33eb498c28ac9",
+    "pilot/last-sample.json": "df26e20ca78dc6e05128a508f83da33151c5fdb66dc364d9b9f79aefc396fcb8",
+    "pilot/config.json": "0566d7d9f4a4795a4b9523d6c2943a35b0b301239dcff4e0396cc69f73cfa5d7",
+    "pilot/setup.json": "14564fad28d5615ddfeefe5f4cef119044d395589f4695133e884a6b80cc91ea",
+    "private-cache-audit-31": "8be382353328987a551066b5e733ebcec181d258db04bc78b4a8737ad41da461",
+    "private-cache-audit-32": "344e3afd2072775bd0022982f692a9c256d837a230c5a07b32bed29fd8481163",
+    "private-cache-audit-33": "6aeb66fdf13ae164aae66833af7c0bbfd006ca614fa41d4bba6a056bf9d3d6d8",
+    "private-cache-audit-34": "a41a9a4dc2ea33be850b8800a089eb49f148fcbf441e4d8514b469452aa35a4a",
+    "private-cache-audit-35": "180c9c28cd8bbf53854e67c284b1b316655bee28e5a7db0ca19b2bca1e101e73",
+    "private-cache-audit-36": "5955050d1475263336499db4f72c795a59a843ac0ab708f323cf1607ae3ccf07",
+    "runs/hard-42069/result.json": "abfae74baf540d3f4df2562f8bc5ff0a043d2aa36cee18641051e71f84fa167f",
+    "runs/hard-42503/result.json": "0c001e508f8cdd9b7caa598238e69c5cfbf13d637e9dadb752a50c8565e29d84",
+    "runs/base-42069/result.json": "c930cbfef521103b990fa52eeab770c538867fd4fa61d7fc41a1044395a3d52f",
+    "runs/hard-42511/result.json": "063dcc527c4688984af3fc571edeea60d6af5c3ff879c0c3c254a316dcea0632",
+    "runs/hard-42513/result.json": "547ed65c29f3f3b3c95008728678f33789c85a59f3bda112f1fed115d4b74663"
+  },
+  "final_verification": {
+    "utc": 1796845955.5465167,
+    "cache_mb": 128,
+    "accepted_clips_with_verified_hits_and_cleanup": 5,
+    "pilot_only_audit_disabled": true,
+    "live_cgroup_limits_verified": true,
+    "claims_paused": false,
+    "pi_threads": 1,
+    "dell_workers": 3,
+    "source_pins": 172,
+    "services": {
+      "blink-dvr": "MainPID=223437\nNRestarts=0\nActiveState=active\n",
+      "blink-identity": "MainPID=1095\nNRestarts=0\nActiveState=active\n",
+      "blink-pi-standby": "MainPID=223432\nNRestarts=0\nActiveState=active\n",
+      "smbd": "MainPID=1143\nNRestarts=0\nActiveState=active\n"
+    },
+    "health": {
+      "status": "ok",
+      "catalog_available": true,
+      "blink_connected": true
+    },
+    "about": {
+      "version": "1.2.138",
+      "date_updated": "2026-12-09"
+    }
+  }
+}

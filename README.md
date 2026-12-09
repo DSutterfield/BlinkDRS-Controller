@@ -1,4 +1,4 @@
-Current BlinkDRS system/release checkpoint: Notes/Current-System-2026-12-07.txt. Older examples and dated experimental notes are historical.
+Current controller deployment and controlled cache pilot: Notes/Frame-Cache-Pilot-2026-12-09.txt. System background: Notes/Current-System-2026-12-07.txt. Older examples and dated experimental notes are historical.
 
 # BlinkDRS Controller
 

@@ -1,8 +1,9 @@
-Dell analyzer maintenance — current December 7, 2026
+Dell analyzer maintenance — current December 9, 2026
 
-Topology/current release: Notes/Current-System-2026-12-07.txt in this repository.
+Current deployment/pilot: Notes/Frame-Cache-Pilot-2026-12-09.txt.
+Topology background: Notes/Current-System-2026-12-07.txt in this repository.
 This directory preserves the tested permanent DRS01_SVR deployment, not a generic
-unattended installer for arbitrary machines. monitor1.1.1 / transport1.1.3 /
+unattended installer for arbitrary machines. monitor1.1.2 / transport1.1.6 /
 inference1.0.63, three workers at Torch/OpenCV/proposal1/1/1. Pi stays one thread.
 
 Prerequisites: the already-qualified private Dell runtime and disabled/drained
@@ -46,3 +47,14 @@ checks real input/review/gallery fences against isolated SQLite fixtures.
 Reports are in Notes/Reports-2026-12. Record startup/first-paint time separately
 from full archive load, and acceptance/actual work separately from queue waits.
 Do not equate quiet overnight arrival-limited clips/hour with loaded capacity.
+
+Controller1.2.138 adds an attempt-scoped128MiB exact BGR validation cache.
+The operator-owned Pi helper config selects validation_frame_cache_mb=0 or128,
+integer only, default0. The qualified deployment uses128 after its live pilot.
+This switch affects authoritative Dell-result replay on Pi, not model quality
+settings or Dell inference. Set0 atomically to use ordinary decoding on subsequent
+RPCs if rollback is needed; preserve all source pins, active work and thread limits.
+Optional validation_cache_audit_directory is pilot-only and cleared afterward.
+Do not enable it from a packet or weaken source/reference/publication checks.
+Reproduce controller and Dell source bytes with deployments/2026-12-09 inventories
+and tools/export_pinned_runtime.py at deployed-pi-1.2.138-20261209.
