@@ -1,0 +1,222 @@
+{
+  "component": "slow_clip_timing_report",
+  "version": "1.0.0",
+  "date_updated": "2026-12-09",
+  "window_utc": [
+    1796781600.0,
+    1796822208.192515
+  ],
+  "accepted_attempts": 169,
+  "unique_accepted_clips": 169,
+  "worker_timing_coverage": 169,
+  "rpc_timing_coverage": 169,
+  "missing_worker_timing": [],
+  "all": {
+    "n": 169,
+    "total_seconds": {
+      "n": 169,
+      "median": 521.6,
+      "p95": 987.7,
+      "max": 1161.6
+    },
+    "before_commit_seconds": {
+      "n": 169,
+      "median": 256.7619999999981,
+      "p95": 577.3930000000007,
+      "max": 713.6159999999995
+    },
+    "gate_wait_seconds": {
+      "n": 169,
+      "median": 80.21900000000005,
+      "p95": 369.0470000000005,
+      "max": 506.34300000000076
+    },
+    "pi_service_seconds": {
+      "n": 169,
+      "median": 149.57799999999952,
+      "p95": 281.3909999999996,
+      "max": 464.90599999999995
+    }
+  },
+  "over_10_minutes": {
+    "n": 62,
+    "total_seconds": {
+      "n": 62,
+      "median": 791.0999999999999,
+      "p95": 1055.0,
+      "max": 1161.6
+    },
+    "before_commit_seconds": {
+      "n": 62,
+      "median": 389.39399999999915,
+      "p95": 633.2129999999983,
+      "max": 713.6159999999995
+    },
+    "gate_wait_seconds": {
+      "n": 62,
+      "median": 126.95300000000134,
+      "p95": 409.6090000000004,
+      "max": 506.34300000000076
+    },
+    "pi_service_seconds": {
+      "n": 62,
+      "median": 228.82800000000043,
+      "p95": 302.8120000000017,
+      "max": 464.90599999999995
+    }
+  },
+  "over_12_minutes": {
+    "n": 39,
+    "total_seconds": {
+      "n": 39,
+      "median": 880.1,
+      "p95": 1145.6,
+      "max": 1161.6
+    },
+    "before_commit_seconds": {
+      "n": 39,
+      "median": 455.57800000000043,
+      "p95": 698.3870000000018,
+      "max": 713.6159999999995
+    },
+    "gate_wait_seconds": {
+      "n": 39,
+      "median": 197.88999999999942,
+      "p95": 428.8279999999995,
+      "max": 506.34300000000076
+    },
+    "pi_service_seconds": {
+      "n": 39,
+      "median": 242.51499999999942,
+      "p95": 436.98499999999876,
+      "max": 464.90599999999995
+    }
+  },
+  "timing_note": "Before-commit includes input downloads, inference, route/detail preparation and serialization; cannot be labeled neural inference alone. Group medians are separate distributions and do not add. Timings exclude the initial claim RPC. Counts are observed timings; missing coverage is explicit. Worker timestamps use CST (UTC-6) for this winter audit.",
+  "longest_clips": [
+    {
+      "catalog_id": 42513,
+      "accepted_at": 1796805711.665206,
+      "total_seconds": 1161.6,
+      "receipt_duplicate": false,
+      "commit_rpc_seconds": 697.0310000000027,
+      "gate_wait_seconds": 409.2970000000023,
+      "pi_service_seconds": 287.7340000000004,
+      "before_commit_seconds": 464.56899999999723
+    },
+    {
+      "catalog_id": 42512,
+      "accepted_at": 1796805142.3434656,
+      "total_seconds": 1145.6,
+      "receipt_duplicate": false,
+      "commit_rpc_seconds": 683.6409999999996,
+      "gate_wait_seconds": 405.125,
+      "pi_service_seconds": 278.5,
+      "before_commit_seconds": 461.9590000000003
+    },
+    {
+      "catalog_id": 42503,
+      "accepted_at": 1796802648.663723,
+      "total_seconds": 1116.1,
+      "receipt_duplicate": false,
+      "commit_rpc_seconds": 402.4840000000004,
+      "gate_wait_seconds": 131.07800000000134,
+      "pi_service_seconds": 271.40599999999904,
+      "before_commit_seconds": 713.6159999999995
+    },
+    {
+      "catalog_id": 42478,
+      "accepted_at": 1796796577.8630192,
+      "total_seconds": 1055.0,
+      "receipt_duplicate": false,
+      "commit_rpc_seconds": 608.9369999999999,
+      "gate_wait_seconds": 377.25,
+      "pi_service_seconds": 231.6869999999999,
+      "before_commit_seconds": 446.0630000000001
+    },
+    {
+      "catalog_id": 42511,
+      "accepted_at": 1796804846.590092,
+      "total_seconds": 1049.0,
+      "receipt_duplicate": false,
+      "commit_rpc_seconds": 582.0469999999987,
+      "gate_wait_seconds": 285.53199999999924,
+      "pi_service_seconds": 296.5149999999994,
+      "before_commit_seconds": 466.95300000000134
+    },
+    {
+      "catalog_id": 42437,
+      "accepted_at": 1796787075.986583,
+      "total_seconds": 1036.0,
+      "receipt_duplicate": false,
+      "commit_rpc_seconds": 580.4219999999996,
+      "gate_wait_seconds": 357.65700000000015,
+      "pi_service_seconds": 222.75,
+      "before_commit_seconds": 455.57800000000043
+    },
+    {
+      "catalog_id": 42472,
+      "accepted_at": 1796795080.892519,
+      "total_seconds": 1006.6,
+      "receipt_duplicate": false,
+      "commit_rpc_seconds": 365.34300000000076,
+      "gate_wait_seconds": 122.82800000000134,
+      "pi_service_seconds": 242.51499999999942,
+      "before_commit_seconds": 641.2569999999993
+    },
+    {
+      "catalog_id": 42507,
+      "accepted_at": 1796803655.0238814,
+      "total_seconds": 988.4,
+      "receipt_duplicate": false,
+      "commit_rpc_seconds": 355.1870000000017,
+      "gate_wait_seconds": 74.53100000000268,
+      "pi_service_seconds": 280.65599999999904,
+      "before_commit_seconds": 633.2129999999983
+    },
+    {
+      "catalog_id": 42499,
+      "accepted_at": 1796801515.8709316,
+      "total_seconds": 987.7,
+      "receipt_duplicate": false,
+      "commit_rpc_seconds": 471.5929999999971,
+      "gate_wait_seconds": 253.13999999999942,
+      "pi_service_seconds": 218.4529999999977,
+      "before_commit_seconds": 516.1070000000029
+    },
+    {
+      "catalog_id": 42453,
+      "accepted_at": 1796790985.286579,
+      "total_seconds": 986.7,
+      "receipt_duplicate": false,
+      "commit_rpc_seconds": 693.1400000000012,
+      "gate_wait_seconds": 506.34300000000076,
+      "pi_service_seconds": 186.79700000000048,
+      "before_commit_seconds": 293.5599999999988
+    },
+    {
+      "catalog_id": 42506,
+      "accepted_at": 1796803356.9066923,
+      "total_seconds": 979.7,
+      "receipt_duplicate": false,
+      "commit_rpc_seconds": 281.3129999999983,
+      "gate_wait_seconds": 24.8279999999977,
+      "pi_service_seconds": 256.46900000000096,
+      "before_commit_seconds": 698.3870000000018
+    },
+    {
+      "catalog_id": 42452,
+      "accepted_at": 1796790781.5313811,
+      "total_seconds": 978.7,
+      "receipt_duplicate": false,
+      "commit_rpc_seconds": 594.594000000001,
+      "gate_wait_seconds": 344.7970000000005,
+      "pi_service_seconds": 249.79700000000048,
+      "before_commit_seconds": 384.1059999999991
+    }
+  ],
+  "evidence_sha256": {
+    "slow-clip-report.json": "1c0b3459a49fa39b6c7fde9cfbf7cf196d3b3f26865d64b10bfa6995ad9bd82d",
+    "long-clips.json": "2f7720d9cc66ed75d16dfb5a6412019fb162222dab4c3ac946e5ea707cd620e1"
+  }
+}

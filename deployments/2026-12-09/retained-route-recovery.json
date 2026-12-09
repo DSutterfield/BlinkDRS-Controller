@@ -1,0 +1,176 @@
+{
+  "component": "retained_route_recovery_audit",
+  "version": "1.0.0",
+  "date_updated": "2026-12-09",
+  "catalog_id": 42069,
+  "accepted": true,
+  "published_detections": 4,
+  "duplicate_receipt": {
+    "status": "accepted",
+    "duplicate": true
+  },
+  "private_qualified_exact_observations": true,
+  "private_wall_seconds": 445.8091136939911,
+  "native_commit_seconds": 413.6593747779989,
+  "native_route_seconds": 297.08429715500097,
+  "native_route_clock": {
+    "association_seconds": 191.36177605600096,
+    "source_seconds": 0.0
+  },
+  "recovery_rss_peak_bytes": 796209152,
+  "guard_health": {
+    "n": 279,
+    "p95_ms": 81.8813210062217,
+    "max_ms": 219.57348099385854
+  },
+  "production_default_budget_changed": false,
+  "pi_threads": 1,
+  "dell_workers": 3,
+  "postflight": {
+    "utc": 1796836369.6764317,
+    "claims_paused": false,
+    "target": {
+      "job": {
+        "catalog_id": 42069,
+        "state": "done",
+        "message": "Analyzed sampled frames; 4 subject appearances. Sampling can miss brief activity.",
+        "updated_at": "2026-12-09 17:10:08"
+      },
+      "detections": 4,
+      "reviews": 0,
+      "lease_status": "accepted",
+      "accepted_at": 1796836208.6784768,
+      "old_lease_status": "retired"
+    },
+    "production": {
+      "blink-dvr": {
+        "MainPID": "1091",
+        "NRestarts": "0",
+        "ActiveState": "active"
+      },
+      "blink-identity": {
+        "MainPID": "1095",
+        "NRestarts": "0",
+        "ActiveState": "active"
+      },
+      "blink-pi-standby": {
+        "MainPID": "1097",
+        "NRestarts": "0",
+        "ActiveState": "active"
+      },
+      "smbd": {
+        "MainPID": "1143",
+        "NRestarts": "0",
+        "ActiveState": "active"
+      }
+    },
+    "threads": {
+      "standby_environment": {
+        "BLINK_AI_THREADS": null,
+        "BLINK_AI_CV_THREADS": null,
+        "BLINK_PROPOSAL_THREADS": null
+      }
+    },
+    "source_unchanged": true,
+    "active_leases": [
+      {
+        "catalog_id": 42638,
+        "owner": "DRS01_SVR-slot-1"
+      },
+      {
+        "catalog_id": 42639,
+        "owner": "DRS01_SVR-slot-2"
+      },
+      {
+        "catalog_id": 42637,
+        "owner": "DRS01_SVR-slot-3"
+      }
+    ],
+    "health": {
+      "status": "ok",
+      "blink_connected": true,
+      "internet_reachable": true,
+      "blink_cloud_reachable": true,
+      "catalog_available": true,
+      "last_poll_error": null
+    },
+    "about": {
+      "version": "1.2.137",
+      "date_updated": "2026-12-08"
+    },
+    "host_available_mib": 6590.390625,
+    "temperature_c": 45.764,
+    "journal_window_utc": [
+      1796834236.7849493,
+      1796836369.8582032
+    ],
+    "production_journal": {
+      "records": 2704,
+      "database_busy": 1,
+      "oom_events": 0
+    },
+    "kernel_journal": {
+      "records": 0,
+      "database_busy": 0,
+      "oom_events": 0
+    },
+    "enabled": true,
+    "max_slots": 3,
+    "controller_source_pins_verified": true,
+    "thread_proof": {
+      "utc": 1796836369.4848025,
+      "idle_supervisor_has_no_ai_environment": true,
+      "pinned_fallback_worker_verified": true,
+      "pinned_worker_one_thread_limits": true,
+      "worker_sha256": "e1be7d893176e0debcaf0c013081b3233bc3e9ed960a88e94e19ec53b1a8f9e0",
+      "owned_safety_timers_stopped": true
+    },
+    "dell": {
+      "utc": 1796836373.9426694,
+      "enabled": true,
+      "max_slots": 3,
+      "route_threads": 1,
+      "proposal_threads": 1,
+      "helper_pid": 3312,
+      "slots": {
+        "1": {
+          "pid": 5992,
+          "alive": true
+        },
+        "2": {
+          "pid": 4420,
+          "alive": true
+        },
+        "3": {
+          "pid": 5628,
+          "alive": true
+        }
+      },
+      "package_hashes_verified": 12,
+      "helper_status_age_seconds": 4.4431538581848145
+    },
+    "morning_lan": {
+      "health": {
+        "n": 30,
+        "median_ms": 27.58579998044297,
+        "p95_ms": 34.061199985444546,
+        "max_ms": 40.98839999642223
+      },
+      "clips?limit=1": {
+        "n": 6,
+        "median_ms": 80.97225002711639,
+        "p95_ms": 193.94069991540164,
+        "max_ms": 193.94069991540164
+      }
+    }
+  },
+  "evidence_sha256": {
+    "baseline-profile.json": "ee2732f6829d2ab2c90124aa995a46c2f487d17381c5e8406f464b3202b89d64",
+    "qualified-profile.json": "d11f60db4db73dc5ad24716900f46a231b4b9276d1b5b102f84e8f6656213d74",
+    "recovery-result.json": "dc670a1e831f375293987fc07d624f5324370f424fd3372702463d6e0f36afb2",
+    "recovery-guard-result.json": "bbf37d8eae081a79d53639d10d329f2c45a0107b9da82ad02e10cf92da7c2bc3",
+    "postflight.json": "84840a5d1cb87c7347de24a4756d427d67e080b8732c9396f97c9fad5ae1e691",
+    "slow-clip-report.json": "1c0b3459a49fa39b6c7fde9cfbf7cf196d3b3f26865d64b10bfa6995ad9bd82d",
+    "slow-packet-shapes.json": "536fecb502e143acda70f451fb82435b4d27d4918ad9e86ee20127fc5e234e76"
+  }
+}
