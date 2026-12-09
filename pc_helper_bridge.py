@@ -1,4 +1,4 @@
-"""Controller bridge 1.2.138, 2026-12-09: trusted validation-cache switch."""
+"""Controller bridge 1.2.139, 2026-12-09: trusted validation-cache switch."""
 import argparse,json,sys,re,os,shutil
 from pathlib import Path
 from pc_helper_queue import Coordinator,path_in,ReferenceChanged,ScoringDeferred
@@ -44,6 +44,9 @@ def dispatch(root,request):
     cache_mb=config.get('validation_frame_cache_mb',0) if live else 0
     if type(cache_mb)is not int or cache_mb not in(0,128):raise ValueError('Invalid server validation cache setting')
     os.environ['BLINK_ROUTE_VALIDATION_CACHE_MB']=str(cache_mb)
+    prepared_scoring=config.get('prepared_identity_scoring',False) if live else False
+    if type(prepared_scoring)is not bool:raise ValueError('Invalid server prepared scoring setting')
+    os.environ['BLINK_PREPARED_IDENTITY_SCORING']='1'if prepared_scoring else'0'
     audit=config.get('validation_cache_audit_directory','') if live else ''
     if not isinstance(audit,str):raise ValueError('Invalid validation cache audit setting')
     os.environ['BLINK_ROUTE_VALIDATION_CACHE_AUDIT_DIR']=audit

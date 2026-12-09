@@ -1,0 +1,12 @@
+{
+  "identical_existing_failures": true,
+  "new_failures": [],
+  "existing_failures": [
+    "test_confirmed_unnamed_cat_veto_and_human_correction (test_cat_identity_review.LeviReviewTests.test_confirmed_unnamed_cat_veto_and_human_correction)",
+    "test_cosine_match_cannot_bypass_dog_guards (test_dog_identity.DogTests.test_cosine_match_cannot_bypass_dog_guards)",
+    "test_eligible_levi_suggestion_does_not_assign_or_train (test_cat_identity_review.LeviReviewTests.test_eligible_levi_suggestion_does_not_assign_or_train)",
+    "test_endpoint_returns_review_fields_until_explicit_confirmation (test_cat_identity_review.LeviReviewTests.test_endpoint_returns_review_fields_until_explicit_confirmation)",
+    "test_other_household_cat_is_suggested_only_with_own_support (test_cat_identity_review.LeviReviewTests.test_other_household_cat_is_suggested_only_with_own_support)",
+    "test_two_distinct_other_clips_required_and_duplicates_do_not_count (test_cat_identity_review.LeviReviewTests.test_two_distinct_other_clips_required_and_duplicates_do_not_count)"
+  ]
+}

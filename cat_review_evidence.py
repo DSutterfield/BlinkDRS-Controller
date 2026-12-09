@@ -1,7 +1,7 @@
-"""Read-only feature/rank aggregation for review hints, with separated views."""
+"""Review aggregation1.1.0,2026-12-09: reuse exact reference normalization."""
 import json,hashlib,io
 from identity_analysis import normalized
-from identity_candidates import rank_candidates
+from identity_candidates import rank_candidates, normalized_reference
 from cat_review_policy import choose
 
 def recommend(conn,item,cid,ranks=None):
@@ -18,14 +18,14 @@ def recommend(conn,item,cid,ranks=None):
         WHERE i.active=1 AND i.subject_type='Cat' AND s.model_version=? AND s.quality_score>=.2
         AND (s.detection_id IS NULL OR (d.confirmed=1 AND d.identity_id=s.identity_id
         AND d.catalog_id<>? AND d.catalog_id NOT IN (SELECT catalog_id FROM evaluation_excluded_clips)))''',(model,cid)):
-        try:u=normalized(json.loads(r['embedding']))
+        try:u=normalized_reference(conn,r['embedding'])
         except (ValueError,TypeError):continue
         if len(u)==384:samples.setdefault(r['identity_id'],[]).append((r['catalog_id'],u))
     for r in conn.execute('''SELECT e.embedding FROM clip_detections d JOIN identity_evidence e USING(detection_id)
         WHERE d.confirmed=1 AND d.detection_id NOT IN (SELECT detection_id FROM subject_analysis_exclusions) AND d.subject_type='Cat' AND d.identity_id IS NULL AND d.catalog_id<>?
         AND d.catalog_id NOT IN (SELECT catalog_id FROM evaluation_excluded_clips)
         AND e.embedding_model=? AND e.quality_score>=.2 AND e.embedding IS NOT NULL''',(cid,model)):
-        try:u=normalized(json.loads(r[0]))
+        try:u=normalized_reference(conn,r[0])
         except (ValueError,TypeError):continue
         if len(u)==384:unknown.append(u)
     def evidence(v,rank=None):

@@ -1,6 +1,6 @@
 {
-  "captured_utc": 1796845959.4118025,
-  "controller_version": "1.2.138",
+  "captured_utc": 1796853070.1925588,
+  "controller_version": "1.2.139",
   "helper_version": "1.0.63",
   "dell_monitor_version": "1.1.2",
   "dell_transport_version": "1.1.6",
@@ -168,8 +168,8 @@
       "line_endings": "crlf"
     },
     "cat_review_evidence.py": {
-      "sha256": "96324b41b6696f60aafbcd2dca114c2457c9735b866959ad92b8f2a337a6c3d2",
-      "line_endings": "crlf"
+      "sha256": "c0efc02b4d289a844da1c037bb46b05ec8e45f8aec041c3b5a9e7792e91b8b0a",
+      "line_endings": "lf"
     },
     "cat_review_policy.py": {
       "sha256": "64fe4fe064f261e46d14c8874017e708833710a2db2ea848bab02266b2fda230",
@@ -284,16 +284,16 @@
       "line_endings": "crlf"
     },
     "identity_analysis.py": {
-      "sha256": "24685de9c3b9722beb337d7e16bd699ec966617e9bcd40ba326e54b4a371789e",
-      "line_endings": "crlf"
+      "sha256": "b4262215acbed89a7f1ea7b28a368f79bac0d6ee5b4d631f484235e7f4469052",
+      "line_endings": "lf"
     },
     "identity_api.py": {
       "sha256": "3ee98c074234cbc951ac24550c949ddcf4e48476ce71232a5b8e5623377847be",
       "line_endings": "crlf"
     },
     "identity_candidates.py": {
-      "sha256": "4d25d37fdd95e257005ebcd8df16c1fc6eca91ec0223a443e0481cf71c235805",
-      "line_endings": "crlf"
+      "sha256": "6e3c586471f30b7a997930dd1bd5684609723a7c9854d3d597c95cf524adbf3b",
+      "line_endings": "lf"
     },
     "identity_models.py": {
       "sha256": "92a8e8a2d326334924297613e158dbc24b01a8abe2de05c6c11af3faca71a8f7",
@@ -427,8 +427,8 @@
       ]
     },
     "pc_helper_bridge.py": {
-      "sha256": "d3ee5218ea4879d20ea02f973b2ada5a3e3cf1b8ae4bd65f4d74ab6760e60f03",
-      "line_endings": "crlf"
+      "sha256": "b7c64543bff8cc822b57d11907686b89e3044e931cbd9fb6c7f4e8816dba0554",
+      "line_endings": "lf"
     },
     "pc_helper_client.py": {
       "sha256": "faec2f4239e95696b392faa95481073193fe00fc68ae91168b70bcf3aa1805a3",
@@ -499,8 +499,8 @@
       "line_endings": "crlf"
     },
     "release_info.py": {
-      "sha256": "b9b64477667a674733d98bfc159a3d7fb94286d9b661ef6ad812fea7a306c3bf",
-      "line_endings": "crlf"
+      "sha256": "8d80d5a5bdb5970a1a1943b4bfd6ff2c8a812a57f605004894d98842054c0b34",
+      "line_endings": "lf"
     },
     "responsive_blink.py": {
       "sha256": "7e8859cfc1818f911bd711398f06ada1cd0a1fa492bf03702e51b51acad2f38e",

@@ -1,0 +1,3 @@
+set -eu
+sudo -n systemd-run --quiet --unit=blink-catio-baseline2-20261209 --uid=dan -p CPUQuota=100% -p MemoryMax=1536M -p MemorySwapMax=0 -p Nice=19 -p IOWeight=1 -p RuntimeMaxSec=15min /usr/bin/env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /home/dan/BlinkDRS-Controller/.venv-ai/bin/python -B /home/dan/BlinkDVR/.deployment-checks/catio-post-replay-20261209/case.py baseline2
+sudo -n systemd-run --quiet --unit=blink-catio-baseline2-observer-20261209 --uid=dan -p CPUQuota=50% -p MemoryMax=128M -p MemorySwapMax=0 -p Nice=19 -p RuntimeMaxSec=17min /usr/bin/python3 -B /home/dan/BlinkDVR/.deployment-checks/catio-post-replay-20261209/observer.py baseline2

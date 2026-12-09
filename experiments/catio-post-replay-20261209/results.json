@@ -1,0 +1,872 @@
+{
+  "version": "1.0.0",
+  "date_updated": "2026-12-09",
+  "controller": "1.2.139",
+  "pi_threads": 1,
+  "dell_workers": 3,
+  "frame_cache_mib": 128,
+  "qualification": {
+    "passed": true,
+    "utc": 1796851629.952301,
+    "all_three_outputs_exact": true,
+    "original_clip_still_accepted": true,
+    "baseline_scoring_seconds": 240.2963619259972,
+    "candidate_scoring_seconds": 46.85543730898644,
+    "candidate_source_hashes": {
+      "pc_helper_bridge.py": "b7c64543bff8cc822b57d11907686b89e3044e931cbd9fb6c7f4e8816dba0554",
+      "identity_analysis.py": "b4262215acbed89a7f1ea7b28a368f79bac0d6ee5b4d631f484235e7f4469052",
+      "identity_candidates.py": "6e3c586471f30b7a997930dd1bd5684609723a7c9854d3d597c95cf524adbf3b",
+      "release_info.py": "8d80d5a5bdb5970a1a1943b4bfd6ff2c8a812a57f605004894d98842054c0b34",
+      "cat_review_evidence.py": "c0efc02b4d289a844da1c037bb46b05ec8e45f8aec041c3b5a9e7792e91b8b0a"
+    },
+    "scopes": [
+      {
+        "sample_hits": 65788,
+        "sample_misses": 4340,
+        "head_hits": 73,
+        "head_misses": 1,
+        "peak_owned_sample_bytes": 91433860,
+        "allocation_fallbacks": 0,
+        "cleared": true,
+        "retained_sample_bytes": 0,
+        "retained_heads": 0,
+        "closed": true
+      }
+    ],
+    "outputs": {
+      "recovered_sha256": "8a2b1cfa6ed30e6786d1c853c72f1928c837b526f518d8d34a29340fc5e8cfd2",
+      "prepared_sha256": "95308aa5538445ba5cf0b07571833317935174c18f76ad596c6a958cbfdd769d",
+      "published_semantic_sha256": "2901ab450ffa367bf3ed7c68378ca48ee5772b30eae7333122ac1c2798ade69e"
+    },
+    "tests": {
+      "windows_focused_pass": 28,
+      "pi_focused_pass": 28,
+      "existing_broader_failures": 6,
+      "new_broader_failures": 0
+    }
+  },
+  "fence_profile": {
+    "started_utc": 1796848715.2801383,
+    "counts": {
+      "identity_samples": 5993,
+      "identities": 31,
+      "clip_detections": 22113,
+      "subject_type_samples": 8624
+    },
+    "timings": {
+      "count:identity_samples": 0.015949677996104583,
+      "count:identities": 0.00010481500066816807,
+      "count:clip_detections": 0.5680403200094588,
+      "count:subject_type_samples": 0.008404282998526469,
+      "pinned_guard": 2.6783513980044518,
+      "reference_context": 3.2111169599957066,
+      "own_clip_context": 0.0011263500055065379,
+      "publication_context": 1.9252421740093268
+    },
+    "catalog_bytes": 1811427328,
+    "pinned_guard": true,
+    "reference_context": "e5cb6b6cfd823abe8053b050349182c94d9ced489110c43d322fe8e530f534aa",
+    "own_clip_context": "aa6989ab383c4f7f0e81f641b0e5234feda7815f4b09ae3e367f0d842265b403",
+    "publication_context": "238a7c80ad846e6f1c44c02c57fe13063f3ac3b98a24d1330a5edccc7129c0c8",
+    "finished_utc": 1796848723.7003548
+  },
+  "tests": {
+    "windows_focused": 28,
+    "pi_focused": 28,
+    "broader_comparison": {
+      "identical_existing_failures": true,
+      "new_failures": [],
+      "existing_failures": [
+        "test_confirmed_unnamed_cat_veto_and_human_correction (test_cat_identity_review.LeviReviewTests.test_confirmed_unnamed_cat_veto_and_human_correction)",
+        "test_cosine_match_cannot_bypass_dog_guards (test_dog_identity.DogTests.test_cosine_match_cannot_bypass_dog_guards)",
+        "test_eligible_levi_suggestion_does_not_assign_or_train (test_cat_identity_review.LeviReviewTests.test_eligible_levi_suggestion_does_not_assign_or_train)",
+        "test_endpoint_returns_review_fields_until_explicit_confirmation (test_cat_identity_review.LeviReviewTests.test_endpoint_returns_review_fields_until_explicit_confirmation)",
+        "test_other_household_cat_is_suggested_only_with_own_support (test_cat_identity_review.LeviReviewTests.test_other_household_cat_is_suggested_only_with_own_support)",
+        "test_two_distinct_other_clips_required_and_duplicates_do_not_count (test_cat_identity_review.LeviReviewTests.test_two_distinct_other_clips_required_and_duplicates_do_not_count)"
+      ]
+    }
+  },
+  "private": {
+    "baseline2": {
+      "run_id": "baseline2",
+      "passed": true,
+      "timings": {
+        "name_first_review.references": {
+          "calls": 1,
+          "seconds": 4.323871625005268
+        },
+        "identity_candidates.rank_candidates": {
+          "calls": 76,
+          "seconds": 163.0330794580368
+        },
+        "name_first_evidence.build": {
+          "calls": 1,
+          "seconds": 13.008656239995616
+        },
+        "name_first_evidence.prepare": {
+          "calls": 1,
+          "seconds": 13.010524571000133
+        },
+        "replay": {
+          "calls": 1,
+          "seconds": 185.27117154200096
+        },
+        "publication_context": {
+          "calls": 1,
+          "seconds": 1.9853352580103092
+        },
+        "review_link_pilot.publication_sources": {
+          "calls": 2,
+          "seconds": 0.0011959409894188866
+        },
+        "review_link_pilot.scoring_item": {
+          "calls": 8,
+          "seconds": 0.09748535900143906
+        },
+        "cat_path_runtime.qualified": {
+          "calls": 8,
+          "seconds": 0.00035070300509687513
+        },
+        "identity_analysis.match_identity": {
+          "calls": 8,
+          "seconds": 28.735886460985057
+        },
+        "cat_review_evidence.recommend": {
+          "calls": 8,
+          "seconds": 194.41498974301794
+        },
+        "possible_id_zoom.reconsider": {
+          "calls": 8,
+          "seconds": 194.4487172250083
+        },
+        "prepare_detections": {
+          "calls": 1,
+          "seconds": 240.2963619259972
+        },
+        "identity_paths.publish": {
+          "calls": 1,
+          "seconds": 0.170521813997766
+        },
+        "publish_prepared": {
+          "calls": 1,
+          "seconds": 0.3164128719945438
+        }
+      },
+      "started_utc": 1796849724.623078,
+      "harness_sha256": "df1d77bea9f9b46901a8ca13f4c65179189d474be1cdac97ce53c71c16d17d28",
+      "all_reference_and_clip_contexts_exact": true,
+      "recovered_sha256": "8a2b1cfa6ed30e6786d1c853c72f1928c837b526f518d8d34a29340fc5e8cfd2",
+      "publication_context_before": "238a7c80ad846e6f1c44c02c57fe13063f3ac3b98a24d1330a5edccc7129c0c8",
+      "prepared_sha256": "95308aa5538445ba5cf0b07571833317935174c18f76ad596c6a958cbfdd769d",
+      "prepared_count": 8,
+      "published_semantic_sha256": "2901ab450ffa367bf3ed7c68378ca48ee5772b30eae7333122ac1c2798ade69e",
+      "source_unchanged": true,
+      "private_scoring_snapshot_unchanged": true,
+      "live_catalog_not_opened": true,
+      "threads": 1,
+      "total_seconds": 459.6183800639992,
+      "completed_utc": 1796850184.2418296,
+      "observed_kernel_peak_mib": 921.69140625,
+      "health_seconds": {
+        "n": 113,
+        "median": 0.007177710998803377,
+        "p95": 0.02119129900529515,
+        "max": 0.10642588199698366
+      },
+      "observer": {
+        "error": null,
+        "samples": 113,
+        "finished_utc": 1796850187.621232,
+        "production_not_stopped": true
+      }
+    },
+    "candidate1": {
+      "run_id": "candidate1",
+      "passed": true,
+      "timings": {
+        "name_first_review.references": {
+          "calls": 1,
+          "seconds": 3.2589080089965137
+        },
+        "identity_candidates.rank_candidates": {
+          "calls": 76,
+          "seconds": 7.458379829957266
+        },
+        "name_first_evidence.build": {
+          "calls": 1,
+          "seconds": 10.333466486990801
+        },
+        "name_first_evidence.prepare": {
+          "calls": 1,
+          "seconds": 10.334671891992912
+        },
+        "replay": {
+          "calls": 1,
+          "seconds": 181.81677052599844
+        },
+        "publication_context": {
+          "calls": 1,
+          "seconds": 2.042273403989384
+        },
+        "review_link_pilot.publication_sources": {
+          "calls": 2,
+          "seconds": 0.0018632559949764982
+        },
+        "review_link_pilot.scoring_item": {
+          "calls": 8,
+          "seconds": 0.01689602698024828
+        },
+        "cat_path_runtime.qualified": {
+          "calls": 8,
+          "seconds": 0.00018983100017067045
+        },
+        "identity_analysis.match_identity": {
+          "calls": 8,
+          "seconds": 12.060255590025918
+        },
+        "cat_review_evidence.recommend": {
+          "calls": 8,
+          "seconds": 34.149599555006716
+        },
+        "possible_id_zoom.reconsider": {
+          "calls": 8,
+          "seconds": 34.163874289995874
+        },
+        "prepare_detections": {
+          "calls": 1,
+          "seconds": 47.81383954400371
+        },
+        "identity_paths.publish": {
+          "calls": 1,
+          "seconds": 0.031661689004977234
+        },
+        "publish_prepared": {
+          "calls": 1,
+          "seconds": 0.1133732960006455
+        }
+      },
+      "started_utc": 1796850933.8713746,
+      "harness_sha256": "9de6dc6c65fb2b033363f2bbab3969fb552f0d922ff6a4b28adba26f936bfca9",
+      "all_reference_and_clip_contexts_exact": true,
+      "recovered_sha256": "8a2b1cfa6ed30e6786d1c853c72f1928c837b526f518d8d34a29340fc5e8cfd2",
+      "publication_context_before": "238a7c80ad846e6f1c44c02c57fe13063f3ac3b98a24d1330a5edccc7129c0c8",
+      "prepared_sha256": "95308aa5538445ba5cf0b07571833317935174c18f76ad596c6a958cbfdd769d",
+      "prepared_count": 8,
+      "published_semantic_sha256": "2901ab450ffa367bf3ed7c68378ca48ee5772b30eae7333122ac1c2798ade69e",
+      "source_unchanged": true,
+      "private_scoring_snapshot_unchanged": true,
+      "live_catalog_not_opened": true,
+      "threads": 1,
+      "scoring_scopes": [
+        {
+          "sample_hits": 65788,
+          "sample_misses": 4340,
+          "head_hits": 73,
+          "head_misses": 1,
+          "peak_owned_sample_bytes": 91433860,
+          "allocation_fallbacks": 0,
+          "cleared": true,
+          "retained_sample_bytes": 0,
+          "retained_heads": 0
+        }
+      ],
+      "total_seconds": 260.10975238200626,
+      "completed_utc": 1796851193.9814646,
+      "observed_kernel_peak_mib": 780.4921875,
+      "health_seconds": {
+        "n": 64,
+        "median": 0.007225294000818394,
+        "p95": 0.04245681899192277,
+        "max": 0.09176416500122286
+      },
+      "observer": {
+        "error": null,
+        "samples": 64,
+        "finished_utc": 1796851196.3962593,
+        "production_not_stopped": true
+      }
+    },
+    "candidate2": {
+      "run_id": "candidate2",
+      "passed": true,
+      "timings": {
+        "name_first_review.references": {
+          "calls": 1,
+          "seconds": 3.2595479340088787
+        },
+        "identity_candidates.rank_candidates": {
+          "calls": 76,
+          "seconds": 6.822267183015356
+        },
+        "name_first_evidence.build": {
+          "calls": 1,
+          "seconds": 10.27459472999908
+        },
+        "name_first_evidence.prepare": {
+          "calls": 1,
+          "seconds": 10.275802321004448
+        },
+        "replay": {
+          "calls": 1,
+          "seconds": 176.8313880479982
+        },
+        "publication_context": {
+          "calls": 1,
+          "seconds": 1.8669980229897192
+        },
+        "review_link_pilot.publication_sources": {
+          "calls": 2,
+          "seconds": 0.0013599610101664439
+        },
+        "review_link_pilot.scoring_item": {
+          "calls": 8,
+          "seconds": 0.015849178991629742
+        },
+        "cat_path_runtime.qualified": {
+          "calls": 8,
+          "seconds": 0.0001457210018998012
+        },
+        "identity_analysis.match_identity": {
+          "calls": 8,
+          "seconds": 11.653193247999297
+        },
+        "cat_review_evidence.recommend": {
+          "calls": 8,
+          "seconds": 33.66853830299806
+        },
+        "possible_id_zoom.reconsider": {
+          "calls": 8,
+          "seconds": 33.679228021996096
+        },
+        "prepare_detections": {
+          "calls": 1,
+          "seconds": 46.85543730898644
+        },
+        "identity_paths.publish": {
+          "calls": 1,
+          "seconds": 0.027141383005073294
+        },
+        "publish_prepared": {
+          "calls": 1,
+          "seconds": 0.15503724600421265
+        }
+      },
+      "started_utc": 1796851312.8699794,
+      "harness_sha256": "b0afa533fec0cfaca269550ed9937153956f656607f522b75e018d7a796a1047",
+      "all_reference_and_clip_contexts_exact": true,
+      "recovered_sha256": "8a2b1cfa6ed30e6786d1c853c72f1928c837b526f518d8d34a29340fc5e8cfd2",
+      "publication_context_before": "238a7c80ad846e6f1c44c02c57fe13063f3ac3b98a24d1330a5edccc7129c0c8",
+      "prepared_sha256": "95308aa5538445ba5cf0b07571833317935174c18f76ad596c6a958cbfdd769d",
+      "prepared_count": 8,
+      "published_semantic_sha256": "2901ab450ffa367bf3ed7c68378ca48ee5772b30eae7333122ac1c2798ade69e",
+      "source_unchanged": true,
+      "private_scoring_snapshot_unchanged": true,
+      "live_catalog_not_opened": true,
+      "threads": 1,
+      "scoring_scopes": [
+        {
+          "sample_hits": 65788,
+          "sample_misses": 4340,
+          "head_hits": 73,
+          "head_misses": 1,
+          "peak_owned_sample_bytes": 91433860,
+          "allocation_fallbacks": 0,
+          "cleared": true,
+          "retained_sample_bytes": 0,
+          "retained_heads": 0,
+          "closed": true
+        }
+      ],
+      "total_seconds": 254.6736124589952,
+      "completed_utc": 1796851567.5439465,
+      "observed_kernel_peak_mib": 859.59375,
+      "health_seconds": {
+        "n": 63,
+        "median": 0.007007238993537612,
+        "p95": 0.021153947003767826,
+        "max": 0.10916693299077451
+      },
+      "observer": {
+        "error": null,
+        "samples": 63,
+        "finished_utc": 1796851570.535999,
+        "production_not_stopped": true
+      }
+    }
+  },
+  "scoring_saved_percent": 80.50097931844002,
+  "live": {
+    "accepted": 9,
+    "accepted_per_hour": 18.0,
+    "new_failed_jobs": [],
+    "returned_attempts": 0,
+    "rpc_errors": {},
+    "scoring_retries": 0,
+    "rpc_busy": 0,
+    "slot_busy": 0,
+    "journal": {
+      "production": {
+        "records": 2106,
+        "busy_warnings": 0,
+        "oom_messages": 0
+      },
+      "kernel": {
+        "records": 0,
+        "busy_warnings": 0,
+        "oom_messages": 0
+      }
+    },
+    "api_seconds": {
+      "health": {
+        "n": 179,
+        "median": 0.004703024998889305,
+        "p95": 0.015309067006455734,
+        "max": 0.22019064199412242,
+        "failures": 0
+      },
+      "clips?limit=20": {
+        "n": 35,
+        "median": 0.0847087700094562,
+        "p95": 0.1713735390076181,
+        "max": 0.27678956399904564,
+        "failures": 0
+      },
+      "liveview/status": {
+        "n": 179,
+        "median": 0.00418750500830356,
+        "p95": 0.009968209007638507,
+        "max": 0.019007623006473295,
+        "failures": 0
+      },
+      "liveview/recording": {
+        "n": 179,
+        "median": 0.003880180011037737,
+        "p95": 0.009956617999705486,
+        "max": 0.03187164400878828,
+        "failures": 0
+      }
+    },
+    "lan_api_seconds": {
+      "health": {
+        "n": 176,
+        "median": 0.024736399995163083,
+        "p95": 0.03878489998169243,
+        "max": 0.09373510000295937,
+        "failures": 0
+      },
+      "clips?limit=20": {
+        "n": 176,
+        "median": 0.11162595002679154,
+        "p95": 0.19465689989738166,
+        "max": 0.41409410000778735,
+        "failures": 0
+      },
+      "liveview/status": {
+        "n": 176,
+        "median": 0.020307899976614863,
+        "p95": 0.036292699980549514,
+        "max": 0.05968449998181313,
+        "failures": 0
+      },
+      "liveview/recording": {
+        "n": 176,
+        "median": 0.01754959998652339,
+        "p95": 0.03487430000677705,
+        "max": 0.2502337000332773,
+        "failures": 0
+      }
+    },
+    "observed_job_kernel_peak_mib": 821.3984375,
+    "host_available_min_mib": 5943.52734375,
+    "temperature_max_c": 56.965,
+    "jobs": [
+      {
+        "catalog_id": 42708,
+        "camera": "Back Door",
+        "duration_ms": 199,
+        "accepted_at": 1796852431.5620604,
+        "end_to_end_seconds": 132.06367778778076,
+        "pi_service_seconds": 39.98399999999674,
+        "gate_wait_seconds": 0.01600000000325963,
+        "scoring_retries": 0,
+        "replay_seconds": 26.702534437179565,
+        "post_replay_seconds": 8.926051139831543,
+        "frame_cache_skipped_reasons": [],
+        "frame_cache_verified": true
+      },
+      {
+        "catalog_id": 42709,
+        "camera": "Back Door",
+        "duration_ms": 15030,
+        "accepted_at": 1796852793.7273614,
+        "end_to_end_seconds": 477.8224878311157,
+        "pi_service_seconds": 144.59399999999732,
+        "gate_wait_seconds": 0.01600000000325963,
+        "scoring_retries": 0,
+        "replay_seconds": 133.97257900238037,
+        "post_replay_seconds": 6.295354843139648,
+        "frame_cache_skipped_reasons": [],
+        "frame_cache_verified": true
+      },
+      {
+        "catalog_id": 42710,
+        "camera": "Back Door",
+        "duration_ms": 15040,
+        "accepted_at": 1796852928.222977,
+        "end_to_end_seconds": 590.9891250133514,
+        "pi_service_seconds": 118.375,
+        "gate_wait_seconds": 140.84300000000803,
+        "scoring_retries": 0,
+        "replay_seconds": 111.79142880439758,
+        "post_replay_seconds": 1.911670207977295,
+        "frame_cache_skipped_reasons": [],
+        "frame_cache_verified": true
+      },
+      {
+        "catalog_id": 42711,
+        "camera": "Catio",
+        "duration_ms": 15040,
+        "accepted_at": 1796853090.0650964,
+        "end_to_end_seconds": 640.7191753387451,
+        "pi_service_seconds": 145.95300000000861,
+        "gate_wait_seconds": 206.29699999999139,
+        "scoring_retries": 0,
+        "replay_seconds": 127.4800877571106,
+        "post_replay_seconds": 13.66281008720398,
+        "frame_cache_skipped_reasons": [],
+        "frame_cache_verified": true
+      },
+      {
+        "catalog_id": 42712,
+        "camera": "Catio",
+        "duration_ms": 15040,
+        "accepted_at": 1796853316.9449964,
+        "end_to_end_seconds": 506.42985224723816,
+        "pi_service_seconds": 184.01600000000326,
+        "gate_wait_seconds": 0.030999999988125637,
+        "scoring_retries": 0,
+        "replay_seconds": 168.39696097373962,
+        "post_replay_seconds": 13.50445556640625,
+        "frame_cache_skipped_reasons": [],
+        "frame_cache_verified": true
+      },
+      {
+        "catalog_id": 42713,
+        "camera": "Catio",
+        "duration_ms": 15040,
+        "accepted_at": 1796853414.8716965,
+        "end_to_end_seconds": 470.0511300563812,
+        "pi_service_seconds": 80.98399999999674,
+        "gate_wait_seconds": 130.09399999999732,
+        "scoring_retries": 0,
+        "replay_seconds": 70.13774108886719,
+        "post_replay_seconds": 6.232405662536621,
+        "frame_cache_skipped_reasons": [
+          "no_detail_rows"
+        ],
+        "frame_cache_verified": false
+      },
+      {
+        "catalog_id": 42714,
+        "camera": "Catio",
+        "duration_ms": 15040,
+        "accepted_at": 1796853690.9156098,
+        "end_to_end_seconds": 582.988657951355,
+        "pi_service_seconds": 206.53100000000268,
+        "gate_wait_seconds": 0.01600000000325963,
+        "scoring_retries": 0,
+        "replay_seconds": 173.3122754096985,
+        "post_replay_seconds": 28.63080906867981,
+        "frame_cache_skipped_reasons": [],
+        "frame_cache_verified": true
+      },
+      {
+        "catalog_id": 42716,
+        "camera": "Catio",
+        "duration_ms": 15040,
+        "accepted_at": 1796853821.8800614,
+        "end_to_end_seconds": 390.1992971897125,
+        "pi_service_seconds": 113.6869999999908,
+        "gate_wait_seconds": 36.29700000000594,
+        "scoring_retries": 0,
+        "replay_seconds": 105.36875009536743,
+        "post_replay_seconds": 6.289546012878418,
+        "frame_cache_skipped_reasons": [],
+        "frame_cache_verified": true
+      },
+      {
+        "catalog_id": 42715,
+        "camera": "Catio",
+        "duration_ms": 15040,
+        "accepted_at": 1796854004.144637,
+        "end_to_end_seconds": 669.6493172645569,
+        "pi_service_seconds": 165.04700000000594,
+        "gate_wait_seconds": 200.1409999999887,
+        "scoring_retries": 0,
+        "replay_seconds": 136.18735122680664,
+        "post_replay_seconds": 24.095739126205444,
+        "frame_cache_skipped_reasons": [],
+        "frame_cache_verified": true
+      }
+    ],
+    "camera_mix": {
+      "Back Door": 3,
+      "Catio": 6
+    },
+    "post_replay_seconds": {
+      "n": 9,
+      "median": 8.926051139831543,
+      "p95": 28.63080906867981,
+      "max": 28.63080906867981
+    },
+    "catio_post_replay_seconds": {
+      "n": 6,
+      "median": 13.583632826805115,
+      "p95": 28.63080906867981,
+      "max": 28.63080906867981
+    }
+  },
+  "guard": {
+    "utc": 1796854078.1156406,
+    "scoring_disabled": false,
+    "reason": null,
+    "samples": 180,
+    "observed_cgroup_peak_bytes": 861298688,
+    "never_cancelled_jobs": true,
+    "monitor_error": null,
+    "observer_complete": true
+  },
+  "postflight": {
+    "utc": 1796854106.8391588,
+    "window_start_utc": 1796852274.9773865,
+    "window_end_utc": 1796854074.9773865,
+    "services": {
+      "blink-dvr": "MainPID=244330\nNRestarts=0\nActiveState=active\n",
+      "blink-identity": "MainPID=1095\nNRestarts=0\nActiveState=active\n",
+      "blink-pi-standby": "MainPID=244325\nNRestarts=0\nActiveState=active\n",
+      "smbd": "MainPID=1143\nNRestarts=0\nActiveState=active\n"
+    },
+    "accepted": [
+      {
+        "catalog_id": 42708,
+        "owner": "DRS01_SVR-slot-3",
+        "accepted_at": 1796852431.5620604
+      },
+      {
+        "catalog_id": 42709,
+        "owner": "DRS01_SVR-slot-1",
+        "accepted_at": 1796852793.7273614
+      },
+      {
+        "catalog_id": 42710,
+        "owner": "DRS01_SVR-slot-2",
+        "accepted_at": 1796852928.222977
+      },
+      {
+        "catalog_id": 42711,
+        "owner": "DRS01_SVR-slot-3",
+        "accepted_at": 1796853090.0650964
+      },
+      {
+        "catalog_id": 42712,
+        "owner": "DRS01_SVR-slot-1",
+        "accepted_at": 1796853316.9449964
+      },
+      {
+        "catalog_id": 42713,
+        "owner": "DRS01_SVR-slot-2",
+        "accepted_at": 1796853414.8716965
+      },
+      {
+        "catalog_id": 42714,
+        "owner": "DRS01_SVR-slot-3",
+        "accepted_at": 1796853690.9156098
+      },
+      {
+        "catalog_id": 42716,
+        "owner": "DRS01_SVR-slot-2",
+        "accepted_at": 1796853821.8800614
+      },
+      {
+        "catalog_id": 42715,
+        "owner": "DRS01_SVR-slot-1",
+        "accepted_at": 1796854004.144637
+      }
+    ],
+    "clip_metadata": [
+      {
+        "id": 42708,
+        "device_name_snapshot": "Back Door",
+        "duration_ms": 199,
+        "file_size_bytes": 512416
+      },
+      {
+        "id": 42709,
+        "device_name_snapshot": "Back Door",
+        "duration_ms": 15030,
+        "file_size_bytes": 2855181
+      },
+      {
+        "id": 42710,
+        "device_name_snapshot": "Back Door",
+        "duration_ms": 15040,
+        "file_size_bytes": 2869746
+      },
+      {
+        "id": 42711,
+        "device_name_snapshot": "Catio",
+        "duration_ms": 15040,
+        "file_size_bytes": 2886569
+      },
+      {
+        "id": 42712,
+        "device_name_snapshot": "Catio",
+        "duration_ms": 15040,
+        "file_size_bytes": 2882210
+      },
+      {
+        "id": 42713,
+        "device_name_snapshot": "Catio",
+        "duration_ms": 15040,
+        "file_size_bytes": 2902635
+      },
+      {
+        "id": 42714,
+        "device_name_snapshot": "Catio",
+        "duration_ms": 15040,
+        "file_size_bytes": 2879804
+      },
+      {
+        "id": 42715,
+        "device_name_snapshot": "Catio",
+        "duration_ms": 15040,
+        "file_size_bytes": 2880857
+      },
+      {
+        "id": 42716,
+        "device_name_snapshot": "Catio",
+        "duration_ms": 15040,
+        "file_size_bytes": 2876509
+      }
+    ],
+    "original_catio_receipt": {
+      "status": "accepted",
+      "accepted_at": 1796845278.91976,
+      "result_sha256": "72749cd2cb8e39749d37bcf5439d3d0d06a9be2aaa2e77996409f4398f0d5a69"
+    },
+    "original_catio_job": {
+      "catalog_id": 42669,
+      "state": "done",
+      "message": "Analyzed sampled frames; 8 subject appearances. Sampling can miss brief activity.",
+      "updated_at": "2026-12-09 19:41:18"
+    },
+    "active_leases": [
+      {
+        "catalog_id": 42719,
+        "owner": "DRS01_SVR-slot-1"
+      },
+      {
+        "catalog_id": 42717,
+        "owner": "DRS01_SVR-slot-3"
+      },
+      {
+        "catalog_id": 42718,
+        "owner": "DRS01_SVR-slot-2"
+      }
+    ],
+    "original_media_sha_exact": true,
+    "about": {
+      "version": "1.2.139",
+      "date_updated": "2026-12-09"
+    },
+    "health": {
+      "status": "ok",
+      "catalog_available": true,
+      "blink_connected": true,
+      "blink_cloud_reachable": true,
+      "last_poll_error": null
+    },
+    "source_pins": 172,
+    "source_hashes_exact": true,
+    "prepared_scoring": true,
+    "cache_mb": 128,
+    "max_slots": 3,
+    "claims_paused": false
+  },
+  "dell": {
+    "utc": 1796854111.3612018,
+    "workers": 3,
+    "torch_threads": 1,
+    "proposal_threads": 1,
+    "helper_pid": 1236,
+    "slots": {
+      "1": {
+        "pid": 5340,
+        "alive": true
+      },
+      "2": {
+        "pid": 3012,
+        "alive": true
+      },
+      "3": {
+        "pid": 4924,
+        "alive": true
+      }
+    },
+    "monitor_pid": 6764,
+    "status_age_seconds": 3.105496406555176,
+    "components": {
+      "monitor": "1.1.2",
+      "transport": "1.1.6",
+      "inference": "1.0.63",
+      "controller": "1.2.139"
+    },
+    "package_hashes_verified": 12,
+    "original_completed_packet_present": true,
+    "original_receipt_present": true,
+    "partial_rpc_lines": 0,
+    "original_completed_packet_sha_exact": true
+  },
+  "evidence_sha256": {
+    "packet-sha.json": "fc32e24c013258e6898f44da3084cf25637df9f242023e822066569ff6d2752c",
+    "setup.json": "268fdca7d24d3b797fff82782ac91180fecc091656c34df6652632eb77a09a50",
+    "fence-result.json": "896aa8b80f5b6ce304c7f31bccd77418080229766824aef30e7d26f37c0cb32f",
+    "fence-profile.txt": "f035575b8c2d5a06398a47f20f9b967f6903d8a9313ac67e2ddf8b3606286a9a",
+    "snapshot-result.json": "ce531a3101afe78fc337671f3e0394592a3935033fccb372147da1ccde7eb755",
+    "qualification.json": "5c049779d15aa85cdf1e6b4eaabb806ded400892cf3993800e453ec0899649bc",
+    "candidate-hashes.json": "a423aeb7e83b7ca66e366ac7078a8a79d51ee49ea4e437de18503af8e0406716",
+    "postflight.json": "8c232d4bde3201f52b9c67c1a36d97a60406acffe3dd58a93017062b4fbe85ee",
+    "pi-deploy-result.json": "33a53e9531f8bdfa4e0c1930afd5003a8e0a263e5ab53c50dfbc4d3c3d8d46c1",
+    "baseline2-observer.json": "9c8e52366c03c43a1fee3e07c6273e0d70051b41f01dc565319a6f3077d0760b",
+    "candidate1-observer.json": "2acdeb786ecb50106a37acf27a019dd1819bc6e317a96c96ed581824e790b273",
+    "candidate2-observer.json": "ee913772f50fcde3c64a5fe31397f38000d9a7074f8471a6fdf18f8bae91853e",
+    "baseline2-samples.jsonl": "e41c326bc90b5061ff91c80b64e34fbd12719523a10897e2ce557907b0104945",
+    "candidate1-samples.jsonl": "b6fc7e2f0664414a964b2194b63be7dc62f689096846b0078669002368515b30",
+    "candidate2-samples.jsonl": "984a98f42ac6804564ddce533f17c8c6074448d1db08405495de71d6781fc943",
+    "runs/baseline/result.json": "331f374fb7672bc42adebed9b5977ec14dc8937b5fc0b2d8658c63720e19ab2b",
+    "runs/candidate1/result.json": "f6d76f7c2b69aac796990d51f60caf6e7d5eb5f5b28950149c3e037b29e3f2ff",
+    "runs/candidate2/result.json": "507a3f7549cfeaf9f297372667a88c5873bc28d16807465d27da27fbbbba32a3",
+    "runs/baseline2/result.json": "695fc20e895663a34c6122de575b9a677492125e748671270b60f90fbc07ad85",
+    "live/cutoff-snapshot.json": "3ea03369a39bc30f25b6c0a8fb6cd43de0ae11071e3d6afa37b38a1fd0ac0202",
+    "live/complete.json": "9c96b83adaf57720565f7d77f63c19b3fcb29d3488639f90771d9d41a55dc0c5",
+    "live/samples.jsonl": "d92572a42edd164f4b332a38d720c3d055295f511a2d3af900c6108318ff10f0",
+    "live/guard-result.json": "fd8757789fae85291ab3c2692034f64399654105aa3111934defbb0b9713d7eb",
+    "live/production-journal.jsonl": "2a1bde96739cfabe2987b8d31b97a6ba1d6737b11092a36888851a2ad7167849",
+    "live/accepted-observations.jsonl": "8b13b6c0c773f57f0249de98a80a9619aa917abbb419f9cd6ea93878465c957d",
+    "live/kernel-journal.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "live/claims-resumed.json": "8367de55e5641f1606cdd752ce39839f758b0c859e8040e56872e0062d9b2d06",
+    "live/last-sample.json": "f18daec317132b07d68a720d555c6b6d84275366671dfa7e4ede7fd10144d465",
+    "live/config.json": "1f03ff51406787160466a6a1b9ed8a6c0e2d79447e0d9598eae2c25e594d5fcf",
+    "live/setup.json": "1adcbec90e33d1d54e8565acccfad1b95f6ff355fb5edccc1a9498bce0f9edd7",
+    "private-audit-30": "8d55b0dfb99f1b6f651fabea03ee29ea82bad9b3b12b5193edecded9a0de8929",
+    "private-audit-31": "02dae4113f477010f9528862f01847607a7b0aa42d1853483b353d7c39f9d445",
+    "private-audit-32": "82d74402c7a830822666c5d2994d5b64c811cb6f7492a12da68b43d9fca32e06",
+    "private-audit-33": "5d9e9d274ab2928309a903e64a6936b7960c5c81d3325f520a62fd628c7bdc71",
+    "private-audit-34": "1f4ec97ff7fb67b2274c315ab3a666cb62b4274b30e0099ce651d65f0db28a8c",
+    "private-audit-35": "b8fef76ecbeb6a75e6932a33b4a8b0baf84ff70d601517f8fa78408d65eb0bff",
+    "private-audit-36": "2812393758512d40d440b744ad6c24ef710d63cc9319d75b9266de89d0e0dd10",
+    "private-audit-37": "4bfd7e38e46189bb1172837c0e62281d2a13eab27c65d208778d4be105fefa88",
+    "private-audit-38": "fbfa846edcd56a00bfe39be946877390de109f3395af83b2ad04f86c2ade47fd",
+    "private-audit-39": "ce5ee47a73208dd9f8f388eb021d25a62d5909cb23bc5473646de0adc40f4a32"
+  }
+}

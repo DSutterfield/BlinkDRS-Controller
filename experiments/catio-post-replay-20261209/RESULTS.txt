@@ -1,0 +1,75 @@
+BlinkDRS Catio post-replay delay investigation - December 9, 2026
+
+OUTCOME
+Controller 1.2.139 prepares the unchanged identity gallery once per scoring attempt. On the retained Catio clip, scoring preparation fell from 240.30s to 46.86s (80.5% less). Complete reconstructed observations, identity/rank/review outputs and private publication semantics matched byte-for-byte.
+Pi remains one thread and Dell three workers at Torch/OpenCV/proposal 1/1/1. The 128 MiB frame cache is retained. No model weights, thresholds, source frames, crop checks, reference or publication fences were changed.
+
+CAUSE
+The original live Catio clip 42669 spent 231.72s after frame replay before acceptance. The full-gallery reproduction measured 240.30s in prepare_detections,1.99s in publication_context and0.32s in publish_prepared. Cat review-hint preparation accounted for 194.41s inclusive; the 76 total rank calls (2 during replay,74 during scoring) accounted for163.03s inclusive. These nested timings overlap and must not be added.
+The older process cache retained fitted coefficients but still fetched, parsed, normalized and rebuilt gallery inputs before discovering that the same head already existed. This repeated for the clip's eight Cat observations and their views.
+
+CHANGE
+A connection/CID/thread-bound ContextVar owns exact reference normalizations and reuses the existing exact gallery head for one scoring attempt. All views and original arithmetic still run. Original SQL eligibility and ordering remain. Raw reference JSON keys prevent mixing different vectors; an immutable tuple preserves each legacy normalized float. The pool admits at most 128 MiB of conservatively estimated owned sample storage. Cache allocation pressure falls back to native processing. Nested, other-thread/connection/CID and finished/copied contexts cannot share the pool. Cleanup happens before publication, including exceptions and retries.
+The trusted Pi-only prepared_identity_scoring boolean controls the feature; defaultFalse, sandboxFalse, request packets cannot enable it. SettingFalse atomically disables reuse on subsequent RPCs without canceling work. Existing128MiB frame caching remains separately controlled.
+
+PRIVATE QUALIFICATION
+Run | Replay seconds | Score preparation seconds | Publish seconds | Total server test seconds
+baseline2 | 185.27 | 240.30 | 0.32 | 459.62
+candidate1 | 181.82 | 47.81 | 0.11 | 260.11
+candidate2 | 176.83 | 46.86 | 0.16 | 254.67
+
+Final pool: 4340 reference preparations, 65788 exact reuse hits, 1 gallery-head preparation and 73 head hits. Peak estimated owned sample storage:87.20MiB; allocation fallbacks:0; closed/cleared:True/True; retained sample bytes/heads:0/0.
+Private observed kernel peaks: baseline 921.7MiB; final candidate 859.6MiB. Test scopes enforced one-core CPU quota,1536MiB memory and zero swap; independent observers checked controller/recording priority, latency and host reserve.
+
+The exact retained packet/manifest/source was used. A consistent private full catalog snapshot retained all 5993 identity samples and 31 profiles; only the private clip's eight unconfirmed output rows were removed to reproduce its pre-publication state. Original pinned Type rows/policy, reference context and own-clip context match. A separate reference-only export reproduced native helper snapshot semantics. Only a private in-memory reference-file hash binding differs after those checks. Production fences were not relaxed. Scoring used read-only SQLite; private publication was rolled back, with all semantic contexts and own-row state rechecked. No live catalog was opened by the replay/score/publish case.
+The earlier frame-focused snapshots deliberately omitted identity-name samples, so they were not representative of this full-gallery scoring cost. The1.8GB private preparation incurred significant storage IO; those setup/hash timings are excluded from the function comparison. Initial harness attempts and their results were preserved.
+
+REGRESSIONS
+28 focused tests pass on Windows and Pi, including exact Cat/Dog ranks,512-dimensional Person matching, feature-off behavior, per-attempt invalidation, closed/copied/nested/thread/connection boundaries, memory pressure, trusted operator control and existing own/reference/gallery/identity fences.
+Six broader legacy-suite failures(3 failures/3 errors) reproduce identically on unchanged 1.2.138 and the candidate: no candidate-only failures. They remain unresolved by this performance change. Test-baseline-comparison.json records their exact names. The earlier candidate broader run passed 80 of 86 tests; baseline passed 68 of 74. Final code additionally passes the 28 focused checks and the exact full-gallery clip comparison.
+
+LIVE VERIFICATION
+Window: 30 minutes. Accepted 9 clips (18.0/hour); camera mix {'Back Door': 3, 'Catio': 6}.
+New terminal failed jobs:0; returned attempts:0; RPC errors:{}; scoring retries:0.
+Captured busy warnings: Pi service journals 0, RPC 0, Dell slot logs 0. Kernel OOM messages:0.
+Observed validation cgroup peak:821.4MiB; minimum host available memory:5943.5MiB; maximum temperature:57.0C.
+Post-replay acceptance gap across accepted clips:{'n': 9, 'median': 8.926051139831543, 'p95': 28.63080906867981, 'max': 28.63080906867981}; Catio-only:{'n': 6, 'median': 13.583632826805115, 'p95': 28.63080906867981, 'max': 28.63080906867981}.
+
+Clip | Camera | End-to-end seconds | Pi service seconds | Gate wait seconds | Replay seconds | Post-replay acceptance gap seconds
+42708 | Back Door | 132.06367778778076 | 39.98399999999674 | 0.01600000000325963 | 26.702534437179565 | 8.926051139831543
+42709 | Back Door | 477.8224878311157 | 144.59399999999732 | 0.01600000000325963 | 133.97257900238037 | 6.295354843139648
+42710 | Back Door | 590.9891250133514 | 118.375 | 140.84300000000803 | 111.79142880439758 | 1.911670207977295
+42711 | Catio | 640.7191753387451 | 145.95300000000861 | 206.29699999999139 | 127.4800877571106 | 13.66281008720398
+42712 | Catio | 506.42985224723816 | 184.01600000000326 | 0.030999999988125637 | 168.39696097373962 | 13.50445556640625
+42713 | Catio | 470.0511300563812 | 80.98399999999674 | 130.09399999999732 | 70.13774108886719 | 6.232405662536621
+42714 | Catio | 582.988657951355 | 206.53100000000268 | 0.01600000000325963 | 173.3122754096985 | 28.63080906867981
+42716 | Catio | 390.1992971897125 | 113.6869999999908 | 36.29700000000594 | 105.36875009536743 | 6.289546012878418
+42715 | Catio | 669.6493172645569 | 165.04700000000594 | 200.1409999999887 | 136.18735122680664 | 24.095739126205444
+
+A no_detail_rows cache skip is normal native replay for clips without detail rows; it is not a cache failure. Per-clip reasons are recorded in JSON.
+
+CONTROLLER RESPONSE: median/p95/max seconds
+Loopback health: 0.005/0.015/0.220; failures0; n179
+Loopback clips?limit=20: 0.085/0.171/0.277; failures0; n35
+Loopback liveview/status: 0.004/0.010/0.019; failures0; n179
+Loopback liveview/recording: 0.004/0.010/0.032; failures0; n179
+Laptop LAN health: 0.025/0.039/0.094; failures0; n176
+Laptop LAN clips?limit=20: 0.112/0.195/0.414; failures0; n176
+Laptop LAN liveview/status: 0.020/0.036/0.060; failures0; n176
+Laptop LAN liveview/recording: 0.018/0.035/0.250; failures0; n176
+
+LIMITS OF THE LIVE COMPARISON
+The live window starts after an empty drain and fresh model restart, and contains different recordings. It is not a same-workload accepted-clips/hour experiment. Post-replay gap includes fresh scoring/fences, transaction and other later work, not solely prepare_detections. Exact same-input scoring benefit is established by the private pair; live samples verify acceptance, tail gaps and resource/controller behavior. Cgroup peaks are per observed job scopes, not overnight host peaks. Successful SSH RPC stderr is not retained by the current transport, so bridge-only nonfatal stderr warnings may be absent from busy counts. Camera Live View was not started solely for testing.
+
+FINAL HEALTH AND RETENTION
+Prepared scoring enabled:True; frame cache:128MiB; claims paused:False; source pins:172, all verified:True.
+Original Catio receipt:accepted; original job:done. Original Dell completed packet/receipt present:True/True.
+Original archive media hash exact:True; original completed packet hash exact:True.
+Final audit logging disabled:True; prepared scoring remains enabled:True.
+Paired source/config/policy/drop-in and Dell metadata backups were created. Existing analyses were allowed to drain; no live jobs/identities/catalogs were reset, no packet was retagged, no completed evidence was discarded. Controller and idle standby restarted only with Live View/recording idle. Identity and SMB PIDs remained unchanged. All three fresh Dell models reported one Torch/OpenCV thread before claims resumed.
+
+ARTIFACTS
+Detailed results: BlinkDRS-Catio-Post-Replay-20261209.json
+Whitelisted raw evidence/digests: work/catio-post-replay-20261209/evidence.zip and evidence-manifest.json
+Private archive: /home/dan/BlinkDVR/.deployment-checks/catio-post-replay-20261209
+Original media, packets, reference databases, model assets and credentials remain excluded from Git.

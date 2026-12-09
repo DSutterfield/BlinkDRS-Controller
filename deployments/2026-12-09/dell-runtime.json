@@ -1,11 +1,11 @@
 {
-  "captured_utc": 1796845999.786318,
+  "captured_utc": 1796854133.6368492,
   "source_directory": "tools/dell-analyzer",
   "components": {
     "monitor": "1.1.2",
     "transport": "1.1.6",
     "inference": "1.0.63",
-    "controller": "1.2.138"
+    "controller": "1.2.139"
   },
   "files": {
     "analyzer_wrapper.py": {
@@ -21,7 +21,7 @@
       "line_endings": "lf"
     },
     "expected-config.json": {
-      "sha256": "30693aa3d8ba117b854b0989aee0f6afb79724eccb9dc03a045698d2b4aeb471",
+      "sha256": "d61ed3a2eed17a7dd513df23b4883a6a801aa3adb5823a6f11b6c3d49f593f3d",
       "line_endings": "crlf"
     },
     "Install-Dell-Analyzer.cmd": {
@@ -57,7 +57,7 @@
       "line_endings": "crlf"
     },
     "package-hashes.json": {
-      "sha256": "de9500cb6613aea57f4a23cc97298aade472fa76de3426bc156843a16c67ca81",
+      "sha256": "5e834300e6badfe79777482c7f108b8d33a796f8b5cb2f2c37ca66029ddd05b1",
       "line_endings": "crlf"
     }
   }

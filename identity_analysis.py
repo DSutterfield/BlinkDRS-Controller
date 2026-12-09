@@ -1,3 +1,4 @@
+# Identity scoring1.2.139,2026-12-09: attempt-scoped gallery preparation.
 import os
 """Transactional analysis queue and model-specific, human-confirmed reference gallery."""
 import hashlib
@@ -209,6 +210,7 @@ def match_identity(conn, subject_type, model, vector, threshold, margin):
     if vector is None:
         return None, None
     vector = normalized(vector)
+    from identity_candidates import normalized_reference
     scores = {}
     rows = conn.execute("""SELECT s.identity_id,s.embedding FROM identity_samples s
         JOIN identities i USING(identity_id) LEFT JOIN clip_detections d USING(detection_id)
@@ -216,7 +218,7 @@ def match_identity(conn, subject_type, model, vector, threshold, margin):
         AND i.active=1 AND i.subject_type=? AND s.model_version=?""", (subject_type, model))
     for row in rows:
         try:
-            sample = normalized(json.loads(row['embedding']))
+            sample = normalized_reference(conn,row['embedding'])
         except (ValueError, TypeError):
             continue
         if len(sample) == len(vector):
@@ -231,6 +233,9 @@ def match_identity(conn, subject_type, model, vector, threshold, margin):
     return best_id, best
 
 
+from identity_candidates import scoped_scoring
+
+@scoped_scoring
 def prepare_detections(conn, catalog_id, observations, fingerprint=None, *, zoom=None):
     prepared = []
     if conn.execute('SELECT 1 FROM clip_unknown_motion WHERE catalog_id=?', (catalog_id,)).fetchone():

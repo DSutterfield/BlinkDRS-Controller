@@ -1,6 +1,6 @@
 Dell analyzer maintenance — current December 9, 2026
 
-Current deployment/pilot: Notes/Frame-Cache-Pilot-2026-12-09.txt.
+Current deployment/scoring results: Notes/Catio-Post-Replay-2026-12-09.txt. Earlier frame-cache pilot: Notes/Frame-Cache-Pilot-2026-12-09.txt.
 Topology background: Notes/Current-System-2026-12-07.txt in this repository.
 This directory preserves the tested permanent DRS01_SVR deployment, not a generic
 unattended installer for arbitrary machines. monitor1.1.2 / transport1.1.6 /
@@ -56,5 +56,18 @@ settings or Dell inference. Set0 atomically to use ordinary decoding on subseque
 RPCs if rollback is needed; preserve all source pins, active work and thread limits.
 Optional validation_cache_audit_directory is pilot-only and cleared afterward.
 Do not enable it from a packet or weaken source/reference/publication checks.
-Reproduce controller and Dell source bytes with deployments/2026-12-09 inventories
-and tools/export_pinned_runtime.py at deployed-pi-1.2.138-20261209.
+Historical controller1.2.138 and Dell source bytes remain reproducible from
+the inventories at deployed-pi-1.2.138-20261209 with export_pinned_runtime.py.
+
+Controller1.2.139 adds exact per-attempt identity-gallery preparation.
+Pi helper prepared_identity_scoring is a trusted boolean, defaultFalse;
+the qualified deployment usesTrue. The normalized sample pool is capped at
+128MiB estimated owned storage and cleared before publication; this is separate
+from the existing128MiB frame cache. Existing gallery-head arithmetic is unchanged.
+Set prepared_identity_scoring=False atomically to disable reuse on subsequent
+RPCs without cancelling current work. Preserve validation_frame_cache_mb, source
+pins, worker limits and pending completed packets. Never enable from a packet.
+The live-only validation_cache_audit_directory is cleared after verification.
+Reproduce current bytes with the December9 inventories at
+deployed-pi-1.2.139-20261209 using tools/export_pinned_runtime.py.
+The earlier1.2.138 tag preserves its historical frame-cache deployment.

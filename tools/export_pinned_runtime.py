@@ -1,6 +1,6 @@
 """Export the verified Pi runtime from Git without changing a running service.
 
-python tools/export_pinned_runtime.py --revision deployed-pi-1.2.138-20261209 --output <new-folder>
+python tools/export_pinned_runtime.py --revision deployed-pi-1.2.139-20261209 --output <new-folder>
 Models, credentials, databases and machine settings are intentionally external.
 """
 from pathlib import Path
@@ -8,7 +8,7 @@ import argparse,subprocess,json,hashlib,re
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--revision',default='deployed-pi-1.2.138-20261209')
+    parser.add_argument('--revision',default='deployed-pi-1.2.139-20261209')
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--manifest',default='deployments/2026-12-09/pi-runtime.json')
     args=parser.parse_args();repo=Path(__file__).resolve().parents[1]

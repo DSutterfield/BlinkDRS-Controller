@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "utc": 1796851629.952301,
+  "all_three_outputs_exact": true,
+  "original_clip_still_accepted": true,
+  "baseline_scoring_seconds": 240.2963619259972,
+  "candidate_scoring_seconds": 46.85543730898644,
+  "candidate_source_hashes": {
+    "pc_helper_bridge.py": "b7c64543bff8cc822b57d11907686b89e3044e931cbd9fb6c7f4e8816dba0554",
+    "identity_analysis.py": "b4262215acbed89a7f1ea7b28a368f79bac0d6ee5b4d631f484235e7f4469052",
+    "identity_candidates.py": "6e3c586471f30b7a997930dd1bd5684609723a7c9854d3d597c95cf524adbf3b",
+    "release_info.py": "8d80d5a5bdb5970a1a1943b4bfd6ff2c8a812a57f605004894d98842054c0b34",
+    "cat_review_evidence.py": "c0efc02b4d289a844da1c037bb46b05ec8e45f8aec041c3b5a9e7792e91b8b0a"
+  },
+  "scopes": [
+    {
+      "sample_hits": 65788,
+      "sample_misses": 4340,
+      "head_hits": 73,
+      "head_misses": 1,
+      "peak_owned_sample_bytes": 91433860,
+      "allocation_fallbacks": 0,
+      "cleared": true,
+      "retained_sample_bytes": 0,
+      "retained_heads": 0,
+      "closed": true
+    }
+  ],
+  "outputs": {
+    "recovered_sha256": "8a2b1cfa6ed30e6786d1c853c72f1928c837b526f518d8d34a29340fc5e8cfd2",
+    "prepared_sha256": "95308aa5538445ba5cf0b07571833317935174c18f76ad596c6a958cbfdd769d",
+    "published_semantic_sha256": "2901ab450ffa367bf3ed7c68378ca48ee5772b30eae7333122ac1c2798ade69e"
+  },
+  "tests": {
+    "windows_focused_pass": 28,
+    "pi_focused_pass": 28,
+    "existing_broader_failures": 6,
+    "new_broader_failures": 0
+  }
+}
