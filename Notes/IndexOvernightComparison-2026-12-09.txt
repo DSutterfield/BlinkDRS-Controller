@@ -1,0 +1,39 @@
+BlinkDRS catalog index overnight comparison — December 9, 2026
+
+Matched windows (CST): Dec 8 20:00–Dec 9 07:16:48.192515 versus Dec 7 20:00–Dec 8 07:16:48.192515. Each 11.280053476 hours. Prior results are frozen cutoff states, not recomputed from recovered clips today.
+
+Metric                                      Previous       New
+Unique Dell accepted clips                   171            169
+Accepted clips/hour                          15.1595        14.9822
+Returned analysis attempts / distinct clips  24 / 10        1 / 1
+Failed clips at cutoff                       9              1
+Database-busy warnings                       0              0
+Damaged-footer warning events                55             37
+
+Full-window throughput decreased 1.17%, essentially flat. Eligible-work availability limited the late-night total: after 05:00, 1,256 successful claims returned no work; 117 of 136 minute samples had no active leases. Descriptive, post-hoc 20:00–05:00 throughput was 162/9=18.0/hour versus 138/9=15.33/hour (+17.4%); this does not replace the matched full-window comparison. Different clips and arrivals, route-budget/status recovery changes, and kernel memory protection confound attribution to the index alone.
+
+Hourly accepted counts, CST (previous/new):
+20:00 11/19; 21:00 15/16; 22:00 15/14; 23:00 16/17;
+00:00 15/16; 01:00 16/13; 02:00 16/14; 03:00 23/24;
+04:00 11/29; 05:00 21/4; 06:00 10/2; 07:00 2/1.
+The 07:00 bucket covers only 16m48s.
+
+Failures and retained work
+Clip 42069 failed at 00:58:57 CST with an offline route-association budget error; its commit RPC timed out after 314.218 seconds (298.328 Pi service seconds). Its Dell manifest, pending-result.json, reference database and video are still present. No jobs were reset or requeued by this audit. There were zero scoring retries, ten heartbeat Conflict responses (ownership responses, not ten additional terminal failures), and two retriable camera-policy claim ValueErrors before inference. No worker ERROR lines. The 37 damaged-footer warnings are source-media warnings, separate from terminal failures; existing verified-prefix handling was unchanged.
+
+169 unique accepted clips agree across the cutoff database, observation ledger, accepted RPC responses and worker acceptance lines. No missing cutoff/ledger entries. Receipt/ownership responses are not added to accepted totals. Frozen prior failures were subsequently recovered and are deliberately not recounted from today's catalog.
+
+Memory and protection
+676 minute samples; no gap exceeded 61.24 seconds. Highest observed Pi per-job cgroup peak was 1,164.76 MiB (1.14 GiB), below the 1,536 MiB cap; swap limit zero. This is an observed job peak, not a guarantee that sampling captured every short-lived scope. Minimum host MemAvailable was 5,898.73 MiB (5.76 GiB). No kernel OOMs or Pi service restarts were found; one boot ID throughout. Maximum sampled temperature 57.45 C. All 442 heavy-job observations retained one AI/OpenCV/proposal thread and the intended CPU/memory limits.
+Controller cgroup current ranged 1,989.92–2,039.03 MiB and includes charged file cache, not just process RSS. Identity cgroup current ranged 1,374.63–1,379.46 MiB. Service memory.peak counters are cumulative since boot and are not labeled overnight peaks. Previous night has no continuous memory series, so a valid overnight RAM increase/decrease cannot be calculated. Dell's fresh available-memory snapshot was 11.24 GiB; this is not a continuous overnight RAM peak.
+
+Controller responsiveness
+Pi-loopback overnight probes: health 676/676 successful, median 5.20 ms, p95 15.76 ms, maximum 1,163.24 ms. Catalog limit=20: 135/135 successful, median 94.02 ms, p95 146.23 ms, maximum 599.95 ms. Live View status and recording probes had no errors (p95 10.76 and 10.01 ms). No sampled Live View/recording activity or commit priority pauses occurred, so priority handling was not exercised overnight. The observer ran at low priority with a 10% CPU quota, probing before /proc scans; these are loopback timings, not laptop LAN timings.
+Fresh morning laptop-to-Pi LAN probes: health 30 successful reads, p95 54.04 ms (prior morning 42.3 ms); catalog limit=1 six successful reads, median 103.68 ms (prior 97.2 ms). These small morning samples do not establish an overnight latency regression. There is no previous continuous overnight API series.
+
+Connectivity and coverage
+Bounded full-window journals were retained without truncation. Pi service HTTP logs contained 17,854 HTTP 200 and one HTTP 502 response (previous: 14,036 HTTP 200, zero 5xx). Two transient Blink Cloud DNS errors occurred around 05:08 CST, including an upstream NoneType/json traceback. Loopback health/catalog probes still succeeded; do not interpret this as an entirely error-free cloud night. Three samples reported internet unavailable and two cloud-unreachable, while Blink-connected never sampled false. These may have affected arrivals; causality is unproven.
+Dell booted at 19:50:17 CST, before this comparison window. Current monitor status is fresh, helper and all three worker processes are alive. Available logs show no in-window restart; they do not constitute a continuous Windows process/memory trace. Pi controller, identity, standby and SMB services remained active with unchanged PIDs and zero restart counts. No missing catalog-index samples or database observation errors.
+
+Audit completion
+Pi remains at one thread; Dell remains enabled with three workers and one Torch thread per worker. Recognition rules and completed packets were preserved. No production tuning, restarts or job resets were made. The completed observer's unit hash matched setup.json before disable/removal; only its owned service unit was removed and daemon-reload run. Production PIDs were unchanged. All observer raw archive files remain on Pi and private local work evidence remains under work/index-morning-20261209. Raw evidence includes samples, cutoff, ledger, bounded journals, Dell logs/status and morning LAN probes; private media/configuration/log identifiers are excluded from the committed findings.
