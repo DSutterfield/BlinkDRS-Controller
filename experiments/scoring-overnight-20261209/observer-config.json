@@ -1,0 +1,19 @@
+{
+  "version": "1.1.0",
+  "date_updated": "2026-12-09",
+  "timezone": "America/Chicago",
+  "db": "/home/dan/BlinkDVR/blink_catalog.db",
+  "window_start_local": "2026-12-09T20:00:00-06:00",
+  "window_end_local": "2026-12-10T07:00:00-06:00",
+  "window_start_utc": 1796868000.0,
+  "window_end_utc": 1796907600.0,
+  "stop_utc": 1796907900.0,
+  "pi_threads": 1,
+  "dell_workers": 3,
+  "read_only": true,
+  "sampling_seconds": 60,
+  "latency_path": "Pi loopback; matched to last night",
+  "long_clip_threshold_seconds": 600,
+  "controller": "1.2.139",
+  "audit_directory": "/home/dan/BlinkDVR/.deployment-checks/scoring-overnight-20261209/cache-audit"
+}

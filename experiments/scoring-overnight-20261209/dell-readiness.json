@@ -1,0 +1,29 @@
+{
+  "captured_utc": 1796856415.7035215,
+  "dell_workers": 3,
+  "torch_threads": 1,
+  "proposal_threads": 1,
+  "slots": {
+    "1": {
+      "pid": 5340,
+      "alive": true
+    },
+    "2": {
+      "pid": 3012,
+      "alive": true
+    },
+    "3": {
+      "pid": 4924,
+      "alive": true
+    }
+  },
+  "status_age_seconds": 4.633639097213745,
+  "components": {
+    "monitor": "1.1.2",
+    "transport": "1.1.6",
+    "inference": "1.0.63",
+    "controller": "1.2.139"
+  },
+  "package_hashes_verified": 12,
+  "source_pins": 172
+}

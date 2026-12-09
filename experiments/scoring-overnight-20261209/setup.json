@@ -1,0 +1,38 @@
+{
+  "utc": 1796856344.6932418,
+  "config": {
+    "version": "1.1.0",
+    "date_updated": "2026-12-09",
+    "timezone": "America/Chicago",
+    "db": "/home/dan/BlinkDVR/blink_catalog.db",
+    "window_start_local": "2026-12-09T20:00:00-06:00",
+    "window_end_local": "2026-12-10T07:00:00-06:00",
+    "window_start_utc": 1796868000.0,
+    "window_end_utc": 1796907600.0,
+    "stop_utc": 1796907900.0,
+    "pi_threads": 1,
+    "dell_workers": 3,
+    "read_only": true,
+    "sampling_seconds": 60,
+    "latency_path": "Pi loopback; matched to last night",
+    "long_clip_threshold_seconds": 600,
+    "controller": "1.2.139",
+    "audit_directory": "/home/dan/BlinkDVR/.deployment-checks/scoring-overnight-20261209/cache-audit"
+  },
+  "controller": "1.2.139",
+  "date_updated": "2026-12-09",
+  "source_pins": 172,
+  "source_hashes_exact": true,
+  "prepared_scoring": true,
+  "frame_cache_mb": 128,
+  "production_services": {
+    "blink-dvr": "MainPID=244330\nNRestarts=0\nActiveState=active\n",
+    "blink-identity": "MainPID=1095\nNRestarts=0\nActiveState=active\n",
+    "blink-pi-standby": "MainPID=244325\nNRestarts=0\nActiveState=active\n",
+    "smbd": "MainPID=1143\nNRestarts=0\nActiveState=active\n"
+  },
+  "observer_sha256": "fa0ed0d73887f939b2ce48fbc2f016c206502c7b2719e26ef94eb30cbd8c97da",
+  "service_sha256": "d07676a8b1282302521ee491e80960d9ce0ac03b0707eefb69ae3e6980e931a9",
+  "audit_only_config_change": true,
+  "claims_paused": false
+}

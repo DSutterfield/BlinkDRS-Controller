@@ -1,4 +1,5 @@
 Current controller deployment and scoring investigation: Notes/Catio-Post-Replay-2026-12-09.txt. Earlier frame-cache pilot: Notes/Frame-Cache-Pilot-2026-12-09.txt. System background: Notes/Current-System-2026-12-07.txt. Older examples and dated experimental notes are historical.
+Overnight scoring measurement and long-clip baseline: Notes/Scoring-Overnight-2026-12-09.txt.
 
 # BlinkDRS Controller
 

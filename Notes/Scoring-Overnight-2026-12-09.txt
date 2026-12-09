@@ -1,0 +1,55 @@
+BlinkDRS overnight measurement setup and long-clip investigation - December 9, 2026
+
+STATUS: measurement armed; no overnight result is claimed.
+New window: December9 8:00PM through December10 7:00AM CST; morning audit scheduled7:15AM.
+Pi observer runs independently of the laptop, samples every60seconds and ends7:05AM.
+Controller1.2.139/prepared scoring enabled, frame cache128MiB, Pi one thread, Dell three workers.
+Production source pins match172files. All three fresh Dell slots are alive, Torch/OpenCV/proposal1/1/1.
+Production service PIDs were unchanged by observation setup. Only temporary replay timing logging was enabled; its owned audit directory is cleared at cutoff.
+
+MATCHED LAST-NIGHT BASELINE (December8 20:00 through December9 07:00 CST)
+Accepted:168 unique clips /11hours = 15.27/hour.
+Terminal failed jobs:1; returned attempts:1; scoring retries:0.
+Captured database-busy warnings: journals0, RPC0, slots0.
+Per-job observed validation kernel peak:1164.8MiB; kernel OOM records:0.
+This is a matched11-hour baseline; the earlier morning report used11.280hours and169accepted.
+
+Controller endpoint | median/p95/max milliseconds | failures
+health | 5.2/15.8/1163.2 | 0
+clips?limit=20 | 93.5/144.0/239.0 | 0
+liveview/status | 4.3/10.8/39.4 | 0
+liveview/recording | 3.9/10.0/60.8 | 0
+
+LONG CLIPS (client elapsed>=600seconds)
+Timing coverage: all168accepted clips have client log durations and joined Pi service timing.
+62of168accepted clips took10minutes or longer;49WaterBowl,7BackDoor,3Catio,3PicnicTable/PlayArea.
+For27of62long clips, combined Pi queue+service exceeded pre-commit Dell+transfer time.
+The longest was WaterBowl42513 at1161.6s(19.36min):464.53s before Pi commit,409.30s gate wait and287.73s Pi service. This is a pipeline delay, not1162seconds of Dell CPU time.
+
+Camera | accepted | >=10min | median total / before commit / gate wait / Pi service seconds
+Back Door | 37 | 7 | 492.1/251.2/93.9/116.4
+Catio | 31 | 3 | 446.8/216.3/72.9/135.8
+Front Door | 5 | 0 | 301.8/174.8/54.9/71.5
+Picnic Table/Play Area | 9 | 3 | 557.7/315.3/68.5/162.7
+Water Bowl | 86 | 49 | 633.2/326.8/90.3/187.0
+
+Initial post-fix descriptive sample: 24accepted clips, 2at least10min; this differs in duration/camera mix from the night baseline.
+Both long post-fix clips are Catio:42711(641.4s) and42715(670.4s). Roughly289/305s preceded Pi commit,206/200s waited for Pi, and146/165s were Pi service. Earlier replay audits show their post-replay gaps13.7/24.1s.
+Thus the scoring fix addresses one component. Waiting for serialized Pi validation and Dell-side/transfer work can still push a clip past10minutes. Tonight remains unchanged to measure the deployed configuration cleanly.
+
+LIMITATIONS
+Matched wall-clock window is11h, shorter than the previous reported11.28005h morning audit.
+The full window includes last night's cloud/DNS interruption and idle/arrival differences.
+Last night preceded today's frame-cache and scoring-preparation changes; an overnight difference cannot isolate one function.
+Pre-commit time includes transfers and Dell analysis, not CPU time.
+Gate/service durations are recorded RPC observations. Missing or retried RPC timings are incomplete.
+Successful bridge stderr is not retained by transport. Busy-warning counts apply only to captured sources.
+No per-clip post-replay audit was enabled last night.
+Minute sampling can miss brief jobs/events; report coverage and observed peaks, not a guaranteed overnight absolute maximum.
+No camera Live View was initiated solely for this measurement. Recognition settings, accepted work, original clips and human confirmations are preserved.
+
+ARTIFACTS
+Private collection instructions: work/scoring-overnight-20261209/README.txt
+Frozen matched baseline and detailed clip timings: baseline-matched.json and long-clip-investigation.json
+Pi archive: /home/dan/BlinkDVR/.deployment-checks/scoring-overnight-20261209
+No recordings, packets, galleries, databases or credentials are included in Git.
