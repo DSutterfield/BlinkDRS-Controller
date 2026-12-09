@@ -31,8 +31,9 @@
     "blink-pi-standby": "MainPID=244325\nNRestarts=0\nActiveState=active\n",
     "smbd": "MainPID=1143\nNRestarts=0\nActiveState=active\n"
   },
-  "observer_sha256": "fa0ed0d73887f939b2ce48fbc2f016c206502c7b2719e26ef94eb30cbd8c97da",
+  "observer_sha256": "53ca8b8740e714c7aec5e4c43cd08441a2cdefea208c1e236006e8e77d4dc0fa",
   "service_sha256": "d07676a8b1282302521ee491e80960d9ce0ac03b0707eefb69ae3e6980e931a9",
   "audit_only_config_change": true,
-  "claims_paused": false
+  "claims_paused": false,
+  "prewindow_observer_format_only_restart_utc": 1796856736.6169431
 }
