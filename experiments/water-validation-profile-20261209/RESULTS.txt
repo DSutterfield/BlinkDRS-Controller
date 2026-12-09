@@ -1,0 +1,53 @@
+BlinkDRS Water Bowl validation profile — December 9, 2026
+
+Result
+Route computation is the main cost. Exact source-frame reuse is a measured, modest improvement for detail validation. The private 128 MiB suffix-cache prototype reduced aggregate detail time by 27.8% and aggregate complete private-run time by 4.52% across three slow clips. Production code/settings remain unchanged.
+
+Profiled baseline stages (seconds)
+Catalog ID | Route incl. source preparation | Detail | Scoring | Total private run
+42513 | 178.0 | 49.7 | 7.7 | 250.4
+42503 | 159.6 | 49.5 | 8.1 | 232.0
+42511 | 141.9 | 50.1 | 4.2 | 211.5
+
+The baseline route stage took 142–178 seconds, including initial source decoding and preparation. Optical flow alone took 48–71 seconds; source pictures, route allocation, gray/contrast preparation, graph joins and Type checks make up the rest. Detail took about 50 seconds; 39–40 seconds were spent in Reader._read while decoding the same source again. Scoring took only 4–8 seconds. Nested timing labels are inclusive: optical-flow/read times must not be added again to their enclosing route/detail totals.
+
+Private exact-cache comparison (seconds)
+Catalog ID | Baseline total | Cache total | Baseline detail | Cache detail | Observations/scoring/frame-request order
+42513 | 250.4 | 231.5 | 49.7 | 35.0 | exact
+42503 | 232.0 | 228.9 | 49.5 | 35.4 | exact
+42511 | 211.5 | 202.2 | 50.1 | 37.5 | exact
+
+An unchanged interleaved 42513 control took 240.8 seconds total and 47.2 seconds in detail, versus the first baseline 250.4/49.7 seconds. Its observations and prepared scoring were also identical. This 9.6-second total drift shows why the 4.5% aggregate result is preliminary. Individual total savings were approximately 3–19 seconds (1.4–7.6%); detail savings were about 13–15 seconds. These are seven private replays under ongoing production load, not a sustained accepted-clips/hour comparison.
+
+What the cache does
+It derives possible detail-frame indices from the validated packet, then retains only a bounded set of exact, immutable, full-resolution BGR frames from the existing route source pass. Keeping the highest requested indices shortens how far the later decoder must run. A conservative superset of possible Unknown bridge frames chooses cache candidates only; native frame selection and algorithm input order are unchanged. Misses follow the original decoder. Cache reuse uses the existing source SHA/usable-prefix, renderer identity/stamp, dimensions, FPS and path binding. Original frame/crop/JPEG, evidence, route, Type and scoring checks still run. No resizing, interpolation, proposals, route limits, thresholds, weights or identity rules changed.
+The prototype is process-scoped and private. It uses an existing internal endpoint-cache context for the experiment, not a new production API. A production implementation needs an explicit scoped API, cleanup at validation completion and source-mutation/cancellation/resource regressions before any live pilot. No deployment was performed.
+
+Recognition and source controls
+The same three retained Dell packets, original source bytes and one immutable frozen reference copy were used in all arms. Every pinned reference row/policy, full reference context and own-clip context matched each retained manifest. Original outgoing reference files were already reclaimed; the frozen prepared copy has a different whole-file SHA. Only the in-memory manifest binding in private replay was adapted after those equivalence checks. Production snapshot hash fences were not changed. All source and reference files remained unchanged.
+The native route replay passed its exact source/evidence/membership checks. All three prototype outputs matched their baseline canonical reconstructed observations AND prepared scoring byte-for-byte, including crop pixels/features, route membership, review proposals and ranking results. Every requested frame and its order matched. The control matched too. A raw retained-packet versus post-detail list comparison can differ in grouping/order; candidate quality is fenced against the complete authoritative baseline output, not a relaxed comparison. No live detections, human decisions, identities, leases or jobs were changed by these private tests.
+Six focused Pi tests passed: bounded/variable-size cache storage, suffix retention during backward reads, duplicate/unwanted/oversize inputs, source/renderer/path/geometry binding, immutable returned bytes and native frame bounds.
+
+Resource and controller observations
+Actual cache pixel storage peaked at 124.6 MiB, below its 128 MiB limit. Prototype process-tree RSS peaked at 651.0 MiB; highest observed per-run kernel memory.peak was 842.5 MiB. This is a fresh private-unit peak, not a production service lifetime counter. All prototype/control unit cgroup limits were verified: CPUQuota one core, MemoryMax 1536 MiB, swap zero; OpenCV/Torch/proposal limits stayed one thread. Low process/I/O priorities and explicit RSS/host-reserve, temperature, latency and Live View/recording priority guards remained active; none stopped a run.
+The independent observer had its own 10% CPU quota and sampled APIs before scanning /proc. Its wall times still include observer scheduling/own quota delay; they are not equivalent to the earlier morning LAN or overnight series. Baseline health: 144/144 successful, median 13.9 ms, p95 86.9 ms, maximum 617.1 ms; catalog limit=20: 34/34, median 122.1 ms, p95 380.4 ms. Prototype/control observation: 191/191 health, median 12.8 ms, p95 88.9 ms, maximum 508.9 ms; 44/44 catalog reads, median 136.3 ms, p95 335.9 ms. No API errors or guard failures.
+Minimum sampled host MemAvailable was 5586.1 MiB (5.46 GiB); maximum sampled temperature 64.27 C. No kernel OOMs or production service restarts. Production controller, identity, standby and SMB PIDs stayed unchanged.
+Independent laptop LAN probes during cached replay 42503: health 30/30, p95 66.7 ms (maximum 71.3 ms); one-row catalog 6/6, median 104.3 ms (maximum 120.6 ms). After profiling: health 30/30, p95 31.7 ms; one-row catalog 6/6, median 90.0 ms, maximum 103.8 ms. These small samples check responsiveness; they do not prove identical latency under all loads.
+
+Production audit and cleanup
+Throughout profiling Pi remained one thread and Dell three workers, with one Torch/proposal thread each. No claim pause, service restart, requeue, job reset, recognition change or packet publication was used. The production system accepted 8 clips during the bounded observation window. Dell RPC acceptance agrees: 8 accepted, zero returned attempts, zero scoring retries and zero RPC database-busy events. One heartbeat ownership Conflict was kept separate from failed analysis. No newly failed jobs were present at cutoff.
+One controller warning occurred at 11:51:25 CST: set_worker_status deferred because the catalog was busy. No analysis was abandoned. Do not describe this as a zero-warning period. All three fixture jobs remain done; all three Dell slots are alive with unchanged helper/worker PIDs and fresh status. All twelve Dell package hashes and controller source pins verified. Final controller/cloud/catalog health was good.
+Both observers and all seven owned case services exited; all reported MainPID zero. Production services were left running. Private raw evidence/media remain only in the local work directory and Pi deployment-check archive. No continuing automation or persistent production observer was installed.
+
+Other route options checked
+The installed OpenCV 4.14 Python calcOpticalFlowPyrLK binding rejected the tested tuple/list prebuilt-pyramid inputs. A native bridge could be investigated separately, but this experiment did not replace route flow or its pyramids.
+OPTFLOW_LK_GET_MIN_EIGENVALS changes the error output, which these route callers discard. Nine tiny synthetic cases preserved points/status exactly, but the timing difference was about 1% (0.950 vs 0.940 seconds), too small and order-sensitive to justify a clip optimization claim. That flag was not applied to any clip or production code. API semantics were checked against OpenCV documentation/source:
+https://docs.opencv.org/4.13.0/dc/d6b/group__video__track.html
+https://raw.githubusercontent.com/opencv/opencv/4.x/modules/video/src/lkpyramid.cpp
+
+Recommendation
+The bounded exact-pixel cache is the concrete next candidate for hardening and a controlled live pilot. Expect a modest improvement, with about 128 MiB additional cache capacity per validation. The larger remaining target is route computation, especially optical flow. Preserve complete frame/route coverage and the existing recognition/source checks in that work. Do not translate this private 4.5% result into a promised nightly throughput increase; queued work, Dell inference and live validation contention also affect accepted/hour.
+
+Reproducibility and evidence
+Experiment component versions: profiler 1.0.0; baseline observer 1.0.0; prototype/control observer 1.0.1 (adds direct cgroup peak/limit measurement and parity checks); suffix cache 1.0.0. Deployed controller remains 1.2.137, inference/helper 1.0.63, Dell monitor 1.1.2/transport 1.1.6, Windows UI unchanged. Raw result digests and API/journal evidence hashes are in the companion JSON. Models, credentials, private media, vectors, raw packets, reference databases and live configuration are excluded from committed findings.
+Private local evidence: work/water-profile-20261209. Pi archive: /home/dan/BlinkDVR/.deployment-checks/water-profile-20261209.

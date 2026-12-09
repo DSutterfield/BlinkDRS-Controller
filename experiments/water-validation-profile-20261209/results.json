@@ -1,0 +1,351 @@
+{
+  "version": "1.0.0",
+  "date_updated": "2026-12-09",
+  "rows": [
+    {
+      "catalog_id": 42513,
+      "baseline_total_seconds": 250.43727747899538,
+      "cache_total_seconds": 231.49599271400075,
+      "total_saved_seconds": 18.941284764994634,
+      "baseline_route_seconds": 178.0283933860046,
+      "cache_route_seconds": 173.56146885099588,
+      "baseline_detail_seconds": 49.67907899299462,
+      "cache_detail_seconds": 34.969446615999914,
+      "baseline_scoring_seconds": 7.663652239993098,
+      "cache_scoring_seconds": 8.605029743994237,
+      "baseline_optical_flow_seconds": 70.84256004836061,
+      "baseline_traces": 75,
+      "baseline_source_read_seconds": 39.821826644969406,
+      "cache_source_read_seconds": 21.44758392908261,
+      "observation_and_scoring_exact": true,
+      "requested_frames_and_order_exact": true,
+      "cache": {
+        "version": "1.0.0",
+        "limit_bytes": 134217728,
+        "planned_indices": 47,
+        "hits": 21,
+        "misses": 478,
+        "evictions": 26,
+        "stored_frames": 46,
+        "peak_bytes": 130636800
+      },
+      "baseline_rss_peak_bytes": 542769152,
+      "cache_rss_peak_bytes": 675024896,
+      "cache_kernel_memory_peak_bytes": 873832448
+    },
+    {
+      "catalog_id": 42503,
+      "baseline_total_seconds": 232.03731005500595,
+      "cache_total_seconds": 228.89986554800998,
+      "total_saved_seconds": 3.137444506995962,
+      "baseline_route_seconds": 159.62676266099152,
+      "cache_route_seconds": 169.95649605299695,
+      "baseline_detail_seconds": 49.540467686005286,
+      "cache_detail_seconds": 35.39059465698665,
+      "baseline_scoring_seconds": 8.066218516993104,
+      "cache_scoring_seconds": 8.23095277500397,
+      "baseline_optical_flow_seconds": 54.54820279442356,
+      "baseline_traces": 79,
+      "baseline_source_read_seconds": 38.874309480088414,
+      "cache_source_read_seconds": 22.372922206050134,
+      "observation_and_scoring_exact": true,
+      "requested_frames_and_order_exact": true,
+      "cache": {
+        "version": "1.0.0",
+        "limit_bytes": 134217728,
+        "planned_indices": 84,
+        "hits": 21,
+        "misses": 478,
+        "evictions": 63,
+        "stored_frames": 83,
+        "peak_bytes": 130636800
+      },
+      "baseline_rss_peak_bytes": 551219200,
+      "cache_rss_peak_bytes": 682586112,
+      "cache_kernel_memory_peak_bytes": 883470336
+    },
+    {
+      "catalog_id": 42511,
+      "baseline_total_seconds": 211.4662618470029,
+      "cache_total_seconds": 202.15221473200654,
+      "total_saved_seconds": 9.314047114996356,
+      "baseline_route_seconds": 141.854784768002,
+      "cache_route_seconds": 145.34342556099,
+      "baseline_detail_seconds": 50.13090519599791,
+      "cache_detail_seconds": 37.53209466599219,
+      "baseline_scoring_seconds": 4.172749859993928,
+      "cache_scoring_seconds": 3.9850504790083505,
+      "baseline_optical_flow_seconds": 47.73376002222358,
+      "baseline_traces": 45,
+      "baseline_source_read_seconds": 38.56069916591514,
+      "cache_source_read_seconds": 24.916359602997545,
+      "observation_and_scoring_exact": true,
+      "requested_frames_and_order_exact": true,
+      "cache": {
+        "version": "1.0.0",
+        "limit_bytes": 134217728,
+        "planned_indices": 80,
+        "hits": 21,
+        "misses": 511,
+        "evictions": 59,
+        "stored_frames": 79,
+        "peak_bytes": 130636800
+      },
+      "baseline_rss_peak_bytes": 532402176,
+      "cache_rss_peak_bytes": 663826432,
+      "cache_kernel_memory_peak_bytes": 861229056
+    }
+  ],
+  "aggregate_total_saved_percent": 4.523840384232935,
+  "aggregate_detail_saved_percent": 27.759083026222463,
+  "control": {
+    "total_seconds": 240.82912773000135,
+    "detail_seconds": 47.19246217000182,
+    "quality_exact": true
+  },
+  "observer_health": {
+    "baseline": {
+      "samples": 144,
+      "apis": {
+        "health": {
+          "n": 144,
+          "median_ms": 13.901593498303555,
+          "p95_ms": 86.89527498790994,
+          "max_ms": 617.0836439996492
+        },
+        "clips?limit=20": {
+          "n": 34,
+          "median_ms": 122.11645099887392,
+          "p95_ms": 380.3734070097562,
+          "max_ms": 453.7386830052128
+        }
+      },
+      "min_available_mib": 5689.8828125,
+      "max_temperature_c": 63.296
+    },
+    "candidate": {
+      "samples": 191,
+      "apis": {
+        "health": {
+          "n": 191,
+          "median_ms": 12.829808998503722,
+          "p95_ms": 88.87292399595026,
+          "max_ms": 508.91474800300784
+        },
+        "clips?limit=20": {
+          "n": 44,
+          "median_ms": 136.33044549351325,
+          "p95_ms": 335.9197370009497,
+          "max_ms": 442.3700369952712
+        }
+      },
+      "min_available_mib": 5586.11328125,
+      "max_temperature_c": 64.27
+    }
+  },
+  "during_lan": {
+    "clips?limit=1": {
+      "n": 6,
+      "median_ms": 104.25159998703748,
+      "p95_ms": 120.64009997993708,
+      "max_ms": 120.64009997993708
+    },
+    "health": {
+      "n": 30,
+      "median_ms": 27.53765002125874,
+      "p95_ms": 66.68310007080436,
+      "max_ms": 71.3471999624744
+    }
+  },
+  "post_lan": {
+    "clips?limit=1": {
+      "n": 6,
+      "median_ms": 89.95355002116412,
+      "p95_ms": 103.76009996980429,
+      "max_ms": 103.76009996980429
+    },
+    "health": {
+      "n": 30,
+      "median_ms": 21.745450037997216,
+      "p95_ms": 31.66330000385642,
+      "max_ms": 42.01860004104674
+    }
+  },
+  "postflight": {
+    "utc": 1796838988.7658503,
+    "observers_complete": true,
+    "claims_paused": false,
+    "production": {
+      "blink-dvr": "MainPID=1091\nNRestarts=0\nActiveState=active\n",
+      "blink-identity": "MainPID=1095\nNRestarts=0\nActiveState=active\n",
+      "blink-pi-standby": "MainPID=1097\nNRestarts=0\nActiveState=active\n",
+      "smbd": "MainPID=1143\nNRestarts=0\nActiveState=active\n"
+    },
+    "owned_units": {
+      "blink-water-base-42513-20261209.service": "MainPID=0\nActiveState=inactive\n",
+      "blink-water-base-42503-20261209.service": "MainPID=0\nActiveState=inactive\n",
+      "blink-water-base-42511-20261209.service": "MainPID=0\nActiveState=inactive\n",
+      "blink-water-cache-42513-20261209.service": "MainPID=0\nActiveState=inactive\n",
+      "blink-water-control-42513-20261209.service": "MainPID=0\nActiveState=inactive\n",
+      "blink-water-cache-42503-20261209.service": "MainPID=0\nActiveState=inactive\n",
+      "blink-water-cache-42511-20261209.service": "MainPID=0\nActiveState=inactive\n",
+      "blink-water-profile-observer-20261209.service": "MainPID=0\nActiveState=inactive\n",
+      "blink-water-cache-observer-20261209.service": "MainPID=0\nActiveState=inactive\n"
+    },
+    "accepted_during_profile": [
+      {
+        "catalog_id": 42637,
+        "owner": "DRS01_SVR-slot-3",
+        "accepted_at": 1796837055.6495874
+      },
+      {
+        "catalog_id": 42640,
+        "owner": "DRS01_SVR-slot-1",
+        "accepted_at": 1796837207.0314388
+      },
+      {
+        "catalog_id": 42641,
+        "owner": "DRS01_SVR-slot-2",
+        "accepted_at": 1796837397.1707594
+      },
+      {
+        "catalog_id": 42642,
+        "owner": "DRS01_SVR-slot-3",
+        "accepted_at": 1796837609.9955242
+      },
+      {
+        "catalog_id": 42643,
+        "owner": "DRS01_SVR-slot-1",
+        "accepted_at": 1796837791.3879306
+      },
+      {
+        "catalog_id": 42644,
+        "owner": "DRS01_SVR-slot-2",
+        "accepted_at": 1796838169.5874538
+      },
+      {
+        "catalog_id": 42646,
+        "owner": "DRS01_SVR-slot-1",
+        "accepted_at": 1796838595.7306497
+      },
+      {
+        "catalog_id": 42647,
+        "owner": "DRS01_SVR-slot-2",
+        "accepted_at": 1796838872.067429
+      }
+    ],
+    "active_leases": [
+      {
+        "catalog_id": 42649,
+        "owner": "DRS01_SVR-slot-2"
+      },
+      {
+        "catalog_id": 42645,
+        "owner": "DRS01_SVR-slot-3"
+      },
+      {
+        "catalog_id": 42648,
+        "owner": "DRS01_SVR-slot-1"
+      }
+    ],
+    "failed_updated_during_profile": [],
+    "fixture_jobs": [
+      {
+        "catalog_id": 42503,
+        "state": "done"
+      },
+      {
+        "catalog_id": 42511,
+        "state": "done"
+      },
+      {
+        "catalog_id": 42513,
+        "state": "done"
+      }
+    ],
+    "health": {
+      "status": "ok",
+      "blink_connected": true,
+      "blink_cloud_reachable": true,
+      "internet_reachable": true,
+      "catalog_available": true,
+      "last_poll_error": null
+    },
+    "about": {
+      "version": "1.2.137",
+      "date_updated": "2026-12-08"
+    },
+    "controller_source_pins_verified": true,
+    "max_slots": 3,
+    "fallback_worker_one_thread_limits_present": true,
+    "host_available_mib": 6286.4140625,
+    "journal_window_utc": [
+      1796837031.0944502,
+      1796838989.3359933
+    ],
+    "production_journal": {
+      "records": 1842,
+      "database_busy": 1,
+      "oom_events": 0
+    },
+    "kernel_journal": {
+      "records": 0,
+      "database_busy": 0,
+      "oom_events": 0
+    }
+  },
+  "dell": {
+    "utc": 1796839091.451773,
+    "enabled": true,
+    "workers": 3,
+    "torch_threads": 1,
+    "proposal_threads": 1,
+    "helper_pid": 3312,
+    "slots": {
+      "1": {
+        "pid": 5992,
+        "alive": true
+      },
+      "2": {
+        "pid": 4420,
+        "alive": true
+      },
+      "3": {
+        "pid": 5628,
+        "alive": true
+      }
+    },
+    "status_age_seconds": 3.0437402725219727,
+    "package_hashes_verified": 12,
+    "bounded_window": [
+      1796837031.0944502,
+      1796838989.3359933
+    ],
+    "rpc_accepted": 8,
+    "returned_attempts": 0,
+    "rpc_errors": {
+      "Conflict": 1
+    },
+    "database_busy_events": 0,
+    "scoring_retries": 0,
+    "partially_written_event_lines": 0
+  },
+  "source_files_changed": false,
+  "production_deployed": false,
+  "tests_passed": 6,
+  "evidence_sha256": {
+    "baseline-status.json": "eef432283084b1bbf6c065b93407169fbdb3bfd4c2110dac38c8880e068b40a9",
+    "candidate-status.json": "c63a1368d6dba14e8f788843f1e308a567ed95557d9204826ddd665695dbc732",
+    "baseline-samples.jsonl": "ff68a761cd1a91a77d456277eb8c7b67af44c985963206fb0843d433bde0d5db",
+    "candidate-samples.jsonl": "bf904d101207de1a277c365505e41448c9f8e8bbcd9d61d9edb71ba48001938c",
+    "kernel-journal.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "production-journal.jsonl": "e0fc569cceff3c14707b0f648d2bb6f16e24ee1bd1362b899c03023982d61377",
+    "runs\\base-42503\\result.json": "58a06c126a63b90abc8ca727d2fd496438f528962c7d5b33f8f28315b66e26a0",
+    "runs\\base-42511\\result.json": "8afd3d02961fa93a1fc6d08c9b9f061f65be8fe3b48dd7a8414914dc9e03f83a",
+    "runs\\base-42513\\result.json": "e9d6d355558fdf4f519b45944be04a0e42bce16541c05108e5eb9d9407f397d3",
+    "runs\\cache-42503\\result.json": "28f72bbf5160bbb94a96aa346f0daf681cb50d631326ebfb7b0b0a36509843d0",
+    "runs\\cache-42511\\result.json": "eec4440e0ce752499bcedbf66b2516a506411f64ab83f2fb648ef604738ea50b",
+    "runs\\cache-42513\\result.json": "d1f3c5630eba52f1a06a89b45a68c41148c3a5ce4b72fbbfd522c9c5e7c814c8",
+    "runs\\control-42513\\result.json": "43bcc7671d3dbdff2cab47bb68aeafe36ff311173e0468f2d17f7ff2d5547ac2"
+  }
+}
