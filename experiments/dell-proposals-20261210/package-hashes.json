@@ -1,0 +1,11 @@
+{
+  "dell_proposal_profiler.py": "4eb3b9d8b74be29573a09a6d7a1041dad9e12c0ef21b7195f278417867db89ef",
+  "benchmark_base.py": "1f5ca3d8b25fb1cea83020f741d5fda51ad60e6680852bb71394505aba381ae3",
+  "json_atomic.py": "ed150eae472c4329c60ee33419c916fea0ca5a0617d14643429bc732e1d08012",
+  "safe_lease.py": "d16d3ad7a2f66af298651bd804fbfa37dbaabc4e2b0beb925b8818099e1a96dc",
+  "test_safe_lease.py": "4975bb8bb7f70f9a7d5e0abd9d12fb2afeb2bcbfdcdc14c0313fa3ef68cef872",
+  "recognition-settings.json": "d61ed3a2eed17a7dd513df23b4883a6a801aa3adb5823a6f11b6c3d49f593f3d",
+  "corpus-receipt.json": "0a061f8edeb0a8fcc2feade19fe8fc6a753f3d97a081564641db609059f4cb8e",
+  "Start-Dell-Proposal-Profile.cmd": "51ba82770cd478d1f473837fd543e54da8d50091473a2e0aede457964b3aa5cf",
+  "Start-Dell-Proposal-Profile.ps1": "b5461c75d768f6520cf9d9fbae82e74e176c899b2675c85903354e4b8e80b447"
+}

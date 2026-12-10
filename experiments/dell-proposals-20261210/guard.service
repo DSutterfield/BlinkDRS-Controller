@@ -1,0 +1,16 @@
+[Unit]
+Description=Release owned Dell private-profile pause after heartbeat expiry
+After=network-online.target
+RequiresMountsFor=/home/dan/BlinkDVR
+[Service]
+Type=simple
+User=dan
+ExecStart=/usr/bin/python3 -B /home/dan/BlinkDVR/.deployment-checks/dell-proposals-20261210/guard.py
+Restart=on-failure
+RestartSec=5
+CPUQuota=5%
+MemoryMax=64M
+MemorySwapMax=0
+Nice=19
+[Install]
+WantedBy=multi-user.target

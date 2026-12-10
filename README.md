@@ -411,3 +411,5 @@ If you don't want to bother with a LICENSE file separately, this is fine inline.
 Dell wrapper1.1.7 bounded preparation/validation overlap: Notes/Pi-Doorway-2026-12-10.txt. Controller1.2.139 unchanged. December10 Dell cache comparison is separate.
 
 Dell pre-Pi/cache profiling: Notes/Dell-PrePi-Profile-2026-12-10.txt. Cache8MiB retained after exact-output paired comparisons; focused proposal profiling is separate.
+
+Focused Dell proposal1/2 qualification: Notes/Dell-Proposal-Profile-2026-12-10.txt. All three full packets identical; paired compute12.9%faster at two proposal threads. Production handover/pilot is separate.

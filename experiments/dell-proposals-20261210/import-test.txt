@@ -1,0 +1,6 @@
+{"passed": true, "torch_version": "2.8.0+cpu", "stdlib_profile_loaded": true, "metadata_checks": 5, "timing_targets_exist": true, "claims": 0, "publication": 0}
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.825s
+
+OK

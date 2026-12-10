@@ -1,0 +1,62 @@
+BlinkDRS focused Dell proposal profile - December10,2026
+
+Private qualification: recommend two Dell ORT proposal threads per worker.
+Three workers retained; Torch/OpenCV remain1, cache8MiB. Pi stays one model
+thread; no live catalog/claims/publication were used by the private test.
+Same three frozen original clips, full models/frames/routes/precision and
+thresholds, motion zones, native reference/clip guards and warm Type caches.
+Actual ORT session intra-op1then2 and inter-op1 checked at model readiness.
+Main model startup excluded. All three full encoded packets matched exactly,
+including route evidence. Independent one-thread baselines also matched the
+earlier cache-comparison packet hashes, confirming repeatability.
+
+Catalog / camera: one-thread seconds -> two-thread seconds (time saved)
+  42820 / Water Bowl: 412.094 -> 355.047 (13.84%, 57.05s).
+  42791 / Catio: 423.750 -> 373.266 (11.91%, 50.48s).
+  42795 / Picnic Table: 553.734 -> 482.234 (12.91%, 71.50s).
+Combined clip-compute latency reduced12.88%.
+
+The broad profile hid proposal inference inside analyze_video. These focused
+timers include actual proposal forward/detect, route collection, oriented
+search and bridge stages. Water Bowl proposal forward made339calls and
+consumed197.71s out of412.09s at one thread. This identifies a substantial
+compute cost; references(~2s)and typical transfer(~0.55s)were minor.
+Do not sum nested inclusive stage times. Exclusive wall fields and the full
+analyze span are preserved in analysis.json.
+
+Dell available memory minimum6.00GiB even with the three live models resident but idle.
+Failed controller probes0.
+Controller probe p95/max milliseconds across the private run:
+  clips?limit=20: 172.0/344.0.
+  health: 31.0/79.0.
+  liveview/recording: 31.0/47.0.
+  liveview/status: 16.0/47.0.
+Client checks during two-thread compute, p95/max milliseconds:
+  dell_status_read: 19.1/19.5; errors0.
+  health: 34.5/48.8; errors0.
+  clips?limit=20: 156.0/219.8; errors0.
+There was no captured one-thread client baseline; these are absolute
+responsiveness checks. Recorded Clips UI and interactive RDP were not
+directly tested by this observer. Windows private workers used below-normal
+priority. All native memory, controller/Live View and start-lease guards stayed
+enabled; completed original live work was drained and accepted before tests.
+A coordinator check initially used the wrong frame-cache property name and
+stopped before creating its pause. It was corrected without a profiler
+relaunch or interruption of live analysis. Independent guard/expiry ownership
+and exact saved source are retained with this report.
+
+Production rollout is separate. The old monitor1.1.2 boot guard allows only
+one proposal thread. A compatible wrapper/monitor budget update must keep
+every generated Pi RPC at one proposal thread, pass policy/protocol/review
+fence checks, and be installed through a full owned drain, backups and an
+administrator monitor restart. Verify LOCAL SERVICE/session0 and all three
+actual models before resuming claims, then measure live acceptance and Pi
+memory/latency. Do not silently edit proposal_ai_threads under the old boot
+guard or while old model processes remain loaded.
+
+This private test does not establish complete end-to-end latency or guarantee
+every clip under ten minutes. Claim preparation, transfers, validation queues
+and authoritative Pi replay/scoring remain additional costs. One ordered
+pair per clip is not a randomized repeated statistical trial.
+Private clips, catalogs, galleries, manifests, packet bytes and credentials
+are excluded from Git. Input/output fingerprints and sanitized timings remain.
