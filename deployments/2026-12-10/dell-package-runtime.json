@@ -36,7 +36,7 @@
       "line_endings": "lf"
     },
     "README.txt": {
-      "sha256": "bf375117576a4f31e75922e19301a89b590c45f91339c4b59f26b3dbbf2750f3",
+      "sha256": "a4d1b3558306313b5a2d939c1524283caa343449b0ebb9ab27ddd4eb304b785b",
       "line_endings": "crlf"
     },
     "Restart-Dell-Analyzer.cmd": {
@@ -56,7 +56,7 @@
       "line_endings": "crlf"
     },
     "package-hashes.json": {
-      "sha256": "2866246ea44fc92526bdb2c0b7f3c2d19810cf263a9c82b1cb522da55428f0fe",
+      "sha256": "b44d4871853bb690dcc7dcc8fb67f8852db2c35c6fcaebc9f03348ba60f6492f",
       "line_endings": "crlf"
     }
   }
