@@ -1,0 +1,31 @@
+{
+  "policy_tests_passed": true,
+  "tests": 30,
+  "private_performance_qualified": false,
+  "deployment_authorized_only_after_full_clip_qualification": true,
+  "wrapper_version": "1.1.8",
+  "monitor_version": "1.1.3",
+  "worker_budget_version": "1.0.0",
+  "pi_torch_cv_proposal_threads": [
+    1,
+    1,
+    1
+  ],
+  "dell_torch_cv_threads": [
+    1,
+    1
+  ],
+  "dell_proposal_choices": [
+    1,
+    2
+  ],
+  "workers": 3,
+  "pet_cache_mb": 8,
+  "candidate_sha256": {
+    "analyzer_wrapper.py": "80066685cb6d5f9f46112145e827e55445d7daea1f0e43adc2b425eac04c1502",
+    "worker_budgets.py": "ec33b29364331d0b3b9eef2d286790689d97a76678d7bfdc5cdcfcb285828e74",
+    "server_runner.py": "229a1c1b8a8b54fe39bc30b2ccce00087d2726b755973d0a7781fc31625e3e4c",
+    "Restart-Dell-Analyzer.ps1": "d60f52716d89c36d256b2faffa4e0d0aa2c4e81abef8610d828accb631b5ecf8"
+  },
+  "tests_used_pinned_controller_source": "1.2.139"
+}

@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys,os,json,tempfile,threading,time,unittest,importlib.util,shutil
 from contextlib import contextmanager
-P=Path(__file__).resolve().parent;R=Path(__file__).resolve().parents[3];RUNTIME=Path(os.environ.get('BLINK_TEST_RUNTIME',str(Path.home()/'AppData/Local/BlinkDRS/PCHelper/versions/1.0.0')));sys.path[:0]=[str(R),str(R/'tools/dell-analyzer')]
+P=Path(__file__).resolve().parent;R=Path(__file__).resolve().parents[3];RUNTIME=Path(os.environ.get('BLINK_TEST_RUNTIME',str(Path.home()/'AppData/Local/BlinkDRS/PCHelper/versions/1.0.0')));sys.path[:0]=[str(R),str(P.parent)]
 class OverlapGateTests(unittest.TestCase):
  @contextmanager
  def wrapper(self,mode=None):
@@ -50,5 +50,5 @@ class OverlapGateTests(unittest.TestCase):
   for mode in(False,True):
    for action in('claim','commit'):
     with self.wrapper(mode)as(m,root):
-     p=root/'data/requests/one.sh';body=json.dumps(dict(action=action,_operator_claim_overlap=not mode));p.write_text("systemd-run --user --scope -p MemoryMax=1536M -p MemorySwapMax=0 -p CPUQuota=150% /usr/bin/env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python pc_helper_bridge.py <<'REQUEST'\n"+body+'\nREQUEST\n');request=m.prepare_rpc_script((p,));text=p.read_text();self.assertEqual(request['_operator_claim_overlap'],mode);claim=mode and action=='claim';self.assertIn('-p CPUQuota='+('50%'if claim else'100%')+' ',text);self.assertIn('-p MemoryMax='+('512M'if claim else'1536M')+' ',text);self.assertIn(body,text)
+     p=root/'data/requests/one.sh';body=json.dumps(dict(action=action,_operator_claim_overlap=not mode));p.write_text("systemd-run --user --scope -p MemoryMax=1536M -p MemorySwapMax=0 -p CPUQuota=150% /usr/bin/env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 BLINK_PROPOSAL_THREADS=1 python pc_helper_bridge.py <<'REQUEST'\n"+body+'\nREQUEST\n');request=m.prepare_rpc_script((p,));text=p.read_text();self.assertEqual(request['_operator_claim_overlap'],mode);claim=mode and action=='claim';self.assertIn('-p CPUQuota='+('50%'if claim else'100%')+' ',text);self.assertIn('-p MemoryMax='+('512M'if claim else'1536M')+' ',text);self.assertIn(body,text)
 if __name__=='__main__':unittest.main()

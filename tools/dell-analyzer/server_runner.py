@@ -1,4 +1,4 @@
-"""Unattended Dell analyzer supervisor 1.1.2, 2026-12-08."""
+"""Unattended Dell analyzer supervisor1.1.3,2026-12-10: qualified local budgets."""
 from pathlib import Path
 import os,sys,json,time,subprocess,ctypes,shutil,traceback,hashlib
 ROOT=Path(__file__).resolve().parent
@@ -9,11 +9,12 @@ RUNTIME=Path(INSTALL['runtime']);PY=RUNTIME/'python/python.exe'
 sys.path.insert(0,str(RUNTIME/'source'))
 from pc_helper_background import WindowsJobs
 from json_atomic import atomic_json,read_helper_status
+from worker_budgets import check_worker_budgets
 NO_WINDOW=0x08000000
 
 def read(name):return json.loads((ROOT/name).read_text(encoding='utf-8-sig'))
 def write(name,value):atomic_json(ROOT/name,value)
-def status(state,**values):write('server-status.json',dict(version='1.1.2',utc=time.time(),pid=os.getpid(),state=state,**values))
+def status(state,**values):write('server-status.json',dict(version='1.1.3',utc=time.time(),pid=os.getpid(),state=state,**values))
 _metadata_warnings={}
 def metadata_warning(operation,error):
  kind=error.get('kind')if isinstance(error,dict)else type(error).__name__
@@ -49,7 +50,7 @@ def main():
  for name,digest in manifest['files'].items():
   assert Path(name).name==name
   if name.endswith(('.py','.ps1','.cmd')):assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest,name
- cfg=read('config.json');assert cfg['max_slots']==3 and cfg['route_ai_threads']==cfg['proposal_ai_threads']==1
+ cfg=read('config.json');check_worker_budgets(cfg)
  assert json.loads((ROOT/'transport/connection.json').read_text())['fingerprint_sha256']=='SHA256:V7P5LKdCGX9csfw/3Gme6ldcy5wbRBaTtrYF6xQs7hE'
  status('qualifying',boot_utc=boot_utc,session_id=session.value)
  thread_check=invoke([PY,'-B',ROOT/'analyzer_wrapper.py','--thread-selftest'],120)
@@ -58,7 +59,7 @@ def main():
  active=cfg['enabled']
  if not active:models=invoke([PY,'-B',ROOT/'analyzer_wrapper.py','--qualify'],480)
  else:models={'state':'verified by stock model loading before each slot claims'}
- write('startup-check.json',dict(version='1.1.2',passed=True,utc=time.time(),boot_utc=boot_utc,session_id=0,principal='LOCAL SERVICE',thread_check=thread_check,connection_check=connection_check,models=models,claims_during_qualification=0))
+ write('startup-check.json',dict(version='1.1.3',passed=True,utc=time.time(),boot_utc=boot_utc,session_id=0,principal='LOCAL SERVICE',thread_check=thread_check,connection_check=connection_check,models=models,claims_during_qualification=0))
  jobs=WindowsJobs();child=None;last_start=0;out=None;last_helper=None;last_helper_success=None
  try:
   while True:

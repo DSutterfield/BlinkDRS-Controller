@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "only_one_heavy_validator": true,
+  "model_threads": 1,
+  "dell_workers": 3,
+  "performance_winner": 2,
+  "exact_packets": 3,
+  "policy_tests": 30,
+  "pet_cache_mb": 8,
+  "candidate_sha256": {
+    "analyzer_wrapper.py": "80066685cb6d5f9f46112145e827e55445d7daea1f0e43adc2b425eac04c1502",
+    "worker_budgets.py": "ec33b29364331d0b3b9eef2d286790689d97a76678d7bfdc5cdcfcb285828e74",
+    "server_runner.py": "229a1c1b8a8b54fe39bc30b2ccce00087d2726b755973d0a7781fc31625e3e4c",
+    "Restart-Dell-Analyzer.ps1": "d60f52716d89c36d256b2faffa4e0d0aa2c4e81abef8610d828accb631b5ecf8"
+  },
+  "private_analysis_sha256": "1268786f718bca2286198453b828fb0e8e4bd3eb05686cf20e727cc60af035ca",
+  "live_pilot_complete": false
+}

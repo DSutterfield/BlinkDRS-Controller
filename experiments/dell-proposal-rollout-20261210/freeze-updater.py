@@ -1,0 +1,3 @@
+from pathlib import Path
+import json,hashlib
+P=Path('work/dell-proposal-rollout-20261210');q=json.loads((P/'qualification.json').read_text());assert q['passed']and q['performance_winner']==2;h=json.loads((P/'bundle-hashes.json').read_text());assert all(hashlib.sha256((P/'bundle'/n).read_bytes()).hexdigest()==v for n,v in h.items());(P/'stage-ready.json').write_text(json.dumps(dict(passed=True,stage_sha256=hashlib.sha256((P/'stage-service.py').read_bytes()).hexdigest(),recovery_script_sha256=hashlib.sha256((P/'recover-old.py').read_bytes()).hexdigest(),package_files=13,policy_tests=30,exact_private_packets=3)))

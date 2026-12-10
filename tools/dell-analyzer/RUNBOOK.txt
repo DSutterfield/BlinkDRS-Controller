@@ -1,10 +1,10 @@
 Dell analyzer maintenance — current December10,2026
 
-Current doorway pilot: Notes/Pi-Doorway-2026-12-10.txt. Controller scoring: Notes/Catio-Post-Replay-2026-12-09.txt. Earlier frame-cache pilot: Notes/Frame-Cache-Pilot-2026-12-09.txt.
+Current service/pilot: Notes/Dell-Proposal-Rollout-2026-12-10.txt. Earlier doorway pilot: Notes/Pi-Doorway-2026-12-10.txt. Controller scoring: Notes/Catio-Post-Replay-2026-12-09.txt. Earlier frame-cache pilot: Notes/Frame-Cache-Pilot-2026-12-09.txt.
 Topology background: Notes/Current-System-2026-12-07.txt in this repository.
 This directory preserves the tested permanent DRS01_SVR deployment, not a generic
-unattended installer for arbitrary machines. monitor1.1.2 / transport1.1.6 /
-inference1.0.63 / wrapper1.1.7, three workers at Torch/OpenCV/proposal1/1/1. Pi stays one thread.
+unattended installer for arbitrary machines. monitor1.1.3 / transport1.1.6 /
+inference1.0.63 / wrapper1.1.8, three workers at Torch/OpenCV/proposal1/1/2. Pi stays one thread.
 
 Prerequisites: the already-qualified private Dell runtime and disabled/drained
 DellPilot, matching model/renderer/source fingerprints, Visual C++ runtime,
@@ -92,3 +92,20 @@ to toggle it. Controller1.2.139 and its175source files are unchanged.
 The initial doorway pilot keeps pet_feature_cache_mb=8 for attribution.
 The separate cache8/64 private benchmark is not authorization to assume64
 was deployed; consult the latest qualified deployment inventory and report.
+
+Wrapper1.1.8 / monitor1.1.3 / budget policy1.0.0 (December10): the qualified
+Dell proposal budget is2under the existing ORT backend; Torch/OpenCV remain1.
+worker_budgets.py rejects other/untyped local budgets and preserves three
+workers. The wrapper forces all generated Pi RPC proposal budgets to1,
+including non-commit actions. Existing overlap gates and kernel limits remain.
+Cache8is retained after paired tests. Models, frames, precision, thresholds,
+reference/clip/lease/review/publication fences are unchanged. Never enable
+Dell proposal2with the old startup monitor: its boot guard requires1.
+Drain with an owned recovery pause, disable/stop the idle helper, back up and
+replace the paired package, and run Restart-Dell-Analyzer.cmd on Dell with
+administrator consent. Verify monitor1.1.3, LOCAL SERVICE/session0, startup
+qualification and three actual one-Torch/one-CV models before enabling claims.
+To revert the worker budget after a successful service update, use the same
+drain/idle-helper restart and set proposal_ai_threads=1in actual and expected
+configs, updating paired package hashes. Monitor1.1.3 supports both1and2.
+Keep Pi RPC budgets fixed1and do not change namespaces with active work.

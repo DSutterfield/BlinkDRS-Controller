@@ -1,4 +1,4 @@
-# Reload the idle Dell analyzer after metadata fix 1.1.2, 2026-12-08.
+# Reload the idle Dell analyzer after budget qualification1.1.3,2026-12-10.
 $ErrorActionPreference='Stop'
 try{
  if($env:COMPUTERNAME -ine 'DRS01_SVR'){throw 'Run this on Dell DRS01_SVR.'}
@@ -25,16 +25,16 @@ try{
  if($task.State -eq 'Running'){Stop-ScheduledTask -TaskName $task.TaskName;Start-Sleep -Seconds 3}
  $now=[DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
  Start-ScheduledTask -TaskName $task.TaskName
- [ordered]@{utc=$now;version='1.1.2';state='restart_requested';task=$task.TaskName;analyzer_enabled=$false}|ConvertTo-Json|Set-Content (Join-Path $PSScriptRoot 'restart-receipt.json')
- Write-Host 'Analyzer monitor restarted with fix1.1.2. Checking all three models; new claims remain paused for verification.'
+ [ordered]@{utc=$now;version='1.1.3';state='restart_requested';task=$task.TaskName;analyzer_enabled=$false}|ConvertTo-Json|Set-Content (Join-Path $PSScriptRoot 'restart-receipt.json')
+ Write-Host 'Analyzer monitor restarted with fix1.1.3. Checking all three models; new claims remain paused for verification.'
  $end=(Get-Date).AddMinutes(12)
  while((Get-Date) -lt $end){
   $proof=Get-Content (Join-Path $root 'startup-check.json') -Raw|ConvertFrom-Json
-  if($proof.version -eq '1.1.2' -and $proof.utc -ge $now -and $proof.passed){Write-Host 'Dell restart checks PASSED. Tell Sage: Dell analyzer restarted.' -ForegroundColor Green;break}
+  if($proof.version -eq '1.1.3' -and $proof.utc -ge $now -and $proof.passed){Write-Host 'Dell restart checks PASSED. Tell Sage: Dell analyzer restarted.' -ForegroundColor Green;break}
   $s=Get-Content (Join-Path $root 'server-status.json') -Raw|ConvertFrom-Json
-  if($s.version -eq '1.1.2' -and $s.state -eq 'error'){throw $s.error}
+  if($s.version -eq '1.1.3' -and $s.state -eq 'error'){throw $s.error}
   Start-Sleep -Seconds 3
  }
- if($proof.version -ne '1.1.2' -or $proof.utc -lt $now -or !$proof.passed){throw 'Qualification timed out; new claims remain paused for verification.'}
+ if($proof.version -ne '1.1.3' -or $proof.utc -lt $now -or !$proof.passed){throw 'Qualification timed out; new claims remain paused for verification.'}
 }catch{Write-Host $_ -ForegroundColor Red}
 Read-Host 'Press Enter to close'

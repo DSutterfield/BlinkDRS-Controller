@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "utc": 1796933923.1290665,
+  "only_operator_change": "proposal_ai_threads:1->2",
+  "monitor_version": "1.1.3",
+  "monitor_pid": 12216,
+  "wrapper_version": "1.1.8",
+  "helper_pid": 11540,
+  "workers": 3,
+  "local_torch_cv_proposal": [
+    1,
+    1,
+    2
+  ],
+  "pi_torch_cv_proposal": [
+    1,
+    1,
+    1
+  ],
+  "source_pins": 172,
+  "package_hashes": 13,
+  "pet_cache_mb": 8,
+  "overlap_claim_preparation": true,
+  "graphs_assets_frames_precision_thresholds_fences_unchanged": true
+}

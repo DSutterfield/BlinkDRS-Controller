@@ -1,0 +1,199 @@
+{
+  "passed": true,
+  "wrapper_version": "1.1.8",
+  "start_utc": 1796932412.0529468,
+  "end_utc": 1796933612.0537891,
+  "window_minutes": 20.000014038880668,
+  "accepted": 5,
+  "accepted_clips_per_hour": 14.999989470846891,
+  "jobs": [
+    {
+      "catalog_id": 43026,
+      "accepted_job_state": "done",
+      "claim_to_accept_seconds": 495.83569169044495,
+      "post_claim_to_accept_seconds": 467.7570004463196,
+      "claim_service_seconds": 28.062999999994645,
+      "claim_gate_seconds": 0.0,
+      "pre_pi_seconds": 292.21026825904846,
+      "commit_service_seconds": 176.21900000001187,
+      "commit_gate_seconds": 0.0,
+      "scoring_retries": 0,
+      "camera": "Catio",
+      "source_clip_seconds": 15.04
+    },
+    {
+      "catalog_id": 43027,
+      "accepted_job_state": "done",
+      "claim_to_accept_seconds": 694.8261561393738,
+      "post_claim_to_accept_seconds": 638.003438949585,
+      "claim_service_seconds": 30.030999999988126,
+      "claim_gate_seconds": 26.78200000000652,
+      "pre_pi_seconds": 291.3490903377533,
+      "commit_service_seconds": 200.21899999998277,
+      "commit_gate_seconds": 147.04699999999139,
+      "scoring_retries": 0,
+      "camera": "Catio",
+      "source_clip_seconds": 15.04
+    },
+    {
+      "catalog_id": 43028,
+      "accepted_job_state": "done",
+      "claim_to_accept_seconds": 844.3320355415344,
+      "post_claim_to_accept_seconds": 757.1922695636749,
+      "claim_service_seconds": 31.54700000002049,
+      "claim_gate_seconds": 55.59399999998277,
+      "pre_pi_seconds": 291.074991941452,
+      "commit_service_seconds": 150.6720000000205,
+      "commit_gate_seconds": 316.0,
+      "scoring_retries": 0,
+      "camera": "Catio",
+      "source_clip_seconds": 15.04
+    },
+    {
+      "catalog_id": 43029,
+      "accepted_job_state": "done",
+      "claim_to_accept_seconds": 481.0514004230499,
+      "post_claim_to_accept_seconds": 452.82340121269226,
+      "claim_service_seconds": 28.23399999999674,
+      "claim_gate_seconds": 0.0,
+      "pre_pi_seconds": 229.6098301410675,
+      "commit_service_seconds": 131.39100000000326,
+      "commit_gate_seconds": 92.375,
+      "scoring_retries": 0,
+      "camera": "Catio",
+      "source_clip_seconds": 15.04
+    },
+    {
+      "catalog_id": 43030,
+      "accepted_job_state": "done",
+      "claim_to_accept_seconds": 372.6685280799866,
+      "post_claim_to_accept_seconds": 340.8029646873474,
+      "claim_service_seconds": 31.859000000025844,
+      "claim_gate_seconds": 0.0,
+      "pre_pi_seconds": 184.80864429473877,
+      "commit_service_seconds": 92.10899999999674,
+      "commit_gate_seconds": 64.40599999998813,
+      "scoring_retries": 0,
+      "camera": "Catio",
+      "source_clip_seconds": 15.04
+    }
+  ],
+  "claim_to_accept_seconds": {
+    "count": 5,
+    "median": 495.83569169044495,
+    "p95": 844.3320355415344,
+    "maximum": 844.3320355415344
+  },
+  "over_600_seconds": [
+    43027,
+    43028
+  ],
+  "actual_claim_commit_overlap": true,
+  "overlap_samples": 29,
+  "sample_interval_seconds": 4,
+  "maximum_heavy_validators": 1,
+  "maximum_preparers": 1,
+  "preparation_peak_mib": 390.7734375,
+  "validation_peak_mib": 836.03515625,
+  "minimum_host_available_mib": 5756.38671875,
+  "api_ms": {
+    "health": {
+      "count": 286,
+      "median": 6.815759988967329,
+      "p95": 86.46657399367541,
+      "maximum": 199.06996900681406
+    },
+    "clips?limit=20": {
+      "count": 286,
+      "median": 95.533172992873,
+      "p95": 209.0959069901146,
+      "maximum": 465.3399480157532
+    },
+    "liveview/status": {
+      "count": 286,
+      "median": 4.368266498204321,
+      "p95": 11.950433981837705,
+      "maximum": 36.62831100518815
+    },
+    "liveview/recording": {
+      "count": 286,
+      "median": 3.944601005059667,
+      "p95": 10.55310299852863,
+      "maximum": 23.72495800955221
+    }
+  },
+  "failed_jobs": [],
+  "rpc_errors": [],
+  "api_failed_samples": 0,
+  "oom_kills": 0,
+  "database_busy_warnings_during_observer": 0,
+  "scoring_retries": 0,
+  "threads": 1,
+  "dell_workers": 3,
+  "pet_cache_mb": 8,
+  "recognition_algorithms_and_configuration_unchanged": true,
+  "partial_rpc_rows": 0,
+  "limitations": [
+    "Short uncontrolled live pilot; clip mix and startup affect rate. Not an overnight capacity comparison.",
+    "Claim-to-accept includes reference preparation and all queues; post-claim timing is also retained.",
+    "No inference code/model/threshold/precision/frame changes; exact isolated publication/queue checks preserve semantics."
+  ],
+  "previous_doorway_pilot": {
+    "accepted": 7,
+    "window_minutes": 20.000012822945912,
+    "accepted_clips_per_hour": 20.999986535915426,
+    "comparison": "Different clip mix; not a matched capacity or overnight comparison"
+  },
+  "retained_drain_clips_accepted": [
+    43023,
+    43024,
+    43025
+  ],
+  "monitor_version": "1.1.3",
+  "local_proposal_threads": 2,
+  "pi_proposal_threads": 1,
+  "private_compute_improvement_percent": 12.88383955416614,
+  "pilot_accepted_claim_gate_seconds": {
+    "count": 5,
+    "median": 0.0,
+    "p95": 55.59399999998277,
+    "maximum": 55.59399999998277
+  },
+  "previous_pilot_clip_metadata": [
+    {
+      "id": 43011,
+      "device_name_snapshot": "Water Bowl",
+      "duration_ms": 15040
+    },
+    {
+      "id": 43012,
+      "device_name_snapshot": "Water Bowl",
+      "duration_ms": 5365
+    },
+    {
+      "id": 43013,
+      "device_name_snapshot": "Picnic Table/Play Area",
+      "duration_ms": 6965
+    },
+    {
+      "id": 43014,
+      "device_name_snapshot": "Picnic Table/Play Area",
+      "duration_ms": 15040
+    },
+    {
+      "id": 43015,
+      "device_name_snapshot": "Water Bowl",
+      "duration_ms": 8768
+    },
+    {
+      "id": 43016,
+      "device_name_snapshot": "Catio",
+      "duration_ms": 15040
+    },
+    {
+      "id": 43017,
+      "device_name_snapshot": "Catio",
+      "duration_ms": 15040
+    }
+  ]
+}

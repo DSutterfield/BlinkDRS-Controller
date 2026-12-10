@@ -1,25 +1,27 @@
 {
-  "version": "1.1.7",
+  "version": "1.1.8",
   "date_updated": "2026-12-10",
   "components": {
-    "monitor": "1.1.2",
+    "monitor": "1.1.3",
     "transport": "1.1.6",
     "inference": "1.0.63",
     "controller": "1.2.139",
-    "wrapper": "1.1.7"
+    "wrapper": "1.1.8",
+    "budgets": "1.0.0"
   },
   "files": {
-    "analyzer_wrapper.py": "73b7f4f52928c8a36112e07725bfe829faa251e66839c86bd805e2548904b8d7",
+    "analyzer_wrapper.py": "80066685cb6d5f9f46112145e827e55445d7daea1f0e43adc2b425eac04c1502",
     "claim_priority.py": "888524b2dd5e921a391b3cf2f54436055f1f89b184b293209c65ece49c15f9d9",
     "controller_wait.py": "a8b37be1fe630433410fafc87c627f70e122d1b417a7a72161f6eec7ec3f8b14",
-    "expected-config.json": "c824a5d1ea33d90d8e6220af060df27f55a6efdb488949da8030478cb826bb3a",
+    "expected-config.json": "0ea88738b1326fe9b526cd772a328f88b32c261cc5b675a0b644f849d9454751",
     "Install-Dell-Analyzer.cmd": "50bf626445d90543112d69325d82b2b32eab96d8c3118de5f82e282e0910d396",
     "Install-Dell-Analyzer.ps1": "5da29b1b1deed9a62f2ddbe59738858768ec6b5ebe1c0fd24baeee08c5589c47",
     "json_atomic.py": "ed150eae472c4329c60ee33419c916fea0ca5a0617d14643429bc732e1d08012",
-    "README.txt": "a4d1b3558306313b5a2d939c1524283caa343449b0ebb9ab27ddd4eb304b785b",
+    "README.txt": "639a6db7902b39820b7ef4d4e0d89ffd751752387a0aa87946326adc49a79453",
     "Restart-Dell-Analyzer.cmd": "261318436320368ce357298777a9f2b11f57eb4127efdc6e050e44a7562c25cf",
-    "Restart-Dell-Analyzer.ps1": "4efbbff13a987f7befb9f75271559e995370e57356e2cd9682c635dade7d4519",
-    "server_runner.py": "4860d1e4489f270303166d8f1d86a071c3b21d881cb91296c8f8e0365b7edc8c",
-    "transport-hashes.json": "fd88254c4cdf03b079363d0dedbf8557f990f40bfcc2d16ff7d68c0caf26a9ba"
+    "Restart-Dell-Analyzer.ps1": "d60f52716d89c36d256b2faffa4e0d0aa2c4e81abef8610d828accb631b5ecf8",
+    "server_runner.py": "229a1c1b8a8b54fe39bc30b2ccce00087d2726b755973d0a7781fc31625e3e4c",
+    "transport-hashes.json": "fd88254c4cdf03b079363d0dedbf8557f990f40bfcc2d16ff7d68c0caf26a9ba",
+    "worker_budgets.py": "ec33b29364331d0b3b9eef2d286790689d97a76678d7bfdc5cdcfcb285828e74"
   }
 }

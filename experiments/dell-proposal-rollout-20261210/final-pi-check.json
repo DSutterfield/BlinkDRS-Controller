@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "utc": 1796933919.308108,
+  "claims_paused": false,
+  "prepared_identity_scoring": true,
+  "validation_frame_cache_mb": 128,
+  "services": {
+    "blink-dvr": {
+      "MainPID": "244330",
+      "ActiveState": "active"
+    },
+    "blink-identity": {
+      "MainPID": "1095",
+      "ActiveState": "active"
+    },
+    "blink-pi-standby": {
+      "MainPID": "244325",
+      "ActiveState": "active"
+    },
+    "smbd": {
+      "MainPID": "1143",
+      "ActiveState": "active"
+    }
+  },
+  "api": {
+    "health": {
+      "seconds": 0.0704914330272004,
+      "status": "ok"
+    },
+    "about": {
+      "seconds": 0.00538086099550128,
+      "version": "1.2.139",
+      "date_updated": "2026-12-09"
+    },
+    "liveview/status": {
+      "seconds": 0.01551149200531654,
+      "active": false
+    },
+    "liveview/recording": {
+      "seconds": 0.013033903000177816,
+      "state": "idle"
+    }
+  }
+}

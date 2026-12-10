@@ -221,7 +221,7 @@
   "ssd_contiguous_inputs": false,
   "route_serial_flow": false,
   "pet_feature_cache_mb": 8,
-  "proposal_ai_threads": 1,
+  "proposal_ai_threads": 2,
   "route_serial_association": true,
   "route_adaptive_flow": true,
   "proposal_presence_check": true,

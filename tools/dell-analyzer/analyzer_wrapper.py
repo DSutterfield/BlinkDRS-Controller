@@ -1,8 +1,9 @@
-"""BlinkDRS Dell analyzer wrapper 1.1.7, 2026-12-10: bounded claim preparation alongside one validator."""
+"""BlinkDRS Dell analyzer wrapper1.1.8,2026-12-10: separate Dell and Pi proposal budgets."""
 import sys,json,multiprocessing,subprocess,os,time,hashlib,ctypes
 from contextlib import contextmanager
 from pathlib import Path
-VERSION='1.1.7'
+from worker_budgets import dell_proposal_threads,check_worker_budgets
+VERSION='1.1.8'
 UPDATED='2026-12-10'
 ROOT=Path(__file__).resolve().parent
 INSTALL=json.loads((ROOT/'pilot-install.json').read_text())
@@ -17,11 +18,11 @@ def status_metadata_json(path,data):
  return original_atomic_json(path,data)
 helper.atomic_json=status_metadata_json
 original_environment=helper.route_environment
-def one_thread_environment(config):
+def worker_environment(config):
  env=original_environment(config)
- env.update(BLINK_AI_THREADS='1',BLINK_AI_CV_THREADS='1',BLINK_PROPOSAL_THREADS='1')
+ env.update(BLINK_AI_THREADS='1',BLINK_AI_CV_THREADS='1',BLINK_PROPOSAL_THREADS=str(dell_proposal_threads(config)))
  return env
-helper.route_environment=one_thread_environment
+helper.route_environment=worker_environment
 BaseTransport=helper.Transport
 def claim_preparation_overlap(config):
  value=config.get('overlap_claim_preparation',False)
@@ -37,6 +38,13 @@ def prepare_rpc_script(args):
  assert request['action']in('claim','heartbeat','commit','release','cancel')
  assert text.count('-p CPUQuota=150% ')==1 and text.count('OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ')==1
  overlap=claim_preparation_overlap(json.loads((ROOT/'config.json').read_text()));request['_operator_claim_overlap']=overlap
+ # The generated environment is also used by local workers. Bind every Pi
+ # RPC back to one proposal thread, including claim/heartbeat/release paths.
+ header,separator,tail=text.partition(" <<'REQUEST'\n");assert separator
+ local_threads=dell_proposal_threads(json.loads((ROOT/'config.json').read_text()))
+ original='BLINK_PROPOSAL_THREADS='+str(local_threads)+' '
+ assert header.count(original)==1,'Unexpected generated proposal budget'
+ text=header.replace(original,'BLINK_PROPOSAL_THREADS=1 ',1)+separator+tail
  claim=overlap and request['action']=='claim'
  text=text.replace('-p CPUQuota=150% ','-p CPUQuota='+('50%'if claim else'100%')+' ',1)
  if claim:
@@ -144,11 +152,13 @@ class PilotTransport(BaseTransport):
 helper.Transport=PilotTransport
 def probe(queue,config):
  assert config.get('route_review_pilot')is True
+ budgets=check_worker_budgets(config)
  actual=helper.route_environment(config);base=original_environment(config)
  unchanged={k:v for k,v in actual.items()if k not in('BLINK_AI_THREADS','BLINK_AI_CV_THREADS','BLINK_PROPOSAL_THREADS')}
  assert unchanged=={k:v for k,v in base.items()if k not in('BLINK_AI_THREADS','BLINK_AI_CV_THREADS','BLINK_PROPOSAL_THREADS')}
- values={k:actual[k]for k in('BLINK_AI_THREADS','BLINK_AI_CV_THREADS','BLINK_PROPOSAL_THREADS')};assert set(values.values())=={'1'}
- queue.put(dict(passed=True,threads=values,other_recognition_environment_unchanged=True))
+ values={k:actual[k]for k in('BLINK_AI_THREADS','BLINK_AI_CV_THREADS','BLINK_PROPOSAL_THREADS')}
+ assert values==dict(BLINK_AI_THREADS='1',BLINK_AI_CV_THREADS='1',BLINK_PROPOSAL_THREADS=str(budgets['proposal']))
+ queue.put(dict(passed=True,threads=values,pi_proposal_threads=1,other_recognition_environment_unchanged=True))
 if __name__=='__main__':
  if sys.argv[1:] == ['--thread-selftest']:
   cfg=json.loads((ROOT/'config.json').read_text());ctx=multiprocessing.get_context('spawn');q=ctx.Queue();child=ctx.Process(target=probe,args=(q,cfg));child.start();child.join(30)
@@ -172,7 +182,7 @@ if __name__=='__main__':
    for number in range(1,4):
     log=(Path(cfg['data'])/('logs/slot-'+str(number)+'.log')).read_text()
     assert 'Torch 1 / OpenCV 1 threads'in log
-   print(json.dumps(dict(passed=True,slots=3,threads=[1,1,1],claims_made=0)))
+   print(json.dumps(dict(passed=True,slots=3,threads=[1,1,1],torch_threads=[1,1,1],opencv_threads=[1,1,1],proposal_threads=[dell_proposal_threads(cfg)]*3,pi_proposal_threads=1,claims_made=0)))
   finally:
    jobs.close()
    for child in children:child.join(10)

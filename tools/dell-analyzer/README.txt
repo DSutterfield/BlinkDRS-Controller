@@ -1,4 +1,4 @@
-BlinkDRS Dell monitor1.1.2 / analyzer wrapper1.1.7 - December10,2026
+BlinkDRS Dell monitor1.1.3 / analyzer wrapper1.1.8 - December10,2026
 
 Run ONLY on Dell DRS01_SVR, in DanSu's normal Windows account.
 Open SharedFiles > Dell-Analyzer-Service and double-click Install-Dell-Analyzer.cmd.
@@ -11,7 +11,7 @@ An always-running task named BlinkDRS Dell Analyzer, under LOCAL SERVICE,
 with an at-startup trigger and automatic restart on failure. No interactive
 sign-in or Remote Desktop session is required. Actual noninteractive model,
 thread, and fingerprint-pinned Pi connection checks must pass before handover.
-Three workers; Torch/OpenCV/proposal1/1/1. Pi heavy commits remain serialized,
+Three workers; Torch/OpenCV/proposal1/1/2. Pi heavy commits remain serialized,
 CPUQuota100%, MemoryMax1536M, swap0. Wrapper1.1.7 permits one bounded claim
 preparation alongside a commit (CPU50%, MemoryMax512M, swap0). Models, frames, thresholds,
 recognition environment, source and revision/publication checks are preserved.
@@ -73,3 +73,11 @@ retain their prior budgets and thread/recognition settings.
 Transport1.1.6 also centralizes version/date metadata so wrapper status, RPC
 events and wait records report the installed component consistently. This
 logging-only correction follows a safe drain; analysis behavior is unchanged.
+
+December10 qualified proposal budget: Dell uses two ORT proposal threads per
+worker, with Torch/OpenCV1. Every Pi RPC retains Torch/OpenCV/proposal1/1/1.
+The8MiB feature cache, graphs, frames, thresholds and native input/review guards
+remain unchanged. Three full private clip packets matched exactly; compute
+time improved12.9%in the paired test. Live turnaround includes Pi validation.
+Monitor1.1.3 validates the local budget at boot. Installation metadata version
+1.1.2 identifies the existing installed task, not the active monitor version.
