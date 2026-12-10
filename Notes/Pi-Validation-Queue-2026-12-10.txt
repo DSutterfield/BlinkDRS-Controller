@@ -1,0 +1,110 @@
+Pi validation queue and long-clip investigation -- December 10, 2026
+
+Finding
+Pi is accepting completed work normally. A burst of three Dell returns can
+still queue behind its one heavy validator and push claim-to-accept time over
+ten minutes. The evidence does not show discarded work, repeated scoring,
+database-busy waits, a stuck queue, or a need to increase Pi threads.
+
+Original Catio clips, each15.04s source duration; native accepted timestamps:
+                            43027       43028
+Full claim-start to accept  694.826s    844.332s  (11:35 /14:04)
+Claim gate wait              26.782s     55.594s
+Claim reference preparation  30.031s     31.547s
+Dell inference plus transfer291.349s    291.075s
+Pi validation gate wait     147.047s    316.000s  (2:27 /5:16)
+Pi commit RPC service       200.219s    150.672s  (3:20 /2:31)
+
+Minor RPC/receipt overhead explains rounding/summation differences. Gate wait
+accounts for21.2% and37.4% of the full times. Subtracting validation queue wait
+alone gives9:08 and8:48; these are counterfactual arithmetic, not demonstrated
+speed improvements. Both original packets exactly match Pi's immutable
+accepted-result SHA256, jobs remain done, with5 and6 subject appearances.
+
+The12 follow-on clips43031..43042 BEFORE diagnostic pauses all completed in
+5:13..9:18, with no scoring retries or controller pauses. This does not imply
+all future clips are under ten minutes. Another drained restart-batch clip,
+43045, took11:15 by RPC receipt timing: Dell/transfer301.745s, validation
+queue192.844s, Pi service151.531s. Queue bursts can recur after restart or
+resume, and per-clip validation cost varies. Delaying claims can move the
+reported wait earlier without reducing capture-to-accept latency; it is not
+an established capacity improvement.
+
+Private validation profiles
+Both original source-bound packets were replayed, sequentially, with frozen
+full-gallery scoring and compact reference copies, on Pi CPU100%/one CV and
+proposal thread, MemoryMax1536MiB/swap0. Pi keeps64MiB exact grayscale frame
+storage,512MiB lazy motion cache,128MiB original validation cache,8MiB pet
+cache and prepared scoring. Dell stays three workers, Torch/CV1, proposal2;
+every Pi RPC stays1/1/1. No native numerical policy or source asset changed.
+
+cProfile adds overhead and the private cache differs from live; these are
+stage profiles, NOT a matched speed comparison with the live service times.
+Nested cumulative rows overlap and must not be summed together:
+                                         43027         43028
+Route recovery                           148.934s       98.521s
+  Point tracing (subset of above)         74.696s       27.583s
+  LK forward/reverse flow (subset)        49.621s       16.347s
+  Flow calls                             29,826        12,876
+Detail/source/name validation             56.119s       79.106s
+Type reference loading (nested/2loads)     10.298s       27.633s
+Frozen gallery preparation (nested)        19.323s       24.585s
+Portable frame reads (nested)             45.623s       44.568s
+Full replay                              212.370s      185.561s
+Final prepare_detections                   26.950s        0.034s
+Initial native input fence                 2.639s        2.485s
+Final cached input fence                   0.029s        0.029s
+Recovered/prepared appearances             5/5           6/6
+Process peak RSS                          628.93MiB     617.34MiB
+
+Native replay and read-only preparation passed both clips, with exact original
+video/packet/clip/Type reference guards, including the complete identity
+gallery. The second clip's qualified path decisions avoid final rescoring;
+its time is inside detail validation instead. BufferedReader.read waits
+38.99/38.94s on decoder output; this includes FFmpeg rendering/CPU sharing,
+not evidence of disk stalls. Input guards are comparatively small. Tightening
+budgets or removing guards would not resolve the dominant computation.
+
+Recommended next work
+Target exact repeated original-frame/reference preparation and route-motion
+work. Measure cache hits and redundant trace/window inputs before choosing
+reuse. Preserve every original pixel check, trace seed, crop window, forward
+and reverse-flow check, association veto, sample, numeric order and decision
+threshold. Any candidate needs same-frozen-clip observation/preparation and
+publication equivalence, stale/review fences, memory bounds and controller
+guards before a controlled live pilot. Whole-frame flow/batching/pyramid
+reuse may change crop-edge numerics and is not qualified by this profile.
+Increasing heavy Pi concurrency is not recommended within the current limits.
+No production optimization or change to the three-worker policy was deployed.
+
+Controller and retention checks
+During the successful profile window,124 independent samples over8.63min:
+health p95/max51.95/68.42ms; clips(limit20)p95/max149.81/347.85ms;
+Live View status p95/max40.35/71.23ms; recording49.47/63.01ms.
+No failed probes, OOM kills or memory-cap events. Combined diagnostic-unit
+peak1320.57MiB includes parent/child/file cache; host available minimum5728MiB.
+Do not confuse this with process RSS or a production memory spike. The earlier
+private catalog-copy cache reached its cap and reclaimed with zero OOM kills.
+
+Since investigation start: zero new failed analysis jobs, database-busy
+warnings or fresh-scoring retries. Historical21 failed jobs at initial audit
+are not new failures. Pi controller/identity/standby/SMB PIDs remained
+244330/1095/244325/1143, all active, controller1.2.139. All175 Pi source bytes
+match the deployed December9 inventory. Dell helper11540 and all three slots
+remain healthy; all13 package hashes match, wrapper1.1.8/monitor1.1.3.
+
+Normal claims resumed automatically; a new43048 lease was observed before
+final verification. The owned claims marker is absent; observer completed and
+the independent temporary guard was stopped. No service/model restarts,
+config edits, catalog/media resets, lease revivals or live result publication
+occurred. Every drained live analysis was allowed to finish. Two isolated
+diagnostic setup failures (heartbeat ownership; stdlib filename shadowing)
+resumed claims safely and were corrected before successful profiling.
+
+Evidence and reproduction
+Sanitized harness/results: experiments/pi-validation-queue-20261210.
+Private original evidence and full frozen fixture remain under operator
+work/pi-validation-queue-20261210/private and Pi .deployment-checks directory
+of the same name. They are deliberately excluded from Git. Evidence archive
+SHA256:22cc7efeea3815bce30df157070fe86034ee1ce28ef17872d7066c4eb8e1e5e6.
+Source component versions and deployment tags remain unchanged.
