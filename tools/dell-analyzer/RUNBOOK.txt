@@ -1,10 +1,10 @@
-Dell analyzer maintenance — current December 9, 2026
+Dell analyzer maintenance — current December10,2026
 
-Current deployment/scoring results: Notes/Catio-Post-Replay-2026-12-09.txt. Earlier frame-cache pilot: Notes/Frame-Cache-Pilot-2026-12-09.txt.
+Current doorway pilot: Notes/Pi-Doorway-2026-12-10.txt. Controller scoring: Notes/Catio-Post-Replay-2026-12-09.txt. Earlier frame-cache pilot: Notes/Frame-Cache-Pilot-2026-12-09.txt.
 Topology background: Notes/Current-System-2026-12-07.txt in this repository.
 This directory preserves the tested permanent DRS01_SVR deployment, not a generic
 unattended installer for arbitrary machines. monitor1.1.2 / transport1.1.6 /
-inference1.0.63, three workers at Torch/OpenCV/proposal1/1/1. Pi stays one thread.
+inference1.0.63 / wrapper1.1.7, three workers at Torch/OpenCV/proposal1/1/1. Pi stays one thread.
 
 Prerequisites: the already-qualified private Dell runtime and disabled/drained
 DellPilot, matching model/renderer/source fingerprints, Visual C++ runtime,
@@ -34,7 +34,7 @@ Completed results: keep exact token/packet bytes while controller/Live View is
 busy; renew independently, release the heavy gate while waiting. Actual input,
 review and lease fences still apply. A released/expired lease cannot be revived:
 the clip needs a new valid claim/inference/manifest. Do not relabel old packets.
-Claims use expiring tickets between serialized heavy actions. Source mismatch,
+With overlap disabled, claims use expiring tickets between serialized heavy actions. Source mismatch,
 human edits and real gallery changes must be handled, not bypassed.
 
 Tests (no live claims/SSH required): set BLINK_TEST_RUNTIME to the qualified
@@ -71,3 +71,24 @@ The live-only validation_cache_audit_directory is cleared after verification.
 Reproduce current bytes with the December9 inventories at
 deployed-pi-1.2.139-20261209 using tools/export_pinned_runtime.py.
 The earlier1.2.138 tag preserves its historical frame-cache deployment.
+
+Wrapper1.1.7 (December10) permits one bounded claim/reference preparation
+alongside one authoritative validator. The operator-owned Dell config boolean
+overlap_claim_preparation defaultsFalse. QualifiedTrue uses a distinct claim
+mutex and CPUQuota50%, MemoryMax512M, zero swap for claim RPCs. Claims remain
+serialized with other claims; commits remain serialized with other commits.
+Commit limits remain CPUQuota100%, MemoryMax1536M, zero swap. Pi model,
+OpenCV and proposal threads remain1; Dell has three model workers. The packet
+cannot select overlap or resource limits. No inference, threshold, frame,
+reference, human-review, lease or final-publication guard is relaxed.
+
+Change this gate mode ONLY after an owned claim pause and full lease drain,
+then restart the idle Dell helper and verify all three actual models ready
+before resuming claims. Changing it while old/new workers hold different mutex
+names can break serialization. Back up wrapper/config/expected-config/package
+hashes together; rollback through the same drain and readiness procedure.
+Do not restart the permanent monitor, reinstall, or requeue completed packets
+to toggle it. Controller1.2.139 and its175source files are unchanged.
+The initial doorway pilot keeps pet_feature_cache_mb=8 for attribution.
+The separate cache8/64 private benchmark is not authorization to assume64
+was deployed; consult the latest qualified deployment inventory and report.

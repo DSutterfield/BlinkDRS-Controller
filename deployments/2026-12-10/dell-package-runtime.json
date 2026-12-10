@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "source_directory": "tools/dell-analyzer",
+  "wrapper_version": "1.1.7",
+  "monitor_version": "1.1.2",
+  "transport_version": "1.1.6",
+  "controller_version": "1.2.139",
+  "date_updated": "2026-12-10",
+  "files": {
+    "analyzer_wrapper.py": {
+      "sha256": "73b7f4f52928c8a36112e07725bfe829faa251e66839c86bd805e2548904b8d7",
+      "line_endings": "lf"
+    },
+    "claim_priority.py": {
+      "sha256": "888524b2dd5e921a391b3cf2f54436055f1f89b184b293209c65ece49c15f9d9",
+      "line_endings": "lf"
+    },
+    "controller_wait.py": {
+      "sha256": "a8b37be1fe630433410fafc87c627f70e122d1b417a7a72161f6eec7ec3f8b14",
+      "line_endings": "lf"
+    },
+    "expected-config.json": {
+      "sha256": "c824a5d1ea33d90d8e6220af060df27f55a6efdb488949da8030478cb826bb3a",
+      "line_endings": "crlf"
+    },
+    "Install-Dell-Analyzer.cmd": {
+      "sha256": "50bf626445d90543112d69325d82b2b32eab96d8c3118de5f82e282e0910d396",
+      "line_endings": "lf"
+    },
+    "Install-Dell-Analyzer.ps1": {
+      "sha256": "5da29b1b1deed9a62f2ddbe59738858768ec6b5ebe1c0fd24baeee08c5589c47",
+      "line_endings": "lf"
+    },
+    "json_atomic.py": {
+      "sha256": "ed150eae472c4329c60ee33419c916fea0ca5a0617d14643429bc732e1d08012",
+      "line_endings": "lf"
+    },
+    "README.txt": {
+      "sha256": "bf375117576a4f31e75922e19301a89b590c45f91339c4b59f26b3dbbf2750f3",
+      "line_endings": "crlf"
+    },
+    "Restart-Dell-Analyzer.cmd": {
+      "sha256": "261318436320368ce357298777a9f2b11f57eb4127efdc6e050e44a7562c25cf",
+      "line_endings": "lf"
+    },
+    "Restart-Dell-Analyzer.ps1": {
+      "sha256": "4efbbff13a987f7befb9f75271559e995370e57356e2cd9682c635dade7d4519",
+      "line_endings": "lf"
+    },
+    "server_runner.py": {
+      "sha256": "4860d1e4489f270303166d8f1d86a071c3b21d881cb91296c8f8e0365b7edc8c",
+      "line_endings": "lf"
+    },
+    "transport-hashes.json": {
+      "sha256": "fd88254c4cdf03b079363d0dedbf8557f990f40bfcc2d16ff7d68c0caf26a9ba",
+      "line_endings": "crlf"
+    },
+    "package-hashes.json": {
+      "sha256": "2866246ea44fc92526bdb2c0b7f3c2d19810cf263a9c82b1cb522da55428f0fe",
+      "line_endings": "crlf"
+    }
+  }
+}

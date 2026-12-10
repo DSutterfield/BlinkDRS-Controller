@@ -407,3 +407,5 @@ If you don't want to bother with a LICENSE file separately, this is fine inline.
 - Pi checkout: `/home/dan/BlinkDRS-Controller`.
 - Service: `blink-dvr.service`; its working directory and Python launcher use the Pi checkout above.
 - Archive storage remains configured separately from the controller checkout.
+
+Dell wrapper1.1.7 bounded preparation/validation overlap: Notes/Pi-Doorway-2026-12-10.txt. Controller1.2.139 unchanged. December10 Dell cache comparison is separate.

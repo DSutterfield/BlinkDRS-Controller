@@ -1,0 +1,179 @@
+{
+  "passed": true,
+  "wrapper_version": "1.1.7",
+  "start_utc": 1796926694.9377272,
+  "end_utc": 1796927894.9384966,
+  "window_minutes": 20.000012822945912,
+  "accepted": 7,
+  "accepted_clips_per_hour": 20.999986535915426,
+  "jobs": [
+    {
+      "catalog_id": 43013,
+      "accepted_job_state": "done",
+      "claim_to_accept_seconds": 368.8624048233032,
+      "post_claim_to_accept_seconds": 288.9487352371216,
+      "claim_service_seconds": 27.01600000000326,
+      "claim_gate_seconds": 52.89100000000326,
+      "commit_service_seconds": 73.57800000000861,
+      "commit_gate_seconds": 0.0,
+      "scoring_retries": 0
+    },
+    {
+      "catalog_id": 43012,
+      "accepted_job_state": "done",
+      "claim_to_accept_seconds": 454.5030016899109,
+      "post_claim_to_accept_seconds": 385.021776676178,
+      "claim_service_seconds": 28.51600000000326,
+      "claim_gate_seconds": 40.953000000008615,
+      "commit_service_seconds": 69.06299999999464,
+      "commit_gate_seconds": 53.625,
+      "scoring_retries": 0
+    },
+    {
+      "catalog_id": 43011,
+      "accepted_job_state": "done",
+      "claim_to_accept_seconds": 609.8883955478668,
+      "post_claim_to_accept_seconds": 568.9359858036041,
+      "claim_service_seconds": 39.39000000001397,
+      "claim_gate_seconds": 1.562999999994645,
+      "commit_service_seconds": 155.48499999998603,
+      "commit_gate_seconds": 41.71899999998277,
+      "scoring_retries": 0
+    },
+    {
+      "catalog_id": 43015,
+      "accepted_job_state": "done",
+      "claim_to_accept_seconds": 271.97825956344604,
+      "post_claim_to_accept_seconds": 243.17690920829773,
+      "claim_service_seconds": 28.796999999991385,
+      "claim_gate_seconds": 0.0,
+      "commit_service_seconds": 46.89100000000326,
+      "commit_gate_seconds": 0.0,
+      "scoring_retries": 0
+    },
+    {
+      "catalog_id": 43014,
+      "accepted_job_state": "done",
+      "claim_to_accept_seconds": 494.26006269454956,
+      "post_claim_to_accept_seconds": 455.2193922996521,
+      "claim_service_seconds": 39.030999999988126,
+      "claim_gate_seconds": 0.0,
+      "commit_service_seconds": 152.98499999998603,
+      "commit_gate_seconds": 45.562000000005355,
+      "scoring_retries": 0
+    },
+    {
+      "catalog_id": 43016,
+      "accepted_job_state": "done",
+      "claim_to_accept_seconds": 403.05781054496765,
+      "post_claim_to_accept_seconds": 374.7197422981262,
+      "claim_service_seconds": 28.34399999998277,
+      "claim_gate_seconds": 0.0,
+      "commit_service_seconds": 120.64000000001397,
+      "commit_gate_seconds": 0.0,
+      "scoring_retries": 0
+    },
+    {
+      "catalog_id": 43017,
+      "accepted_job_state": "done",
+      "claim_to_accept_seconds": 421.3126587867737,
+      "post_claim_to_accept_seconds": 390.7863051891327,
+      "claim_service_seconds": 30.530999999988126,
+      "claim_gate_seconds": 0.0,
+      "commit_service_seconds": 119.51500000001397,
+      "commit_gate_seconds": 0.0,
+      "scoring_retries": 0
+    }
+  ],
+  "claim_to_accept_seconds": {
+    "count": 7,
+    "median": 421.3126587867737,
+    "p95": 609.8883955478668,
+    "maximum": 609.8883955478668
+  },
+  "over_600_seconds": [
+    43011
+  ],
+  "actual_claim_commit_overlap": true,
+  "overlap_samples": 29,
+  "sample_interval_seconds": 4,
+  "maximum_heavy_validators": 1,
+  "maximum_preparers": 1,
+  "preparation_peak_mib": 391.90234375,
+  "validation_peak_mib": 851.4453125,
+  "minimum_host_available_mib": 5817.98828125,
+  "api_ms": {
+    "health": {
+      "count": 286,
+      "median": 6.196710994117893,
+      "p95": 86.68485001544468,
+      "maximum": 152.53567000036128
+    },
+    "clips?limit=20": {
+      "count": 286,
+      "median": 91.17677698668558,
+      "p95": 203.23778901365586,
+      "maximum": 515.106350008864
+    },
+    "liveview/status": {
+      "count": 286,
+      "median": 4.1960945090977475,
+      "p95": 11.900810000952333,
+      "maximum": 60.88714100769721
+    },
+    "liveview/recording": {
+      "count": 286,
+      "median": 3.735873004188761,
+      "p95": 12.20814700354822,
+      "maximum": 30.736126005649567
+    }
+  },
+  "failed_jobs": [],
+  "rpc_errors": [],
+  "api_failed_samples": 0,
+  "oom_kills": 0,
+  "database_busy_warnings_during_observer": 0,
+  "scoring_retries": 0,
+  "threads": 1,
+  "dell_workers": 3,
+  "pet_cache_mb": 8,
+  "recognition_algorithms_and_configuration_unchanged": true,
+  "partial_rpc_rows": 0,
+  "limitations": [
+    "Short uncontrolled live pilot; clip mix and startup affect rate. Not an overnight capacity comparison.",
+    "Claim-to-accept includes reference preparation and all queues; post-claim timing is also retained.",
+    "No inference code/model/threshold/precision/frame changes; exact isolated publication/queue checks preserve semantics."
+  ],
+  "preceding_loaded_30_minutes": {
+    "start_utc": 1796924389.195616,
+    "end_utc": 1796926189.195616,
+    "accepted": 9,
+    "accepted_clips_per_hour": 18,
+    "claim_gate_seconds": {
+      "count": 9,
+      "median": 0.0,
+      "p95": 105.06299999999464,
+      "maximum": 105.06299999999464
+    },
+    "claim_service_seconds": {
+      "count": 9,
+      "median": 16.71799999999348,
+      "p95": 21.73499999998603,
+      "maximum": 21.73499999998603
+    },
+    "uncontrolled_clip_mix": true
+  },
+  "pilot_accepted_claim_gate_seconds": {
+    "count": 7,
+    "median": 0.0,
+    "p95": 52.89100000000326,
+    "maximum": 52.89100000000326
+  },
+  "pilot_accepted_claim_service_seconds": {
+    "count": 7,
+    "median": 28.796999999991385,
+    "p95": 39.39000000001397,
+    "maximum": 39.39000000001397
+  },
+  "retained_drain_clip_43010_accepted": true
+}

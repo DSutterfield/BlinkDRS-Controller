@@ -1,0 +1,12 @@
+test_arrival_during_scoring_does_not_repeat_scoring (test_pc_helper_scoring_fences.ScoringFenceTests.test_arrival_during_scoring_does_not_repeat_scoring) ... ok
+test_gallery_clip_metadata_change_requires_fresh_scoring (test_pc_helper_scoring_fences.ScoringFenceTests.test_gallery_clip_metadata_change_requires_fresh_scoring) ... ok
+test_identity_edit_during_scoring_requires_fresh_scoring (test_pc_helper_scoring_fences.ScoringFenceTests.test_identity_edit_during_scoring_requires_fresh_scoring) ... ok
+test_own_review_during_scoring_rejected (test_pc_helper_scoring_fences.ScoringFenceTests.test_own_review_during_scoring_rejected) ... ok
+test_persistent_identity_changes_defer_without_publication (test_pc_helper_scoring_fences.ScoringFenceTests.test_persistent_identity_changes_defer_without_publication) ... ok
+test_pinned_reference_guard_change_during_scoring_rejected (test_pc_helper_scoring_fences.ScoringFenceTests.test_pinned_reference_guard_change_during_scoring_rejected) ... ok
+test_scoring_gallery_change_without_identity_counter_still_rescores (test_pc_helper_scoring_fences.ScoringFenceTests.test_scoring_gallery_change_without_identity_counter_still_rescores) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.560s
+
+OK

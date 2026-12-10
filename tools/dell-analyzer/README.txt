@@ -1,4 +1,4 @@
-BlinkDRS permanent Dell analyzer 1.1.2 - December 8, 2026
+BlinkDRS Dell monitor1.1.2 / analyzer wrapper1.1.7 - December10,2026
 
 Run ONLY on Dell DRS01_SVR, in DanSu's normal Windows account.
 Open SharedFiles > Dell-Analyzer-Service and double-click Install-Dell-Analyzer.cmd.
@@ -11,8 +11,9 @@ An always-running task named BlinkDRS Dell Analyzer, under LOCAL SERVICE,
 with an at-startup trigger and automatic restart on failure. No interactive
 sign-in or Remote Desktop session is required. Actual noninteractive model,
 thread, and fingerprint-pinned Pi connection checks must pass before handover.
-Three workers; Torch/OpenCV/proposal 1/1/1. Pi claim/commit remains serialized,
-CPUQuota100%, MemoryMax1536M, swap disabled; models, frames, thresholds,
+Three workers; Torch/OpenCV/proposal1/1/1. Pi heavy commits remain serialized,
+CPUQuota100%, MemoryMax1536M, swap0. Wrapper1.1.7 permits one bounded claim
+preparation alongside a commit (CPU50%, MemoryMax512M, swap0). Models, frames, thresholds,
 recognition environment, source and revision/publication checks are preserved.
 Private test optimizations and Dell Torch2 are NOT enabled.
 

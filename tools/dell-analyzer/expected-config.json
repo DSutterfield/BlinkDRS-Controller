@@ -233,5 +233,6 @@
   "route_unknown_background": true,
   "max_slots": 3,
   "cat_presence_paths": true,
-  "route_oriented_locations": true
+  "route_oriented_locations": true,
+  "overlap_claim_preparation": true
 }

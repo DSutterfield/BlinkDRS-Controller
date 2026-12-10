@@ -1,9 +1,9 @@
-"""BlinkDRS Dell analyzer wrapper 1.1.6, 2026-12-08: pinned recognition; queued claims and retained results."""
+"""BlinkDRS Dell analyzer wrapper 1.1.7, 2026-12-10: bounded claim preparation alongside one validator."""
 import sys,json,multiprocessing,subprocess,os,time,hashlib,ctypes
 from contextlib import contextmanager
 from pathlib import Path
-VERSION='1.1.6'
-UPDATED='2026-12-08'
+VERSION='1.1.7'
+UPDATED='2026-12-10'
 ROOT=Path(__file__).resolve().parent
 INSTALL=json.loads((ROOT/'pilot-install.json').read_text())
 sys.path.insert(0,str(Path(INSTALL['runtime'])/'source'))
@@ -23,6 +23,11 @@ def one_thread_environment(config):
  return env
 helper.route_environment=one_thread_environment
 BaseTransport=helper.Transport
+def claim_preparation_overlap(config):
+ value=config.get('overlap_claim_preparation',False)
+ if type(value)is not bool:raise ValueError('overlap_claim_preparation must be a boolean')
+ return value
+
 def prepare_rpc_script(args):
  if len(args)!=1:return None
  path=Path(args[0]).resolve()
@@ -31,7 +36,12 @@ def prepare_rpc_script(args):
  text=path.read_text();body=text.rsplit('\nREQUEST',1)[0].rsplit('\n',1)[1];request=json.loads(body)
  assert request['action']in('claim','heartbeat','commit','release','cancel')
  assert text.count('-p CPUQuota=150% ')==1 and text.count('OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ')==1
- text=text.replace('-p CPUQuota=150% ','-p CPUQuota=100% ',1)
+ overlap=claim_preparation_overlap(json.loads((ROOT/'config.json').read_text()));request['_operator_claim_overlap']=overlap
+ claim=overlap and request['action']=='claim'
+ text=text.replace('-p CPUQuota=150% ','-p CPUQuota='+('50%'if claim else'100%')+' ',1)
+ if claim:
+  assert text.count('-p MemoryMax=1536M ')==1
+  text=text.replace('-p MemoryMax=1536M ','-p MemoryMax=512M ',1)
  cache='BLINK_ROUTE_FRAME_CACHE_MB=64 BLINK_ROUTE_FRAME_SPOOL_DIR=/home/dan/BlinkDVR/.analyzer-frame-spool/dell '
  if request['action']=='commit':cache+='BLINK_ROUTE_MOTION_CACHE_MB=512 BLINK_ROUTE_LAZY_MOTION_SPILL=1 BLINK_ROUTE_SOURCE_IO_SECONDS=120 '
  text=text.replace('OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ','OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 '+cache,1)
@@ -40,8 +50,12 @@ def prepare_rpc_script(args):
 def validation_gate(request):
  if request is None or request['action']not in('claim','commit'):
   yield 0.;return
+ overlap=request.get('_operator_claim_overlap')
+ if overlap is None:overlap=claim_preparation_overlap(json.loads((ROOT/'config.json').read_text()))
+ if type(overlap)is not bool:raise ValueError('Invalid bound claim-overlap mode')
  connection=json.loads((ROOT/'transport/connection.json').read_text())
  name='Local\\BlinkDRS-Pi-Validation-'+hashlib.sha256((connection['host']+'|'+connection['username']).encode()).hexdigest()[:16]
+ if overlap and request['action']=='claim':name+='-claim-preparation'
  kernel=ctypes.WinDLL('kernel32',use_last_error=True)
  kernel.CreateMutexW.argtypes=[ctypes.c_void_p,ctypes.c_int,ctypes.c_wchar_p];kernel.CreateMutexW.restype=ctypes.c_void_p
  kernel.WaitForSingleObject.argtypes=[ctypes.c_void_p,ctypes.c_ulong];kernel.ReleaseMutex.argtypes=[ctypes.c_void_p];kernel.CloseHandle.argtypes=[ctypes.c_void_p]
@@ -53,11 +67,11 @@ def validation_gate(request):
    if not json.loads((ROOT/'config.json').read_text()).get('enabled'):
     from pc_helper_client import LostLease
     raise LostLease('Dell analyzer stopped while waiting for Pi validation')
-   if request['action']=='claim':refresh_ticket(ticket)
+   if request['action']=='claim'and not overlap:refresh_ticket(ticket)
    result=kernel.WaitForSingleObject(handle,1000)
    if result in(0,0x80):
     acquired=True
-    if request['action']=='commit':
+    if request['action']=='commit'and not overlap:
      try:remaining=handoff_remaining(json.loads((ROOT/'data/claim-handoff.json').read_text()),time.time())
      except(OSError,ValueError):remaining=0
      queued=claims_waiting(ticket.parent)
@@ -70,7 +84,7 @@ def validation_gate(request):
  finally:
   if acquired:kernel.ReleaseMutex(handle)
   kernel.CloseHandle(handle)
-  if request['action']=='claim':
+  if request['action']=='claim'and not overlap:
    try:ticket.unlink()
    except OSError:pass
 class PilotTransport(BaseTransport):

@@ -1,0 +1,29 @@
+{
+  "samples": 38,
+  "overlap_samples": 34,
+  "api": {
+    "health": {
+      "median_ms": 6.547728000441566,
+      "p95_ms": 27.71046297857538,
+      "max_ms": 203.53562899981625
+    },
+    "clips?limit=20": {
+      "median_ms": 99.66414301015902,
+      "p95_ms": 239.44701999425888,
+      "max_ms": 310.81654399167746
+    },
+    "liveview/status": {
+      "median_ms": 4.845925504923798,
+      "p95_ms": 15.838153020013124,
+      "max_ms": 39.16581001249142
+    },
+    "liveview/recording": {
+      "median_ms": 4.6395090175792575,
+      "p95_ms": 8.455760980723426,
+      "max_ms": 12.730011978419498
+    }
+  },
+  "export_peak_mib": 382.09375,
+  "oom_events": 0,
+  "host_available_min_mib": 5798.25
+}
