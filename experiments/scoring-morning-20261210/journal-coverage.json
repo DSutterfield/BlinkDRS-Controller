@@ -1,0 +1,10 @@
+{
+  "start": 1796868000.0,
+  "end": 1796907600.0,
+  "records": {
+    "services": 26814,
+    "kernel": 0,
+    "observer": 0
+  },
+  "full_bounded_chunks": true
+}

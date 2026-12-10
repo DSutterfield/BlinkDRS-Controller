@@ -1,0 +1,15 @@
+{
+  "utc": 1796908802.8073943,
+  "only_owned_observer_removed": true,
+  "production_services_unchanged": true,
+  "services": {
+    "blink-dvr": "MainPID=244330\nNRestarts=0\nActiveState=active\n",
+    "blink-identity": "MainPID=1095\nNRestarts=0\nActiveState=active\n",
+    "blink-pi-standby": "MainPID=244325\nNRestarts=0\nActiveState=active\n",
+    "smbd": "MainPID=1143\nNRestarts=0\nActiveState=active\n"
+  },
+  "prepared_scoring": true,
+  "frame_cache_mb": 128,
+  "audit_directory": "",
+  "all_private_evidence_retained": true
+}

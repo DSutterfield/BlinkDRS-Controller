@@ -1,0 +1,89 @@
+BlinkDRS overnight scoring audit - December 10, 2026
+
+RESULT
+The complete matched overnight observation is healthy. Actual wall-clock acceptance was13.00clips/hour versus15.27previously, while the median completed analysis duration fell526.3s to383.6s and10-minute clips fell62to16. The new night had roughly4.97hours of zero active leases versus1.70hours previously, with3282successful empty claims. Workers often had no eligible work; this is not a saturated capacity comparison.
+
+WINDOWS
+Previous: December8 20:00 through December9 07:00 CST. Latest: December9 20:00 through December10 07:00 CST. Both exactly11hours. The old morning169clip/14.98rate covered11.28hours and is not used here.
+
+Metric | Previous | Latest
+Unique accepted clips | 168 | 143
+Accepted/hour | 15.27 | 13.00
+Terminal failed jobs at cutoff | 1 | 0
+Returned attempts | 1 | 0
+Scoring retries | 0 | 0
+Captured busy warnings: journal/RPC/slot | 0/0/0 | 5/0/0
+Observed per-validation cgroup peak MiB | 1164.8 | 966.6
+Minimum host available MiB | 5898.7 | 5750.4
+Kernel OOM records | 0 | 0
+Completed analyses>=600s | 62/168 | 16/143
+Median completed duration seconds | 526.3 | 383.6
+Zero active lease samples / approximate hours | 102/1.70 | 298/4.97
+
+CONTROLLER RESPONSIVENESS (matched Pi loopback)
+Endpoint | Previous median/p95/max ms | Latest median/p95/max ms | failed probes previous/latest
+health | 5.2/15.8/1163.2 | 4.9/12.3/630.3 | 0/0
+clips?limit=20 | 93.5/144.0/239.0 | 109.8/167.4/474.0 | 0/0
+liveview/status | 4.3/10.8/39.4 | 4.1/10.2/883.5 | 0/0
+liveview/recording | 3.9/10.0/60.8 | 3.8/9.1/42.5 | 0/0
+
+No controller probes failed. The clip-list p95 rose144to167ms while health p95 fell15.8to12.3ms. These measurements do not prove every UI interaction was exercised. No Live View or recording activity was sampled, and no Live View was started solely for the audit.
+
+WARNINGS AND FAILURES
+Five blink-identity busy warnings were deferred writes: four set_worker_status, one Type reference save. No associated analysis failed or was returned. These are new versus zero captured on the previous night and remain worth investigating; this audit did not change code or contention policy.
+blink-identity.service: 2026-12-09 21:23:32,625 WARNING Type reference save deferred: catalog is busy
+blink-identity.service: 2026-12-09 21:25:32,189 WARNING set_worker_status deferred: catalog is busy
+blink-identity.service: 2026-12-09 21:44:06,487 WARNING set_worker_status deferred: catalog is busy
+blink-identity.service: 2026-12-09 21:50:01,525 WARNING set_worker_status deferred: catalog is busy
+blink-identity.service: 2026-12-10 04:28:55,332 WARNING set_worker_status deferred: catalog is busy
+Eight heartbeat Conflict responses arrived0.58-1.94seconds after their clips were already accepted. All were joined to accepted receipts; they are recorded transport races, not lost analyses. Two claim ValueErrors correspond to camera-settings-change retries; no completed packet was discarded. Thirty-four corrupt-final-frame warnings used the existing verified-prefix policy with originals retained (see exact count below). No scoring retry or controller-pause event was recorded.
+Final-frame warning count:34
+
+CLIPS TAKING10MINUTES OR LONGER
+All143accepted clips have client log durations, accepted RPC timing and replay audit coverage.16took>=600s;2of those were already underway at20:00. Three accepted clips overall were carry-in. No active/unfinished leases remained at07:00, and no returned attempts need a hidden long-duration accounting.
+Latest long clips by camera:8WaterBowl,4Catio,3PicnicTable/PlayArea,1BackDoor. Previous:49WaterBowl,3Catio,3PicnicTable/PlayArea,7BackDoor.
+The longest latest clip,WaterBowl42820, took1037.0s(17.28min):458.15s Dell+transfers before commit,382.45s waiting for Pi,196.39s Pi service. Replay took167.35s and its post-replay gap was23.99s. The main remaining tail was a combination of Dell/transfer preparation and waiting for serialized Pi validation, rather than a232-second post-replay stall.
+Pre-commit time includes downloads, preparation, inference and upload. Existing evidence does not subdivide those into pure model CPU or network time. Replay/post-replay are parts of Pi service and must not be added again.
+
+Clip | Camera | Client seconds | Before commit | Gate wait | Pi service | Replay | Post-replay | Carry-in
+42820 | Water Bowl | 1037.00 | 458.15 | 382.45 | 196.39 | 167.35 | 23.99 | False
+42791 | Catio | 916.50 | 418.35 | 321.14 | 177.05 | 158.96 | 13.11 | True
+42819 | Water Bowl | 841.10 | 475.09 | 190.11 | 175.86 | 155.17 | 15.43 | False
+42790 | Catio | 818.20 | 513.04 | 111.39 | 193.75 | 179.08 | 9.58 | True
+42795 | Picnic Table/Play Area | 758.90 | 547.78 | 41.73 | 169.41 | 157.33 | 6.82 | False
+42803 | Catio | 711.90 | 496.85 | 0.01 | 215.00 | 171.15 | 39.32 | False
+42812 | Back Door | 708.40 | 325.27 | 233.38 | 149.81 | 145.79 | 1.93 | False
+42871 | Water Bowl | 701.30 | 446.47 | 66.73 | 188.09 | 144.39 | 38.53 | False
+42811 | Water Bowl | 692.50 | 402.65 | 148.83 | 141.05 | 136.65 | 2.01 | False
+42810 | Picnic Table/Play Area | 672.20 | 485.75 | 0.02 | 186.39 | 135.66 | 48.30 | False
+42849 | Water Bowl | 656.60 | 483.47 | 32.30 | 140.81 | 99.66 | 38.83 | False
+42805 | Water Bowl | 640.00 | 325.70 | 177.78 | 136.56 | 129.73 | 2.02 | False
+42804 | Picnic Table/Play Area | 635.70 | 305.03 | 217.12 | 113.59 | 102.31 | 6.26 | False
+42797 | Catio | 622.10 | 329.44 | 131.45 | 161.23 | 154.25 | 2.14 | False
+42873 | Water Bowl | 618.30 | 276.41 | 240.97 | 100.94 | 85.91 | 9.63 | False
+42816 | Water Bowl | 612.10 | 392.15 | 10.86 | 209.14 | 145.18 | 58.87 | False
+
+POST-REPLAY AND CAMERA MIX
+All accepted post-replay gaps: median2.06s, p9526.93s, max58.87s. No comparable audit was enabled last night.
+Camera | Accepted previous/latest | Median client seconds previous/latest | Median Pi service seconds previous/latest | Latest post-replay median/max
+Catio | 31/51 | 446.8/423.2 | 135.8/108.5 | 6.1/39.3
+Water Bowl | 86/45 | 633.2/370.9 | 187.0/87.9 | 9.5/58.9
+Picnic Table/Play Area | 9/14 | 557.7/395.1 | 162.7/87.9 | 10.6/48.3
+Back Door | 37/29 | 492.1/359.8 | 116.4/86.2 | 1.9/24.5
+Front Door | 5/4 | 301.8/312.2 | 71.5/39.6 | 2.0/2.1
+
+COVERAGE AND LIMITS
+660one-minute samples in each matched window; maximum new sampling gap61.56s, no database sampling error. Accepted cutoff, rolling receipt ledger and current accepted metadata agree exactly143/143. Each accepted clip has one successful replay audit:130cache-enabled with cleanup verified and13normal no-detail skips. Cache peak124.58MiB remained within128MiB. All observed validation cgroups retained one-core CPU/1536MiB RAM/zero-swap limits, one-thread settings and zero OOM events.
+The five-hour availability estimate uses zero-active-lease samples, corroborated by successful empty claims. It is not an exact CPU-utilization or all-catalog completion measurement. Camera mix changed substantially:WaterBowl86to45,Catio31to51. Last night had cloud/DNS errors; this night had none recorded. Both today's frame-cache and scoring-preparation changes differ from the previous baseline. These are different recordings and workloads; no exact causal capacity gain is inferred from overnight rates.
+Per-job peaks are observed cgroup high-water marks; short unsampled processes/events may be missed. Parent/service lifetime peaks are not substituted. Busy counts cover bounded journals, Dell slot logs and recorded RPCs; successful bridge stderr is not preserved by the current transport.
+Recognition settings/models/thresholds and source/publication guards were unchanged. Overnight observations are not a new labeled recognition accuracy test. The earlier same-input retained-clip qualification remains separate.
+
+FINAL STATE
+Controller1.2.139 healthy; all172source pins exact. Pi stays one thread and Dell three workers with Torch/OpenCV/proposal1/1/1. All three Dell slots are alive and fresh; package12hashes match. Source/scoring/frame-cache settings remain enabled.
+Temporary audit-directory logging cleared automatically07:05. Only the owned hash-verified observer unit was disabled/removed; production service PIDs and restart counts remained unchanged. All recordings, human confirmations, pending/completed packets, receipts and private evidence were retained.
+
+ARTIFACTS
+Detailed sanitized results: BlinkDRS-Overnight-Scoring-Audit-20261210.json
+Private evidence ZIP and hashes: work/scoring-morning-20261210/overnight-evidence.zip and evidence-manifest.json
+Private Pi archive: /home/dan/BlinkDVR/.deployment-checks/scoring-overnight-20261209
+No raw media, galleries, databases, credentials or lease tokens are published in Git.
