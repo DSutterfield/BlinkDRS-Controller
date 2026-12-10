@@ -1,0 +1,78 @@
+BlinkDRS Dell pre-Pi profile and cache comparison - December10,2026
+
+Decision: retain8MiB pet-feature cache on Dell and Pi. No64MiB setting was
+deployed. It produced no extra cache hits on these three full clips, was
+about1%slower on Dell, and17%slower in the fresh Pi replay comparison.
+
+Private Dell test: three workers, Torch/OpenCV/proposal1/1/1; same pinned
+source, models, original videos, full routes/frames/thresholds, motion zones
+and frozen native reference/clip guards. Two rounds8then64MiB, fresh models
+and identical warm Type-cache copies. Main model startup excluded; first
+detail-model use included. Full encoded packet SHA matched for every pair.
+No live claims, publication, job resets or human-crop changes.
+
+Camera / catalog: cache8 seconds -> cache64 seconds (change; lower is better)
+  Water Bowl / 42820: 413.593 -> 418.375 (+1.16%).
+  Catio / 42791: 426.015 -> 430.968 (+1.16%).
+  Picnic Table / 42795: 557.297 -> 561.859 (+0.82%).
+
+Pet-feature hits/misses were unchanged across sizes:9/75,4/104,62/242.
+The larger cache retained more inputs but none were subsequently reused.
+All observed detailed-SSD inputs were distinct; no duplicate-forward saving
+was demonstrated in that instrumented detector. YOLO proposal calls were
+not individually timed in this broad run.
+
+First baseline Water Bowl: full Dell analyze413.59s, references2.13s,
+pet-feature method21.52s, detailed SSD forward45.37s/56calls. The broader
+analyze_video exclusive span283.53s still includes uninstrumented route
+collection/proposal work; it must not be attributed entirely to a specific
+detector until the focused profile measures it. Nested inclusive spans
+overlap; do not add inclusive recover/detail/analyze times together.
+Recorded overnight transfers were short:220downloads median0.547s, p954.015s,
+max5.766s;141uploads median0.547s,max2.859s; zero nonzero return codes.
+Transfer events lack lease tokens, so these are aggregate bounds rather than
+exact per-clip transfer joins. Two malformed/blank historical rows retained.
+
+Pi private full-gallery replay of retained Catio42669, one model thread,
+CPU100%, memory1536MiB, swap0, existing scoring/frame-cache optimizations:
+  cache64: 201.211s; fresh cache8: 172.369s.
+  older cache8 reference: 176.831s.
+All recovered observations matched exactly; native source/input/reference
+and publication fences stayed enabled. Both private observers finished
+without error or stopping production. First64qualification attempt was
+stopped earlier when the previous failed Dell harness resumed live claims;
+the completed uniquely named attempt2 and fresh8results are used here.
+
+Dell minimum available memory: 6.16GiB.
+Failed controller probes: 0.
+Controller API p95/max milliseconds during combined private comparisons:
+  clips?limit=20: 156.0/516.0.
+  health: 31.0/140.0.
+  liveview/recording: 31.0/47.0.
+  liveview/status: 31.0/63.0.
+Pi cache64: observed kernel peak905.35MiB, OOM kills0; private observer errorNone.
+Pi cache8: observed kernel peak755.89MiB, OOM kills0; private observer errorNone.
+
+Safety/recovery: only new claims paused with an expiring owner-specific
+marker; existing live work drained and accepted. Three private workers
+computed while the three live model processes remained idle. Native
+Windows owned-job cleanup,90second start lease, available-memory and
+controller/Live View guards protect the test. Completion released only its
+owned pause; live helpers remained enabled and unchanged.
+Two earlier private harness failures (stdlib profile-name collision and
+transient JSON sharing denial) yielded no complete trial. Their evidence
+was preserved; live claims resumed. The corrected launcher checks native
+Torch/stdlib imports and five metadata lease/retry tests before any pause.
+
+Next focused test is staged separately: same three clips, cache8, three
+workers, Torch/CV1; proposal threads1versus2 checked in actual ORT sessions.
+It adds proposal forward and route-collection timing; exact full-packet
+equality is mandatory. This report does not claim two threads were deployed.
+Pi remains one thread. Do not inherit a Dell thread/cache experiment on Pi.
+
+Limits: one ordered pair per clip, not a randomized statistical study.
+These are private Dell compute/evidence times; full live turnaround also
+includes claim preparation, queue waits, transfers and authoritative Pi
+validation. The under-ten-minute end-to-end goal is not yet guaranteed.
+Private original clips/catalogs/galleries/manifests/packets/tokens are excluded
+from Git; sanitized results, source and input/result fingerprints are kept.

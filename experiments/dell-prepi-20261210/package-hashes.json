@@ -1,0 +1,11 @@
+{
+  "dell_prepi_profiler.py": "88b17032ba5cca5ae66343d68d9325213794378f30aa881ad68090251c44677e",
+  "benchmark_base.py": "1f5ca3d8b25fb1cea83020f741d5fda51ad60e6680852bb71394505aba381ae3",
+  "recognition-settings.json": "d61ed3a2eed17a7dd513df23b4883a6a801aa3adb5823a6f11b6c3d49f593f3d",
+  "Start-Dell-PrePi-Profile.ps1": "f8212822684b988881ad2c9a5fed3b62dbd18e259161356a3a04bebfa895aa98",
+  "Start-Dell-PrePi-Profile.cmd": "166cd7a0560f915ea59c36e6a9a2bc3773bc401f60de3c3b9823ea9b979affd7",
+  "corpus-receipt.json": "0a061f8edeb0a8fcc2feade19fe8fc6a753f3d97a081564641db609059f4cb8e",
+  "json_atomic.py": "ed150eae472c4329c60ee33419c916fea0ca5a0617d14643429bc732e1d08012",
+  "safe_lease.py": "d16d3ad7a2f66af298651bd804fbfa37dbaabc4e2b0beb925b8818099e1a96dc",
+  "test_safe_lease.py": "4975bb8bb7f70f9a7d5e0abd9d12fb2afeb2bcbfdcdc14c0313fa3ef68cef872"
+}

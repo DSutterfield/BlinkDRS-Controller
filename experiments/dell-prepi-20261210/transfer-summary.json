@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "date_updated": "2026-12-10",
+  "window_start": 1796868000,
+  "window_end": 1796907600,
+  "malformed_or_blank_rows": [
+    9716,
+    20482
+  ],
+  "coverage_limit": "Transport events have no lease token; per-clip transfer joins are unavailable. Counts cover recorded complete JSON events only.",
+  "modes": {
+    "download": {
+      "count": 220,
+      "median_seconds": 0.5470000000059372,
+      "p95_seconds": 4.014999999999418,
+      "max_seconds": 5.765999999988708,
+      "sum_seconds": 342.577999999834,
+      "nonzero_returncodes": 0
+    },
+    "upload": {
+      "count": 141,
+      "median_seconds": 0.5470000000059372,
+      "p95_seconds": 1.110000000000582,
+      "max_seconds": 2.8589999999967404,
+      "sum_seconds": 86.41699999998673,
+      "nonzero_returncodes": 0
+    }
+  }
+}
