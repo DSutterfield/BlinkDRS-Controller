@@ -1,0 +1,264 @@
+{
+  "snapshot.py": {
+    "sha256": "7485ecb92294642d9af6c1d0d3532786d1e1333ac9c3bd4c2d87ab96ffbe5588",
+    "normalized_sha256": "7485ecb92294642d9af6c1d0d3532786d1e1333ac9c3bd4c2d87ab96ffbe5588",
+    "line_endings": "lf"
+  },
+  "setup.sh": {
+    "sha256": "7aee3c1977ac916e13d387724a09676740d75c22b3e708f9df5c2eeca65509da",
+    "normalized_sha256": "7aee3c1977ac916e13d387724a09676740d75c22b3e708f9df5c2eeca65509da",
+    "line_endings": "lf"
+  },
+  "prepare_fixtures.py": {
+    "sha256": "625fc1c3954363105bc5113b8b021f5106372f3f30cb795ae5f7107ff6e3af2b",
+    "normalized_sha256": "625fc1c3954363105bc5113b8b021f5106372f3f30cb795ae5f7107ff6e3af2b",
+    "line_endings": "lf"
+  },
+  "stage_seeds.py": {
+    "sha256": "7bbff787f12347651e7b8129a48da96d1cd6163e2a88cd2cbd775246aa2383e3",
+    "normalized_sha256": "7bbff787f12347651e7b8129a48da96d1cd6163e2a88cd2cbd775246aa2383e3",
+    "line_endings": "lf"
+  },
+  "discover.py": {
+    "sha256": "804ca5b6dd92ac9599eb36a1a77819dfcdf202c4c306d9ad23641b0243248658",
+    "normalized_sha256": "8d8debaedd1f6f07373db94a6043ab9a4ff9c2067c739ab3621fe9da29ab6a75",
+    "line_endings": "mixed",
+    "crlf_lines": [
+      11
+    ]
+  },
+  "video_metadata.py": {
+    "sha256": "db7c0e2fff393c93151397e34bb1a7e54a6e4fc1c8c89306f79a62af64975b0a",
+    "normalized_sha256": "9a78eca6060a322816bc9048489bc9187611d5789b8d1639eb64e5c098fdc71d",
+    "line_endings": "mixed",
+    "crlf_lines": [
+      5
+    ]
+  },
+  "build_harness.py": {
+    "sha256": "d476aa9c85b570f0054ab2323bd8cd9dc5a0f9602c47b6df065b1b8dd9363e54",
+    "normalized_sha256": "d476aa9c85b570f0054ab2323bd8cd9dc5a0f9602c47b6df065b1b8dd9363e54",
+    "line_endings": "lf"
+  },
+  "comparison_case.py": {
+    "sha256": "a053eea43426c5b7902558a4e5a6f325f32bf7cfa4c93cf44520968caff6489d",
+    "normalized_sha256": "ad1cfe45f880c40ee025b5cf0cf097b48c1329cf6adf0ddcd1c84ed1170b8d2a",
+    "line_endings": "crlf"
+  },
+  "private_job.py": {
+    "sha256": "1c4342afcbc0761e72a78067aec3a17158623eab461913038b7c8c2da0124d84",
+    "normalized_sha256": "1c4342afcbc0761e72a78067aec3a17158623eab461913038b7c8c2da0124d84",
+    "line_endings": "lf"
+  },
+  "shadow_comparison.py": {
+    "sha256": "dd81cbdcbf23120e41b8f9a4d496d2858c92370f031d748f3fc7f3faa45e7bd4",
+    "normalized_sha256": "dd81cbdcbf23120e41b8f9a4d496d2858c92370f031d748f3fc7f3faa45e7bd4",
+    "line_endings": "lf"
+  },
+  "test_shadow_reporting.py.txt": {
+    "sha256": "99e4547e0b64310cef81e1e6854db8f3a4dafdb4856d1a35d76ec1b358ae9402",
+    "normalized_sha256": "99e4547e0b64310cef81e1e6854db8f3a4dafdb4856d1a35d76ec1b358ae9402",
+    "line_endings": "lf"
+  },
+  "pi_coordinator.py": {
+    "sha256": "00483f860700724aa14636007b7857f51cd222cbbadcd9bdacee3340e30c18e8",
+    "normalized_sha256": "00483f860700724aa14636007b7857f51cd222cbbadcd9bdacee3340e30c18e8",
+    "line_endings": "lf"
+  },
+  "pi_cleanup.py": {
+    "sha256": "0f916365b023f186dd25c17d1e072ea7cde9c4a6a89e927b5349a0050b47b1fb",
+    "normalized_sha256": "0f916365b023f186dd25c17d1e072ea7cde9c4a6a89e927b5349a0050b47b1fb",
+    "line_endings": "lf"
+  },
+  "pi_observer.py": {
+    "sha256": "c796a24c3424cbf6be2f7e32a66642b2092df96c9bd6f84be66f4248932cdb22",
+    "normalized_sha256": "a0a8f4ab65bc74d61ce6358a22f85ec7039cb2ddd2cdffe79734e2e0062985df",
+    "line_endings": "crlf"
+  },
+  "pi_guard.py": {
+    "sha256": "217495e405f9b9fd1d2423b4e1fbdd4f998b54e3c25e637c95e616112e09ef7b",
+    "normalized_sha256": "dd2d8ad26258e99e9333c58d4b2763755c569d4da4c0ae5709b3846f3ce932d9",
+    "line_endings": "crlf"
+  },
+  "build_observers.py": {
+    "sha256": "0b0cb52fb2a22f80f052e0f4b92634e1d3a73c556d5477e270b2b228243e5b11",
+    "normalized_sha256": "0b0cb52fb2a22f80f052e0f4b92634e1d3a73c556d5477e270b2b228243e5b11",
+    "line_endings": "lf"
+  },
+  "stage_pi_harness.py": {
+    "sha256": "efc76770f1fc8244869965fff5237856932c6ff9448c5671363c8cf58977e165",
+    "normalized_sha256": "efc76770f1fc8244869965fff5237856932c6ff9448c5671363c8cf58977e165",
+    "line_endings": "lf"
+  },
+  "stage_dell.py": {
+    "sha256": "db82ead025c837452965f2aa5f7789bba28416cc7416f14b42b9c5f9760ab1eb",
+    "normalized_sha256": "db82ead025c837452965f2aa5f7789bba28416cc7416f14b42b9c5f9760ab1eb",
+    "line_endings": "lf"
+  },
+  "dell_parent.py": {
+    "sha256": "346b7ac14eecf530cb63e9809c5de72cf14c5df4e2f14cc77071af79f0204537",
+    "normalized_sha256": "346b7ac14eecf530cb63e9809c5de72cf14c5df4e2f14cc77071af79f0204537",
+    "line_endings": "lf"
+  },
+  "Start-Dell-Shadow-Verifier.cmd": {
+    "sha256": "930ef805aa44548c1c796c89e7e1672c565e24cf4bcd8fd3b1177bdc63258a54",
+    "normalized_sha256": "930ef805aa44548c1c796c89e7e1672c565e24cf4bcd8fd3b1177bdc63258a54",
+    "line_endings": "lf"
+  },
+  "Start-Dell-Shadow-Verifier.ps1": {
+    "sha256": "cb4dbf1e4a6ef3f6df94b80c9327fa6802e62877d6148fff9a7d9c3dcde8de7e",
+    "normalized_sha256": "cb4dbf1e4a6ef3f6df94b80c9327fa6802e62877d6148fff9a7d9c3dcde8de7e",
+    "line_endings": "lf"
+  },
+  "coordinate.py": {
+    "sha256": "28e08b8250c595799cd3db1874e15f670ff65ed3e48ef5cfa3865b7f3decc47b",
+    "normalized_sha256": "6a91305ec381ae9a7d69e56961bf5f7566b73ed147d84261da3b08b4872ee48d",
+    "line_endings": "crlf"
+  },
+  "control-state.sh": {
+    "sha256": "2a2cbb71d880874dd56627bc654f0897fd68b737ccbd65c2a8919b870729c900",
+    "normalized_sha256": "2a2cbb71d880874dd56627bc654f0897fd68b737ccbd65c2a8919b870729c900",
+    "line_endings": "lf"
+  },
+  "collect_fixtures.py": {
+    "sha256": "bb23aa549d25ee76e7b777dcf9c842a3c44181c0341efc6e4ff9da9333ce6d5a",
+    "normalized_sha256": "bb23aa549d25ee76e7b777dcf9c842a3c44181c0341efc6e4ff9da9333ce6d5a",
+    "line_endings": "lf"
+  },
+  "build_live_observer.py": {
+    "sha256": "7c9fbdbcb8234ddf63737d08b1db78844452cb914d1ec4efd520f2eb98422ba7",
+    "normalized_sha256": "7c9fbdbcb8234ddf63737d08b1db78844452cb914d1ec4efd520f2eb98422ba7",
+    "line_endings": "lf"
+  },
+  "loaded_observer.py": {
+    "sha256": "fb4e9d4023e24ee34b9f53c2e78dba47b6bb98479e59aa921b989fdb4dfcab61",
+    "normalized_sha256": "6d41c8eae4bece8f8976d11c53896ab737d334af80466ed3bc6f1d1512f20a2f",
+    "line_endings": "crlf"
+  },
+  "observe_loaded.py": {
+    "sha256": "6d9b094d674d964858c27d46198f81bf15a94ccfc33748152271748fb8526a04",
+    "normalized_sha256": "6d9b094d674d964858c27d46198f81bf15a94ccfc33748152271748fb8526a04",
+    "line_endings": "lf"
+  },
+  "start-loaded-observer.sh": {
+    "sha256": "8daac0f10d9106c871e20daa58114410f550d6624e3b3005e8c00081b2b2ff42",
+    "normalized_sha256": "8daac0f10d9106c871e20daa58114410f550d6624e3b3005e8c00081b2b2ff42",
+    "line_endings": "lf"
+  },
+  "loaded-state.sh": {
+    "sha256": "0ef6e6a3af2d9ef1c8f521afd50df398bd4c1d9777c1ea0d94686892111fa43e",
+    "normalized_sha256": "d6b3c4ee314d3ed8831da0ae80f62b69417f59e82057b4ca737ed1433daee3a0",
+    "line_endings": "mixed",
+    "crlf_lines": [
+      10
+    ]
+  },
+  "finish-observer.sh": {
+    "sha256": "9f5f0612e2ca6bd68be9ce76ce1a85bd991e9ad5e291d86311300c46ce0cfd9d",
+    "normalized_sha256": "9f5f0612e2ca6bd68be9ce76ce1a85bd991e9ad5e291d86311300c46ce0cfd9d",
+    "line_endings": "lf"
+  },
+  "final_check.py": {
+    "sha256": "8b790bcd5393a33ee051cff013fa1c81b98aa870a5350559858decf6b3ef3c34",
+    "normalized_sha256": "8b790bcd5393a33ee051cff013fa1c81b98aa870a5350559858decf6b3ef3c34",
+    "line_endings": "lf"
+  },
+  "collect_final.py": {
+    "sha256": "3b250f21260cb1c3b748ab3ab3b5baec237ab1879cf804f22bdfafe279686398",
+    "normalized_sha256": "3b250f21260cb1c3b748ab3ab3b5baec237ab1879cf804f22bdfafe279686398",
+    "line_endings": "lf"
+  },
+  "analyze.py": {
+    "sha256": "d98463711330c8b2a873d68db75517ee1d626e2d612fc1aebad6bbcc7be02b65",
+    "normalized_sha256": "f49b756d0be0c0848085289bf8a25b7d422ffffe43c886efe8579e1f59dc38e0",
+    "line_endings": "crlf"
+  },
+  "write_report.py": {
+    "sha256": "190f2bb266a98b5ef04eaad4ef0d425a37f25e2bbad9bf89a2e6db549aa8260f",
+    "normalized_sha256": "02fe7c53d6ad8472fc12ce44d8ea04882dc2a91f765f63cd59d3a4c978da02b6",
+    "line_endings": "crlf"
+  },
+  "record_release.py": {
+    "sha256": "9f5e563be25b49c375901a4685f961c9cd7654cab802619a519ea59483564696",
+    "normalized_sha256": "7474b58e659f28567c2c273c58d31e314aca3ec0ad2d8c2421a327910ffb6767",
+    "line_endings": "crlf"
+  },
+  "route-flags.json": {
+    "sha256": "12470f814148c32bb87a60b45ce7c677b0963f3b84dce53e924004ddda119651",
+    "normalized_sha256": "af91d7d73be8f94fd4252a6a4e8133374877fdb3ba470df2ce3b16f5fc58fe82",
+    "line_endings": "mixed",
+    "crlf_lines": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ]
+  },
+  "test_classify_rpc.py.txt": {
+    "sha256": "192ebd67ec464d70ee37bdf15d52faf145fca4d05c089987a71a1531a312c006",
+    "normalized_sha256": "1a66c66074d216e498b7544bf5b0dfdeda12a34c981d1362fb0fd4d459c88713",
+    "line_endings": "crlf"
+  },
+  "classify_rpc.py": {
+    "sha256": "d85f3eef0213bb3b71f48df5d54c821ec8a2de91b9b118d899520b4b19f2c621",
+    "normalized_sha256": "b75d6175e5741708d8e88f8525322286bbf237367c60becd7bb659b3c7da80b9",
+    "line_endings": "crlf"
+  },
+  "pair_results.py": {
+    "sha256": "82afbe8d271b755aa1a75497e9dfdda3e5e3e9ae62998e2e9c6c1a7e6ae7619b",
+    "normalized_sha256": "82afbe8d271b755aa1a75497e9dfdda3e5e3e9ae62998e2e9c6c1a7e6ae7619b",
+    "line_endings": "lf"
+  },
+  "recover_publication.py": {
+    "sha256": "8cadb00484ed965c02c63916b8d09d0866c2ef67b880c605c4f7ab5a4e756352",
+    "normalized_sha256": "8cadb00484ed965c02c63916b8d09d0866c2ef67b880c605c4f7ab5a4e756352",
+    "line_endings": "lf"
+  },
+  "capture_all_pi.py": {
+    "sha256": "59d96c38ac0a8d51ef9c87f5ebefdf8b6964f1f257ccd14c9654a4431d2702b9",
+    "normalized_sha256": "59d96c38ac0a8d51ef9c87f5ebefdf8b6964f1f257ccd14c9654a4431d2702b9",
+    "line_endings": "lf"
+  },
+  "capture_windows_publications.py": {
+    "sha256": "99f14ab164939b0bca52470b79a18dc01cfc315345c768edaa242bfa052db1e4",
+    "normalized_sha256": "99f14ab164939b0bca52470b79a18dc01cfc315345c768edaa242bfa052db1e4",
+    "line_endings": "lf"
+  }
+}

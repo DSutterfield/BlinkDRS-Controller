@@ -1,0 +1,16 @@
+import unittest
+from classify_rpc import classify
+class ClassificationTests(unittest.TestCase):
+ def setUp(self):
+  self.commit=dict(token='private-test',action='commit',started_utc=50.,utc=100.1,server_ok=True,server_status='accepted')
+  self.heartbeat=dict(token='private-test',action='heartbeat',started_utc=100.,utc=101.,server_error='Conflict',error=None)
+  self.proof=dict(status='accepted',catalog_id=1,accepted_at=99.8,heartbeat_started_utc=100.,heartbeat_returned_utc=101.)
+ def test_database_proven_overlap(self):
+  errors,races,bad=classify([self.commit,self.heartbeat],0,200,self.proof);self.assertEqual((len(errors),len(races),len(bad)),(1,1,0))
+ def test_other_token_is_not_excused(self):
+  self.commit['token']='other';self.assertEqual(len(classify([self.commit,self.heartbeat],0,200,self.proof)[2]),1)
+ def test_heartbeat_before_acceptance_is_not_excused(self):
+  self.proof['accepted_at']=100.5;self.assertEqual(len(classify([self.commit,self.heartbeat],0,200,self.proof)[2]),1)
+ def test_other_error_is_not_excused(self):
+  self.heartbeat['server_error']='Timeout';self.assertEqual(len(classify([self.commit,self.heartbeat],0,200,self.proof)[2]),1)
+if __name__=='__main__':unittest.main()

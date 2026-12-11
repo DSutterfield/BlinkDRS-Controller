@@ -1,0 +1,143 @@
+Broader Dell verification shadow -- December10,2026, diagnostic1.1.0
+
+Completed retrospective PRIVATE shadow of12accepted clips across five cameras.
+Production controller remains1.2.140. Pi retains ALL final acceptance and
+current recognition/scoring arithmetic. Dell remains three production analyzer
+workers. No production source, model, threshold, configuration or role is changed.
+
+Source membership hashes exact: True.
+Every nonfloating decision/value and rank order exact: True.
+Maximum absolute float difference: 1.3739009929736312e-15.
+Prepared hashes bitwise exact: 7/12; publication hashes exact: 7/12.
+Small numerical differences are reported explicitly. They are NOT a new
+acceptance tolerance; no shadow output is submitted to the live queue.
+This measures consistency with Pi, not accuracy against new human ground truth.
+
+Replay+preparation: Pi total1021.656s; loaded Dell total661.112s; aggregate saving35.29%.
+Median paired saving32.47%; Dell faster on12/12clips.
+Both use one CPU equivalent and original one-thread math. Pi reference runs
+use an owned new-claim pause after every in-flight analysis finishes. Dell
+shadow runs begin only after Pi releases that pause and three live leases
+are active; the original three models remain loaded throughout. This is
+normal concurrent production load, not a claim that all CPU cores stay saturated.
+
+Per case: clip, camera, source seconds, original proposed appearances,
+Pi replay+prep, Dell replay+prep, paired saving, all nonfloat decisions/order:
+43060 | Back Door | 0.038s | 1 | 31.716s | 25.484s | 19.65% | True
+43084 | Back Door | 3.140s | 3 | 52.800s | 37.688s | 28.62% | True
+43087 | Back Door | 2.971s | 2 | 41.515s | 30.156s | 27.36% | True
+43093 | Catio | 15.035s | 0 | 66.673s | 46.688s | 29.97% | True
+43097 | Water Bowl | 9.570s | 2 | 80.511s | 60.844s | 24.43% | True
+43104 | Front Door | 9.378s | 1 | 20.222s | 16.406s | 18.87% | True
+43101 | Catio | 15.044s | 1 | 104.641s | 68.063s | 34.96% | True
+43094 | Water Bowl | 15.035s | 6 | 133.880s | 77.781s | 41.90% | True
+43102 | Back Door | 15.035s | 4 | 122.649s | 73.063s | 40.43% | True
+43106 | Water Bowl | 15.035s | 18 | 144.040s | 87.735s | 39.09% | True
+43109 | Catio | 15.044s | 4 | 107.451s | 67.266s | 37.40% | True
+43111 | Picnic Table/Play Area | 15.035s | 19 | 115.560s | 69.938s | 39.48% | True
+
+Whole private case times, including fixture integrity and rollback-only
+publication/semantic capture, are reported separately from the two timed
+verifier functions. One-time snapshot, transfer and package sealing are excluded
+from both per-case measurements. This is not end-to-end live turnaround.
+  43060: Pi whole68.766s, Dell whole35.625s
+  43084: Pi whole70.953s, Dell whole49.110s
+  43087: Pi whole65.323s, Dell whole40.000s
+  43093: Pi whole84.003s, Dell whole56.703s
+  43097: Pi whole97.253s, Dell whole71.250s
+  43104: Pi whole39.075s, Dell whole26.594s
+  43101: Pi whole121.479s, Dell whole78.875s
+  43094: Pi whole149.458s, Dell whole87.609s
+  43102: Pi whole138.865s, Dell whole83.000s
+  43106: Pi whole160.183s, Dell whole98.047s
+  43109: Pi whole123.181s, Dell whole77.328s
+  43111: Pi whole131.277s, Dell whole79.969s
+
+Input provenance and scope:
+Five cameras: Back Door, Catio, Front Door, Water Bowl, Picnic Table/Play Area.
+Footage metadata spans0.038..15.044seconds, including no detections, Cat, Dog,
+Person, Unknown, mixed outputs,6-Cat and18/19-proposed-appearance clips.
+The2-frame short file has a1-frame route prefix; the9.570s file has a
+9.537s route prefix. Physical duration and route duration are kept separate.
+No source-health or usable-prefix guard was relaxed. Longer footage is untested.
+Original accepted packets/manifests/receipts were retained by existing helpers.
+Their large transfer video/reference copies are routinely cleaned. Video is
+copied from the original Pi archive and checked against the original SHA.
+Reference copies are reconstructed from a consistent frozen full catalog only
+when the exact original clip/reference contexts and pinned guard match.
+Their derived physical file SHA is rebound ONLY inside private replay; original
+packet-to-manifest binding is checked first. This is not permission to rebind
+a production manifest or revive an accepted/expired lease.
+The diagnostic exporter omitted detailed publication rows while retaining their
+native hashes and full prepared/recovered outputs. Publication-only capture
+was recovered from those hash-checked outputs, local group metadata and the
+unchanged frozen Dog epoch. Each capture must match its ENTIRE original native
+publication hash; all24captures passed. No scoring or pixels were rerun for
+this repair. Pi capture used a bounded light private unit; Windows capture ran
+on the laptop against actual Dell outputs and is NEVER a Dell timing trial.
+The initial collection error stayed private; normal claims had already resumed.
+Only own unconfirmed derived rows without human/sample ownership are removed
+from the PRIVATE gallery. All human data and full publication context remain
+exact. Every native replay and preparation checks context before/after; private
+publication runs inside a savepoint and rolls back, with own rows still absent.
+The original live catalog remains read-only to all shadow diagnostics.
+
+Resource protection and responsiveness:
+Private Pi reference unit: CPU100%,1536MiB,swap0,Nice19,IOWeight1. One private
+validator runs after the safe drain; no second heavy Pi validator is added.
+An independent controller/recording observer owns a75s watchdog. Timeout or
+priority failure stops only private work; ExecStopPost and exact-owner cleanup
+release only this test pause. Existing live work is never cancelled.
+Private Dell family: aggregate one logical CPU (rate1666/10000 on6cores),
+1536MiB, BelowNormal, kill-on-close including FFmpeg children. Native Job
+self-test passed before launch. Children wait for containment before imports.
+A renewable180s owner grant, case900s deadline and2h session bound stop only
+private work on loss of coordination. Free-memory guard is3GiB, above the
+production monitor2GiB threshold. Shared metadata readers allow atomic deletion/
+replacement so they do not interfere with the existing status recovery.
+Loaded Pi telemetry is read-only. Health/recording/memory or new production
+budget/aborted/failed-job warnings request stopping only the Dell shadow.
+Pi reference cgroup peak1180.8MiB (includes file cache); minimum host available5903.8MiB.
+Loaded Pi heavy-process peak RSS630.3MiB; minimum available5913.1MiB.
+Dell shadow Job peak641.2MiB; minimum Dell available7798.2MiB; observed OOM kills0.
+API p95/max milliseconds:
+  Pi reference health: 34.09/292.97, n=361
+  Pi reference liveview/status: 39.45/117.22, n=361
+  Pi reference liveview/recording: 53.54/70.67, n=361
+  Pi reference clips?limit=20: 180.93/348.22, n=361
+  Pi with loaded Dell shadow health: 17.03/317.56, n=81
+  Pi with loaded Dell shadow liveview/status: 11.97/43.80, n=81
+  Pi with loaded Dell shadow liveview/recording: 15.39/58.35, n=81
+  Pi with loaded Dell shadow clips?limit=20: 255.79/461.65, n=81
+  Dell-to-Pi LAN health: 31.00/63.00, n=210
+  Dell-to-Pi LAN liveview/status: 31.00/47.00, n=210
+  Dell-to-Pi LAN liveview/recording: 32.00/47.00, n=210
+  Dell-to-Pi LAN clips?limit=20: 218.00/438.00, n=210
+
+During the observed loaded window: 5live clips accepted in13.92minutes = 21.55/hour.
+This is descriptive for a different clip mix and pipeline phase, not proof of
+a capacity improvement or a guarantee that individual clips stay below10minutes.
+New live failed jobs0; database-busy warnings0; scoring retries0; loaded RPC errors1.
+Post-acceptance heartbeat conflicts1; unexplained RPC errors0.
+One heartbeat began after Pi accepted the SAME lease; its successful commit
+response overlapped that heartbeat, which correctly received Conflict. Pi
+acceptance/response timestamps are retained. No clip failed or was resubmitted.
+All12original accepted packet hashes remain exact; completed analysis work is
+retained. Four Pi services are healthy. Pi remains one thread; Dell three
+production workers, Torch/CV1, local ORTproposal2,8MiB pet cache; Pi RPCs1/1/1.
+All175Pi runtime files,172Dell core source pins and13paired Dell package
+hashes match unchanged deployment inventories. No permanent service restart,
+scheduler change, wrapper update, catalog reset or live packet submission.
+
+Decision and remaining qualification:
+The shadow test does NOT authorize live verification/acceptance migration.
+Frozen references/gallery do not exercise concurrent human edits, cache
+refresh, a distributed authenticated verifier role, tampering or fallback.
+The full1.8GB gallery was copied once for this diagnostic; shipping it per clip
+is not a viable production protocol. A future split needs bounded, revision-
+pinned inputs and efficient refresh. Keep current Pi identity/review math and
+freshness/final transaction guards while evaluating offloading pixel/motion work.
+Do not widen simultaneous heavy Pi validation or loosen numeric thresholds.
+Private fixtures/raw outputs stay outside Git. Sanitized comparisons, source
+and operational evidence are archived with this report; see the experiment
+README for staged replay prerequisites. The Dell test window can be closed.

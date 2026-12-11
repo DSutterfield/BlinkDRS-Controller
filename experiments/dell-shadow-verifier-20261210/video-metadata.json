@@ -1,0 +1,86 @@
+[
+  {
+    "catalog_id": 43060,
+    "fps": 52.63157894736842,
+    "frames": 2.0,
+    "video_duration_seconds": 0.038,
+    "route_duration_seconds": 0.019
+  },
+  {
+    "catalog_id": 43084,
+    "fps": 30.254777070063696,
+    "frames": 95.0,
+    "video_duration_seconds": 3.1399999999999997,
+    "route_duration_seconds": 3.1399999999999997
+  },
+  {
+    "catalog_id": 43087,
+    "fps": 30.292830696735106,
+    "frames": 90.0,
+    "video_duration_seconds": 2.971,
+    "route_duration_seconds": 2.971
+  },
+  {
+    "catalog_id": 43093,
+    "fps": 30.063185899567674,
+    "frames": 452.0,
+    "video_duration_seconds": 15.035,
+    "route_duration_seconds": 15.035
+  },
+  {
+    "catalog_id": 43097,
+    "fps": 30.094043887147336,
+    "frames": 288.0,
+    "video_duration_seconds": 9.57,
+    "route_duration_seconds": 9.536770833333334
+  },
+  {
+    "catalog_id": 43104,
+    "fps": 24.098955001066326,
+    "frames": 226.0,
+    "video_duration_seconds": 9.378,
+    "route_duration_seconds": 9.378
+  },
+  {
+    "catalog_id": 43101,
+    "fps": 30.04520074448285,
+    "frames": 452.0,
+    "video_duration_seconds": 15.043999999999999,
+    "route_duration_seconds": 15.043999999999999
+  },
+  {
+    "catalog_id": 43094,
+    "fps": 30.063185899567674,
+    "frames": 452.0,
+    "video_duration_seconds": 15.035,
+    "route_duration_seconds": 15.035
+  },
+  {
+    "catalog_id": 43102,
+    "fps": 30.063185899567674,
+    "frames": 452.0,
+    "video_duration_seconds": 15.035,
+    "route_duration_seconds": 15.035
+  },
+  {
+    "catalog_id": 43106,
+    "fps": 30.063185899567674,
+    "frames": 452.0,
+    "video_duration_seconds": 15.035,
+    "route_duration_seconds": 15.035
+  },
+  {
+    "catalog_id": 43109,
+    "fps": 30.04520074448285,
+    "frames": 452.0,
+    "video_duration_seconds": 15.043999999999999,
+    "route_duration_seconds": 15.043999999999999
+  },
+  {
+    "catalog_id": 43111,
+    "fps": 30.063185899567674,
+    "frames": 452.0,
+    "video_duration_seconds": 15.035,
+    "route_duration_seconds": 15.035
+  }
+]

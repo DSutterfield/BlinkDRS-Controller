@@ -1,0 +1,760 @@
+{
+  "test_completed": true,
+  "production_checks_passed": true,
+  "pi_final_acceptance_unchanged": true,
+  "mode": "retrospective_private_shadow",
+  "cases": [
+    {
+      "catalog_id": 43060,
+      "pi_seconds": 31.7155507519783,
+      "dell_seconds": 25.48399999999674,
+      "source_membership_exact": true,
+      "prepared_hash_exact": false,
+      "publication_hash_exact": false,
+      "publication_semantics_pending": false,
+      "all_nonfloating_values_and_order_exact": true,
+      "maximum_absolute_difference": 1.3739009929736312e-15,
+      "comparisons": {
+        "recovered": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        },
+        "prepared": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 18,
+          "maximum_absolute_difference": 1.3739009929736312e-15
+        },
+        "publication": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 3,
+          "maximum_absolute_difference": 6.661338147750939e-16
+        }
+      },
+      "camera": "Back Door",
+      "observations": 1,
+      "pi_total_seconds": 68.76584168800036,
+      "dell_total_seconds": 35.625,
+      "pi_recovered_count": 1,
+      "dell_recovered_count": 1,
+      "improvement_percent": 19.648250161926818
+    },
+    {
+      "catalog_id": 43084,
+      "pi_seconds": 52.79956939001568,
+      "dell_seconds": 37.687999999994645,
+      "source_membership_exact": true,
+      "prepared_hash_exact": false,
+      "publication_hash_exact": false,
+      "publication_semantics_pending": false,
+      "all_nonfloating_values_and_order_exact": true,
+      "maximum_absolute_difference": 6.661338147750939e-16,
+      "comparisons": {
+        "recovered": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        },
+        "prepared": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 61,
+          "maximum_absolute_difference": 6.661338147750939e-16
+        },
+        "publication": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 6,
+          "maximum_absolute_difference": 6.661338147750939e-16
+        }
+      },
+      "camera": "Back Door",
+      "observations": 3,
+      "pi_total_seconds": 70.95321927499026,
+      "dell_total_seconds": 49.110000000015134,
+      "pi_recovered_count": 3,
+      "dell_recovered_count": 3,
+      "improvement_percent": 28.62062998733207
+    },
+    {
+      "catalog_id": 43087,
+      "pi_seconds": 41.51498971998808,
+      "dell_seconds": 30.155999999988126,
+      "source_membership_exact": true,
+      "prepared_hash_exact": true,
+      "publication_hash_exact": true,
+      "publication_semantics_pending": false,
+      "all_nonfloating_values_and_order_exact": true,
+      "maximum_absolute_difference": 0,
+      "comparisons": {
+        "recovered": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        },
+        "prepared": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        },
+        "publication": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        }
+      },
+      "camera": "Back Door",
+      "observations": 2,
+      "pi_total_seconds": 65.32315447198926,
+      "dell_total_seconds": 40.0,
+      "pi_recovered_count": 2,
+      "dell_recovered_count": 2,
+      "improvement_percent": 27.36117676197082
+    },
+    {
+      "catalog_id": 43093,
+      "pi_seconds": 66.67304899200099,
+      "dell_seconds": 46.687999999994645,
+      "source_membership_exact": true,
+      "prepared_hash_exact": true,
+      "publication_hash_exact": true,
+      "publication_semantics_pending": false,
+      "all_nonfloating_values_and_order_exact": true,
+      "maximum_absolute_difference": 0,
+      "comparisons": {
+        "recovered": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        },
+        "prepared": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        },
+        "publication": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        }
+      },
+      "camera": "Catio",
+      "observations": 0,
+      "pi_total_seconds": 84.00280811500852,
+      "dell_total_seconds": 56.70299999997951,
+      "pi_recovered_count": 0,
+      "dell_recovered_count": 0,
+      "improvement_percent": 29.974703863331676
+    },
+    {
+      "catalog_id": 43097,
+      "pi_seconds": 80.5107000930293,
+      "dell_seconds": 60.84399999998277,
+      "source_membership_exact": true,
+      "prepared_hash_exact": false,
+      "publication_hash_exact": false,
+      "publication_semantics_pending": false,
+      "all_nonfloating_values_and_order_exact": true,
+      "maximum_absolute_difference": 1.0824674490095276e-15,
+      "comparisons": {
+        "recovered": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        },
+        "prepared": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 21,
+          "maximum_absolute_difference": 1.0824674490095276e-15
+        },
+        "publication": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 3,
+          "maximum_absolute_difference": 4.440892098500626e-16
+        }
+      },
+      "camera": "Water Bowl",
+      "observations": 2,
+      "pi_total_seconds": 97.25264118600171,
+      "dell_total_seconds": 71.25,
+      "pi_recovered_count": 2,
+      "dell_recovered_count": 2,
+      "improvement_percent": 24.427436440525117
+    },
+    {
+      "catalog_id": 43104,
+      "pi_seconds": 20.22185004298808,
+      "dell_seconds": 16.40600000001723,
+      "source_membership_exact": true,
+      "prepared_hash_exact": true,
+      "publication_hash_exact": true,
+      "publication_semantics_pending": false,
+      "all_nonfloating_values_and_order_exact": true,
+      "maximum_absolute_difference": 0,
+      "comparisons": {
+        "recovered": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        },
+        "prepared": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        },
+        "publication": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        }
+      },
+      "camera": "Front Door",
+      "observations": 1,
+      "pi_total_seconds": 39.07466269301949,
+      "dell_total_seconds": 26.59399999998277,
+      "pi_recovered_count": 1,
+      "dell_recovered_count": 1,
+      "improvement_percent": 18.869935415696528
+    },
+    {
+      "catalog_id": 43101,
+      "pi_seconds": 104.64086515401141,
+      "dell_seconds": 68.06299999999464,
+      "source_membership_exact": true,
+      "prepared_hash_exact": true,
+      "publication_hash_exact": true,
+      "publication_semantics_pending": false,
+      "all_nonfloating_values_and_order_exact": true,
+      "maximum_absolute_difference": 0,
+      "comparisons": {
+        "recovered": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        },
+        "prepared": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        },
+        "publication": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        }
+      },
+      "camera": "Catio",
+      "observations": 1,
+      "pi_total_seconds": 121.47874742301065,
+      "dell_total_seconds": 78.875,
+      "pi_recovered_count": 1,
+      "dell_recovered_count": 1,
+      "improvement_percent": 34.95562187887219
+    },
+    {
+      "catalog_id": 43094,
+      "pi_seconds": 133.87963252398185,
+      "dell_seconds": 77.78099999998813,
+      "source_membership_exact": true,
+      "prepared_hash_exact": true,
+      "publication_hash_exact": true,
+      "publication_semantics_pending": false,
+      "all_nonfloating_values_and_order_exact": true,
+      "maximum_absolute_difference": 0,
+      "comparisons": {
+        "recovered": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        },
+        "prepared": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        },
+        "publication": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        }
+      },
+      "camera": "Water Bowl",
+      "observations": 6,
+      "pi_total_seconds": 149.45770430998527,
+      "dell_total_seconds": 87.60899999999674,
+      "pi_recovered_count": 6,
+      "dell_recovered_count": 6,
+      "improvement_percent": 41.90229048764739
+    },
+    {
+      "catalog_id": 43102,
+      "pi_seconds": 122.64914506400237,
+      "dell_seconds": 73.06299999999464,
+      "source_membership_exact": true,
+      "prepared_hash_exact": false,
+      "publication_hash_exact": false,
+      "publication_semantics_pending": false,
+      "all_nonfloating_values_and_order_exact": true,
+      "maximum_absolute_difference": 1.214306433183765e-15,
+      "comparisons": {
+        "recovered": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        },
+        "prepared": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 18,
+          "maximum_absolute_difference": 1.214306433183765e-15
+        },
+        "publication": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 3,
+          "maximum_absolute_difference": 8.881784197001252e-16
+        }
+      },
+      "camera": "Back Door",
+      "observations": 4,
+      "pi_total_seconds": 138.864738586999,
+      "dell_total_seconds": 83.0,
+      "pi_recovered_count": 4,
+      "dell_recovered_count": 4,
+      "improvement_percent": 40.42926270552643
+    },
+    {
+      "catalog_id": 43106,
+      "pi_seconds": 144.03989820199786,
+      "dell_seconds": 87.73499999998603,
+      "source_membership_exact": true,
+      "prepared_hash_exact": false,
+      "publication_hash_exact": false,
+      "publication_semantics_pending": false,
+      "all_nonfloating_values_and_order_exact": true,
+      "maximum_absolute_difference": 4.440892098500626e-16,
+      "comparisons": {
+        "recovered": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        },
+        "prepared": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 21,
+          "maximum_absolute_difference": 4.440892098500626e-16
+        },
+        "publication": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 3,
+          "maximum_absolute_difference": 3.885780586188048e-16
+        }
+      },
+      "camera": "Water Bowl",
+      "observations": 18,
+      "pi_total_seconds": 160.1834023570118,
+      "dell_total_seconds": 98.04699999999139,
+      "pi_recovered_count": 18,
+      "dell_recovered_count": 18,
+      "improvement_percent": 39.089793109303145
+    },
+    {
+      "catalog_id": 43109,
+      "pi_seconds": 107.45088013200439,
+      "dell_seconds": 67.26600000000326,
+      "source_membership_exact": true,
+      "prepared_hash_exact": true,
+      "publication_hash_exact": true,
+      "publication_semantics_pending": false,
+      "all_nonfloating_values_and_order_exact": true,
+      "maximum_absolute_difference": 0,
+      "comparisons": {
+        "recovered": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        },
+        "prepared": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        },
+        "publication": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        }
+      },
+      "camera": "Catio",
+      "observations": 4,
+      "pi_total_seconds": 123.18134868700872,
+      "dell_total_seconds": 77.32799999997951,
+      "pi_recovered_count": 4,
+      "dell_recovered_count": 4,
+      "improvement_percent": 37.398372244725806
+    },
+    {
+      "catalog_id": 43111,
+      "pi_seconds": 115.55987862800248,
+      "dell_seconds": 69.93799999999464,
+      "source_membership_exact": true,
+      "prepared_hash_exact": true,
+      "publication_hash_exact": true,
+      "publication_semantics_pending": false,
+      "all_nonfloating_values_and_order_exact": true,
+      "maximum_absolute_difference": 0,
+      "comparisons": {
+        "recovered": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        },
+        "prepared": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        },
+        "publication": {
+          "all_nonfloating_values_and_order_exact": true,
+          "categorical_difference_count": 0,
+          "numeric_difference_count": 0,
+          "maximum_absolute_difference": 0
+        }
+      },
+      "camera": "Picnic Table/Play Area",
+      "observations": 19,
+      "pi_total_seconds": 131.27747300401097,
+      "dell_total_seconds": 79.96900000001187,
+      "pi_recovered_count": 19,
+      "dell_recovered_count": 19,
+      "improvement_percent": 39.47899493289424
+    }
+  ],
+  "all_source_membership_exact": true,
+  "all_nonfloating_values_and_rank_order_exact": true,
+  "maximum_float_difference": 1.3739009929736312e-15,
+  "exact_prepared_cases": 7,
+  "exact_publication_cases": 7,
+  "sum_pi_seconds": 1021.6560086940008,
+  "sum_dell_seconds": 661.1119999999355,
+  "median_paired_improvement_percent": 32.46516287110194,
+  "pi_reference_api_ms": {
+    "health": {
+      "count": 361,
+      "median": 5.583491001743823,
+      "p95": 34.094464004738256,
+      "maximum": 292.97415699693374
+    },
+    "liveview/status": {
+      "count": 361,
+      "median": 4.8375110200140625,
+      "p95": 39.4504799915012,
+      "maximum": 117.22349101910368
+    },
+    "liveview/recording": {
+      "count": 361,
+      "median": 4.897344013443217,
+      "p95": 53.53595400811173,
+      "maximum": 70.66548097645864
+    },
+    "clips?limit=20": {
+      "count": 361,
+      "median": 94.11622199695557,
+      "p95": 180.930410977453,
+      "maximum": 348.2197920093313
+    }
+  },
+  "loaded_pi_api_ms": {
+    "health": {
+      "count": 81,
+      "median": 6.6000649821944535,
+      "p95": 17.034254007739946,
+      "maximum": 317.5611130136531
+    },
+    "liveview/status": {
+      "count": 81,
+      "median": 4.526122997049242,
+      "p95": 11.968741018790752,
+      "maximum": 43.79508399870247
+    },
+    "liveview/recording": {
+      "count": 81,
+      "median": 4.826085001695901,
+      "p95": 15.385550999781117,
+      "maximum": 58.35283000487834
+    },
+    "clips?limit=20": {
+      "count": 81,
+      "median": 100.17830898868851,
+      "p95": 255.79459400614724,
+      "maximum": 461.64762700209394
+    }
+  },
+  "dell_lan_api_ms": {
+    "health": {
+      "count": 210,
+      "median": 15.499999994062819,
+      "p95": 31.000000017229468,
+      "maximum": 62.999999994644895
+    },
+    "liveview/status": {
+      "count": 210,
+      "median": 15.000000013969839,
+      "p95": 31.000000017229468,
+      "maximum": 46.999999991385266
+    },
+    "liveview/recording": {
+      "count": 210,
+      "median": 15.000000013969839,
+      "p95": 32.00000000651926,
+      "maximum": 46.999999991385266
+    },
+    "clips?limit=20": {
+      "count": 210,
+      "median": 108.99999999674037,
+      "p95": 217.99999999348074,
+      "maximum": 437.9999999946449
+    }
+  },
+  "pi_reference_cgroup_peak_mib": 1180.84765625,
+  "pi_reference_min_available_mib": 5903.8203125,
+  "loaded_pi_heavy_peak_rss_mib": 630.3359375,
+  "loaded_pi_min_available_mib": 5913.09375,
+  "dell_private_job_peak_mib": 641.203125,
+  "dell_min_available_mib": 7798.15234375,
+  "oom_kills": 0,
+  "rpc_errors": [
+    {
+      "utc": 1796952886.289584,
+      "started_utc": 1796952884.9006667,
+      "action": "heartbeat",
+      "catalog_id": 43128,
+      "error": null,
+      "server_error": "Conflict",
+      "classification": "same-lease heartbeat started after database acceptance; commit response overlapped",
+      "accepted_commit_returned_utc": 1796952884.9720914,
+      "database_accepted_at": 1796952884.5186594
+    }
+  ],
+  "post_acceptance_heartbeat_conflicts": [
+    {
+      "utc": 1796952886.289584,
+      "started_utc": 1796952884.9006667,
+      "action": "heartbeat",
+      "catalog_id": 43128,
+      "error": null,
+      "server_error": "Conflict",
+      "classification": "same-lease heartbeat started after database acceptance; commit response overlapped",
+      "accepted_commit_returned_utc": 1796952884.9720914,
+      "database_accepted_at": 1796952884.5186594
+    }
+  ],
+  "unexplained_rpc_errors": [],
+  "postflight": {
+    "utc": 1796953377.165891,
+    "api": {
+      "health": {
+        "milliseconds": 40.92090000631288,
+        "status": "ok"
+      },
+      "about": {
+        "milliseconds": 4.17514200671576,
+        "version": "1.2.140",
+        "date_updated": "2026-12-10"
+      },
+      "liveview/status": {
+        "milliseconds": 3.432383993640542,
+        "active": false
+      },
+      "liveview/recording": {
+        "milliseconds": 3.1271800107788295,
+        "state": "idle"
+      },
+      "clips?limit=20": {
+        "milliseconds": 95.66096501657739
+      }
+    },
+    "retained_clips": [
+      {
+        "catalog_id": 43060,
+        "accepted_packet_exact": true,
+        "current_job_state": "done"
+      },
+      {
+        "catalog_id": 43084,
+        "accepted_packet_exact": true,
+        "current_job_state": "done"
+      },
+      {
+        "catalog_id": 43087,
+        "accepted_packet_exact": true,
+        "current_job_state": "done"
+      },
+      {
+        "catalog_id": 43093,
+        "accepted_packet_exact": true,
+        "current_job_state": "done"
+      },
+      {
+        "catalog_id": 43097,
+        "accepted_packet_exact": true,
+        "current_job_state": "done"
+      },
+      {
+        "catalog_id": 43104,
+        "accepted_packet_exact": true,
+        "current_job_state": "done"
+      },
+      {
+        "catalog_id": 43101,
+        "accepted_packet_exact": true,
+        "current_job_state": "done"
+      },
+      {
+        "catalog_id": 43094,
+        "accepted_packet_exact": true,
+        "current_job_state": "done"
+      },
+      {
+        "catalog_id": 43102,
+        "accepted_packet_exact": true,
+        "current_job_state": "done"
+      },
+      {
+        "catalog_id": 43106,
+        "accepted_packet_exact": true,
+        "current_job_state": "done"
+      },
+      {
+        "catalog_id": 43109,
+        "accepted_packet_exact": true,
+        "current_job_state": "done"
+      },
+      {
+        "catalog_id": 43111,
+        "accepted_packet_exact": true,
+        "current_job_state": "done"
+      }
+    ],
+    "new_failed_jobs": [],
+    "accepted_during_shadow": [
+      {
+        "catalog_id": 43126,
+        "accepted_at": 1796952585.802433
+      },
+      {
+        "catalog_id": 43127,
+        "accepted_at": 1796952689.6368742
+      },
+      {
+        "catalog_id": 43128,
+        "accepted_at": 1796952884.5186594
+      },
+      {
+        "catalog_id": 43129,
+        "accepted_at": 1796953060.7983615
+      },
+      {
+        "catalog_id": 43130,
+        "accepted_at": 1796953194.377348
+      }
+    ],
+    "active": [
+      {
+        "catalog_id": 43133,
+        "owner": "DRS01_SVR-slot-3"
+      },
+      {
+        "catalog_id": 43132,
+        "owner": "DRS01_SVR-slot-2"
+      }
+    ],
+    "loaded_window": {
+      "start_utc": 1796952521.8187318,
+      "end_utc": 1796953357.1373074,
+      "seconds": 835.3185756206512
+    },
+    "observed_accepted_clips_hour": 21.548664815248234,
+    "database_busy_warnings": 0,
+    "scoring_retries": 0,
+    "kernel_oom_events": 0,
+    "standby_model_process_started": false,
+    "services": {
+      "blink-dvr": {
+        "MainPID": "479476",
+        "ActiveState": "active"
+      },
+      "blink-identity": {
+        "MainPID": "1095",
+        "ActiveState": "active"
+      },
+      "blink-pi-standby": {
+        "MainPID": "479471",
+        "ActiveState": "active"
+      },
+      "smbd": {
+        "MainPID": "1143",
+        "ActiveState": "active"
+      }
+    },
+    "production_source_unchanged": true,
+    "pi_source_files": 175,
+    "helper_pins": 172,
+    "pi_threads": 1,
+    "dell_workers": 3,
+    "claims_paused": false,
+    "pi_final_acceptance_unchanged": true,
+    "passed": true
+  },
+  "dell": {
+    "workers": 3,
+    "torch_cv_threads": 1,
+    "proposal_threads": 2,
+    "monitor_pid": 12216,
+    "helper_pid": 9476,
+    "source_pins": 172,
+    "package_hashes": 13
+  },
+  "source_or_production_configuration_changed": false,
+  "ready_for_live_authority_migration": false,
+  "limitations": [
+    "This compares consistency with the existing Pi pipeline, not independently human-labelled recognition accuracy.",
+    "Frozen gallery and reference pools; live human-review/freshness/malicious-input/fallback distributed-role tests remain separate prerequisites.",
+    "Original accepted transfer copies are routinely cleaned. Reconstructed private references match the exact original logical pool/guard; their physical SHA is explicitly rebound only inside this private replay. Original packet and video hashes remain exact.",
+    "Replay+preparation timings exclude one-time snapshot/copy/sealing, fixture verification and rollback-only publication/capture. Whole private-case times are also reported.",
+    "Pi reference runs use an owned safe claim drain; loaded Dell runs occur alongside three production workers. No private result is submitted live.",
+    "Available footage spans approximately0.038..15.044seconds and five cameras; longer footage and other model/gallery versions are untested.",
+    "Observed live accepted/hour is descriptive for this clip mix and pipeline phase, not a controlled capacity comparison."
+  ]
+}
