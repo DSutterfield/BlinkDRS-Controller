@@ -1,0 +1,274 @@
+{
+  "baseline": {
+    "count": 22,
+    "carry_in_count": 3,
+    "median": {
+      "full": 363.38565266132355,
+      "claim_service": 29.39100000000326,
+      "dell_transfer": 206.90553390979767,
+      "pi_gate": 5.4764999999897555,
+      "pi_service": 89.55449999999837
+    },
+    "mean": {
+      "full": 372.36277695135635,
+      "claim_service": 30.25513636363559,
+      "dell_transfer": 204.71051858771932,
+      "pi_gate": 36.10368181817996,
+      "pi_service": 96.31749999999937
+    },
+    "rows": [
+      {
+        "catalog_id": 43048,
+        "full": 400.1582055091858,
+        "claim_service": 40.32799999997951,
+        "dell_transfer": 249.65476322174072,
+        "pi_gate": 0.0,
+        "pi_service": 110.1710000000021
+      },
+      {
+        "catalog_id": 43049,
+        "full": 561.2468008995056,
+        "claim_service": 26.610000000015134,
+        "dell_transfer": 317.5329587459564,
+        "pi_gate": 15.687000000005355,
+        "pi_service": 162.35999999998603
+      },
+      {
+        "catalog_id": 43050,
+        "full": 708.3678758144379,
+        "claim_service": 27.07799999997951,
+        "dell_transfer": 319.6197097301483,
+        "pi_gate": 148.875,
+        "pi_service": 148.31200000000536
+      },
+      {
+        "catalog_id": 43051,
+        "full": 387.70421409606934,
+        "claim_service": 31.625,
+        "dell_transfer": 190.1216151714325,
+        "pi_gate": 87.90599999998813,
+        "pi_service": 78.03200000000652
+      },
+      {
+        "catalog_id": 43052,
+        "full": 324.56472301483154,
+        "claim_service": 36.671999999991385,
+        "dell_transfer": 190.86561226844788,
+        "pi_gate": 0.0,
+        "pi_service": 96.95300000000861
+      },
+      {
+        "catalog_id": 43053,
+        "full": 472.3000166416168,
+        "claim_service": 31.062999999994645,
+        "dell_transfer": 270.2884724140167,
+        "pi_gate": 0.0,
+        "pi_service": 170.92199999999139
+      },
+      {
+        "catalog_id": 43054,
+        "full": 560.9008820056915,
+        "claim_service": 27.203999999997905,
+        "dell_transfer": 362.3534653186798,
+        "pi_gate": 4.75,
+        "pi_service": 166.57800000000861
+      },
+      {
+        "catalog_id": 43055,
+        "full": 610.1926000118256,
+        "claim_service": 27.094000000011874,
+        "dell_transfer": 283.12141585350037,
+        "pi_gate": 151.625,
+        "pi_service": 148.32800000000861
+      },
+      {
+        "catalog_id": 43057,
+        "full": 196.5817732810974,
+        "claim_service": 27.28100000001723,
+        "dell_transfer": 80.86668181419373,
+        "pi_gate": 37.96899999998277,
+        "pi_service": 50.453000000008615
+      },
+      {
+        "catalog_id": 43056,
+        "full": 531.110435962677,
+        "claim_service": 30.85999999998603,
+        "dell_transfer": 258.6023573875427,
+        "pi_gate": 74.75,
+        "pi_service": 166.89100000000326
+      },
+      {
+        "catalog_id": 43060,
+        "full": 124.1370587348938,
+        "claim_service": 40.01500000001397,
+        "dell_transfer": 44.362290143966675,
+        "pi_gate": 0.0,
+        "pi_service": 39.75
+      },
+      {
+        "catalog_id": 43059,
+        "full": 381.3127701282501,
+        "claim_service": 31.51600000000326,
+        "dell_transfer": 248.28772115707397,
+        "pi_gate": 12.0,
+        "pi_service": 89.5
+      },
+      {
+        "catalog_id": 43058,
+        "full": 606.0494015216827,
+        "claim_service": 29.375,
+        "dell_transfer": 278.8258867263794,
+        "pi_gate": 122.90599999998813,
+        "pi_service": 174.92199999999139
+      },
+      {
+        "catalog_id": 43061,
+        "full": 319.3459770679474,
+        "claim_service": 27.45299999997951,
+        "dell_transfer": 118.55073285102844,
+        "pi_gate": 117.90599999998813,
+        "pi_service": 55.421999999991385
+      },
+      {
+        "catalog_id": 43062,
+        "full": 356.8679645061493,
+        "claim_service": 28.171999999991385,
+        "dell_transfer": 222.94545555114746,
+        "pi_gate": 0.0,
+        "pi_service": 105.73499999998603
+      },
+      {
+        "catalog_id": 43063,
+        "full": 215.72747898101807,
+        "claim_service": 29.40700000000652,
+        "dell_transfer": 126.96774411201477,
+        "pi_gate": 1.2820000000065193,
+        "pi_service": 58.078000000008615
+      },
+      {
+        "catalog_id": 43064,
+        "full": 241.5167956352234,
+        "claim_service": 27.359000000025844,
+        "dell_transfer": 146.52368640899658,
+        "pi_gate": 12.422000000020489,
+        "pi_service": 55.20299999997951
+      },
+      {
+        "catalog_id": 43065,
+        "full": 211.6539750099182,
+        "claim_service": 29.562999999994645,
+        "dell_transfer": 143.97466039657593,
+        "pi_gate": 0.0,
+        "pi_service": 38.125
+      },
+      {
+        "catalog_id": 43066,
+        "full": 179.90398240089417,
+        "claim_service": 28.780999999988126,
+        "dell_transfer": 118.77600717544556,
+        "pi_gate": 6.202999999979511,
+        "pi_service": 26.14100000000326
+      },
+      {
+        "catalog_id": 43067,
+        "full": 191.8743600845337,
+        "claim_service": 29.546999999991385,
+        "dell_transfer": 130.10679960250854,
+        "pi_gate": 0.0,
+        "pi_service": 32.20299999997951
+      },
+      {
+        "catalog_id": 43068,
+        "full": 240.56046080589294,
+        "claim_service": 31.735000000015134,
+        "dell_transfer": 153.51241207122803,
+        "pi_gate": 0.0,
+        "pi_service": 55.29700000002049
+      },
+      {
+        "catalog_id": 43069,
+        "full": 369.9033408164978,
+        "claim_service": 26.875,
+        "dell_transfer": 247.7709608078003,
+        "pi_gate": 0.0,
+        "pi_service": 89.60899999999674
+      }
+    ]
+  },
+  "pilot": {
+    "count": 7,
+    "carry_in_count": 0,
+    "median": {
+      "full": 374.61099123954773,
+      "claim_service": 25.23399999999674,
+      "dell_transfer": 238.08391618728638,
+      "pi_gate": 24.09299999999348,
+      "pi_service": 92.51600000000326
+    },
+    "mean": {
+      "full": 408.36174004418507,
+      "claim_service": 25.473142857139464,
+      "dell_transfer": 236.71294842447554,
+      "pi_gate": 34.93285714286113,
+      "pi_service": 107.86157142856973
+    },
+    "rows": [
+      {
+        "catalog_id": 43095,
+        "full": 374.61099123954773,
+        "claim_service": 25.171999999991385,
+        "dell_transfer": 243.81958603858948,
+        "pi_gate": 0.0,
+        "pi_service": 82.04699999999139
+      },
+      {
+        "catalog_id": 43096,
+        "full": 393.3832631111145,
+        "claim_service": 25.23399999999674,
+        "dell_transfer": 251.52907133102417,
+        "pi_gate": 24.09299999999348,
+        "pi_service": 92.51600000000326
+      },
+      {
+        "catalog_id": 43094,
+        "full": 612.6122939586639,
+        "claim_service": 24.828000000008615,
+        "dell_transfer": 287.9784879684448,
+        "pi_gate": 155.61000000001513,
+        "pi_service": 144.18700000000536
+      },
+      {
+        "catalog_id": 43097,
+        "full": 352.78097581863403,
+        "claim_service": 26.57799999997951,
+        "dell_transfer": 234.66241097450256,
+        "pi_gate": 0.0,
+        "pi_service": 91.5460000000021
+      },
+      {
+        "catalog_id": 43098,
+        "full": 321.1511073112488,
+        "claim_service": 26.25,
+        "dell_transfer": 199.89986395835876,
+        "pi_gate": 34.062000000005355,
+        "pi_service": 60.921999999991385
+      },
+      {
+        "catalog_id": 43099,
+        "full": 434.42453837394714,
+        "claim_service": 25.375,
+        "dell_transfer": 238.08391618728638,
+        "pi_gate": 0.0,
+        "pi_service": 170.93799999999464
+      },
+      {
+        "catalog_id": 43101,
+        "full": 369.5690104961395,
+        "claim_service": 24.875,
+        "dell_transfer": 201.01730251312256,
+        "pi_gate": 30.76500000001397,
+        "pi_service": 112.875
+      }
+    ]
+  }
+}

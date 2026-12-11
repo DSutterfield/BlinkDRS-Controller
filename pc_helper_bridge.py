@@ -1,4 +1,4 @@
-"""Controller bridge 1.2.139, 2026-12-09: trusted validation-cache switch."""
+"""Controller bridge 1.2.140, 2026-12-10: trusted bounded reference-copy switch."""
 import argparse,json,sys,re,os,shutil
 from pathlib import Path
 from pc_helper_queue import Coordinator,path_in,ReferenceChanged,ScoringDeferred
@@ -47,6 +47,9 @@ def dispatch(root,request):
     prepared_scoring=config.get('prepared_identity_scoring',False) if live else False
     if type(prepared_scoring)is not bool:raise ValueError('Invalid server prepared scoring setting')
     os.environ['BLINK_PREPARED_IDENTITY_SCORING']='1'if prepared_scoring else'0'
+    bounded=config.get('bounded_reference_export',False) if live else False
+    if type(bounded)is not bool:raise ValueError('Invalid server bounded reference setting')
+    os.environ['BLINK_BOUNDED_TYPE_EXPORT']='1'if bounded else'0'
     audit=config.get('validation_cache_audit_directory','') if live else ''
     if not isinstance(audit,str):raise ValueError('Invalid validation cache audit setting')
     os.environ['BLINK_ROUTE_VALIDATION_CACHE_AUDIT_DIR']=audit

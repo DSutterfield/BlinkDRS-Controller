@@ -1,0 +1,225 @@
+{
+  "utc": 1796947370.7560651,
+  "api": {
+    "health": {
+      "milliseconds": 111.0764630138874,
+      "status": "ok"
+    },
+    "about": {
+      "milliseconds": 9.246872999938205,
+      "version": "1.2.140",
+      "date_updated": "2026-12-10"
+    },
+    "liveview/status": {
+      "milliseconds": 29.374876990914345,
+      "active": false
+    },
+    "liveview/recording": {
+      "milliseconds": 13.553717988543212,
+      "state": "idle"
+    },
+    "clips?limit=20": {
+      "milliseconds": 126.14491899148561
+    }
+  },
+  "settings": {
+    "bounded_reference_export": true,
+    "prepared_scoring": true,
+    "frame_cache_mb": 128,
+    "pi_threads": 1,
+    "dell_workers": 3,
+    "pins": 172
+  },
+  "standby_policy_other_fields_preserved": true,
+  "accepted": [
+    {
+      "catalog_id": 43095,
+      "accepted_at": 1796946550.2909858
+    },
+    {
+      "catalog_id": 43096,
+      "accepted_at": 1796946642.827885
+    },
+    {
+      "catalog_id": 43094,
+      "accepted_at": 1796946787.018772
+    },
+    {
+      "catalog_id": 43097,
+      "accepted_at": 1796946903.9305456
+    },
+    {
+      "catalog_id": 43098,
+      "accepted_at": 1796946964.7596219
+    },
+    {
+      "catalog_id": 43099,
+      "accepted_at": 1796947222.667392
+    },
+    {
+      "catalog_id": 43101,
+      "accepted_at": 1796947335.5496478
+    }
+  ],
+  "accepted_clips_hour": 21.0,
+  "baseline": {
+    "start_utc": 1796938000,
+    "end_utc": 1796940700,
+    "accepted": [
+      {
+        "catalog_id": 43048,
+        "accepted_at": 1796938149.5209806
+      },
+      {
+        "catalog_id": 43049,
+        "accepted_at": 1796938312.0877972
+      },
+      {
+        "catalog_id": 43050,
+        "accepted_at": 1796938460.4002373
+      },
+      {
+        "catalog_id": 43051,
+        "accepted_at": 1796938538.4076228
+      },
+      {
+        "catalog_id": 43052,
+        "accepted_at": 1796938637.8668637
+      },
+      {
+        "catalog_id": 43053,
+        "accepted_at": 1796938934.028258
+      },
+      {
+        "catalog_id": 43054,
+        "accepted_at": 1796939100.6150668
+      },
+      {
+        "catalog_id": 43055,
+        "accepted_at": 1796939248.843393
+      },
+      {
+        "catalog_id": 43057,
+        "accepted_at": 1796939299.448788
+      },
+      {
+        "catalog_id": 43056,
+        "accepted_at": 1796939466.24112
+      },
+      {
+        "catalog_id": 43060,
+        "accepted_at": 1796939591.851892
+      },
+      {
+        "catalog_id": 43059,
+        "accepted_at": 1796939681.296124
+      },
+      {
+        "catalog_id": 43058,
+        "accepted_at": 1796939856.2665443
+      },
+      {
+        "catalog_id": 43061,
+        "accepted_at": 1796939911.7305613
+      },
+      {
+        "catalog_id": 43062,
+        "accepted_at": 1796940040.788489
+      },
+      {
+        "catalog_id": 43063,
+        "accepted_at": 1796940098.9222882
+      },
+      {
+        "catalog_id": 43064,
+        "accepted_at": 1796940154.10315
+      },
+      {
+        "catalog_id": 43065,
+        "accepted_at": 1796940253.478313
+      },
+      {
+        "catalog_id": 43066,
+        "accepted_at": 1796940279.548802
+      },
+      {
+        "catalog_id": 43067,
+        "accepted_at": 1796940346.6887805
+      },
+      {
+        "catalog_id": 43068,
+        "accepted_at": 1796940494.5984442
+      },
+      {
+        "catalog_id": 43069,
+        "accepted_at": 1796940649.9006145
+      }
+    ],
+    "accepted_clips_hour": 29.333333333333332
+  },
+  "failed_jobs": [],
+  "retained_original_clips": [
+    {
+      "catalog_id": 43027,
+      "accepted": true,
+      "packet_sha_exact": true
+    },
+    {
+      "catalog_id": 43028,
+      "accepted": true,
+      "packet_sha_exact": true
+    }
+  ],
+  "drained_clips": [
+    {
+      "catalog_id": 43091,
+      "status": "accepted",
+      "state": "done"
+    },
+    {
+      "catalog_id": 43092,
+      "status": "accepted",
+      "state": "done"
+    },
+    {
+      "catalog_id": 43093,
+      "status": "accepted",
+      "state": "done"
+    }
+  ],
+  "active": [
+    {
+      "catalog_id": 43102,
+      "owner": "DRS01_SVR-slot-1"
+    },
+    {
+      "catalog_id": 43103,
+      "owner": "DRS01_SVR-slot-2"
+    },
+    {
+      "catalog_id": 43100,
+      "owner": "DRS01_SVR-slot-3"
+    }
+  ],
+  "services": {
+    "blink-dvr": {
+      "MainPID": "479476",
+      "ActiveState": "active"
+    },
+    "blink-identity": {
+      "MainPID": "1095",
+      "ActiveState": "active"
+    },
+    "blink-pi-standby": {
+      "MainPID": "479471",
+      "ActiveState": "active"
+    },
+    "smbd": {
+      "MainPID": "1143",
+      "ActiveState": "active"
+    }
+  },
+  "database_busy_warnings": 0,
+  "scoring_retries": 0,
+  "passed": true
+}

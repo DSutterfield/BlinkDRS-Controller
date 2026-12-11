@@ -1,0 +1,17 @@
+import os,unittest
+from unittest.mock import patch
+import numpy as np
+import portable_video as v
+import test_exact_preparation as base
+
+class DeltaTests(base.CompressionTests):
+ def cache(self,limit=4096):
+  with patch.dict(os.environ,BLINK_ROUTE_VALIDATION_CACHE_ENCODING='delta-rle'):return v.ValidationFrameCache(self.source,range(12),self.sha,limit)
+ def test_compression_memory_pressure_falls_back_to_source(self):
+  c=self.cache()
+  with patch('zlib.compressobj',side_effect=MemoryError):c.remember(1,self.image,self.reader)
+  self.assertTrue(c.disabled);self.assertFalse(c.frames);self.assertIsNone(c.get(1,self.reader))
+ def test_uint8_wrap_and_noncontiguous_channel_roundtrip(self):
+  a=np.empty_like(self.image);a[:,:,0]=np.arange(a.shape[0]*a.shape[1],dtype=np.uint8).reshape(a.shape[:2]);np.add(a[:,:,0],np.uint8(1),out=a[:,:,1]);np.add(a[:,:,0],np.uint8(37),out=a[:,:,2]);a=a[:,:,::-1];self.assertFalse(a.flags.c_contiguous);c=self.cache(limit=65536);c.remember(1,a,self.reader);out=c.get(1,self.reader);np.testing.assert_array_equal(a,out);self.assertFalse(out.flags.writeable);self.assertEqual(c.stats['compressed_frames'],1)
+
+if __name__=='__main__':unittest.main()

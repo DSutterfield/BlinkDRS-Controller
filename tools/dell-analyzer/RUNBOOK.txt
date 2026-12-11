@@ -109,3 +109,31 @@ To revert the worker budget after a successful service update, use the same
 drain/idle-helper restart and set proposal_ai_threads=1in actual and expected
 configs, updating paired package hashes. Monitor1.1.3 supports both1and2.
 Keep Pi RPC budgets fixed1and do not change namespaces with active work.
+
+Controller1.2.140, December10: exact bounded Type reference export.
+Current deployment/results: Notes/Pi-Dell-Exact-Preparation-2026-12-10.txt.
+Pi remains controller/archive/catalog and final scoring/acceptance authority.
+Dell remains three inference workers, Torch/CV1, proposal2, cache8MiB.
+Pi runtime and every Pi RPC remain one thread; kernel limits unchanged.
+Only Pi's trusted helper config bounded_reference_export=True enables the
+smaller per-job transfer copy. DefaultFalse retains the original export.
+The switch cannot be selected by a packet or a sandbox client. AtomicFalse
+disables compaction for subsequent exports without cancelling current work.
+Copy all original eligible IDs selected by each model's exact SQL Type caps
+(Cat2048, Dog128, Person128), static reviewed assets, and existing own-clip
+manual teaching rows. Intersect with the old permitted export set. Preserve
+all camera/time/exclusion metadata, original reference/clip guards and epochs.
+Never delete/prune original catalog samples, clips or human decisions.
+No new compressed frame cache or pure Type-vector cache is enabled.
+The Dell verifier is private diagnostic evidence only, not a live role.
+Source-only updates use an owned new-claim pause and full safe drain, backups
+of paired source/config/pins/package metadata and Pi standby policy/drop-in,
+then cfg.enabled=False to stop the idle helper. Update only core source and
+data pins; the unchanged monitor automatically starts a new helper after
+cfg.enabled=True. Verify three fresh actual model Ready lines, all172source
+pins, all13package hashes, standby policy checksum and controller About140
+before releasing claims. This update does not need an administrator restart
+of the unchanged monitor1.1.3. Preserve install.version1.1.2 and installation
+identity. Restore backed-up sources/config/pins together on failed checks.
+Reproduce the current175Pi files and14Dell package files with December10
+inventories at deployed-pi-1.2.140-20261210. Old tags/inventories are retained.

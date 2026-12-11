@@ -1,0 +1,37 @@
+"""Fresh eligibility must win over value caching, including changes mid-scope."""
+import unittest,tempfile,sqlite3,json
+from pathlib import Path
+import type_reference_preparation as t
+from subject_type_learning import load_references
+
+class FreshReferenceTests(unittest.TestCase):
+ def test_new_review_quality_vector_and_exclusions_are_reread(self):
+  with tempfile.TemporaryDirectory()as folder:
+   p=Path(folder)/'refs.sqlite';model='dinov2-small-cls-v1:test';vector=json.dumps([1.]+[0.]*383)
+   with sqlite3.connect(p)as c:
+    c.executescript('''CREATE TABLE subject_type_samples(detection_id INTEGER,subject_type TEXT,embedding TEXT,model_version TEXT,quality_score REAL,crop_hash TEXT);
+CREATE TABLE clip_detections(detection_id INTEGER,catalog_id INTEGER,confirmed INTEGER,subject_type TEXT);
+CREATE TABLE evaluation_excluded_clips(catalog_id INTEGER);
+CREATE TABLE subject_analysis_exclusions(detection_id INTEGER,crop_sha256 TEXT);''')
+    c.executemany('INSERT INTO clip_detections VALUES(?,?,1,?)',[(1,101,'Cat'),(2,102,'Cat'),(3,103,'Dog')]);c.executemany('INSERT INTO subject_type_samples VALUES(?,?,?,?,.9,?)',[(i,kind,vector,model,'crop'+str(i))for i,kind in((1,'Cat'),(2,'Cat'),(3,'Dog'))])
+   c.close()
+   scope=t.Preparation();token=t._scope.set(scope)
+   try:
+    for change in(None,"UPDATE clip_detections SET confirmed=0 WHERE detection_id=1","UPDATE clip_detections SET confirmed=1 WHERE detection_id=1","UPDATE subject_type_samples SET quality_score=.1 WHERE detection_id=2","UPDATE subject_type_samples SET embedding='[0,1]'WHERE detection_id=3","INSERT INTO evaluation_excluded_clips VALUES(101)","DELETE FROM evaluation_excluded_clips","INSERT INTO subject_analysis_exclusions VALUES(1,'crop1')"):
+     if change:
+      with sqlite3.connect(p)as c:c.execute(change)
+      c.close()
+     got=load_references(p,model,999,read_only=True)
+     baseline_token=t._scope.set(None)
+     try:expected=load_references(p,model,999,read_only=True)
+     finally:t._scope.reset(baseline_token)
+     self.assertEqual(got,expected);self.assertEqual(got.support_rows,expected.support_rows)
+    self.assertGreater(scope.stats['hits'],0)
+   finally:scope.clear();t._scope.reset(token)
+ def test_other_normalizer_cannot_receive_a_cached_value(self):
+  scope=t.Preparation();token=t._scope.set(scope)
+  try:
+   self.assertEqual(t.normalized_reference('[1,2]',lambda v:v),[1,2]);self.assertEqual(t.normalized_reference('[1,2]',lambda v:list(reversed(v))),[2,1])
+  finally:scope.clear();t._scope.reset(token)
+
+if __name__=='__main__':unittest.main()

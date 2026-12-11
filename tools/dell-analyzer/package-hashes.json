@@ -5,7 +5,7 @@
     "monitor": "1.1.3",
     "transport": "1.1.6",
     "inference": "1.0.63",
-    "controller": "1.2.139",
+    "controller": "1.2.140",
     "wrapper": "1.1.8",
     "budgets": "1.0.0"
   },
@@ -13,7 +13,7 @@
     "analyzer_wrapper.py": "80066685cb6d5f9f46112145e827e55445d7daea1f0e43adc2b425eac04c1502",
     "claim_priority.py": "888524b2dd5e921a391b3cf2f54436055f1f89b184b293209c65ece49c15f9d9",
     "controller_wait.py": "a8b37be1fe630433410fafc87c627f70e122d1b417a7a72161f6eec7ec3f8b14",
-    "expected-config.json": "0ea88738b1326fe9b526cd772a328f88b32c261cc5b675a0b644f849d9454751",
+    "expected-config.json": "d66e6f03016b2a125a3582e6934cd41ace1a3b1b90e294fc82ae0b784d67b7f4",
     "Install-Dell-Analyzer.cmd": "50bf626445d90543112d69325d82b2b32eab96d8c3118de5f82e282e0910d396",
     "Install-Dell-Analyzer.ps1": "5da29b1b1deed9a62f2ddbe59738858768ec6b5ebe1c0fd24baeee08c5589c47",
     "json_atomic.py": "ed150eae472c4329c60ee33419c916fea0ca5a0617d14643429bc732e1d08012",

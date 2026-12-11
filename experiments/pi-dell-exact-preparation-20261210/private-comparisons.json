@@ -1,0 +1,445 @@
+{
+  "ordinary_zlib": {
+    "passed": true,
+    "comparisons": [
+      {
+        "catalog_id": 43027,
+        "all_outputs_exact": true,
+        "baseline_seconds": 187.81804776602075,
+        "candidate_seconds": 200.69785443897126,
+        "improvement_percent": -6.8575979923909465
+      },
+      {
+        "catalog_id": 43028,
+        "all_outputs_exact": true,
+        "baseline_seconds": 136.06607681998867,
+        "candidate_seconds": 142.73249355700682,
+        "improvement_percent": -4.899396596726767
+      }
+    ],
+    "finished_utc": 1796942034.1850553,
+    "production_unchanged": true
+  },
+  "delta_rle": {
+    "passed": true,
+    "comparisons": [
+      {
+        "variant": "candidate",
+        "catalog_id": 43027,
+        "all_outputs_exact": true,
+        "baseline_seconds": 187.81804776602075,
+        "candidate_seconds": 181.38965549200657,
+        "improvement_percent": 3.4226701589522026
+      },
+      {
+        "variant": "candidate",
+        "catalog_id": 43028,
+        "all_outputs_exact": true,
+        "baseline_seconds": 136.06607681998867,
+        "candidate_seconds": 130.40022184400004,
+        "improvement_percent": 4.164046695844974
+      },
+      {
+        "variant": "frame-only",
+        "catalog_id": 43027,
+        "all_outputs_exact": true,
+        "baseline_seconds": 187.81804776602075,
+        "candidate_seconds": 184.2517128070176,
+        "improvement_percent": 1.898824421519916
+      },
+      {
+        "variant": "frame-only",
+        "catalog_id": 43028,
+        "all_outputs_exact": true,
+        "baseline_seconds": 136.06607681998867,
+        "candidate_seconds": 135.27461337597924,
+        "improvement_percent": 0.5816758023063351
+      }
+    ],
+    "utc": 1796944200.9376178,
+    "production_unchanged": true
+  },
+  "compact_references": {
+    "passed": true,
+    "started_utc": 1796944775.620971,
+    "trials": [
+      {
+        "catalog_id": 43027,
+        "all_inputs_exact": true,
+        "baseline": {
+          "export_seconds": 50.08201104399632,
+          "bytes": 186810368,
+          "type_rows": 8793,
+          "type_inputs_sha256": "0c5beca9aacfcfa920f5242d09420e124003711ea18f54f5541820f76b376f52",
+          "support_inputs_sha256": "92dae03c1feda651e8be9a4ca0a1119eb45a8c84707db110ec8391d526b1486c",
+          "variants_sha256": "b5f017c9ec4a12801042d8cf5c6c93b4153d8a8b2bee9c0ac35549b6a95c048e",
+          "model_image_calls_sha256": "7029e703b0c358aea345defaf6b46b3d998f2dc8dcb403ba595d8e5ef7f8f773",
+          "model_image_calls": 196,
+          "original_guard_exact": true,
+          "clip_context_exact": true
+        },
+        "bounded": {
+          "export_seconds": 10.582215816015378,
+          "bytes": 57929728,
+          "type_rows": 2304,
+          "type_inputs_sha256": "0c5beca9aacfcfa920f5242d09420e124003711ea18f54f5541820f76b376f52",
+          "support_inputs_sha256": "92dae03c1feda651e8be9a4ca0a1119eb45a8c84707db110ec8391d526b1486c",
+          "variants_sha256": "b5f017c9ec4a12801042d8cf5c6c93b4153d8a8b2bee9c0ac35549b6a95c048e",
+          "model_image_calls_sha256": "7029e703b0c358aea345defaf6b46b3d998f2dc8dcb403ba595d8e5ef7f8f773",
+          "model_image_calls": 196,
+          "original_guard_exact": true,
+          "clip_context_exact": true
+        }
+      },
+      {
+        "catalog_id": 43028,
+        "all_inputs_exact": true,
+        "baseline": {
+          "export_seconds": 30.04439935798291,
+          "bytes": 186810368,
+          "type_rows": 8793,
+          "type_inputs_sha256": "0c5beca9aacfcfa920f5242d09420e124003711ea18f54f5541820f76b376f52",
+          "support_inputs_sha256": "92dae03c1feda651e8be9a4ca0a1119eb45a8c84707db110ec8391d526b1486c",
+          "variants_sha256": "b5f017c9ec4a12801042d8cf5c6c93b4153d8a8b2bee9c0ac35549b6a95c048e",
+          "model_image_calls_sha256": "7029e703b0c358aea345defaf6b46b3d998f2dc8dcb403ba595d8e5ef7f8f773",
+          "model_image_calls": 196,
+          "original_guard_exact": true,
+          "clip_context_exact": true
+        },
+        "bounded": {
+          "export_seconds": 13.634906423016218,
+          "bytes": 57929728,
+          "type_rows": 2304,
+          "type_inputs_sha256": "0c5beca9aacfcfa920f5242d09420e124003711ea18f54f5541820f76b376f52",
+          "support_inputs_sha256": "92dae03c1feda651e8be9a4ca0a1119eb45a8c84707db110ec8391d526b1486c",
+          "variants_sha256": "b5f017c9ec4a12801042d8cf5c6c93b4153d8a8b2bee9c0ac35549b6a95c048e",
+          "model_image_calls_sha256": "7029e703b0c358aea345defaf6b46b3d998f2dc8dcb403ba595d8e5ef7f8f773",
+          "model_image_calls": 196,
+          "original_guard_exact": true,
+          "clip_context_exact": true
+        }
+      }
+    ],
+    "live_catalog_not_opened": true,
+    "finished_utc": 1796944987.297927
+  },
+  "qualification": {
+    "passed": true,
+    "tests": 31,
+    "read_write_client_checks": [
+      {
+        "catalog_id": 43027,
+        "default_client_initialization_exact": true
+      },
+      {
+        "catalog_id": 43028,
+        "default_client_initialization_exact": true
+      }
+    ]
+  },
+  "dell_cases": [
+    {
+      "case": "dell-idle-baseline-43027",
+      "catalog_id": 43027,
+      "passed": true,
+      "replay_seconds": 89.10899999999674,
+      "prepare_seconds": 7.296999999991385,
+      "recovered_sha256": "4d08984a67bb471c2205d6afc8140e2a985a4ae456b3dc9f030426cd089b166e",
+      "prepared_sha256": "c1cd8dc3c2a5e2d8e28075f33b4b7e4b02677a08039fd113e353e7ad95364f1b",
+      "publication_sha256": "1336dace538d6c65895fdb7ca89efd694e87a39adf81d5ba2f1f0b9b4d2f034f",
+      "publication_context_sha256": "a655d267a4f2e14804a99e2c0a51b8843eefcdb0fe35748f52674136c3dc1a79",
+      "recovered_count": 5,
+      "prepared_count": 5,
+      "live_catalog_not_opened": true
+    },
+    {
+      "case": "dell-idle-baseline-43028",
+      "catalog_id": 43028,
+      "passed": true,
+      "replay_seconds": 78.51600000000326,
+      "prepare_seconds": 0.030999999988125637,
+      "recovered_sha256": "4d46ed4a74ea934fbfd12a3cd598c8ae5ee21851f2aae970e5079f4c727ff9ee",
+      "prepared_sha256": "2053735d1a547180284e7fbb068ee4672c6f8546c81ce9548f60e250a3dec792",
+      "publication_sha256": "8d78a490562f74aad50f817a89525c558b363b646d62753cc938a5457c3ac2e1",
+      "publication_context_sha256": "a655d267a4f2e14804a99e2c0a51b8843eefcdb0fe35748f52674136c3dc1a79",
+      "recovered_count": 6,
+      "prepared_count": 6,
+      "live_catalog_not_opened": true
+    },
+    {
+      "case": "dell-idle-candidate-43027",
+      "catalog_id": 43027,
+      "passed": true,
+      "replay_seconds": 104.09400000001187,
+      "prepare_seconds": 7.077999999979511,
+      "recovered_sha256": "4d08984a67bb471c2205d6afc8140e2a985a4ae456b3dc9f030426cd089b166e",
+      "prepared_sha256": "c1cd8dc3c2a5e2d8e28075f33b4b7e4b02677a08039fd113e353e7ad95364f1b",
+      "publication_sha256": "1336dace538d6c65895fdb7ca89efd694e87a39adf81d5ba2f1f0b9b4d2f034f",
+      "publication_context_sha256": "a655d267a4f2e14804a99e2c0a51b8843eefcdb0fe35748f52674136c3dc1a79",
+      "recovered_count": 5,
+      "prepared_count": 5,
+      "live_catalog_not_opened": true
+    },
+    {
+      "case": "dell-idle-candidate-43028",
+      "catalog_id": 43028,
+      "passed": true,
+      "replay_seconds": 94.98499999998603,
+      "prepare_seconds": 0.015000000013969839,
+      "recovered_sha256": "4d46ed4a74ea934fbfd12a3cd598c8ae5ee21851f2aae970e5079f4c727ff9ee",
+      "prepared_sha256": "2053735d1a547180284e7fbb068ee4672c6f8546c81ce9548f60e250a3dec792",
+      "publication_sha256": "8d78a490562f74aad50f817a89525c558b363b646d62753cc938a5457c3ac2e1",
+      "publication_context_sha256": "a655d267a4f2e14804a99e2c0a51b8843eefcdb0fe35748f52674136c3dc1a79",
+      "recovered_count": 6,
+      "prepared_count": 6,
+      "live_catalog_not_opened": true
+    },
+    {
+      "case": "dell-loaded-baseline-43027",
+      "catalog_id": 43027,
+      "passed": true,
+      "replay_seconds": 104.31200000000536,
+      "prepare_seconds": 8.062999999994645,
+      "recovered_sha256": "4d08984a67bb471c2205d6afc8140e2a985a4ae456b3dc9f030426cd089b166e",
+      "prepared_sha256": "c1cd8dc3c2a5e2d8e28075f33b4b7e4b02677a08039fd113e353e7ad95364f1b",
+      "publication_sha256": "1336dace538d6c65895fdb7ca89efd694e87a39adf81d5ba2f1f0b9b4d2f034f",
+      "publication_context_sha256": "a655d267a4f2e14804a99e2c0a51b8843eefcdb0fe35748f52674136c3dc1a79",
+      "recovered_count": 5,
+      "prepared_count": 5,
+      "live_catalog_not_opened": true
+    },
+    {
+      "case": "dell-loaded-baseline-43028",
+      "catalog_id": 43028,
+      "passed": true,
+      "replay_seconds": 105.03099999998813,
+      "prepare_seconds": 0.030999999988125637,
+      "recovered_sha256": "4d46ed4a74ea934fbfd12a3cd598c8ae5ee21851f2aae970e5079f4c727ff9ee",
+      "prepared_sha256": "2053735d1a547180284e7fbb068ee4672c6f8546c81ce9548f60e250a3dec792",
+      "publication_sha256": "8d78a490562f74aad50f817a89525c558b363b646d62753cc938a5457c3ac2e1",
+      "publication_context_sha256": "a655d267a4f2e14804a99e2c0a51b8843eefcdb0fe35748f52674136c3dc1a79",
+      "recovered_count": 6,
+      "prepared_count": 6,
+      "live_catalog_not_opened": true
+    },
+    {
+      "case": "dell-loaded-candidate-43027",
+      "catalog_id": 43027,
+      "passed": true,
+      "replay_seconds": 116.51599999997416,
+      "prepare_seconds": 7.0310000000172295,
+      "recovered_sha256": "4d08984a67bb471c2205d6afc8140e2a985a4ae456b3dc9f030426cd089b166e",
+      "prepared_sha256": "c1cd8dc3c2a5e2d8e28075f33b4b7e4b02677a08039fd113e353e7ad95364f1b",
+      "publication_sha256": "1336dace538d6c65895fdb7ca89efd694e87a39adf81d5ba2f1f0b9b4d2f034f",
+      "publication_context_sha256": "a655d267a4f2e14804a99e2c0a51b8843eefcdb0fe35748f52674136c3dc1a79",
+      "recovered_count": 5,
+      "prepared_count": 5,
+      "live_catalog_not_opened": true
+    },
+    {
+      "case": "dell-loaded-candidate-43028",
+      "catalog_id": 43028,
+      "passed": true,
+      "replay_seconds": 96.29699999999139,
+      "prepare_seconds": 0.031000000017229468,
+      "recovered_sha256": "4d46ed4a74ea934fbfd12a3cd598c8ae5ee21851f2aae970e5079f4c727ff9ee",
+      "prepared_sha256": "2053735d1a547180284e7fbb068ee4672c6f8546c81ce9548f60e250a3dec792",
+      "publication_sha256": "8d78a490562f74aad50f817a89525c558b363b646d62753cc938a5457c3ac2e1",
+      "publication_context_sha256": "a655d267a4f2e14804a99e2c0a51b8843eefcdb0fe35748f52674136c3dc1a79",
+      "recovered_count": 6,
+      "prepared_count": 6,
+      "live_catalog_not_opened": true
+    }
+  ],
+  "cross_platform_scores": {
+    "all_categorical_decisions_and_rank_order_exact": true,
+    "differing_numeric_fields": 20,
+    "maximum_absolute_difference": 1.0269562977782698e-15,
+    "non_numeric_differences": [],
+    "numeric_paths": [
+      {
+        "path": "/0/ranks/0/score",
+        "absolute_difference": 3.885780586188048e-16
+      },
+      {
+        "path": "/0/ranks/0/nearest",
+        "absolute_difference": 3.3306690738754696e-16
+      },
+      {
+        "path": "/0/ranks/1/score",
+        "absolute_difference": 5.551115123125783e-17
+      },
+      {
+        "path": "/0/ranks/1/nearest",
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/0/ranks/2/score",
+        "absolute_difference": 3.885780586188048e-16
+      },
+      {
+        "path": "/0/ranks/2/nearest",
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/0/ranks/3/score",
+        "absolute_difference": 1.942890293094024e-16
+      },
+      {
+        "path": "/0/ranks/3/nearest",
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/0/ranks/5/score",
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/0/ranks/6/score",
+        "absolute_difference": 6.938893903907228e-17
+      },
+      {
+        "path": "/0/ranks/6/nearest",
+        "absolute_difference": 3.3306690738754696e-16
+      },
+      {
+        "path": "/0/ranks/7/score",
+        "absolute_difference": 4.163336342344337e-17
+      },
+      {
+        "path": "/0/ranks/8/score",
+        "absolute_difference": 3.191891195797325e-16
+      },
+      {
+        "path": "/0/ranks/8/nearest",
+        "absolute_difference": 2.220446049250313e-16
+      },
+      {
+        "path": "/0/ranks/9/score",
+        "absolute_difference": 1.0269562977782698e-15
+      },
+      {
+        "path": "/0/ranks/9/nearest",
+        "absolute_difference": 1.3877787807814457e-17
+      },
+      {
+        "path": "/0/ranks/10/score",
+        "absolute_difference": 1.942890293094024e-16
+      },
+      {
+        "path": "/0/ranks/10/nearest",
+        "absolute_difference": 1.1102230246251565e-16
+      },
+      {
+        "path": "/0/ranks/11/score",
+        "absolute_difference": 8.326672684688674e-17
+      },
+      {
+        "path": "/0/ranks/11/nearest",
+        "absolute_difference": 1.1102230246251565e-16
+      }
+    ],
+    "actual_dell_hash_reproduction_verified": true
+  },
+  "pi-exact-preparation-20261210_resources": {
+    "observer_passed": true,
+    "samples": 296,
+    "minimum_host_available_mib": 5723.875,
+    "peak_unit_mib": 1122.69140625,
+    "oom_kills": 0,
+    "api_seconds": {
+      "health": {
+        "count": 296,
+        "median": 0.005872212001122534,
+        "p95": 0.04428894000011496,
+        "maximum": 0.23909198597539216
+      },
+      "liveview/status": {
+        "count": 296,
+        "median": 0.004653898999094963,
+        "p95": 0.05490510500385426,
+        "maximum": 0.08560888600186445
+      },
+      "liveview/recording": {
+        "count": 296,
+        "median": 0.004546695505268872,
+        "p95": 0.05386458899010904,
+        "maximum": 0.06968637500540353
+      },
+      "clips?limit=20": {
+        "count": 296,
+        "median": 0.10109860550437588,
+        "p95": 0.17787438599043526,
+        "maximum": 0.4563786319922656
+      }
+    }
+  },
+  "pi-exact-fastcache-20261210_resources": {
+    "observer_passed": true,
+    "samples": 279,
+    "minimum_host_available_mib": 5721.4296875,
+    "peak_unit_mib": 1081.12109375,
+    "oom_kills": 0,
+    "api_seconds": {
+      "health": {
+        "count": 279,
+        "median": 0.006225210992852226,
+        "p95": 0.027861063019372523,
+        "maximum": 0.28265234001446515
+      },
+      "liveview/status": {
+        "count": 279,
+        "median": 0.004859515989664942,
+        "p95": 0.056222990999231115,
+        "maximum": 0.08672105998266488
+      },
+      "liveview/recording": {
+        "count": 279,
+        "median": 0.005072661995654926,
+        "p95": 0.049231022014282644,
+        "maximum": 0.08945561602013186
+      },
+      "clips?limit=20": {
+        "count": 279,
+        "median": 0.11190996400546283,
+        "p95": 0.24403482998604886,
+        "maximum": 0.4482098720036447
+      }
+    }
+  },
+  "dell_private_resources": {
+    "samples": 233,
+    "minimum_available_mib": 8166.89453125,
+    "maximum_job_peak_mib": 653.03125,
+    "aggregate_cpu_equivalent": 1,
+    "job_limit_mib": 1536,
+    "kill_on_close": true,
+    "below_normal": true,
+    "api_seconds": {
+      "health": {
+        "count": 233,
+        "median": 0.015000000013969839,
+        "p95": 0.03200000000651926,
+        "maximum": 0.07899999999790452
+      },
+      "liveview/status": {
+        "count": 233,
+        "median": 0.015000000013969839,
+        "p95": 0.031000000017229468,
+        "maximum": 0.046999999991385266
+      },
+      "liveview/recording": {
+        "count": 233,
+        "median": 0.015000000013969839,
+        "p95": 0.031000000017229468,
+        "maximum": 0.046999999991385266
+      },
+      "clips?limit=20": {
+        "count": 233,
+        "median": 0.11000000001513399,
+        "p95": 0.1879999999946449,
+        "maximum": 0.39100000000325963
+      }
+    }
+  },
+  "evidence_zip_sha256": "22466b6499195ee5ec29d4b1d48743faafe7fa46722152f4c01c2af364033aa1"
+}

@@ -1,0 +1,69 @@
+import unittest,os,json,hashlib,tempfile,types,threading,contextvars
+from pathlib import Path
+from unittest.mock import patch
+import numpy as np
+import portable_video as v
+import type_reference_preparation as t
+
+class CompressionTests(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);p=Path(self.tmp.name);self.source=p/'video';self.source.write_bytes(b'original');self.renderer=p/'ffmpeg';self.renderer.write_bytes(b'renderer')
+  self.sha=hashlib.sha256(b'original').hexdigest();self.image=np.zeros((32,64,3),dtype=np.uint8);self.reader=types.SimpleNamespace(path=str(self.source),executable=str(self.renderer),height=32,width=64,health=types.SimpleNamespace(source_sha256=self.sha,source_frames=12,usable_frames=12),cv2=types.SimpleNamespace(CAP_PROP_FPS=5),capture=types.SimpleNamespace(get=lambda _:30))
+ def cache(self,limit=4096):
+  with patch.dict(os.environ,BLINK_ROUTE_VALIDATION_CACHE_ENCODING='zlib1'):return v.ValidationFrameCache(self.source,range(12),self.sha,limit)
+ def test_lossless_compression_retains_more_exact_immutable_frames(self):
+  c=self.cache()
+  for i in range(10):c.remember(i,self.image+i,self.reader)
+  self.assertEqual(len(c.frames),10);self.assertLessEqual(c.bytes,c.limit_bytes)
+  for i in range(10):
+   a=c.get(i,self.reader);np.testing.assert_array_equal(a,self.image+i);self.assertFalse(a.flags.writeable)
+  self.assertEqual(c.stats['decompressed_hits'],10)
+ def test_high_entropy_raw_fallback_exact_and_owned_bound(self):
+  a=np.random.default_rng(1).integers(0,256,self.image.shape,dtype=np.uint8);c=self.cache(limit=65536);c.remember(1,a,self.reader);np.testing.assert_array_equal(c.get(1,self.reader),a);self.assertEqual(c.stats['raw_fallbacks'],1);self.assertLessEqual(c.bytes,c.limit_bytes)
+ def test_corrupt_truncated_oversized_and_trailing_streams_fail_closed(self):
+  import zlib
+  for data in(b'bad',zlib.compress(self.image.tobytes())[:-2],zlib.compress(b'x'*100000),zlib.compress(self.image.tobytes())+b'trailing'):
+   c=self.cache();c.remember(1,self.image,self.reader);c.frames[1]=(True,data)
+   with self.assertRaises(ValueError):c.get(1,self.reader)
+ def test_eviction_accounting_and_source_renderer_mutation(self):
+  c=self.cache(limit=600)
+  for i in range(10):c.remember(i,self.image+i,self.reader);self.assertLessEqual(c.bytes,600)
+  self.assertEqual(c.bytes,sum(len(x[1])+256 for x in c.frames.values()));self.source.write_bytes(b'changed')
+  with self.assertRaises(ValueError):c.get(9,self.reader)
+ def test_compression_memory_pressure_falls_back_to_source(self):
+  c=self.cache()
+  with patch('zlib.compress',side_effect=MemoryError):c.remember(1,self.image,self.reader)
+  self.assertTrue(c.disabled);self.assertFalse(c.frames);self.assertIsNone(c.get(1,self.reader))
+
+class ReferenceTests(unittest.TestCase):
+ def normalize(self,vector):
+  import math
+  norm=math.sqrt(sum(v*v for v in vector));return [v/norm for v in vector]if norm else vector
+ def test_exact_parse_reuse_fresh_result_and_changed_raw(self):
+  raw=json.dumps([.1,.2,.3]);scope=t.Preparation();token=t._scope.set(scope)
+  try:
+   a=t.normalized_reference(raw,self.normalize);b=t.normalized_reference(raw,self.normalize);self.assertEqual(a,b);b[0]=123;self.assertEqual(t.normalized_reference(raw,self.normalize),a);self.assertNotEqual(t.normalized_reference('[0.2,0.2,0.3]',self.normalize),a);self.assertEqual(scope.stats['hits'],2)
+  finally:scope.clear();t._scope.reset(token)
+ def test_scope_cleanup_exception_and_nested_single_bound(self):
+  @t.scoped_type_references
+  def nested():return t._scope.get()
+  @t.scoped_type_references
+  def outer():
+   scope=t._scope.get();self.assertIs(scope,nested());t.normalized_reference('[1,2]',self.normalize);raise RuntimeError('original')
+  with patch.dict(os.environ,BLINK_PREPARED_TYPE_REFERENCES='1'):
+   with self.assertRaisesRegex(RuntimeError,'original'):outer()
+  self.assertIsNone(t._scope.get());self.assertTrue(t.last_stats['cleared'])
+ def test_bounds_and_cross_thread_do_not_share_cache(self):
+  scope=t.Preparation(limit=0);token=t._scope.set(scope)
+  try:
+   t.normalized_reference('[1,2]',self.normalize);self.assertEqual(scope.bytes,0)
+   scope.limit=t.LIMIT;t.normalized_reference('[1,2]',self.normalize);old=scope.stats['hits'];context=contextvars.copy_context();thread=threading.Thread(target=lambda:context.run(t.normalized_reference,'[1,2]',self.normalize));thread.start();thread.join();self.assertEqual(scope.stats['hits'],old)
+  finally:scope.clear();t._scope.reset(token)
+ def test_invalid_mode_and_malformed_vectors_keep_errors(self):
+  @t.scoped_type_references
+  def f():return 1
+  with patch.dict(os.environ,BLINK_PREPARED_TYPE_REFERENCES='yes'):
+   with self.assertRaises(ValueError):f()
+  with self.assertRaises(ValueError):t.normalized_reference('invalid-json',self.normalize)
+
+if __name__=='__main__':unittest.main()

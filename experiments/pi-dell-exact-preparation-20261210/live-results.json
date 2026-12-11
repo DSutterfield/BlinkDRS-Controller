@@ -1,0 +1,353 @@
+{
+  "passed": true,
+  "window": {
+    "start_utc": 1796946163.4490817,
+    "end_utc": 1796947363.4490817,
+    "pi_threads": 1,
+    "dell_workers": 3,
+    "prepared_scoring": true,
+    "frame_cache_mb": 128
+  },
+  "accepted_count": 7,
+  "accepted_clips_hour": 21.0,
+  "baseline": {
+    "start_utc": 1796938000,
+    "end_utc": 1796940700,
+    "accepted": [
+      {
+        "catalog_id": 43048,
+        "accepted_at": 1796938149.5209806
+      },
+      {
+        "catalog_id": 43049,
+        "accepted_at": 1796938312.0877972
+      },
+      {
+        "catalog_id": 43050,
+        "accepted_at": 1796938460.4002373
+      },
+      {
+        "catalog_id": 43051,
+        "accepted_at": 1796938538.4076228
+      },
+      {
+        "catalog_id": 43052,
+        "accepted_at": 1796938637.8668637
+      },
+      {
+        "catalog_id": 43053,
+        "accepted_at": 1796938934.028258
+      },
+      {
+        "catalog_id": 43054,
+        "accepted_at": 1796939100.6150668
+      },
+      {
+        "catalog_id": 43055,
+        "accepted_at": 1796939248.843393
+      },
+      {
+        "catalog_id": 43057,
+        "accepted_at": 1796939299.448788
+      },
+      {
+        "catalog_id": 43056,
+        "accepted_at": 1796939466.24112
+      },
+      {
+        "catalog_id": 43060,
+        "accepted_at": 1796939591.851892
+      },
+      {
+        "catalog_id": 43059,
+        "accepted_at": 1796939681.296124
+      },
+      {
+        "catalog_id": 43058,
+        "accepted_at": 1796939856.2665443
+      },
+      {
+        "catalog_id": 43061,
+        "accepted_at": 1796939911.7305613
+      },
+      {
+        "catalog_id": 43062,
+        "accepted_at": 1796940040.788489
+      },
+      {
+        "catalog_id": 43063,
+        "accepted_at": 1796940098.9222882
+      },
+      {
+        "catalog_id": 43064,
+        "accepted_at": 1796940154.10315
+      },
+      {
+        "catalog_id": 43065,
+        "accepted_at": 1796940253.478313
+      },
+      {
+        "catalog_id": 43066,
+        "accepted_at": 1796940279.548802
+      },
+      {
+        "catalog_id": 43067,
+        "accepted_at": 1796940346.6887805
+      },
+      {
+        "catalog_id": 43068,
+        "accepted_at": 1796940494.5984442
+      },
+      {
+        "catalog_id": 43069,
+        "accepted_at": 1796940649.9006145
+      }
+    ],
+    "accepted_clips_hour": 29.333333333333332
+  },
+  "completed_timings": [
+    {
+      "catalog_id": 43095,
+      "claim_to_accept_seconds": 374.61099123954773,
+      "claim_gate_seconds": 23.546999999991385,
+      "claim_service_seconds": 25.171999999991385,
+      "dell_and_transfer_seconds": 243.81958603858948,
+      "validation_gate_seconds": 0.0,
+      "validation_service_seconds": 82.04699999999139,
+      "scoring_retries": 0,
+      "controller_pauses": 0
+    },
+    {
+      "catalog_id": 43096,
+      "claim_to_accept_seconds": 393.3832631111145,
+      "claim_gate_seconds": 0.0,
+      "claim_service_seconds": 25.23399999999674,
+      "dell_and_transfer_seconds": 251.52907133102417,
+      "validation_gate_seconds": 24.09299999999348,
+      "validation_service_seconds": 92.51600000000326,
+      "scoring_retries": 0,
+      "controller_pauses": 0
+    },
+    {
+      "catalog_id": 43094,
+      "claim_to_accept_seconds": 612.6122939586639,
+      "claim_gate_seconds": 0.0,
+      "claim_service_seconds": 24.828000000008615,
+      "dell_and_transfer_seconds": 287.9784879684448,
+      "validation_gate_seconds": 155.61000000001513,
+      "validation_service_seconds": 144.18700000000536,
+      "scoring_retries": 0,
+      "controller_pauses": 0
+    },
+    {
+      "catalog_id": 43097,
+      "claim_to_accept_seconds": 352.78097581863403,
+      "claim_gate_seconds": 0.0,
+      "claim_service_seconds": 26.57799999997951,
+      "dell_and_transfer_seconds": 234.66241097450256,
+      "validation_gate_seconds": 0.0,
+      "validation_service_seconds": 91.5460000000021,
+      "scoring_retries": 0,
+      "controller_pauses": 0
+    },
+    {
+      "catalog_id": 43098,
+      "claim_to_accept_seconds": 321.1511073112488,
+      "claim_gate_seconds": 0.0,
+      "claim_service_seconds": 26.25,
+      "dell_and_transfer_seconds": 199.89986395835876,
+      "validation_gate_seconds": 34.062000000005355,
+      "validation_service_seconds": 60.921999999991385,
+      "scoring_retries": 0,
+      "controller_pauses": 0
+    },
+    {
+      "catalog_id": 43099,
+      "claim_to_accept_seconds": 434.42453837394714,
+      "claim_gate_seconds": 0.0,
+      "claim_service_seconds": 25.375,
+      "dell_and_transfer_seconds": 238.08391618728638,
+      "validation_gate_seconds": 0.0,
+      "validation_service_seconds": 170.93799999999464,
+      "scoring_retries": 0,
+      "controller_pauses": 0
+    },
+    {
+      "catalog_id": 43101,
+      "claim_to_accept_seconds": 369.5690104961395,
+      "claim_gate_seconds": 0.0,
+      "claim_service_seconds": 24.875,
+      "dell_and_transfer_seconds": 201.01730251312256,
+      "validation_gate_seconds": 30.76500000001397,
+      "validation_service_seconds": 112.875,
+      "scoring_retries": 0,
+      "controller_pauses": 0
+    }
+  ],
+  "over_ten_minutes": [
+    {
+      "catalog_id": 43094,
+      "claim_to_accept_seconds": 612.6122939586639,
+      "claim_gate_seconds": 0.0,
+      "claim_service_seconds": 24.828000000008615,
+      "dell_and_transfer_seconds": 287.9784879684448,
+      "validation_gate_seconds": 155.61000000001513,
+      "validation_service_seconds": 144.18700000000536,
+      "scoring_retries": 0,
+      "controller_pauses": 0
+    }
+  ],
+  "transfers": [
+    {
+      "catalog_id": 43094,
+      "references_bytes": 57888768,
+      "reference_guard_rows": 2304,
+      "utc": 1796946205.4690268
+    },
+    {
+      "catalog_id": 43095,
+      "references_bytes": 57888768,
+      "reference_guard_rows": 2304,
+      "utc": 1796946225.8702948
+    },
+    {
+      "catalog_id": 43096,
+      "references_bytes": 57892864,
+      "reference_guard_rows": 2304,
+      "utc": 1796946276.869627
+    },
+    {
+      "catalog_id": 43097,
+      "references_bytes": 57901056,
+      "reference_guard_rows": 2304,
+      "utc": 1796946584.5678997
+    },
+    {
+      "catalog_id": 43098,
+      "references_bytes": 57901056,
+      "reference_guard_rows": 2304,
+      "utc": 1796946677.2733676
+    },
+    {
+      "catalog_id": 43099,
+      "references_bytes": 57905152,
+      "reference_guard_rows": 2304,
+      "utc": 1796946820.972102
+    },
+    {
+      "catalog_id": 43100,
+      "references_bytes": 57909248,
+      "reference_guard_rows": 2304,
+      "utc": 1796946934.4706008
+    },
+    {
+      "catalog_id": 43101,
+      "references_bytes": 57909248,
+      "reference_guard_rows": 2304,
+      "utc": 1796946995.8655252
+    },
+    {
+      "catalog_id": 43102,
+      "references_bytes": 57913344,
+      "reference_guard_rows": 2304,
+      "utc": 1796947253.0897667
+    }
+  ],
+  "controller_api_ms": {
+    "health": {
+      "count": 117,
+      "minimum": 3.824493003776297,
+      "median": 5.858452990651131,
+      "p95": 17.44474799488671,
+      "maximum": 200.47567802248523
+    },
+    "liveview/status": {
+      "count": 117,
+      "minimum": 3.3571790263522416,
+      "median": 4.06258599832654,
+      "p95": 13.229181990027428,
+      "maximum": 25.09610602282919
+    },
+    "liveview/recording": {
+      "count": 117,
+      "minimum": 2.984623977681622,
+      "median": 4.468122002435848,
+      "p95": 13.587069988716394,
+      "maximum": 18.235896015539765
+    },
+    "clips?limit=20": {
+      "count": 117,
+      "minimum": 73.1579520215746,
+      "median": 90.99910399527289,
+      "p95": 220.40266799740493,
+      "maximum": 327.782225998817
+    }
+  },
+  "controller_api_failures": 0,
+  "lan_api_ms": {
+    "health": {
+      "count": 97,
+      "minimum": 6.517400033771992,
+      "median": 21.01489994674921,
+      "p95": 36.17209999356419,
+      "maximum": 56.454600067809224
+    },
+    "clips?limit=20": {
+      "count": 97,
+      "minimum": 76.10569999087602,
+      "median": 108.1096000270918,
+      "p95": 156.3845999771729,
+      "maximum": 276.2222000164911
+    },
+    "liveview/status": {
+      "count": 97,
+      "minimum": 5.403099930845201,
+      "median": 19.21469997614622,
+      "p95": 34.761399962008,
+      "maximum": 63.76250006724149
+    },
+    "liveview/recording": {
+      "count": 97,
+      "minimum": 4.941500024870038,
+      "median": 20.211600000038743,
+      "p95": 34.73349998239428,
+      "maximum": 40.97339999862015
+    }
+  },
+  "lan_api_failures": 0,
+  "laptop_cpu_busy": {
+    "count": 96,
+    "minimum": 0.11256242796772953,
+    "median": 0.13921636913656787,
+    "p95": 0.2639103554868625,
+    "maximum": 0.4502406159769009
+  },
+  "laptop_min_available_mib": 22189.5625,
+  "pi_min_available_mib": 5914.94140625,
+  "heavy_process_peak_rss_mib": 627.44140625,
+  "heavy_cgroup_peak_mib": 817.74609375,
+  "light_process_peak_rss_mib": 36.82421875,
+  "oom_kills": 0,
+  "heavy_samples": 77,
+  "light_samples": 23,
+  "rpc_errors": [],
+  "database_busy_warnings": 0,
+  "scoring_retries": 0,
+  "dell": {
+    "monitor_pid": 12216,
+    "helper_pid": 9476,
+    "workers": 3,
+    "torch_cv_threads": 1,
+    "proposal_threads": 2,
+    "cache_mb": 8,
+    "pins": 172,
+    "package_hashes": 13,
+    "install_identity_preserved": true
+  },
+  "limitations": [
+    "20-minute pilot includes restart ramp-up; baseline is a different 45-minute clip mix, not a controlled capacity estimate.",
+    "Laptop CPU/memory/LAN headroom is measured; no automated visual UI-latency claim. LAN observation starts partway through the pilot.",
+    "The exact two-clip input comparison isolates reference-copy work, not an80percent whole-clip speedup.",
+    "Serial heavy Pi validation remains. This change cannot guarantee all individual clips under10minutes."
+  ]
+}
