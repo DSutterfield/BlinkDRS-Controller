@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "version": "1.0.1",
+  "original_receipt_hashes_preserved": true,
+  "receipt_count": 4,
+  "archive_results_mounted": true,
+  "underlying_originals_retained": true,
+  "only_verifier_connection_restarted": true,
+  "controller_restarted": false,
+  "analyzers_restarted": false
+}

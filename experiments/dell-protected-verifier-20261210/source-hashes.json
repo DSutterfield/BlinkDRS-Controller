@@ -1,0 +1,114 @@
+{
+  "experiments/dell-protected-verifier-20261210/archive-receipts-proof.json": {
+    "sha256": "8c7b24a1817648e8e04baa8ea8ed8ba91df62d42ad9a1ef63f7ec85c946f11bb",
+    "lf_sha256": "8c7b24a1817648e8e04baa8ea8ed8ba91df62d42ad9a1ef63f7ec85c946f11bb"
+  },
+  "experiments/dell-protected-verifier-20261210/archive_receipts.py": {
+    "sha256": "bedf607bd507d49038866362c19abe6e902b5a8b6518907c705bbee4c34403a2",
+    "lf_sha256": "3bbe1def09f8d037260f109f93809cb3a2636ec01408dfa7cbda7330460632be"
+  },
+  "experiments/dell-protected-verifier-20261210/postflight.sh": {
+    "sha256": "275e7c659028262621bd3f75b5dfed07f7b18447ca3c30185894f34ebb429e8a",
+    "lf_sha256": "275e7c659028262621bd3f75b5dfed07f7b18447ca3c30185894f34ebb429e8a"
+  },
+  "experiments/dell-protected-verifier-20261210/produce_qualification.py": {
+    "sha256": "26d70b3f3c50fa83c3784a61c5b1a85ea607ebdc3c45ca9e70d75bda4ec6a488",
+    "lf_sha256": "a1344098bc610d68f955220ecbef3381ecd15e99d17fe09aa8454e6aedfe69f4"
+  },
+  "experiments/dell-protected-verifier-20261210/qualify_receipts.py": {
+    "sha256": "1bbf6249caf05f4201bec5f36daa2fbf2c94ad9bf70c008e2693b2e391293dce",
+    "lf_sha256": "6291fa25e6a5c18feaaf0c85497b3d30198b65dc9ee81b0025fbb47e13d2c220"
+  },
+  "experiments/dell-protected-verifier-20261210/results.json": {
+    "sha256": "5306a3fffa80ddd8791a5f604ce9fba95e8b357f6d8ec2c96e5e9488f933b040",
+    "lf_sha256": "eb324b0072d5edcaf26e3b07437128209e103d691f2ba3b60b3d675f94496a7a"
+  },
+  "experiments/dell-protected-verifier-20261210/test-offline-receipt-store.sh": {
+    "sha256": "716116685d877ce2733e78a1a5060039d615a27d92a8f6a3b1975d2c7ca9ad10",
+    "lf_sha256": "62c383dd855c6e2ee33c494ca65a10b19cabff6bf11bc334197efc13ef0f42ef"
+  },
+  "tools/dell-verifier/Check-Verifier-Install.cmd": {
+    "sha256": "1df21f8f5b149b5bbc84d16a99ffbd108566f8088537a64d811624c0a9152edf",
+    "lf_sha256": "1df21f8f5b149b5bbc84d16a99ffbd108566f8088537a64d811624c0a9152edf"
+  },
+  "tools/dell-verifier/Check-Verifier-Install.ps1": {
+    "sha256": "83c738e9182d78b0f7134215e26b641a7b04e54cf103ad8f537c3859ad835092",
+    "lf_sha256": "b0f1d0c1fac334ce9f5e057052860bf35a0eca26f71af77d9eaabbdc62f58ac7"
+  },
+  "tools/dell-verifier/gateway_entry.py": {
+    "sha256": "431eccf130d6202159a995237f051ca4e7936cb521b56f9f223341044b8c4bf2",
+    "lf_sha256": "431eccf130d6202159a995237f051ca4e7936cb521b56f9f223341044b8c4bf2"
+  },
+  "tools/dell-verifier/handoff_boundary.py": {
+    "sha256": "deb7c828026a1b08dadb8cfc51648f8b0588050a8d122d60e729cd24b7edc62a",
+    "lf_sha256": "bc1ded527daaffa61848c53bb3e41c225a1064f0d2563da97ef4513e225a54ab"
+  },
+  "tools/dell-verifier/Install-Dell-Verifier.cmd": {
+    "sha256": "ddd3d748a25322f492d6dad50674411c56a135de33ec94323e7f2df72d45e8c6",
+    "lf_sha256": "ddd3d748a25322f492d6dad50674411c56a135de33ec94323e7f2df72d45e8c6"
+  },
+  "tools/dell-verifier/Install-Dell-Verifier.ps1": {
+    "sha256": "c79272903979d431bc614456820d42b1b3d326f556caa35cfcff325ac67a9f66",
+    "lf_sha256": "4f97390f794c8f5f2fc2a5b923ce75c2cc88da26f43382ee1b82c90d79d0decf"
+  },
+  "tools/dell-verifier/pi_bootstrap.py": {
+    "sha256": "6239339bb7af9879e75f487ebc2262aee835a3caabee05ed6579a0ed472de4ee",
+    "lf_sha256": "6bbc4a2b47c6322d2f534a316d0a6289bb07e21d19f414e8cbc90aabe2d57b95"
+  },
+  "tools/dell-verifier/private_job.py": {
+    "sha256": "1c4342afcbc0761e72a78067aec3a17158623eab461913038b7c8c2da0124d84",
+    "lf_sha256": "1c4342afcbc0761e72a78067aec3a17158623eab461913038b7c8c2da0124d84"
+  },
+  "tools/dell-verifier/README.txt": {
+    "sha256": "8baa333c4f81eda628c9f0191526d74bceeeaebe2af7f49f32c670e4c32be6f3",
+    "lf_sha256": "8baa333c4f81eda628c9f0191526d74bceeeaebe2af7f49f32c670e4c32be6f3"
+  },
+  "tools/dell-verifier/release.json": {
+    "sha256": "db2918dc0fc48061f13a51dc37fc4f75148d69c4e21035d9ec7beb6fff878b5c",
+    "lf_sha256": "d05044124fb18403ed9946aae3d6a27b15df1a4fe19a5aa1df0b3ef03fc4d62d"
+  },
+  "tools/dell-verifier/route-flags.json": {
+    "sha256": "010ea282f721586aaf81d9bac59719d2e4d8c43561630b88784669b912ab0c9c",
+    "lf_sha256": "619ae3aecd0d70790cc3fc5bd8282e1158713e5f4bb282e4dd82fc0edcf70571"
+  },
+  "tools/dell-verifier/stage_installer.py": {
+    "sha256": "b73c809bb6f3dc693f7db2cf36b1f12d8b71519036c8440c5eb15a9624229df0",
+    "lf_sha256": "b73c809bb6f3dc693f7db2cf36b1f12d8b71519036c8440c5eb15a9624229df0"
+  },
+  "tools/dell-verifier/tests/test_verifier_components.py": {
+    "sha256": "02b6e9ba0676fbcc32620827a00cb7e8d5df92f1faa86df039435c660b75824e",
+    "lf_sha256": "b0a2e1ec5031d4c27a45e3f387eb7ff11ef97dc0f742f2712fe77a6c31b15f25"
+  },
+  "tools/dell-verifier/verifier_client.py": {
+    "sha256": "3b8988b26b7cda30732ebcecc2b29f2aa290bbb2810ca316f8012df2377532e2",
+    "lf_sha256": "ca0a1c4058b27a3882937b0917962a4bca950f8e98b269c01fb294c70355833e"
+  },
+  "tools/dell-verifier/verifier_gateway.py": {
+    "sha256": "3627d6d4f15d59abc9f87fd96258c2698e11032cb8843a59e055f92e3db90e84",
+    "lf_sha256": "ce90d130b5d150cb53e25b10c2f725133b33e1fa15e2c480bcfdeeb22f7d4a65"
+  },
+  "tools/dell-verifier/verifier_inputs.py": {
+    "sha256": "9f29246910b2901782b256da94ac192d8ad177ff200bb49df7259a1c2fc1b118",
+    "lf_sha256": "2ae825a3b0987ccc160c544275bb64f53db31d328b15b8ea7739ab86dc15b8e2"
+  },
+  "tools/dell-verifier/verifier_native.py": {
+    "sha256": "8ad5c39023e42b487928c9b7dfde0769c23e4c0e84013a95099bb33687767788",
+    "lf_sha256": "8ad5c39023e42b487928c9b7dfde0769c23e4c0e84013a95099bb33687767788"
+  },
+  "tools/dell-verifier/verifier_receipt.py": {
+    "sha256": "5b28e3ca223ae97bda4de20f6a251768054b35c3b9dcb9d995ad335a377fb856",
+    "lf_sha256": "5b28e3ca223ae97bda4de20f6a251768054b35c3b9dcb9d995ad335a377fb856"
+  },
+  "tools/dell-verifier/verifier_service.py": {
+    "sha256": "98177b8ca7c410ce3b706619a8b97a45cd21098c1bf7eaa627111c8939318101",
+    "lf_sha256": "6beb7672264481ddf554a42692619800710c27c2f5e911553d83174b29d1d72f"
+  },
+  "tools/dell-verifier/verifier_wire.py": {
+    "sha256": "47103f642842b1e4ccb904d0df7ba443a39ca3de9dc34d6d8df5a84811b99b16",
+    "lf_sha256": "c7e7314ddf4f034b284499c3e74a54c46425272eed637c4675c2f47243460f21"
+  },
+  "tools/dell-verifier/VerifierServiceHost.cs": {
+    "sha256": "58343c2c42b9478d1ce2ddb70bb8dbd2c5793a5186677bfb6c25c950e845dd2c",
+    "lf_sha256": "5d8951891198110d359453f8d5908564619ea23254d04eba34be23f8633ad7ec"
+  }
+}

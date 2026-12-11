@@ -1,0 +1,9 @@
+{
+  "service_version": "1.0.0",
+  "gateway_version": "1.0.1",
+  "wire_version": "1.0.0",
+  "date_updated": "2026-12-10",
+  "mode": "qualification",
+  "controller_core": "1.2.140",
+  "live_offload_enabled": false
+}

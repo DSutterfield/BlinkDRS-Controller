@@ -1,0 +1,56 @@
+Protected Dell verifier and revision-checked inputs — December 10, 2026
+
+Completed: protected service 1.0.0, Pi gateway 1.0.1, wire/package 1.0.0.
+Core controller 1.2.140 is unchanged. Pi stays one thread with final acceptance;
+Dell stays three production workers. Verifier is ready in qualification mode.
+No live acceptance path was switched.
+
+Verifier gallery: 82731008 bytes = 78.90 MiB, versus 1,811,427,328 bytes in the full private catalog.
+All 6,101 identity samples and exact native Type/support/veto SQL inputs were
+preserved. Native query return order was compared, not just set membership.
+Four jobs reused one gallery and one Type export; 14 unique cached objects
+totalled 145.18 MiB. No numerical gate/pool was reduced.
+
+123 isolated Pi regressions passed (CPU20%,512 MiB,swap0). Four real native
+Dell jobs ran under the protected virtual identity and restricted SSH role.
+All four recovered source hashes, original Pi prepared hashes and full private
+publication hashes matched EXACTLY. Six review groups and five native identity
+decisions survived. Every diagnostic publication rolled back.
+
+Windows role key was generated on Dell and remained there. Its public file
+owner and runtime status matched the dedicated S-1-5-80 service identity,
+session 0. Code/runtime ACLs are administrator-owned; existing analyzer keys
+were not copied. Pi receipts belonged to UID 999; role cannot read live catalog
+or modify input requests; producer cannot modify authenticated receipts.
+Host key pinned; forced command/no forwarding/no arbitrary paths or live op.
+Existing administrator/project SSH privileges remain trusted and unchanged.
+
+Both large-input and authenticated-result stores are on the archive SSD.
+All original receipt hashes survived the backed-up 1.0.1 storage update.
+An isolated mount namespace proved missing results storage refuses requests
+and cannot write to the underlying system-card directory. Host mounts stayed
+active and no controller/analyzer service was restarted. Existing receipts
+and all twelve original accepted evidence hashes remain retained.
+
+During observed qualification: 6 live clips accepted; new failed jobs 0; busy warnings 0; scoring retries 0; kernel OOM events 0.
+Postflight health 49.1 ms; clip-list request 112.7 ms. These are samples, not window maxima.
+Four Pi services and all three original Dell workers are healthy. All 175 Pi
+deployed files and 172 Dell source pins still match the existing deployment.
+
+Installer delay: ~30,000 files copied and separately hashed before service
+start. The installer then waited while the independent virtual-account service
+checked its protected runtime. A quiet installer-only 10-second CPU sample
+was not evidence of a stall; all files were copied and the service was active.
+The service completed, generated its identity, connected and passed the real
+four-case qualification without restarting installation or original workers.
+One private checksum checker initially compared raw manifest bytes with its
+canonical JSON hash. It was corrected to assert BOTH distinct bindings. All
+native outputs were reused unchanged; no inference/replay work was discarded.
+
+Configured automatic delayed Windows service/mount startup, not reboot-tested.
+Before live offload: integrate the authenticated provider into the retained-
+evidence commit path and run a controlled live priority/disconnect/fallback
+pilot. Preserve final Pi transaction/human-review/revision fences. No production
+capacity or new human-labelled recognition-accuracy claim is made here.
+Implementation and recovery details: tools/dell-verifier/README.txt.
+Private raw inputs/results/credentials remain outside Git.

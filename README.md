@@ -1,6 +1,6 @@
 Current Dell wrapper1.1.8 / monitor1.1.3 and qualified live pilot: Notes/Dell-Proposal-Rollout-2026-12-10.txt. Pi controller1.2.139 unchanged; three Dell workers, Torch/CV1 and proposal2, every Pi RPC1, cache8MiB.
 
-Current controller1.2.140 deployment and Pi/Dell preparation comparison: Notes/Pi-Dell-Exact-Preparation-2026-12-10.txt. Broader private Dell verification shadow: Notes/Dell-Shadow-Verification-2026-12-10.txt. Private handoff qualification: Notes/Dell-Offload-Handoff-Qualification-2026-12-10.txt. Earlier scoring investigation: Notes/Catio-Post-Replay-2026-12-09.txt. Earlier frame-cache pilot: Notes/Frame-Cache-Pilot-2026-12-09.txt. System background: Notes/Current-System-2026-12-07.txt. Older examples and dated experimental notes are historical.
+Current controller1.2.140 deployment and Pi/Dell preparation comparison: Notes/Pi-Dell-Exact-Preparation-2026-12-10.txt. Broader private Dell verification shadow: Notes/Dell-Shadow-Verification-2026-12-10.txt. Private handoff qualification: Notes/Dell-Offload-Handoff-Qualification-2026-12-10.txt. Protected verifier setup: Notes/Protected-Dell-Verifier-2026-12-10.txt. Earlier scoring investigation: Notes/Catio-Post-Replay-2026-12-09.txt. Earlier frame-cache pilot: Notes/Frame-Cache-Pilot-2026-12-09.txt. System background: Notes/Current-System-2026-12-07.txt. Older examples and dated experimental notes are historical.
 Completed overnight scoring audit: Notes/Overnight-Scoring-Audit-2026-12-10.txt. Setup and baseline: Notes/Scoring-Overnight-2026-12-09.txt.
 
 # BlinkDRS Controller
