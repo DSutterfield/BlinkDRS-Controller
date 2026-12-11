@@ -1,0 +1,115 @@
+{
+  "cases": [
+    {
+      "catalog_id": 43060,
+      "rows": 1,
+      "row_bytes": 28676,
+      "detail_candidates": 2,
+      "groups": 0,
+      "legacy_native_capabilities_recorded": false,
+      "legacy_rows_sufficient_for_safe_handoff": false
+    },
+    {
+      "catalog_id": 43084,
+      "rows": 3,
+      "row_bytes": 100278,
+      "detail_candidates": 3,
+      "groups": 1,
+      "legacy_native_capabilities_recorded": false,
+      "legacy_rows_sufficient_for_safe_handoff": false
+    },
+    {
+      "catalog_id": 43087,
+      "rows": 2,
+      "row_bytes": 103772,
+      "detail_candidates": 1,
+      "groups": 1,
+      "legacy_native_capabilities_recorded": false,
+      "legacy_rows_sufficient_for_safe_handoff": false
+    },
+    {
+      "catalog_id": 43093,
+      "rows": 0,
+      "row_bytes": 2,
+      "detail_candidates": 0,
+      "groups": 0,
+      "legacy_native_capabilities_recorded": false,
+      "legacy_rows_sufficient_for_safe_handoff": true
+    },
+    {
+      "catalog_id": 43097,
+      "rows": 2,
+      "row_bytes": 48292,
+      "detail_candidates": 1,
+      "groups": 0,
+      "legacy_native_capabilities_recorded": false,
+      "legacy_rows_sufficient_for_safe_handoff": false
+    },
+    {
+      "catalog_id": 43104,
+      "rows": 1,
+      "row_bytes": 69356,
+      "detail_candidates": 1,
+      "groups": 0,
+      "legacy_native_capabilities_recorded": false,
+      "legacy_rows_sufficient_for_safe_handoff": false
+    },
+    {
+      "catalog_id": 43101,
+      "rows": 1,
+      "row_bytes": 25520,
+      "detail_candidates": 1,
+      "groups": 0,
+      "legacy_native_capabilities_recorded": false,
+      "legacy_rows_sufficient_for_safe_handoff": false
+    },
+    {
+      "catalog_id": 43094,
+      "rows": 6,
+      "row_bytes": 228248,
+      "detail_candidates": 1,
+      "groups": 1,
+      "legacy_native_capabilities_recorded": false,
+      "legacy_rows_sufficient_for_safe_handoff": false
+    },
+    {
+      "catalog_id": 43102,
+      "rows": 4,
+      "row_bytes": 141700,
+      "detail_candidates": 2,
+      "groups": 1,
+      "legacy_native_capabilities_recorded": false,
+      "legacy_rows_sufficient_for_safe_handoff": false
+    },
+    {
+      "catalog_id": 43106,
+      "rows": 18,
+      "row_bytes": 555651,
+      "detail_candidates": 12,
+      "groups": 3,
+      "legacy_native_capabilities_recorded": false,
+      "legacy_rows_sufficient_for_safe_handoff": false
+    },
+    {
+      "catalog_id": 43109,
+      "rows": 4,
+      "row_bytes": 55226,
+      "detail_candidates": 5,
+      "groups": 0,
+      "legacy_native_capabilities_recorded": false,
+      "legacy_rows_sufficient_for_safe_handoff": false
+    },
+    {
+      "catalog_id": 43111,
+      "rows": 19,
+      "row_bytes": 289247,
+      "detail_candidates": 7,
+      "groups": 1,
+      "legacy_native_capabilities_recorded": false,
+      "legacy_rows_sufficient_for_safe_handoff": false
+    }
+  ],
+  "full_gallery_bytes": 1811427328,
+  "requires_native_capability_recapture": 11,
+  "note": "Legacy encoded row files omit process-local proofs. This audit does not submit or certify legacy outputs."
+}

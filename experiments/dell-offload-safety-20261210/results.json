@@ -1,0 +1,318 @@
+{
+  "passed": true,
+  "diagnostic_version": "1.0.1",
+  "production_version": "1.2.140",
+  "production_role_changed": false,
+  "pi_final_acceptance_unchanged": true,
+  "pi_threads": 1,
+  "dell_workers": 3,
+  "cases": [
+    {
+      "catalog_id": 43084,
+      "camera": "Back Door",
+      "groups": 1,
+      "native_identity_decisions": 0,
+      "dell_native_and_restored_preparation_exact": true,
+      "dell_native_and_restored_publication_exact": true,
+      "pi_restored_preparation_exact_original": true,
+      "pi_restored_publication_exact_original": true,
+      "private_pi_seconds": 103.21449637413025,
+      "pi_private_peak_mib": 182.4921875
+    },
+    {
+      "catalog_id": 43087,
+      "camera": "Back Door",
+      "groups": 1,
+      "native_identity_decisions": 1,
+      "dell_native_and_restored_preparation_exact": true,
+      "dell_native_and_restored_publication_exact": true,
+      "pi_restored_preparation_exact_original": true,
+      "pi_restored_publication_exact_original": true,
+      "private_pi_seconds": 32.70079302787781,
+      "pi_private_peak_mib": 29.34765625
+    },
+    {
+      "catalog_id": 43106,
+      "camera": "Water Bowl",
+      "groups": 3,
+      "native_identity_decisions": 3,
+      "dell_native_and_restored_preparation_exact": true,
+      "dell_native_and_restored_publication_exact": true,
+      "pi_restored_preparation_exact_original": true,
+      "pi_restored_publication_exact_original": true,
+      "private_pi_seconds": 84.80015158653259,
+      "pi_private_peak_mib": 188.609375
+    },
+    {
+      "catalog_id": 43111,
+      "camera": "Picnic Table/Play Area",
+      "groups": 1,
+      "native_identity_decisions": 1,
+      "dell_native_and_restored_preparation_exact": true,
+      "dell_native_and_restored_publication_exact": true,
+      "pi_restored_preparation_exact_original": true,
+      "pi_restored_publication_exact_original": true,
+      "private_pi_seconds": 37.79008889198303,
+      "pi_private_peak_mib": 31.53515625
+    }
+  ],
+  "safety_tests": 103,
+  "new_boundary_tests": 24,
+  "pi_native_window_api_ms": {
+    "health": {
+      "count": 47,
+      "median": 48.084540001582354,
+      "p95": 79.42785098566674,
+      "maximum": 117.91994899976999
+    },
+    "about": {
+      "count": 47,
+      "median": 4.6643590030726045,
+      "p95": 16.614054009551182,
+      "maximum": 26.58511299523525
+    },
+    "liveview/status": {
+      "count": 47,
+      "median": 4.023100977065042,
+      "p95": 9.696734021417797,
+      "maximum": 61.75225501647219
+    },
+    "liveview/recording": {
+      "count": 47,
+      "median": 3.559214004781097,
+      "p95": 8.376662997761741,
+      "maximum": 23.28086900524795
+    },
+    "clips?limit=20": {
+      "count": 47,
+      "median": 89.81718998984434,
+      "p95": 253.00224401871674,
+      "maximum": 298.4267410065513
+    }
+  },
+  "pi_restoration_window_api_ms": {
+    "health": {
+      "count": 38,
+      "median": 51.32497650629375,
+      "p95": 88.88625699910335,
+      "maximum": 92.08866397966631
+    },
+    "about": {
+      "count": 38,
+      "median": 5.680274523911066,
+      "p95": 19.77578899823129,
+      "maximum": 24.25572701031342
+    },
+    "liveview/status": {
+      "count": 38,
+      "median": 4.3759350082837045,
+      "p95": 12.235601985594258,
+      "maximum": 13.978414994198829
+    },
+    "liveview/recording": {
+      "count": 38,
+      "median": 4.016667007817887,
+      "p95": 11.35834600427188,
+      "maximum": 13.649803993757814
+    },
+    "clips?limit=20": {
+      "count": 38,
+      "median": 89.96046750689857,
+      "p95": 208.93439601059072,
+      "maximum": 248.03409300511703
+    }
+  },
+  "dell_lan_api_ms": {
+    "health": {
+      "count": 82,
+      "median": 15.000000013969839,
+      "p95": 31.000000017229468,
+      "maximum": 141.00000000325963
+    },
+    "liveview/status": {
+      "count": 82,
+      "median": 15.000000013969839,
+      "p95": 31.000000017229468,
+      "maximum": 46.000000002095476
+    },
+    "liveview/recording": {
+      "count": 82,
+      "median": 15.999999974155799,
+      "p95": 30.999999988125637,
+      "maximum": 47.0000000204891
+    },
+    "clips?limit=20": {
+      "count": 82,
+      "median": 108.99999999674037,
+      "p95": 219.00000001187436,
+      "maximum": 375.0
+    }
+  },
+  "dell_private_peak_mib": 640.19921875,
+  "dell_min_available_mib": 7960.04296875,
+  "pi_min_observed_available_mib": 5878.92578125,
+  "source_files_pi": 175,
+  "source_pins_dell": 172,
+  "dell_package_files": 13,
+  "postflight": {
+    "started_utc": 1796956091.6188934,
+    "finished_utc": 1796956793.998235,
+    "api": {
+      "health": {
+        "seconds": 0.043241910985670984,
+        "status": "ok"
+      },
+      "about": {
+        "seconds": 0.003915436012903228,
+        "version": "1.2.140",
+        "date_updated": "2026-12-10"
+      },
+      "liveview/status": {
+        "seconds": 0.0032996780064422637,
+        "active": false
+      },
+      "liveview/recording": {
+        "seconds": 0.0030426050070673227,
+        "state": "idle"
+      },
+      "clips?limit=20": {
+        "seconds": 0.07902852300321683
+      }
+    },
+    "retained_accepted_packets": [
+      {
+        "catalog_id": 43060,
+        "original_hash_exact": true
+      },
+      {
+        "catalog_id": 43084,
+        "original_hash_exact": true
+      },
+      {
+        "catalog_id": 43087,
+        "original_hash_exact": true
+      },
+      {
+        "catalog_id": 43093,
+        "original_hash_exact": true
+      },
+      {
+        "catalog_id": 43097,
+        "original_hash_exact": true
+      },
+      {
+        "catalog_id": 43104,
+        "original_hash_exact": true
+      },
+      {
+        "catalog_id": 43101,
+        "original_hash_exact": true
+      },
+      {
+        "catalog_id": 43094,
+        "original_hash_exact": true
+      },
+      {
+        "catalog_id": 43102,
+        "original_hash_exact": true
+      },
+      {
+        "catalog_id": 43106,
+        "original_hash_exact": true
+      },
+      {
+        "catalog_id": 43109,
+        "original_hash_exact": true
+      },
+      {
+        "catalog_id": 43111,
+        "original_hash_exact": true
+      }
+    ],
+    "new_failed_jobs": [],
+    "accepted_in_window": [
+      {
+        "catalog_id": 43152,
+        "accepted_at": 1796956205.3781135
+      },
+      {
+        "catalog_id": 43153,
+        "accepted_at": 1796956295.4521146
+      },
+      {
+        "catalog_id": 43154,
+        "accepted_at": 1796956368.955442
+      },
+      {
+        "catalog_id": 43155,
+        "accepted_at": 1796956499.0887434
+      },
+      {
+        "catalog_id": 43156,
+        "accepted_at": 1796956595.2813866
+      },
+      {
+        "catalog_id": 43157,
+        "accepted_at": 1796956714.0862346
+      },
+      {
+        "catalog_id": 43158,
+        "accepted_at": 1796956789.8293738
+      }
+    ],
+    "active": [
+      {
+        "catalog_id": 43160,
+        "owner": "DRS01_SVR-slot-3"
+      },
+      {
+        "catalog_id": 43159,
+        "owner": "DRS01_SVR-slot-1"
+      }
+    ],
+    "database_busy_warnings": 0,
+    "scoring_retries": 0,
+    "kernel_oom_events": 0,
+    "services": {
+      "blink-dvr": {
+        "MainPID": "479476",
+        "ActiveState": "active"
+      },
+      "blink-identity": {
+        "MainPID": "1095",
+        "ActiveState": "active"
+      },
+      "blink-pi-standby": {
+        "MainPID": "479471",
+        "ActiveState": "active"
+      },
+      "smbd": {
+        "MainPID": "1143",
+        "ActiveState": "active"
+      }
+    },
+    "private_units": {
+      "blink-offload-safety-retry-20261210": "inactive",
+      "blink-offload-restore-43084-20261210": "inactive",
+      "blink-offload-restore-43087-20261210": "inactive",
+      "blink-offload-restore-43106-20261210": "inactive",
+      "blink-offload-restore-43111-20261210": "inactive"
+    },
+    "pi_source_files": 175,
+    "helper_source_pins": 172,
+    "pi_threads": 1,
+    "dell_workers": 3,
+    "claims_paused": false,
+    "pi_final_acceptance_unchanged": true,
+    "production_source_or_config_changed": false,
+    "passed": true
+  },
+  "limitations": [
+    "Frozen private catalog; full1.8GB gallery remains a diagnostic fixture, not a viable per-clip production input.",
+    "No new production verifier endpoint, independent service identity, role credential or key ACL was provisioned. Ephemeral in-memory HMAC test is not production authentication qualification.",
+    "Synthetic mutation/fallback tests exercise real Coordinator scoring and commit guards with a mocked pixel replay seam; native timeout/disconnect fallback has not been fault-injected live.",
+    "Four native grouped/dense cases are qualification coverage, not proof of all-camera accuracy, throughput gain or sub10minute latency.",
+    "The private challenge binding is passed as a trusted immutable-by-convention mapping; production must freeze it and obtain current revision bindings independently.",
+    "Private native same-host exactness and cross-host original-Pi exactness are asserted; no numeric tolerance is introduced."
+  ]
+}

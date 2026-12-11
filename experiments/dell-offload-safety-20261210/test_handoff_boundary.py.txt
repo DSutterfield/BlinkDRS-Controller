@@ -1,0 +1,197 @@
+"""Private boundary/fault injection; synthetic pixels, not a recognition trial."""
+import copy
+import os
+import sqlite3
+import unittest
+from contextlib import closing
+from unittest.mock import patch
+from handoff_boundary import issue, seal, open_response, capture_capabilities, restore, choose, Fallback, canonical
+from pc_helper_wire import encode_rows, encode, decode
+from animal_review_routes import signature, group_for
+from cat_presence_policy import certify
+from cat_path_runtime import Decision, ISSUER, qualified
+import test_pc_route_transfer as route_fixture
+import test_pc_helper_queue as queue_fixture
+
+
+class BoundaryTests(unittest.TestCase):
+    def setUp(self):
+        self.env = patch.dict(os.environ, BLINK_ANIMAL_REVIEW_ROUTES='1'); self.env.start(); self.addCleanup(self.env.stop)
+        f = route_fixture.RouteWireTests(); f.setUp(); self.f = f
+        self.rows = copy.deepcopy(f.native); certify(self.rows, 'source')
+        self.c = sqlite3.connect(':memory:'); self.addCleanup(self.c.close)
+        self.c.executescript("CREATE TABLE identities(identity_id,subject_type,active);INSERT INTO identities VALUES(1,'Dog',1);CREATE TABLE pc_helper_input_revisions(id,identity_revision);INSERT INTO pc_helper_input_revisions VALUES(1,7);")
+        d = Decision(ISSUER, tuple(sorted(signature(t) for t in self.rows)), 'source', 7, 1)
+        for t in self.rows: t['_cat_path_decision'] = d
+        self.binding = {k: 'original' for k in ('packet', 'video', 'manifest', 'type_pool', 'clip_review', 'identity_gallery', 'source_code', 'renderer', 'zones', 'contract')}
+        self.challenge = issue(self.binding, 1000); self.key = os.urandom(32)
+        self.packet, _ = decode(f.packet())
+        self.caps = capture_capabilities(self.rows, 'source')
+        self.wire = encode_rows(self.rows, True)
+
+    def response(self, wire=None, caps=None):
+        return seal(self.challenge, self.wire if wire is None else wire, self.caps if caps is None else caps, self.key)
+
+    def opened(self, response=None, binding=None, now=1001, key=None):
+        return open_response(self.response() if response is None else response, self.challenge, self.binding if binding is None else binding, self.key if key is None else key, now)
+
+    def test_authenticated_roundtrip_preserves_native_capabilities(self):
+        rows = restore(self.opened(), self.packet, self.c, 'source')
+        self.assertEqual(encode_rows(rows, True), self.wire)
+        for t in rows:
+            self.assertEqual(group_for(t, rows), ['a', 'b'])
+            self.assertEqual(qualified(self.c, t, rows, 'source'), 1)
+
+    def test_json_alone_does_not_grant_capabilities(self):
+        _, rows = decode(canonical(dict(self.packet, observations=self.wire)))
+        self.assertIsNone(group_for(rows[0], rows))
+        self.assertIsNone(qualified(self.c, rows[0], rows, 'source'))
+
+    def test_each_relevant_binding_change_rejects(self):
+        for k in self.binding:
+            with self.subTest(field=k):
+                b = dict(self.binding, **{k: 'changed'})
+                self.assertRaises(Fallback, self.opened, binding=b)
+
+    def test_wrong_role_key_rejects(self): self.assertRaises(Fallback, self.opened, key=os.urandom(32))
+
+    def test_tampered_response_rejects(self):
+        import json
+        v = json.loads(self.response()); v['body']['rows'][0]['confidence'] = .1
+        self.assertRaises(Fallback, self.opened, canonical(v))
+
+    def test_other_challenge_rejects(self):
+        other = seal(issue(self.binding, 1000), self.wire, self.caps, self.key)
+        self.assertRaises(Fallback, self.opened, other)
+
+    def test_expired_or_future_challenge_rejects(self):
+        for now in (999, 1120, 1121): self.assertRaises(Fallback, self.opened, now=now)
+
+    def test_missing_duplicate_nonfinite_and_truncated_envelopes_reject(self):
+        for data in (b'', b'[]', b'null', b'{"body":1,"body":2,"mac":"a"}', b'{"body":NaN,"mac":"a"}', self.response()[:-10]):
+            with self.subTest(data=data[:30]): self.assertRaises(Fallback, self.opened, data)
+
+    def test_oversized_response_rejects_before_parse(self):
+        with patch('handoff_boundary.MAX_RESPONSE', 10): self.assertRaises(Fallback, self.opened, b'x' * 11)
+
+    def test_incomplete_group_capture_rejects(self):
+        caps = dict(self.caps, groups=[])
+        self.assertRaises(Fallback, restore, self.opened(self.response(caps=caps)), self.packet, self.c, 'source')
+
+    def test_changed_capability_pixels_reject_even_if_role_authenticated(self):
+        import base64
+        wire = copy.deepcopy(self.wire); wire[0]['crop_jpeg'] = base64.b64encode(b'\xff\xd8changed\xff\xd9').decode()
+        self.assertRaises(Fallback, restore, self.opened(self.response(wire=wire)), self.packet, self.c, 'source')
+
+    def test_duplicate_group_or_decision_rejects(self):
+        for field in ('groups', 'decisions'):
+            caps = copy.deepcopy(self.caps); caps[field] *= 2
+            self.assertRaises(Fallback, restore, self.opened(self.response(caps=caps)), self.packet, self.c, 'source')
+
+    def test_changed_group_source_rejects(self):
+        self.assertRaises(Fallback, restore, self.opened(), self.packet, self.c, 'other')
+
+    def test_identity_edit_after_response_rejects(self):
+        self.c.execute('UPDATE pc_helper_input_revisions SET identity_revision=8')
+        self.assertRaises(Fallback, restore, self.opened(), self.packet, self.c, 'source')
+
+    def test_disabled_or_retyped_profile_rejects_even_without_counter_change(self):
+        for sql in ("UPDATE identities SET active=0", "UPDATE identities SET active=1,subject_type='Cat'"):
+            self.c.execute(sql)
+            self.assertRaises(Fallback, restore, self.opened(), self.packet, self.c, 'source')
+
+    def test_unrecognized_serialized_capability_rejects(self):
+        wire = copy.deepcopy(self.wire); wire[0]['_cat_path_decision'] = {'identity_id': 1}
+        self.assertRaises(Fallback, restore, self.opened(self.response(wire=wire)), self.packet, self.c, 'source')
+
+    def test_fallback_uses_original_callback_once_and_keeps_response(self):
+        response = self.response(); calls = []
+        def native(): calls.append(1); return ['original-native']
+        answer, mode = choose(response, self.challenge, dict(self.binding, zones='edited'), self.key, 1001, self.packet, self.c, 'source', native)
+        self.assertEqual((answer, mode, calls), (['original-native'], 'native-fallback', [1]))
+        self.assertEqual(response, self.response())
+
+    def test_native_failure_propagates_without_false_success(self):
+        def failed(): raise TimeoutError('native budget')
+        self.assertRaises(TimeoutError, choose, b'', self.challenge, self.binding, self.key, 1001, self.packet, self.c, 'source', failed)
+
+
+class AcceptanceFenceTests(unittest.TestCase):
+    """Exercise the UNCHANGED real Coordinator against private synthetic catalogs.
+
+The replay seam is fault-injected, not a pixel-validation timing benchmark.
+Scoring, human/revision guards and commit are the actual production functions.
+"""
+    setUp = queue_fixture.HelperQueueTests.setUp
+    row = queue_fixture.HelperQueueTests.row
+    observation = queue_fixture.HelperQueueTests.observation
+
+    def handoff(self):
+        from pc_helper_route_transfer import CONTRACT
+        self.q.contract = CONTRACT
+        m = self.q.claim('private-slot', CONTRACT); m = self.q.export(m['token'], self.root / m['token'])
+        self.q.transfer_root = self.root
+        raw = encode(m, [self.observation()]); packet, rows = decode(raw)
+        binding = dict(packet=__import__('hashlib').sha256(raw).hexdigest(), revision='test')
+        challenge = issue(binding, 1000); key = os.urandom(32)
+        response = seal(challenge, encode_rows(rows, True), dict(schema=1, groups=[], decisions=[]), key)
+        self.native_calls = 0; self.mode = None
+        def replay(*args, **kwargs):
+            def native(): self.native_calls += 1; return decode(raw)[1]
+            with closing(sqlite3.connect(self.db)) as conn:
+                answer, self.mode = choose(response, challenge, binding, key, 1001, packet, conn, m['video_sha256'], native)
+            return answer
+        return raw, replay
+
+    def test_valid_private_handoff_still_uses_pi_scoring_and_acceptance(self):
+        from identity_analysis import prepare_detections
+        raw, replay = self.handoff()
+        with patch('pc_helper_route_transfer.replay', side_effect=replay), patch('identity_analysis.prepare_detections', wraps=prepare_detections) as score:
+            self.assertEqual(self.q.commit(raw)['status'], 'accepted'); self.assertEqual(score.call_count, 1)
+        self.assertEqual(self.mode, 'private-authenticated'); self.assertEqual(self.native_calls, 0)
+        self.assertTrue(self.q.commit(raw)['duplicate']); self.assertEqual(self.row('SELECT COUNT(*) FROM clip_detections')[0], 1)
+
+    def test_human_edit_before_handoff_wins(self):
+        from identity_store import mark_unknown_motion
+        from pc_helper_queue import Conflict
+        raw, replay = self.handoff(); mark_unknown_motion(self.db, 1)
+        with patch('pc_helper_route_transfer.replay', side_effect=replay): self.assertRaises(Conflict, self.q.commit, raw)
+        self.assertEqual(self.row('SELECT COUNT(*) FROM clip_unknown_motion')[0], 1)
+        self.assertEqual(self.row('SELECT COUNT(*) FROM clip_detections')[0], 0)
+
+    def test_human_edit_during_pi_scoring_wins(self):
+        from identity_store import mark_unknown_motion
+        from identity_analysis import prepare_detections
+        from pc_helper_queue import Conflict
+        raw, replay = self.handoff()
+        def score(*a, **kw):
+            answer = prepare_detections(*a, **kw); mark_unknown_motion(self.db, 1); return answer
+        with patch('pc_helper_route_transfer.replay', side_effect=replay), patch('identity_analysis.prepare_detections', side_effect=score): self.assertRaises(Conflict, self.q.commit, raw)
+        self.assertEqual(self.row('SELECT COUNT(*) FROM clip_detections')[0], 0)
+
+    def test_identity_edit_rescores_on_pi_without_repeating_handoff(self):
+        from identity_store import create_identity
+        from identity_analysis import prepare_detections
+        raw, replay = self.handoff(); calls = []
+        def score(*a, **kw):
+            calls.append(1); answer = prepare_detections(*a, **kw)
+            if len(calls) == 1: create_identity(self.db, 'private test', 'Cat')
+            return answer
+        with patch('pc_helper_route_transfer.replay', side_effect=replay) as r, patch('identity_analysis.prepare_detections', side_effect=score):
+            self.assertEqual(self.q.commit(raw)['status'], 'accepted'); self.assertEqual(len(calls), 2); self.assertEqual(r.call_count, 1)
+
+    def test_expired_lease_cannot_use_an_authenticated_result(self):
+        from pc_helper_queue import Conflict
+        raw, replay = self.handoff(); self.now += 901
+        with patch('pc_helper_route_transfer.replay', side_effect=replay): self.assertRaises(Conflict, self.q.commit, raw)
+        self.assertEqual(self.row('SELECT COUNT(*) FROM clip_detections')[0], 0)
+
+    def test_lost_ack_reuses_exact_original_packet(self):
+        raw, replay = self.handoff()
+        with patch('pc_helper_route_transfer.replay', side_effect=replay) as r:
+            self.assertEqual(self.q.commit(raw)['status'], 'accepted')
+            self.assertTrue(self.q.commit(raw)['duplicate']); self.assertEqual(r.call_count, 1)
+        self.assertEqual(self.row('SELECT COUNT(*) FROM identity_evidence')[0], 1)
+
+
+if __name__ == '__main__': unittest.main()

@@ -1,0 +1,119 @@
+Dell verification handoff qualification — December 10, 2026
+
+Private diagnostic 1.0.1. Production controller remains 1.2.140.
+Pi retains final acceptance, one-thread scoring and all current transaction
+guards. Dell retains three production workers. No production source, model,
+threshold, configuration, credential, service identity or authority changed.
+
+Completed checks:
+- 103 Pi safety/regression tests passed, including 24 new boundary tests.
+- Four native Dell cases passed exact scoring and publication comparison
+  before and after serializing/restoring their native recognition proofs.
+- Pi then independently scored those restored native outputs and reproduced
+  its ORIGINAL prior-run preparation and complete publication hashes exactly.
+- Every private publication was rolled back. No test output entered live work.
+
+Per-case results (group counts describe algorithmic review groups, not cats):
+  43084 | Back Door | 1 groups | 0 native identity decisions | exact Dell/Pi preparation/publication | Pi private peak 182.5 MiB
+  43087 | Back Door | 1 groups | 1 native identity decisions | exact Dell/Pi preparation/publication | Pi private peak 29.3 MiB
+  43106 | Water Bowl | 3 groups | 3 native identity decisions | exact Dell/Pi preparation/publication | Pi private peak 188.6 MiB
+  43111 | Picnic Table/Play Area | 1 groups | 1 native identity decisions | exact Dell/Pi preparation/publication | Pi private peak 31.5 MiB
+
+Why the boundary matters:
+Ordinary evidence JSON intentionally does not grant process-local group or
+Cat-path identity capabilities. Eleven of the earlier twelve saved outputs
+had detail candidates or groups and could not safely be treated as complete
+native handoffs merely by copying their encoded rows. This test captures
+genuine native proofs before serialization. The private receiver validates
+members, source fingerprint, identity revision, active profile and Type, then
+restores the same capabilities only inside the isolated diagnostic.
+No arbitrary client-supplied JSON gains this authority in deployed code.
+
+Fault-injection coverage:
+Relevant packet/video/manifest/Type/review/gallery/source/renderer/zone/contract
+binding changes; wrong key, response tampering, another challenge, expiration,
+future issue time, malformed/duplicate/nonfinite/truncated/oversized JSON;
+missing or duplicate group proofs; changed crop bytes; changed identity
+revision; inactive or retyped profiles; forged serialized capabilities;
+native-fallback dispatch and native-failure propagation.
+The real, unchanged Coordinator is exercised against synthetic private catalogs
+for Pi scoring/acceptance, human edits before and during scoring, fresh scoring
+after identity edits without repeating handoff, expired leases, duplicate
+acknowledgements and retaining the original packet. Existing reference/queue/
+wire regressions cover corrected/deleted/excluded pinned references and other
+publication fences. Pixel replay is mocked in these seam tests: this does NOT
+claim live fault injection of Dell loss or Pi native replay timeout.
+
+Authentication and transport scope:
+The role-envelope tests use a fresh in-memory 32-byte HMAC key, a random
+challenge, a 120-second expiry and a 40 MiB response ceiling. This is private
+format/provenance qualification, NOT a provisioned production verifier role.
+Cross-host artifacts are collected over the existing authenticated SMB/SSH
+connections and checked against the pinned native run and input hashes.
+No permanent key, dedicated account, key ACL or new production endpoint exists.
+The prototype challenge binding is trusted and immutable by convention; a
+production implementation must freeze that value and independently read the
+current authoritative revisions. No new numeric tolerance is introduced.
+
+Resource controls and observations:
+Dell private family: aggregate one logical CPU, Job rate 1666/10000 on six
+cores, 1536 MiB, BelowNormal, kill-on-close, verified child admission. Existing
+three production workers stay loaded. A 3 GiB host reserve, renewable 180-second
+grant, per-case deadline and controller/recording priority stop only private work.
+Pi synthetic tests and subsequent no-pixel scoring: CPU 20%, 512 MiB, swap 0,
+Nice 19, I/O weight 1, one OpenCV/BLAS thread. No second heavy pixel validator.
+Dell private peak 640.2 MiB; minimum Dell available 7960.0 MiB.
+Minimum sampled Pi available 5878.9 MiB.
+API p95 / maximum milliseconds:
+  Pi during Dell test, health: 79.43 / 117.92, n=47
+  Pi during Dell test, about: 16.61 / 26.59, n=47
+  Pi during Dell test, liveview/status: 9.70 / 61.75, n=47
+  Pi during Dell test, liveview/recording: 8.38 / 23.28, n=47
+  Pi during Dell test, clips?limit=20: 253.00 / 298.43, n=47
+  Pi during restored scoring, health: 88.89 / 92.09, n=38
+  Pi during restored scoring, about: 19.78 / 24.26, n=38
+  Pi during restored scoring, liveview/status: 12.24 / 13.98, n=38
+  Pi during restored scoring, liveview/recording: 11.36 / 13.65, n=38
+  Pi during restored scoring, clips?limit=20: 208.93 / 248.03, n=38
+  Dell-to-Pi LAN, health: 31.00 / 141.00, n=82
+  Dell-to-Pi LAN, liveview/status: 31.00 / 46.00, n=82
+  Dell-to-Pi LAN, liveview/recording: 31.00 / 47.00, n=82
+  Dell-to-Pi LAN, clips?limit=20: 219.00 / 375.00, n=82
+
+Live work during the observed test window: 7 clips accepted in 11.71 minutes.
+This is descriptive workload evidence, not a controlled throughput comparison.
+New live failed jobs: 0; database-busy warnings: 0; scoring retries: 0; kernel OOM events: 0.
+All twelve original accepted evidence hashes remain intact. Four Pi services
+are healthy; private units are inactive and the Dell start grant is expired.
+All 175 Pi deployed files, 172 Dell source pins and 13 paired Dell package
+files match the unchanged deployment. The Dell test window can be closed.
+
+Diagnostic setup failures and repair:
+The first light Pi test attempt lacked the private fixture test modules; it
+stopped on imports. The private dependencies were supplied and all 103 tests
+then passed. No production analysis was failed or reset by that setup error.
+The first native Dell launch stopped BEFORE any case because the reused
+private scoring database no longer matched its original physical hash after
+earlier diagnostic transactions. It was incorrect to treat a working database
+as an untouched fixture. Clips, packets and reference files still matched.
+The current local and Dell working copies were byte-identical; quick_check
+and all twelve original clip, Type-reference and publication contexts passed
+using the DEPLOYED reviewed-example asset. The development checkout lacks that
+asset and correctly fails the same guard. The attempted header-only counter
+reconstruction DID NOT reproduce the original physical hash; this report does
+not assert that only header counters changed. The old fixture and failure
+evidence are preserved. A dedicated private scoring copy was independently
+hash-pinned in diagnostic 1.0.1. Immutable input guards were not weakened.
+
+Conclusion and next qualification:
+Native group/identity proofs can survive this private handoff without changing
+the tested Pi decisions, ranks or complete publication records. Pi authority
+has not migrated. Recognition consistency is measured against the existing
+pipeline, not newly human-labelled accuracy or guaranteed sub-10-minute clips.
+Before a live split: build bounded revision-pinned Cat/gallery inputs with
+efficient refresh (the full 1.8 GB snapshot is diagnostic only), provision a
+protected independent verifier role/transport, and qualify distributed freshness,
+priority, disconnect/timeout recovery and native fallback. Keep Pi transaction
+and human-review guards. These tests provide no new production throughput claim.
+Raw clips, catalogs, native capability claims, score arrays, packets and leases
+remain private. Git contains only sanitized results and operator diagnostics.

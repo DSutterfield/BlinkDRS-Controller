@@ -1,0 +1,14 @@
+import unittest
+from shadow_comparison import differences
+class ShadowReportingTests(unittest.TestCase):
+ def test_tiny_floats_are_reported_not_silently_equal(self):
+  r=differences({'score':.5},{'score':.5+1e-15});self.assertEqual(len(r['numeric_differences']),1);self.assertGreater(r['maximum_absolute_difference'],0);self.assertTrue(r['all_nonfloating_values_and_order_exact'])
+ def test_identity_integer_and_boolean_changes_are_hard_differences(self):
+  self.assertFalse(differences({'identity_id':1},{'identity_id':2})['all_nonfloating_values_and_order_exact']);self.assertFalse(differences(True,False)['all_nonfloating_values_and_order_exact'])
+ def test_rank_order_type_and_shape_changes_are_hard_differences(self):
+  for a,b in(([1,2],[2,1]),(1,1.),([1],[1,2]),({'a':1},{'b':1})):
+   self.assertFalse(differences(a,b)['all_nonfloating_values_and_order_exact'])
+ def test_embedded_rank_json_is_compared_recursively(self):
+  r=differences('{"ranks":[{"id":1,"score":0.5}]}','{"ranks":[{"id":1,"score":0.500000000000001}]}');self.assertTrue(r['all_nonfloating_values_and_order_exact']);self.assertEqual(len(r['numeric_differences']),1)
+ def test_nonfinite_is_never_roundoff(self):self.assertFalse(differences(float('nan'),float('nan'))['all_nonfloating_values_and_order_exact'])
+if __name__=='__main__':unittest.main()

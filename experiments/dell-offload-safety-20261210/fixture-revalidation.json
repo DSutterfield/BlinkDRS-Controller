@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "cases": [
+    43060,
+    43084,
+    43087,
+    43093,
+    43097,
+    43104,
+    43101,
+    43094,
+    43102,
+    43106,
+    43109,
+    43111
+  ],
+  "started_utc": 1796955832.3882875,
+  "quick_check": "ok",
+  "original_clip_reference_publication_contexts_exact": true,
+  "deployed_review_asset_used": true,
+  "independent_local_and_dell_copies_byte_identical": true,
+  "finished_utc": 1796955837.1426134
+}
