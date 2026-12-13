@@ -1,7 +1,7 @@
-"""Controller bridge 1.2.141, 2026-12-13: time-bounded verifier pilot."""
+"""Controller bridge 1.2.142, 2026-12-13: time-bounded verifier pilot."""
 import argparse,json,sys,re,os,shutil
 from pathlib import Path
-from pc_helper_queue import Coordinator,path_in,ReferenceChanged,ScoringDeferred
+from pc_helper_queue import Coordinator,path_in,ReferenceChanged,ScoringDeferred,VerificationPending
 from pc_helper_wire import MAX_PACKET,sha,decode
 def cleanup_transfers(root,db,limit=16):
     """Remove only known inactive lease transport copies; never catalog evidence."""
@@ -125,6 +125,8 @@ def dispatch(root,request):
         if sha(data)!=request['sha256']:raise ValueError('Incomplete evidence transfer')
         if decode(data)[0]['token']!=token:raise ValueError('Attempt token does not match packet')
         try:result=queue.commit(data)
+        except VerificationPending:
+            return dict(status='retry_verification',retry_after=10)
         except ScoringDeferred:
             return dict(status='retry_scoring',retry_after=1)
         except ReferenceChanged as exc:

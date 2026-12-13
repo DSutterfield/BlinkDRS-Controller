@@ -1,13 +1,14 @@
-"""Protected Dell verifier service1.1.0,2026-12-13. Explicit bounded live pilot support."""
+"""Protected Dell verifier service1.2.0,2026-12-13. Explicit bounded live pilot support."""
 from pathlib import Path
 import sys,os,json,time,subprocess,hashlib,base64,threading,ctypes,msvcrt
 ROOT=Path(sys.argv[1]).resolve();APP=ROOT/'app';R=ROOT/'runtime';sys.path[:0]=[str(APP),str(R/'lib'),str(R/'http')]
 from verifier_wire import *
-from verifier_client import Connection,file_sha
+from verifier_client import Connection,file_sha,reuse_local
 from private_job import Job,available_memory
 from urllib.request import urlopen
+SERVICE_VERSION='1.2.0'
 cfg=decode((APP/'service.json').read_bytes());NO_WINDOW=0x08004000
-def status(state,**values):atomic(ROOT/'public/status.json',dict(version=VERSION,state=state,utc=time.time(),mode='pilot-capable',production_workers=3,**values))
+def status(state,**values):atomic(ROOT/'public/status.json',dict(version=SERVICE_VERSION,state=state,utc=time.time(),mode='pilot-capable',production_workers=3,**values))
 def native_health():
  if available_memory()<3*1024**3:return False
  prod=Path(cfg['analyzer_root'])
@@ -45,7 +46,7 @@ if not key.exists():
  if r.returncode:raise RuntimeError('Protected role identity generation failed')
 pub=Path(str(key)+'.pub').read_text().strip();parts=pub.split();assert parts[0]=='ssh-ed25519'
 fingerprint='SHA256:'+base64.b64encode(hashlib.sha256(base64.b64decode(parts[1])).digest()).decode().rstrip('=')
-atomic(ROOT/'public/role-public-key.json',dict(version=VERSION,public_key=pub,fingerprint=fingerprint,**proof))
+atomic(ROOT/'public/role-public-key.json',dict(version=SERVICE_VERSION,public_key=pub,fingerprint=fingerprint,**proof))
 connection=None
 while True:
  try:
@@ -56,7 +57,12 @@ while True:
   answer=connection.rpc('claim');job=answer['job']
   if job is None:status('ready',fingerprint=fingerprint,**proof);time.sleep(10);continue
   valid_job(job,time.time());lease=answer['lease'];jid=job['job_id'];J=ROOT/'data/jobs'/jid;J.mkdir(exist_ok=True);atomic(J/'job.json',job)
+  manifest_meta=job['files']['manifest'];manifest_path=ROOT/'data/blobs'/manifest_meta['sha256']
+  connection.download(job,lease,manifest_meta,manifest_path)
+  reused=reuse_local(ROOT,cfg['analyzer_root'],job,decode(manifest_path.read_bytes()))
+  cached=[name for name,meta in job['files'].items()if(ROOT/'data/blobs'/meta['sha256']).exists()]
   for name,meta in job['files'].items():connection.download(job,lease,meta,ROOT/'data/blobs'/meta['sha256'])
+  atomic(J/'input-reuse.json',dict(local_reused=reused,already_present=cached,input_bytes={n:m['bytes']for n,m in job['files'].items()}))
   result_file=J/'result.json'
   if not result_file.exists():
    if not native_health():raise RuntimeError('Controller priority; original inputs retained')

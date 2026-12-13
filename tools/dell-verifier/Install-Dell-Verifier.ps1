@@ -1,4 +1,4 @@
-# Protected Dell verifier1.1.0,2026-12-13. Adds ONLY the verifier service.
+# Protected Dell verifier1.2.0,2026-12-13. Adds ONLY the verifier service.
 $ErrorActionPreference='Stop'
 $pkg=$PSScriptRoot;$service='BlinkDRSVerifier';$root=Join-Path $env:ProgramData 'BlinkDRS\Verifier';$owned=$false
 function Json($p,$v){$tmp=$p+'.install.partial';[IO.File]::WriteAllText($tmp,($v|ConvertTo-Json -Depth 70));Move-Item -LiteralPath $tmp -Destination $p -Force}
@@ -53,7 +53,7 @@ try{
   $protected['runtime/'+$v.Name]=$v.Value
  }
  foreach($name in $install.app_files){Copy-Item -LiteralPath (Join-Path $pkg $name) -Destination (Join-Path $root ('app/'+$name));$protected['app/'+$name]=(Get-FileHash -LiteralPath (Join-Path $root ('app/'+$name))).Hash.ToLowerInvariant()}
- $configuration=[ordered]@{version='1.1.0';date_updated='2026-12-13';mode='pilot-capable';host=$install.host;port=$install.port;username='blink-verifier';host_key_type=$install.host_key_type;role='dell-verifier-v1';service_sid=$sid.Value;analyzer_root=$prod}
+ $configuration=[ordered]@{version='1.2.0';date_updated='2026-12-13';mode='pilot-capable';host=$install.host;port=$install.port;username='blink-verifier';host_key_type=$install.host_key_type;role='dell-verifier-v1';service_sid=$sid.Value;analyzer_root=$prod}
  Json (Join-Path $root 'app/service.json') $configuration;$protected['app/service.json']=(Get-FileHash -LiteralPath (Join-Path $root 'app/service.json')).Hash.ToLowerInvariant()
  # Read-only status access; analyzer keys remain protected by their explicit ACL.
  $acl=Get-Acl -LiteralPath $prod;Json (Join-Path $root 'public/analyzer-acl-before.json') @{path=$prod;sddl=$acl.Sddl}
@@ -71,9 +71,9 @@ try{
   $a=Get-Acl -LiteralPath $path
   foreach($ace in $a.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])){if($ace.AccessControlType -eq 'Allow' -and $ace.IdentityReference.Value -notin $allowed){throw 'Unexpected verifier ACL principal'}}
  }
- Json (Join-Path $root 'public/protection.json') @{version='1.1.0';service_sid=$sid.Value;root_sddl=(Get-Acl -LiteralPath $root).Sddl;keys_sddl=(Get-Acl -LiteralPath (Join-Path $root 'keys')).Sddl;code_owner='S-1-5-32-544';analyzer_key_reused=$false;runtime_private_copy=$true}
+ Json (Join-Path $root 'public/protection.json') @{version='1.2.0';service_sid=$sid.Value;root_sddl=(Get-Acl -LiteralPath $root).Sddl;keys_sddl=(Get-Acl -LiteralPath (Join-Path $root 'keys')).Sddl;code_owner='S-1-5-32-544';analyzer_key_reused=$false;runtime_private_copy=$true}
  Json (Join-Path $root 'app/protected-files.json') $protected
- $receipt=[ordered]@{version='1.1.0';date_updated='2026-12-13';installed=$true;service=$service;service_sid=$sid.Value;root=$root;mode='pilot-capable';status_share='\\DRS01_SVR\BlinkDRSVerifier';production_workers=3;private_key_copied=$false}
+ $receipt=[ordered]@{version='1.2.0';date_updated='2026-12-13';installed=$true;service=$service;service_sid=$sid.Value;root=$root;mode='pilot-capable';status_share='\\DRS01_SVR\BlinkDRSVerifier';production_workers=3;private_key_copied=$false}
  Json (Join-Path $root 'public/install-receipt.json') $receipt;Json (Join-Path $pkg 'install-receipt.json') $receipt
  & "$env:SystemRoot\System32\icacls.exe" $root /setowner '*S-1-5-32-544' /T /Q|Out-Null
  if($LASTEXITCODE -ne 0){throw 'Protected code ownership failed'}

@@ -1,4 +1,4 @@
-"""Stage protected verifier1.1.0,2026-12-13; public config only, no keys copied."""
+"""Stage protected verifier1.2.0,2026-12-13; public config only, no keys copied."""
 from pathlib import Path
 import argparse,json,hashlib,shutil
 P=Path(__file__).resolve().parent
@@ -22,7 +22,7 @@ for n in app:
  if n not in('runtime-pins.json','known_hosts'):shutil.copyfile(P/n,S/n)
 (S/'known_hosts').write_bytes(known)
 (S/'runtime-pins.json').write_text(json.dumps(dict(source=cfg['source_sha256'],renderer_sha256=sha(R/'ffmpeg/ffmpeg.exe')),indent=2))
-install=dict(version='1.1.0',date_updated='2026-12-13',runtime_source=args.dell_runtime_path,analyzer_root=args.dell_analyzer_path,source_pins=cfg['source_sha256'],host=connection['host'],port=connection['port'],host_key_type=connection['host_key_type'],host_fingerprint=expected,app_files=app)
+install=dict(version='1.2.0',date_updated='2026-12-13',runtime_source=args.dell_runtime_path,analyzer_root=args.dell_analyzer_path,source_pins=cfg['source_sha256'],host=connection['host'],port=connection['port'],host_key_type=connection['host_key_type'],host_fingerprint=expected,app_files=app)
 (S/'install.json').write_text(json.dumps(install,indent=2));(S/'runtime-files.json').write_text(json.dumps(files,indent=2))
 for n in('VerifierServiceHost.cs','Install-Dell-Verifier.ps1','Install-Dell-Verifier.cmd','Check-Verifier-Install.ps1','Check-Verifier-Install.cmd'):shutil.copyfile(P/n,S/n)
 f=S/'Check-Verifier-Install.ps1';f.write_text(f.read_text().replace('$expectedCount=29975','$expectedCount='+str(len(files))))

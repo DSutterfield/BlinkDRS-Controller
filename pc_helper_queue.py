@@ -1,4 +1,4 @@
-"""Controller helper queue 1.2.141, 2026-12-13: bounded protected verifier pilot."""
+"""Controller helper queue 1.2.142, 2026-12-13: bounded protected verifier pilot."""
 import json,sqlite3,time,uuid,shutil
 from contextlib import contextmanager,closing
 from pathlib import Path
@@ -9,6 +9,7 @@ class Paused(RuntimeError):pass
 class ReferenceChanged(Conflict):pass
 class ReviewChanged(ReferenceChanged):pass
 class ScoringDeferred(RuntimeError):pass
+class VerificationPending(RuntimeError):pass
 from pc_helper_inputs import context,context_parts,publication_context
 from pc_helper_revisions import inference_revision,identity_revision
 def path_in(root,relative):
@@ -212,6 +213,8 @@ class Coordinator:
                 if 'references_sha256' not in manifest or packet['manifest_sha256']!=sha(canonical(manifest)) or packet['contract']!=self.contract or packet['video_sha256']!=manifest['video_sha256']:raise Conflict('Evidence does not match leased inputs')
                 from pc_helper_route_transfer import CONTRACT
                 if manifest['contract']==CONTRACT and packet['schema']!=2:raise Conflict('Route contract cannot be downgraded')
+                if self.verifier is not None and hasattr(self.verifier,'pending'):
+                    self.verifier.pending(conn,packet,data,manifest)
                 epoch=self._verify_inputs(conn,cid,manifest)
                 if packet['schema']==2:
                     if self.transfer_root is None:raise Conflict('Route replay transfer root unavailable')
@@ -219,7 +222,10 @@ class Coordinator:
                         from pc_helper_route_transfer import replay
                         video=path_in(self.archive,conn.execute('SELECT video_path FROM clips WHERE id=?',(cid,)).fetchone()[0])
                         refs=path_in(self.transfer_root,'outgoing/'+packet['token']+'/references.sqlite')
+                        proof_revision=identity_revision(conn)
                         replayed=self.verifier(conn,packet,data,original_observations,manifest,video,refs)if self.verifier else None
+                        if self.verifier is not None and identity_revision(conn)!=proof_revision:
+                            replayed=None;continue
                         if replayed is None:replayed=replay(packet,original_observations,manifest,video,refs,identity_db=self.db)
                         replay_revision=identity_revision(conn)
                     observations=replayed

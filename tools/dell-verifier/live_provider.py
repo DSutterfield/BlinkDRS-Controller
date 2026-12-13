@@ -1,4 +1,4 @@
-"""Bounded live verifier provider1.0.1,2026-12-13. Pi owns final acceptance.
+"""Bounded live verifier provider1.1.1,2026-12-13. Pi owns final acceptance.
 
 Only the operator's time/clip-bounded grant enables this seam. All faults keep
 original evidence and return None for Pi native replay. Never trust client caps.
@@ -6,17 +6,19 @@ original evidence and return None for Pi native replay. Never trust client caps.
 from pathlib import Path
 import json,time,os,shutil,sqlite3
 from verifier_wire import canonical,decode,sha,new_job,atomic,Rejected
-from verifier_inputs import export_gallery,file_sha,fresh
+from verifier_inputs import file_sha,fresh
+from gallery_cache import GalleryCache
 from verifier_receipt import read_receipt,validate_current
 from handoff_boundary import restore,Fallback
 
 class Provider:
  def __init__(self,db,cfg,ready):
   self.db=Path(db);self.cfg=cfg;self.ready=ready
+  if type(cfg.get('async_wait',False))is not bool:raise ValueError('Explicit async capability required')
   self.root=Path('/var/lib/blinkdrs-verifier');self.state=Path(cfg['state_directory'])
   if not self.state.resolve().is_relative_to(Path('/home/dan/BlinkDVR/.deployment-checks')):raise ValueError('Private pilot state required')
   if type(cfg['maximum_clips'])is not int or not 1<=cfg['maximum_clips']<=8:raise ValueError('Bounded clip grant required')
-  if type(cfg['wait_seconds'])is not int or not 0<=cfg['wait_seconds']<=300:raise ValueError('Bounded wait required')
+  if type(cfg['wait_seconds'])is not int or not 0<=cfg['wait_seconds']<=900:raise ValueError('Bounded wait required')
  def event(self,state,**values):
   self.state.mkdir(parents=True,exist_ok=True)
   with(self.state/'events-private.jsonl').open('a')as f:f.write(json.dumps(dict(utc=time.time(),state=state,**values))+'\n')
@@ -33,18 +35,41 @@ class Provider:
    if file_sha(temp)!=h:raise Rejected('Input changed while staging')
    os.replace(temp,target)
   return dict(sha256=h,bytes=size)
+ def supported(self,c,packet):
+  if not self.cfg.get('async_wait'):return True
+  row=c.execute('SELECT owner FROM pc_helper_leases WHERE token=?',(packet['token'],)).fetchone()
+  return row is not None and row[0]in{'DRS01_SVR-slot-'+str(i)for i in range(1,4)}
  def __call__(self,c,packet,data,observations,manifest,video,refs):
   cid=manifest['catalog_id'];started=time.monotonic()
   try:
+   if not self.supported(c,packet):return None
    if time.time()+60>=self.cfg['until']or(self.state/'quality-stop.json').exists():return None
    answer=self.run(c,packet,data,manifest,Path(video),Path(refs))
    self.event('verification_returned',catalog_id=cid,protected=answer is not None,seconds=time.monotonic()-started)
    return answer
   except Exception as e:
    from pc_helper_queue import Paused
-   if isinstance(e,Paused):raise
+   from pc_helper_queue import VerificationPending
+   if isinstance(e,(Paused,VerificationPending)):raise
    self.event('native_fallback',catalog_id=cid,error_kind=type(e).__name__,seconds=time.monotonic()-started)
    return None
+ def pending(self,c,packet,data,m):
+  from pc_helper_queue import VerificationPending,Paused
+  try:return self._pending(c,packet,data,m)
+  except(VerificationPending,Paused):raise
+  except Exception:return # An advisory probe may never invalidate saved work.
+ def _pending(self,c,packet,data,m):
+  from pc_helper_queue import VerificationPending,Paused
+  if not self.cfg.get('async_wait')or time.time()>=self.cfg['until']or not self.supported(c,packet):return
+  folder=self.state/sha(data);jp=folder/'job.json'
+  if not jp.exists():return
+  j=decode(jp.read_bytes())
+  if j['binding']['packet_sha256']!=sha(data)or j['binding']['pilot_id']!=self.cfg['pilot_id']:return
+  if canonical(decode((folder/'manifest.json').read_bytes()))!=canonical(m):return
+  if(self.root/'results'/(j['job_id']+'.json')).exists():return
+  if time.time()>=min(j['issued']+self.cfg['wait_seconds'],self.cfg['until']):return
+  if not self.ready():raise Paused('Controller priority; pending packet retained')
+  raise VerificationPending('Protected verification pending; no source checks or scoring yet')
  def run(self,c,packet,data,m,video,refs):
   from pc_helper_queue import Paused
   from pc_helper_revisions import identity_revision
@@ -57,7 +82,8 @@ class Provider:
    folder.mkdir();os.chmod(folder,0o750);atomic(folder/'quality-policy.json',dict(compare=compare))
    (folder/'original-packet.json').write_bytes(data);(folder/'manifest.json').write_bytes(canonical(m))
    if file_sha(video)!=m['video_sha256']or file_sha(refs)!=m['references_sha256']:raise Rejected('Original source mismatch')
-   gallery=export_gallery(self.db,folder/'gallery.sqlite',[cid]);atomic(folder/'gallery-private.json',gallery)
+   gallery=GalleryCache(self.db,self.state/'gallery-cache').get(c,cid)
+   shutil.copyfile(gallery.pop('path'),folder/'gallery.sqlite');atomic(folder/'gallery-private.json',gallery)
    validate_current_binding=gallery['binding']
    if not fresh(c,validate_current_binding):raise Rejected('Gallery changed during packaging')
    files={k:self.blob(p)for k,p in dict(video=video,references=refs,gallery=folder/'gallery.sqlite',packet=folder/'original-packet.json',manifest=folder/'manifest.json').items()}
@@ -66,20 +92,25 @@ class Provider:
    job=new_job(binding,files,kind='live-pilot');job['expires']=min(job['issued']+self.cfg['wait_seconds']+60,int(self.cfg['until']))
    # Atomic publication is last, after all blobs and durable local inputs exist.
    atomic(folder/'job.json',job);os.umask(0o027);atomic(self.root/'inputs/jobs'/(job['job_id']+'.json'),job)
-   self.event('issued',catalog_id=cid,gallery_bytes=gallery['bytes'],export_seconds=gallery['seconds'])
+   self.event('issued',catalog_id=cid,gallery_bytes=gallery['bytes'],export_seconds=gallery['seconds'],gallery_reused=gallery.get('reused',False))
   job=decode((folder/'job.json').read_bytes());gallery=decode((folder/'gallery-private.json').read_bytes())
   if job['binding']['packet_sha256']!=digest or job['binding']['pilot_id']!=self.cfg['pilot_id']:raise Rejected('Different saved packet grant')
   until=min(job['issued']+self.cfg['wait_seconds'],self.cfg['until']);path=self.root/'results'/(job['job_id']+'.json')
-  while not path.exists():
+  if not path.exists():
    if not self.ready():raise Paused('Controller priority; verifier and original evidence retained')
    if time.time()>=until:raise TimeoutError('Verifier unavailable before bounded deadline')
-   time.sleep(1)
+   from pc_helper_queue import VerificationPending
+   if self.cfg.get('async_wait'):raise VerificationPending('Protected verification pending; release Pi slot, retain exact evidence')
+   while not path.exists():
+    if not self.ready():raise Paused('Controller priority; retained packet')
+    if time.time()>=until:raise TimeoutError('Verifier unavailable before deadline')
+    time.sleep(1)
   j,result=read_receipt(self.root,job['job_id'],self.cfg['receipt_uid'])
   if canonical(j)!=canonical(job)or j['kind']!='live-pilot':raise Rejected('Different issued job')
   validate_current(c,j,m,gallery['binding']);revision=identity_revision(c)
   rows=restore(result,packet,c,m['video_sha256'])
   if identity_revision(c)!=revision:raise Rejected('Identity changed during restoration')
-  if decode((folder/'quality-policy.json').read_bytes())['compare']:
+  if self.cfg.get('compare_clips',1)>0 and not(self.state/'quality-passed.json').exists():
    # One safety-control clip deliberately pays native Pi verification too.
    # Its timings are marked separately from the offload-only throughput sample.
    from pc_helper_route_transfer import replay

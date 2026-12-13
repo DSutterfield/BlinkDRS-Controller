@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-13",
+  "private_catalog_only": true,
+  "accepted": 3,
+  "original_acceptances_retained": true,
+  "recognition_control": {
+    "source_exact": true,
+    "capabilities_exact": true,
+    "prepared_exact": true
+  },
+  "cold_gallery_seconds": 93.10079959401628,
+  "warm_gallery_seconds": [
+    0.5630910589825362,
+    0.5469661979586817
+  ],
+  "gallery_bytes": 85057536,
+  "gallery_blob_transferred_once": true,
+  "second_and_third_blob_transfer_bytes": 0,
+  "old_video_reference_packet_blobs_already_cached": true,
+  "pending_callback_seconds": {
+    "minimum": 0.20649858901742846,
+    "median": 0.23173464700812474,
+    "maximum": 0.5390172540210187
+  },
+  "api": {
+    "health": {
+      "samples": 52,
+      "failures": 0,
+      "maximum": 0.16779433703050017
+    },
+    "clips?limit=20": {
+      "samples": 52,
+      "failures": 0,
+      "maximum": 0.5824531250400469
+    }
+  },
+  "peak_memory_bytes": 1570656256,
+  "memory_limit_bytes": 1610612736,
+  "database_busy_lines": 0,
+  "kernel_oom_lines": 0,
+  "tests": {
+    "pi": 165,
+    "failures": 0,
+    "errors": 0,
+    "linux_skip": 1,
+    "windows_verifier": 51,
+    "windows_controller_wait": 11
+  },
+  "fingerprint_pair": {
+    "passed": true,
+    "exact": true,
+    "runs": [
+      {
+        "reuse_queries": false,
+        "seconds": 49.40936638502171,
+        "cpu_seconds": 24.712021005999997,
+        "fingerprints": 43
+      },
+      {
+        "reuse_queries": true,
+        "seconds": 19.881814913009293,
+        "cpu_seconds": 9.930143834000003,
+        "fingerprints": 43
+      }
+    ],
+    "cpu_reduction": 0.5981654502645091,
+    "source_edited": false
+  },
+  "pi_threads": 1,
+  "dell_workers": 3,
+  "normal_claims_resumed": true,
+  "private_grant_revoked": true,
+  "production_offload_enabled": false
+}

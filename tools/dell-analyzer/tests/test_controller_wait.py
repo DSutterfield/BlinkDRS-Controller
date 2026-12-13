@@ -78,7 +78,7 @@ class Tests(unittest.TestCase):
    import pc_helper_background as helper
    old=(helper.Transport,helper.route_environment,helper.atomic_json)
    try:
-    spec.loader.exec_module(m);held=[];scripts=[];seq=iter([PAUSED,dict(ok=True,result=dict(status='retry_scoring')),ACCEPTED])
+    spec.loader.exec_module(m);held=[];scripts=[];seq=iter([PAUSED,dict(ok=True,result=dict(status='retry_verification',retry_after=1)),dict(ok=True,result=dict(status='retry_scoring')),ACCEPTED])
     @contextmanager
     def gate(request):
      held.append(True)
@@ -87,11 +87,12 @@ class Tests(unittest.TestCase):
     def idle(host):self.assertFalse(held);return True
     def invoke(args,**kwargs):
      self.assertTrue(held);scripts.append(Path(args[-1]).read_bytes());return types.SimpleNamespace(returncode=0,stderr='',stdout=json.dumps(next(seq)))
-    cfg=json.loads(Path('outputs/Dell-Analyzer-Service/expected-config.json').read_text());cfg['data']=str(root/'data')
+    cfg=json.loads(Path(os.environ.get('BLINK_TEST_EXPECTED_CONFIG',str(Path(__file__).resolve().parents[1]/'expected-config.json'))).read_text());cfg['data']=str(root/'data');cfg['enabled']=True
+    (root/'config.json').write_text(json.dumps(cfg))
     transport=m.PilotTransport(cfg)
     with patch.object(m,'validation_gate',gate),patch.object(m,'controller_idle',idle),patch.object(m.subprocess,'run',invoke):
      result=transport.rpc(dict(action='commit',token='a'*32,sha256='b'*64))
-    self.assertEqual(result,ACCEPTED['result']);self.assertEqual(len(scripts),3);self.assertEqual(len(set(scripts)),1)
+    self.assertEqual(result,ACCEPTED['result']);self.assertEqual(len(scripts),4);self.assertEqual(len(set(scripts)),1)
     text=scripts[0].decode();self.assertIn('CPUQuota=100%',text);self.assertIn('BLINK_AI_THREADS=1',text);self.assertIn('MemoryMax=1536M',text)
     self.assertEqual(json.loads(text.rsplit('\nREQUEST',1)[0].rsplit('\n',1)[1]),dict(action='commit',token='a'*32,sha256='b'*64))
    finally:helper.Transport,helper.route_environment,helper.atomic_json=old
@@ -117,3 +118,13 @@ class Tests(unittest.TestCase):
     commit.join(3);claim.join(3);self.assertFalse(commit.is_alive()or claim.is_alive());self.assertEqual(order,['claim','commit'])
    finally:helper.Transport,helper.route_environment,helper.atomic_json=old
 if __name__=='__main__':unittest.main()
+
+class DeferredVerificationTests(unittest.TestCase):
+ def test_wait_releases_invocation_scope_and_retains_exact_request(self):
+  calls=[];phases=[];sleeps=[]
+  def invoke():
+   calls.append('same RPC');return Result(dict(ok=True,result=dict(status='retry_verification',retry_after=2)))if len(calls)==1 else Result(ACCEPTED)
+  result,pauses,seconds=completed_command(dict(action='commit'),invoke,lambda:True,lambda:None,phases.append,sleep=sleeps.append,can_retry_scoring=lambda:True)
+  self.assertEqual(json.loads(result.stdout),ACCEPTED);self.assertEqual(calls,['same RPC','same RPC']);self.assertEqual(sleeps,[1,1]);self.assertEqual(phases,['waiting_for_verifier','retrying_saved_verification']);self.assertEqual(pauses,0)
+ def test_legacy_caller_does_not_silently_wait_on_new_status(self):
+  r=Result(dict(ok=True,result=dict(status='retry_verification')));out,_,_=completed_command(dict(action='commit'),lambda:r,lambda:True,lambda:None);self.assertIs(out,r)

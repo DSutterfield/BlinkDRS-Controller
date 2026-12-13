@@ -1,4 +1,4 @@
-"""Protected role SSH client 1.0.0,2026-12-10. Pinned server, no shell/password."""
+"""Protected role SSH client 1.1.0,2026-12-13. Pinned server, no shell/password."""
 from pathlib import Path
 import subprocess,threading,base64,time,os,shutil
 from verifier_wire import *
@@ -44,3 +44,36 @@ def file_sha(p):
  with Path(p).open('rb')as f:
   for b in iter(lambda:f.read(CHUNK),b''):h.update(b)
  return h.hexdigest()
+
+
+def reuse_local(root,analyzer,job,manifest):
+ """Copy only exact leased bytes; never trust helper claims/native results.
+
+The role already has read-only access to these analyzer data directories. The
+copy's full size+SHA is checked again before publication and native replay.
+ """
+ root=Path(root);analyzer=Path(analyzer);token=manifest.get('token','')
+ if not JOB.fullmatch(token):raise Rejected('Unsafe analyzer attempt path')
+ names={'video':'video.mp4','references':'references.sqlite','packet':'pending-result.json'}
+ reused=[]
+ for name,filename in names.items():
+  meta=job['files'][name];target=root/'data/blobs'/meta['sha256']
+  if target.exists():continue
+  for slot in range(1,4):
+   workspace=analyzer/'data'/('slot-'+str(slot));candidate=workspace/token/filename
+   candidates=[candidate]
+   if name=='references':candidates.append(workspace/'reference-cache'/(meta['sha256']+'.sqlite'))
+   for candidate in candidates:
+    try:
+     if candidate.is_symlink()or not candidate.is_file()or candidate.stat().st_size!=meta['bytes']:continue
+     used=sum(p.stat().st_size for p in target.parent.iterdir()if p.is_file())
+     if used+meta['bytes']>2*1024**3 or shutil.disk_usage(root).free<meta['bytes']+3*1024**3:raise Rejected('Local reuse disk bound')
+     partial=target.with_name(target.name+'.'+secrets.token_hex(8)+'.partial')
+     with candidate.open('rb')as src,partial.open('xb')as dst:
+      shutil.copyfileobj(src,dst,CHUNK);dst.flush();os.fsync(dst.fileno())
+     if partial.stat().st_size==meta['bytes']and file_sha(partial)==meta['sha256']:
+      os.replace(partial,target);reused.append(name);break
+     # Untrusted/changed helper bytes remain diagnostic partials; network fallback.
+    except OSError:continue
+   if target.exists():break
+ return reused

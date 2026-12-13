@@ -1,4 +1,4 @@
-# Protected verifier maintenance1.0.0,2026-12-13. Updates ONLY its four app files.
+# Protected verifier maintenance1.1.0,2026-12-13. Updates ONLY its pinned app files.
 $ErrorActionPreference='Stop';$pkg=$PSScriptRoot;$root='C:\ProgramData\BlinkDRS\Verifier';$service='BlinkDRSVerifier'
 function Write-Json($p,$v){[IO.File]::WriteAllText($p,($v|ConvertTo-Json -Depth 70))}
 try{
@@ -15,7 +15,7 @@ try{
  foreach($v in $hashes.PSObject.Properties){if([IO.Path]::GetFileName($v.Name) -ne $v.Name -or (Get-FileHash -LiteralPath (Join-Path $pkg $v.Name)).Hash -ine $v.Value){throw ('Staged hash mismatch: '+$v.Name)}}
  $spec=Get-Content -LiteralPath (Join-Path $pkg 'update.json') -Raw|ConvertFrom-Json
  $app=Join-Path $root 'app';$config=Get-Content -LiteralPath (Join-Path $app 'service.json') -Raw|ConvertFrom-Json
- if($config.version -ne '1.0.0' -or $config.mode -ne 'qualification'){throw 'Expected original qualification service; inspect before update.'}
+ if($config.version -ne $spec.expected_version -or $config.mode -ne $spec.expected_mode){throw 'Expected prior protected service; inspect before update.'}
  $status=Get-Content -LiteralPath (Join-Path $root 'public/status.json') -Raw|ConvertFrom-Json
  if($status.state -notin @('ready','waiting_protected_connection_or_inputs','connecting_protected_role','waiting_controller_priority')){throw 'Verifier is busy; inputs retained. Tell Sage.'}
  foreach($v in $spec.old_app_hashes.PSObject.Properties){if((Get-FileHash -LiteralPath (Join-Path $app $v.Name)).Hash -ine $v.Value){throw ('Installed source changed: '+$v.Name)}}
@@ -28,7 +28,7 @@ try{
  Stop-Service -Name $service; (Get-Service $service).WaitForStatus('Stopped',[TimeSpan]::FromSeconds(30))
  try{
   foreach($name in $spec.old_app_hashes.PSObject.Properties.Name){Copy-Item -LiteralPath (Join-Path $pkg $name) -Destination (Join-Path $app $name) -Force}
-  $config.version='1.1.0';$config.date_updated='2026-12-13';$config.mode='pilot-capable';Write-Json (Join-Path $app 'service.json') $config
+  $config.version=$spec.version;$config.date_updated='2026-12-13';$config.mode='pilot-capable';Write-Json (Join-Path $app 'service.json') $config
   $protected=Get-Content -LiteralPath (Join-Path $app 'protected-files.json') -Raw|ConvertFrom-Json
   foreach($name in @($spec.old_app_hashes.PSObject.Properties.Name)+@('service.json')){$protected.('app/'+$name)=(Get-FileHash -LiteralPath (Join-Path $app $name)).Hash.ToLowerInvariant()}
   Write-Json (Join-Path $app 'protected-files.json') $protected
@@ -45,5 +45,5 @@ try{
   Start-Service -Name $service
   throw
  }
- Write-Json (Join-Path $pkg 'update-result.json') @{passed=$true;message='Protected verifier update PASSED; awaiting Sage gateway activation.';version='1.1.0';backup=$backup;production_analyzers_changed=$false;private_key_copied=$false}
+ Write-Json (Join-Path $pkg 'update-result.json') @{passed=$true;message='Protected verifier update PASSED; awaiting Sage gateway activation.';version=$spec.version;backup=$backup;production_analyzers_changed=$false;private_key_copied=$false}
 }catch{Write-Json (Join-Path $pkg 'update-result.json') @{passed=$false;message=$_.Exception.Message};exit 1}

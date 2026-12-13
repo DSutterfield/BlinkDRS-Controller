@@ -1,4 +1,4 @@
-"""Retain completed Dell packets during controller pauses, transport1.1.2,2026-12-07."""
+"""Retain completed Dell packets during controller pauses, transport1.1.3,2026-12-13."""
 import json,time
 from urllib.request import urlopen
 
@@ -21,6 +21,13 @@ def completed_command(request,invoke,idle,checkpoint,progress=lambda phase:None,
   try:response=json.loads(result.stdout)
   except (ValueError,TypeError):return result,pauses,paused_seconds
   if request is None or request['action']!='commit':return result,pauses,paused_seconds
+  if response.get('ok')is True and isinstance(response.get('result'),dict)and response['result'].get('status')=='retry_verification':
+   if not can_retry_scoring():return result,pauses,paused_seconds
+   delay=response['result'].get('retry_after',10)
+   if type(delay)is not int or not 1<=delay<=10:delay=10
+   progress('waiting_for_verifier')
+   for _ in range(delay):checkpoint();sleep(1)
+   checkpoint();progress('retrying_saved_verification');continue
   if response.get('ok')is True and isinstance(response.get('result'),dict)and response['result'].get('status')=='retry_scoring':
    if not can_retry_scoring():return result,pauses,paused_seconds
    progress('retrying_fresh_scoring');checkpoint();sleep(1);continue

@@ -1,4 +1,4 @@
-"""Restricted SSH verifier gateway 1.1.0, 2026-12-13.
+"""Restricted SSH verifier gateway 1.2.1, 2026-12-13.
 
 Dedicated Unix account; root-owned forced command/code. No shell, SFTP, live
 catalog, arbitrary path, executable upload or production acceptance operation.
@@ -31,12 +31,14 @@ class Gateway:
   op=r.get('op')
   if op=='health':
    if set(r)!={'op','seq'}:raise Rejected('Health shape')
-   return dict(version=VERSION,role=self.role,mode='pilot-capable',component_version='1.1.0',uid=os.geteuid()if hasattr(os,'geteuid')else None)
+   return dict(version=VERSION,role=self.role,mode='pilot-capable',component_version='1.2.1',uid=os.geteuid()if hasattr(os,'geteuid')else None)
   if op=='claim':
    if set(r)!={'op','seq'}:raise Rejected('Claim shape')
-   for p in sorted((self.root/'inputs/jobs').glob('*.json')):
-    try:j=self.load_job(p.stem)
+   jobs=[]
+   for p in (self.root/'inputs/jobs').glob('*.json'):
+    try:jobs.append(self.load_job(p.stem))
     except Rejected:continue
+   for j in sorted(jobs,key=lambda j:(j['issued'],j['job_id'])):
     if j['kind']=='live-pilot':
      grant=decode(config.read_bytes())if config.exists()else{}
      if grant.get('pilot_id')!=j['binding']['pilot_id']or grant.get('pilot_until',0)<=time.time():continue
@@ -46,7 +48,7 @@ class Gateway:
     # Retry at most three times; never remove the original request/result.
     attempts=s.get('attempts',0)+1
     if attempts>3:continue
-    s=dict(state='leased',lease=secrets.token_hex(32),role=self.role,expires=min(j['expires'],time.time()+900),attempts=attempts)
+    s=dict(state='leased',lease=secrets.token_hex(32),role=self.role,expires=min(j['expires'],time.time()+900),attempts=attempts,downloaded_bytes=s.get('downloaded_bytes',0),blob_requests=s.get('blob_requests',0),downloaded_by_sha=s.get('downloaded_by_sha',{}))
     atomic(self.path('state',j['job_id']+'.json'),s);return dict(job=j,lease=s['lease'])
    return dict(job=None)
   if op=='submit':
@@ -68,6 +70,7 @@ class Gateway:
    p=self.path('inputs/blobs',h)
    if p.stat().st_size!=meta['bytes']:raise Rejected('Blob size changed')
    with p.open('rb')as f:f.seek(offset);data=f.read(min(length,meta['bytes']-offset))
+   s['downloaded_bytes']=s.get('downloaded_bytes',0)+len(data);s['blob_requests']=s.get('blob_requests',0)+1;s.setdefault('downloaded_by_sha',{});s['downloaded_by_sha'][h]=s['downloaded_by_sha'].get(h,0)+len(data);atomic(self.path('state',j['job_id']+'.json'),s)
    return dict(offset=offset,data=base64.b64encode(data).decode(),total=meta['bytes'])
   if op=='submit':
    if set(r)!={'op','seq','job_id','lease','result'}:raise Rejected('Submit shape')
@@ -75,7 +78,7 @@ class Gateway:
    if dest.exists():
     old=decode(dest.read_bytes())
     if old['result_sha256']!=digest:raise Rejected('Conflicting retained result')
-   else:atomic(dest,dict(schema=1,role=self.role,job_id=j['job_id'],nonce=j['nonce'],binding=j['binding'],result_sha256=digest,result=result,received_utc=time.time(),gateway_version=VERSION))
+   else:atomic(dest,dict(schema=1,role=self.role,job_id=j['job_id'],nonce=j['nonce'],binding=j['binding'],result_sha256=digest,result=result,received_utc=time.time(),gateway_version=VERSION,transfer=dict(bytes=s.get('downloaded_bytes',0),requests=s.get('blob_requests',0),by_sha=s.get('downloaded_by_sha',{}))))
    s['state']='result';s['result_sha256']=digest;atomic(self.path('state',j['job_id']+'.json'),s)
    return dict(state='retained',sha256=digest)
   raise Rejected('Unknown operation')

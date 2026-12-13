@@ -1,10 +1,10 @@
-"""BlinkDRS Dell analyzer wrapper1.1.8,2026-12-10: separate Dell and Pi proposal budgets."""
+"""BlinkDRS Dell analyzer wrapper1.1.9,2026-12-13: separate Dell and Pi proposal budgets."""
 import sys,json,multiprocessing,subprocess,os,time,hashlib,ctypes
 from contextlib import contextmanager
 from pathlib import Path
 from worker_budgets import dell_proposal_threads,check_worker_budgets
-VERSION='1.1.8'
-UPDATED='2026-12-10'
+VERSION='1.1.9'
+UPDATED='2026-12-13'
 ROOT=Path(__file__).resolve().parent
 INSTALL=json.loads((ROOT/'pilot-install.json').read_text())
 sys.path.insert(0,str(Path(INSTALL['runtime'])/'source'))
@@ -98,7 +98,7 @@ def validation_gate(request):
 class PilotTransport(BaseTransport):
  def command(self,*args,timeout=None):
   budget=timeout if timeout is not None else(360 if self.config.get('route_review_pilot')is True else 180)
-  request=prepare_rpc_script(args);started=time.monotonic();start_utc=time.time();wait=0.;result=None;error=None;paused_count=0;paused_seconds=0.;service_seconds=0.;scoring_retries=0
+  request=prepare_rpc_script(args);started=time.monotonic();start_utc=time.time();wait=0.;result=None;error=None;paused_count=0;paused_seconds=0.;service_seconds=0.;scoring_retries=0;verification_wait_count=0;verification_wait_seconds=0.;verification_wait_started=None
   def checkpoint():
    if request and request['action']=='commit':
     from pc_helper_client import LostLease
@@ -106,8 +106,10 @@ class PilotTransport(BaseTransport):
     failed=getattr(self,'_failed_heartbeat',None)
     if failed and failed[0]==request['token']:raise LostLease('Heartbeat failed while retaining completed packet: '+failed[1])
   def progress(phase):
-   nonlocal scoring_retries
+   nonlocal scoring_retries,verification_wait_count,verification_wait_seconds,verification_wait_started
    if phase=='retrying_fresh_scoring':scoring_retries+=1
+   if phase=='waiting_for_verifier':verification_wait_count+=1;verification_wait_started=time.monotonic()
+   if phase=='retrying_saved_verification'and verification_wait_started is not None:verification_wait_seconds+=time.monotonic()-verification_wait_started;verification_wait_started=None
    helper.logging.info('Completed analysis %s: %s; saved packet and lease retained',request['token'],phase)
    try:retry_metadata_json(ROOT/('data/transport-wait-'+str(os.getpid())+'.json'),dict(version=VERSION,utc=time.time(),token=request['token'],phase=phase))
    except OSError:pass  # Observation must never invalidate a valid result.
@@ -137,7 +139,7 @@ class PilotTransport(BaseTransport):
   except Exception as exc:error=type(exc).__name__+': '+str(exc)[:500];raise
   finally:
    if request:
-    event=dict(version=VERSION,utc=time.time(),started_utc=start_utc,action=request['action'],token=request.get('token'),owner=request.get('owner'),gate_wait_seconds=wait,pi_service_seconds=service_seconds,scoring_retries=scoring_retries,controller_pause_count=paused_count,controller_pause_seconds=paused_seconds,total_seconds=time.monotonic()-started,error=error,request_reason=request.get('reason'))
+    event=dict(version=VERSION,utc=time.time(),started_utc=start_utc,action=request['action'],token=request.get('token'),owner=request.get('owner'),gate_wait_seconds=wait,pi_service_seconds=service_seconds,scoring_retries=scoring_retries,verification_wait_count=verification_wait_count,verification_wait_seconds=verification_wait_seconds,controller_pause_count=paused_count,controller_pause_seconds=paused_seconds,total_seconds=time.monotonic()-started,error=error,request_reason=request.get('reason'))
     if result is not None:
      try:
       response=json.loads(result.stdout);event['server_ok']=response.get('ok');event['server_error']=response.get('error');payload=response.get('result')

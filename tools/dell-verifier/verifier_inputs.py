@@ -1,4 +1,4 @@
-"""Verifier-only revision-pinned gallery 1.0.0, 2026-12-10.
+"""Verifier-only revision-pinned gallery 1.1.0, 2026-12-13.
 
 No learning/scoring rule changes. Never truncate a pool to fit a byte budget.
 Reference pixels remain in the separately pinned Type export. This gallery
@@ -8,7 +8,7 @@ it is NOT a replacement for Pi's authoritative scoring/publication database.
 from contextlib import closing
 from pathlib import Path
 import hashlib,json,sqlite3,time,os
-VERSION='1.0.0'
+VERSION='1.1.0'
 MAX_BYTES=192*1024*1024
 MAX_SCOPE=16
 
@@ -33,16 +33,30 @@ def read_inputs(c,cids):
  from pc_helper_inputs import _review_asset
  return dict(schema=1,scope=scopes,review_asset=_review_asset()[0],identity_revision=identity_revision(c),publication_context=publication_context(c)),types
 
-def query_fingerprints(c,cids):
+def query_fingerprints(c,cids,*,reuse_queries=True):
  """Match exact native SQL/order, including LIMIT-before-exclude ranking rows.
 
 The equality of these projected SQL inputs is separate from the source's full
 guard, which includes pixels intentionally absent from this verifier gallery.
 """
- out={}
+ if not c.in_transaction:
+  c.execute('BEGIN')
+  try:return query_fingerprints(c,cids,reuse_queries=reuse_queries)
+  finally:c.rollback()
+ out={};memo={}
+ # Only confirmed rows enter every teaching-clip-excluding native query below.
+ # Under the caller's snapshot, absent confirmed own rows prove these result
+ # sequences identical across those clips. SQL and real arguments stay unchanged.
+ empty={cid for cid in cids if not c.execute('SELECT 1 FROM clip_detections WHERE catalog_id=?AND confirmed=1 LIMIT 1',(cid,)).fetchone()}
+ def rows(sql,args=(),cid=None,index=0):
+  normalized=list(args)
+  if cid is not None and cid in empty:normalized[index]=None
+  key=(sql,tuple(normalized))
+  if reuse_queries and key in memo:return memo[key]
+  value=digest_rows(c,sql,args);memo[key]=value;return value
  # Preserve all sample rows rather than changing any eligibility or LIMIT rule.
  for t in ('identities','identity_samples','evaluation_holdout_clips','subject_analysis_exclusions'):
-  out[t]=digest_rows(c,'SELECT * FROM '+t+' ORDER BY 1')
+  out[t]=rows('SELECT * FROM '+t+' ORDER BY 1')
  for cid in cids:
   from pc_helper_inputs import ELIGIBLE
   models=[r[0]for r in c.execute('SELECT DISTINCT model_version FROM subject_type_samples ORDER BY model_version')if r[0] is not None]
@@ -56,22 +70,22 @@ guard, which includes pixels intentionally absent from this verifier gallery.
       AND d.confirmed=1 AND d.detection_id NOT IN(SELECT detection_id FROM subject_analysis_exclusions)
       AND d.subject_type=t.subject_type AND d.catalog_id<>? AND t.subject_type=? AND t.model_version=?
       AND t.embedding IS NOT NULL AND t.quality_score>=.2 ORDER BY t.detection_id DESC LIMIT ?'''
-    out[str(cid)+':type:'+kind+':'+model]=digest_rows(c,sql,args)
-  out[str(cid)+':veto']=digest_rows(c,'''SELECT d.detection_id,d.subject_type,e.embedding,e.embedding_model,e.quality_score
+    out[str(cid)+':type:'+kind+':'+model]=rows(sql,args,cid=cid)
+  out[str(cid)+':veto']=rows('''SELECT d.detection_id,d.subject_type,e.embedding,e.embedding_model,e.quality_score
     FROM clip_detections d JOIN identity_evidence e USING(detection_id)
     WHERE d.confirmed=1 AND d.identity_id IS NULL AND d.subject_type IN('Cat','Dog')
     AND d.detection_id NOT IN(SELECT detection_id FROM subject_analysis_exclusions)
     AND d.catalog_id NOT IN(SELECT catalog_id FROM evaluation_excluded_clips)
-    AND d.catalog_id<>? AND e.embedding IS NOT NULL AND e.quality_score>=.2 ORDER BY d.detection_id''',(cid,))
+    AND d.catalog_id<>? AND e.embedding IS NOT NULL AND e.quality_score>=.2 ORDER BY d.detection_id''',(cid,),cid=cid)
   # Ranking/support LEFT JOIN parent metadata is significant even for exclusions.
-  out[str(cid)+':sample-parents']=digest_rows(c,'''SELECT s.*,d.catalog_id,d.confirmed,d.identity_id,d.subject_type,
+  out[str(cid)+':sample-parents']=rows('''SELECT s.*,d.catalog_id,d.confirmed,d.identity_id,d.subject_type,
     d.catalog_id IN(SELECT catalog_id FROM evaluation_excluded_clips) FROM identity_samples s
     LEFT JOIN clip_detections d USING(detection_id) ORDER BY s.sample_id''')
   native_models=[r[0]for r in c.execute('SELECT model_version FROM identity_samples WHERE model_version IS NOT NULL UNION SELECT model_version FROM subject_type_samples WHERE model_version IS NOT NULL ORDER BY 1')]
   for model in native_models:
    for kind in ('Dog','Cat'):
-    out[str(cid)+':native-support:'+kind+':'+model]=digest_rows(c,'''select s.identity_id,s.embedding,d.catalog_id from identity_samples s join identities i using(identity_id) left join clip_detections d using(detection_id) where i.active=1 and i.subject_type=? and s.model_version=? and s.quality_score>=.2 and (s.detection_id is null or (d.confirmed=1 and d.identity_id=s.identity_id and d.catalog_id<>? and d.catalog_id not in(select catalog_id from evaluation_excluded_clips)))''',(kind,model,cid))
-    out[str(cid)+':native-veto:'+kind+':'+model]=digest_rows(c,'''select e.embedding from clip_detections d join identity_evidence e using(detection_id) where d.confirmed=1 and d.subject_type=? and d.identity_id is null and d.detection_id not in(select detection_id from subject_analysis_exclusions) and d.catalog_id not in(select catalog_id from evaluation_excluded_clips) and d.catalog_id<>? and e.embedding_model=? and e.quality_score>=.2 and e.embedding is not null''',(kind,cid,model))
+    out[str(cid)+':native-support:'+kind+':'+model]=rows('''select s.identity_id,s.embedding,d.catalog_id from identity_samples s join identities i using(identity_id) left join clip_detections d using(detection_id) where i.active=1 and i.subject_type=? and s.model_version=? and s.quality_score>=.2 and (s.detection_id is null or (d.confirmed=1 and d.identity_id=s.identity_id and d.catalog_id<>? and d.catalog_id not in(select catalog_id from evaluation_excluded_clips)))''',(kind,model,cid),cid=cid,index=2)
+    out[str(cid)+':native-veto:'+kind+':'+model]=rows('''select e.embedding from clip_detections d join identity_evidence e using(detection_id) where d.confirmed=1 and d.subject_type=? and d.identity_id is null and d.detection_id not in(select detection_id from subject_analysis_exclusions) and d.catalog_id not in(select catalog_id from evaluation_excluded_clips) and d.catalog_id<>? and e.embedding_model=? and e.quality_score>=.2 and e.embedding is not null''',(kind,cid,model),cid=cid,index=1)
  return out
 
 def export_gallery(db,destination,cids,*,maximum=MAX_BYTES):

@@ -1,0 +1,103 @@
+Input reuse and deferred verification — December 13, 2026
+
+Status
+Core1.2.142, provider1.1.1, gallery-cache1.0.1, inputs/client1.1.0,
+gateway1.2.1, protected service1.2.0, Dell wrapper1.1.9/controller-wait1.1.3.
+Deployed and qualified with three retained clips in an isolated full catalog.
+Normal analysis claims resumed. Normal production verifier offload remains OFF;
+the private grant is revoked. Pi retains final acceptance, Torch/CV/proposal1/1/1;
+Dell retains three primary workers, Torch/CV1 and proposal2. No recognition models,
+thresholds, native sampling pools or decision ranks were changed.
+
+What changed
+- Build an immutable native gallery for at most three appropriate current/upcoming
+  clips, reuse it with each clip's projected binding, and recheck exact native SQL
+  fingerprints plus source/identity/review revisions. Exclude already-issued
+  neighbors from new lookahead batches. Up to eight generations retained; no
+  deletion. A cache miss, human edit or corrupt file rebuilds or uses native fallback.
+- Memoize identical native SQL fingerprint streams inside the same read snapshot.
+  Normalize the teaching-clip exclusion only when the same snapshot proves there
+  is no confirmed own sample. Queries, ordering and every resulting digest remain
+  exact; confirmed own samples keep separate streams.
+- The protected Windows role can copy hash-verified video/reference/packet bytes
+  already present in the leased analyzer workspace into its own blob cache.
+  Strict slot/token/basename boundaries, full size/SHA checks and native rechecks
+  remain mandatory. It has no new write permission to analyzer inputs. Tampered
+  or missing local files use the existing pinned transfer path.
+- Pending protected verification returns retry_verification, preserving the same
+  packet and lease while releasing Pi's RPC gate. Subsequent polls defer cheaply
+  before repeated source preparation. Dell waits outside the gate with independent
+  heartbeats/checkpoints. FIFO oldest-issued admission and a fixed deadline bound
+  the three serialized protected jobs. Timeout/rejection uses native Pi fallback.
+- The first usable receipt pays an exact native Pi control comparison; a mismatch
+  stops further protected use. Recheck identity revision across provider return.
+  Pi still performs authoritative scoring and final transactional acceptance.
+- Gateway receipts now count actual served blob bytes. These counters are outer
+  telemetry, not recognition evidence. Wire/native protocol remains1.1.0.
+
+Measured qualification
+All three isolated acceptances passed and the three original live packet-hash
+acceptances remained exact. First nonempty control: observations, restored native
+capabilities and prepared identity scores/ranks were byte-exact. No live catalog
+result was replaced. Isolated backup was read-only and video/reference copies
+were retained on the archive SSD, with packets/results outside Git.
+
+Cold gallery preparation93.10s; next two warm exports0.563/0.547s, same85,057,536
+bytes. Actual protected blob transfer81.117MiB for the first gallery, zero for the
+second and third clip. These retained clips already had video/reference/packet
+blobs cached from the earlier pilot: this is not a fresh-workspace transfer test.
+Fresh local reuse and tamper rejection are covered by component tests.
+
+In a paired real frozen gallery, all43 SQL fingerprints matched. Original CPU
+24.712s versus9.930s with memoization (59.8% less CPU for this stage). Wall49.409s
+versus19.882s at50% CPU. This is not an accepted-clips/hour measurement.
+
+After initial issuance, pending callbacks took0.206–0.539s. Initial cold issuance
+still occupied the slot131.7s; remaining issuance11.1/6.3s. Eliminating waiting
+inside the gate does not eliminate initial source preparation. First acceptance
+221.3s included deliberately repeating Pi native verification and both scoring
+preparations for the quality control. Later acceptance callbacks7.7/18.8s are
+commit times, not complete detector-to-acceptance times. Total isolated run8m40s.
+Do not turn these retained-clip timings into production throughput estimates.
+
+52 samples per endpoint: health max0.168s, clip-list max0.582s, zero failures.
+Zero database busy/locked warnings in the controller journal and zero kernel OOM
+lines over the integration interval. Peak isolated cgroup1,497.9MiB under1,536MiB;
+headroom was narrow during the duplicate quality control. Keep the cap and watch
+memory in a broader pilot. Laptop UI/Remote Desktop responsiveness and actual
+Live View priority transitions were not directly exercised.
+
+165 Pi regressions passed (one Windows mutex test skipped on Linux);51 Windows
+verifier and11 Windows controller-wait tests passed. Cases cover immutable reuse,
+revision edits, corruption, local-path/tamper rejection, retained pending leases,
+identity return races, legacy owners, deadlines/fallback and actual transport
+retry gate release. Initial test assembly lacked wrapper fixtures, fixed before
+passing qualification; that harness error was not a live analysis failure.
+PowerShell AST checks passed. Fresh-installer staging and its generated hashes
+were checked without installing accounts or services.
+
+Deployment and recovery
+Analysis was drained, live recording/view idle, all affected deployed files and
+configuration backed up. Only DVR restarted for About1.2.142; standby/identity
+were not restarted. Existing saved SSH fingerprint was verified. Dan ran the
+staged Update-Input-Reuse.cmd administrator action: combined update and restart
+checks PASSED. Protected service completed its approximately eight-minute pinned
+runtime scan. Three-slot analyzer monitor restarted and qualified all models.
+Normal claims resumed and protected service returned ready. Source/app pins exact.
+No credential, private key, listener, firewall or model changes.
+
+Private evidence: archive .deployment-checks/verifier-reuse-20261213; source/config
+backups there, protected gateway backups under its existing root, and Dell
+backup-before-input-reuse-119-* plus protected backups/pilot-update-*.
+Do not rerun installation/bootstrap on an installed system. For rollback, drain
+claims, confirm recording/view idle, restore the matching backed-up code AND pins
+and Dell package together; leave production offload disabled. Preserve all original
+packets and protected receipts. Stop new offloads on quality-stop or stale guards;
+never discard completed evidence to force a retry.
+
+Next measurement
+Run a bounded natural-clip pilot with async_wait explicitly enabled and matching
+root time/clip grant, first usable result compared natively. Measure full accepted
+clips/hour, queue waits, fallback, failures and memory separately from the control
+clip. This qualification had no natural queued clips; broader offload remains
+an explicit controlled rollout, not a permanent production switch.
