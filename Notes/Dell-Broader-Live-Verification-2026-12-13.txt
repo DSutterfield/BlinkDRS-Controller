@@ -1,0 +1,112 @@
+Broader live Dell verification pilot — December 13, 2026
+
+Outcome
+PASSED. Eight protected Dell results accepted by Pi. Ten total accepted clips in
+25m46s,17:07:45–17:33:31CST: observed23.28accepted/hour overall,18.63protected/hour
+across the whole window. The other two were normal native Pi verification: one
+already in flight at enablement and one outside the exhausted eight-packet grant.
+No offload timeout/fault fallback was needed. No forced fault injection this run;
+the earlier bounded live pilot already demonstrated retained native fallback.
+These short-window rates include in-flight work and a duplicate recognition
+control, not sustained capacity or a matched hardware comparison. The preceding
+three-hour window included deployment/drains/private tests and is not a valid
+throughput baseline. Do not call this a fivefold gain over its4.67/hour.
+
+All ten logged full run times5m36.6s–9m57.0s, median7m46.4s. All eight protected
+clips also under10min, including the duplicate native control. Water Bowl/Catio,
+8.565–15.040sec recordings; no claim about larger clips or every camera.
+
+Full run times (includes claim/preparation, analyzer work and commit)
+43859 Water Bowl7m34.8s normal native, already in progress
+43860 Water Bowl9m57.0s protected + exact duplicate native control
+43861 Water Bowl8m57.8s protected
+43862 Catio9m49.2s protected
+43863 Water Bowl7m04.5s protected
+43864 Catio7m56.4s protected
+43865 Water Bowl7m36.4s protected
+43866 Water Bowl6m09.4s protected
+43868 Water Bowl5m36.6s normal native, outside exhausted grant
+43867 Catio8m09.4s protected
+
+Recognition and preservation
+First protected result compared against native Pi: exact source observations,
+capabilities, prepared identity scores/ranks/review metadata. Nonempty native
+control included one verification group and two identity decisions. All remaining
+protected results used pinned native code/proofs with Pi final scoring and
+transactional freshness/acceptance fences; they were not all separately replayed
+on Pi. No recognition model, sampling pool, rank or threshold changes.
+
+All8 original packets accepted with exact saved packet hashes. Videos, reference
+copies, immutable galleries and protected receipts retained and verified. All14
+accepted leases from the preceding three hours retained their exact result hashes.
+Protected receipts correctly owned/non-writable by producer, job binding/nonce
+matched, every request admitted exactly once. No repeat protected native attempts.
+Raw tokens, leases, nonces, score arrays and packets stay outside Git.
+
+Failures, fallback and resources
+0new terminal failures,0Dell RPC errors,0fresh-scoring retries,0Pi/Dell database
+busy/locked warnings and0kernel OOM lines during the window.0fault fallbacks among
+issued requests. The two native clips above are normal work outside the grant,
+not failed offloads.54bounded verification waits retained original evidence and
+released the Pi gate; these are not scoring failures.
+
+Actual Pi RPC guards remained Torch/CV/proposal1/1/1, heavyCPU100%,1536MiB,swap0;
+existing light claim preparationCPU50%,512MiB. Observed Pi heavy peak811.95MiB,
+minimum system available5820.70MiB. Dell three analyzer slots alive in all37public
+samples; Torch/CV1,proposal2 unchanged. Separate protected verifier serialized,
+BelowNormal,hard one-logical-core CPU budget and1536MiBcap; observed peak631.51MiB.
+Memory figures are sampled peaks, not continuous guarantees for every process.
+Protected verifier re-entered runtime qualification early and recovered before
+any packet deadline. Cause unconfirmed; no manual intervention or lost packet.
+
+131samples/endpoint, no sample gaps over20sec.0API failures. Health max0.493s,
+p950.016s; clip-list max0.498s,p950.255s. Live status/recording max0.037/0.074s.
+Laptop BlinkDRS process was not observed during samples, so no direct laptop UI
+responsiveness claim. Live View remained idle; priority transitions were not forced.
+
+Input reuse and remaining waits
+Three cold galleries38.65–49.06s; five warm reuses9.51–10.00s, preserving current
+SQL/revision/source checks. Live reuse is slower than the isolated warm-cache
+microbenchmark, but avoids five full exports/transfers. Total served blobs242.25MiB
+(three roughly80.3MiBgalleries plus eight manifests). No separate video/reference/
+analysis-packet blob bytes served for these fresh clips: existing hash-verified
+Dell workspace/cache bytes sufficed. Protected receipts record exact byte counts.
+
+Protected provider calls after the control11.36–11.78s; control167.77s deliberately
+repeated native Pi replay plus prepared scoring equality. These are provider-only
+times, not all Pi service/commit or full analysis times. Whole pre-commit stages
+218.6–270.6s include claim preparation, Dell analysis and transfer, not pure CPU.
+Final input checks/scoring, initial cold export and serialized admission still cost
+time. First control caused around150sec head-of-line delay for another receipt.
+
+At the eight-packet cap, normal native Pi clip43868 entered the gate ahead of the
+last protected receipt43867. Receipt-to-provider return118.96s including11.52s
+actual provider work; native work added about two minutes of visible tail wait.
+It completed normally and was retained. This is an observed bounded-grant/native
+interleaving effect, not a Dell native replay failure. Prioritizing ready protected
+receipts before starting expensive native replay is a future scheduling change,
+not implemented during this measurement. Broader exposure without the control
+and finite-grant boundary is needed before claiming sustained speed.
+
+Rollout and final state
+No production source change, restart, model reload request, credential change or
+new permission was required. Core1.2.142/provider1.1.1/service1.2.0/gateway1.2.1,
+Dell wrapper1.1.9/monitor1.1.3. Saved SSH host fingerprint verified. New private
+work directory and helper-config backup created on archive SSD before activation.
+Operator grant async_waitTrue,maximum8,wait900s,one-hour cap,one exact control.
+Observer applied thread/memory/failure/recognition stop guards, then revoked both
+matching grants automatically after eighth acceptance. It did not pause new
+claims or cancel native work. Backups and all evidence preserved.
+
+Pi helper offload configNone,root grant0,normal claims active. DVR/identity/standby/
+SMB active; all172source and7verifier app pins exact. Dell three analyzers running,
+protected service ready. Pi still owns final acceptance at one thread. Offload is
+not left permanently enabled by this bounded pilot.
+
+Reproducible sanitized per-case metrics: experiments/dell-broad-live-verifier-
+20261213/results.json. Raw read-only samples, baseline, original packets/receipts,
+config backup and logs: archive .deployment-checks/dell-broad-live-20261213 and
+local work/dell-broad-live-20261213. Do not rerun start scripts over this directory.
+No product code changed; existing165Pi/51Windows-verifier/11Windows-wait tests
+qualified this deployment in the preceding input-reuse change. Pilot instrumentation
+was syntax-checked and its fail-closed cleanup/retention verified on completion.

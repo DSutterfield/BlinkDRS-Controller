@@ -1,3 +1,5 @@
+Broader live qualification: [eight protected acceptances, December13](Notes/Dell-Broader-Live-Verification-2026-12-13.txt). Bounded pilot finished; normal claims active and offload grants revoked.
+
 Current input reuse/deferred-verification qualification: [December13 results](Notes/Verifier-Input-Reuse-2026-12-13.txt). Controller1.2.142, Dell wrapper1.1.9, three workers, Pi1thread/final acceptance; production offload remains disabled pending broader live measurement.
 
 Current Dell wrapper1.1.8 / monitor1.1.3 and qualified live pilot: Notes/Dell-Proposal-Rollout-2026-12-10.txt. Pi controller1.2.139 unchanged; three Dell workers, Torch/CV1 and proposal2, every Pi RPC1, cache8MiB.
