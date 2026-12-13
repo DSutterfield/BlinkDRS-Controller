@@ -1,4 +1,4 @@
-"""Controller bridge 1.2.140, 2026-12-10: trusted bounded reference-copy switch."""
+"""Controller bridge 1.2.141, 2026-12-13: time-bounded verifier pilot."""
 import argparse,json,sys,re,os,shutil
 from pathlib import Path
 from pc_helper_queue import Coordinator,path_in,ReferenceChanged,ScoringDeferred
@@ -87,7 +87,20 @@ def dispatch(root,request):
             with closing(sqlite3.connect(str(db))) as c:
                 mapping=c.execute('SELECT d.blink_device_id,s.blink_system_id FROM clips c JOIN devices d ON d.id=c.device_id JOIN systems s ON s.id=d.system_id WHERE c.id=?',(row[0],)).fetchone()
             cached=json.loads(cache_path(db,*mapping).read_text());policies[row[0]]=cached['zones']
-    queue=Coordinator(db,archive,config['contract'],zones,ready,transfer_root=root,max_slots=config.get('max_slots',2));action=request.get('action')
+    verifier=None
+    if live and request.get('action')=='commit' and config.get('dell_verifier_pilot'):
+        # Operator config only; the incoming analyzer packet never chooses code.
+        folder=Path(__file__).resolve().parent/'tools/dell-verifier'
+        try:
+            pins=config['verifier_app_sha256']
+            if not pins or any(Path(n).name!=n or sha((folder/n).read_bytes())!=h for n,h in pins.items()):raise ValueError('Verifier source pin changed')
+            sys.path.insert(0,str(folder))
+            from live_provider import Provider
+            verifier=Provider(db,config['dell_verifier_pilot'],ready)
+        except Exception:
+            # Availability/configuration faults must not discard original work.
+            verifier=None
+    queue=Coordinator(db,archive,config['contract'],zones,ready,transfer_root=root,max_slots=config.get('max_slots',2),verifier=verifier);action=request.get('action')
     if action=='claim':
         cleanup_transfers(root,db)
         manifest=queue.claim(request['owner'],request['contract'])

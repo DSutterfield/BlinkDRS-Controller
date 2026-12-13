@@ -1,7 +1,7 @@
-"""Verifier package/connection wire 1.0.0, 2026-12-10. No executable inputs."""
+"""Verifier package/connection wire 1.1.0, 2026-12-13. No executable inputs."""
 from pathlib import Path
 import hashlib,json,re,time,secrets,os
-VERSION='1.0.0';MAX_FRAME=48*1024*1024;MAX_RESULT=40*1024*1024;CHUNK=1024*1024
+VERSION='1.1.0';MAX_FRAME=48*1024*1024;MAX_RESULT=40*1024*1024;CHUNK=1024*1024
 MAX_TOTAL=256*1024*1024
 HEX=re.compile(r'^[a-f0-9]{64}$');JOB=re.compile(r'^[a-f0-9]{32}$')
 NAMES={'video','references','gallery','packet','manifest'}
@@ -24,9 +24,13 @@ def integer(x,low,high):
 def valid_job(j,now=None):
  try:
   if set(j)!={'schema','version','job_id','nonce','kind','issued','expires','binding','files'}:raise Rejected('Job shape')
-  if type(j['schema'])is not int or j['schema']!=1 or j['version']!=VERSION or not JOB.fullmatch(j['job_id'])or not HEX.fullmatch(j['nonce']):raise Rejected('Job schema/id')
+  if type(j['schema'])is not int or j['schema']!=1 or j['version']not in(VERSION,'1.0.0') or not JOB.fullmatch(j['job_id'])or not HEX.fullmatch(j['nonce']):raise Rejected('Job schema/id')
   # A qualification service cannot silently become a production receiver.
-  if j['kind']!='qualification':raise Rejected('Live verification is not enabled')
+  if j['kind']not in('qualification','live-pilot'):raise Rejected('Unrecognized verification kind')
+  if j['kind']=='live-pilot':
+   if j['version']!=VERSION or j['binding'].get('retrospective_reference_rebind')is not False or not JOB.fullmatch(j['binding'].get('pilot_id','')):raise Rejected('Live pilot grant required')
+   for k in('packet','manifest'):
+    if j['binding'].get(k+'_sha256')!=j['files'][k]['sha256']:raise Rejected('Live file binding')
   integer(j['issued'],0,2**53);integer(j['expires'],j['issued']+1,j['issued']+3600)
   if now is not None and not j['issued']-5<=now<j['expires']:raise Rejected('Expired/future job')
   if set(j['files'])!=NAMES or not isinstance(j['binding'],dict):raise Rejected('Input set')
@@ -38,10 +42,10 @@ def valid_job(j,now=None):
   return j
  except Rejected:raise
  except (TypeError,KeyError,ValueError,AttributeError)as e:raise Rejected('Malformed job')from e
-def new_job(binding,files,now=None):
+def new_job(binding,files,now=None,kind='qualification'):
  now=int(time.time()if now is None else now)
  # Freeze caller mappings so subsequent in-place changes cannot change a grant.
- return valid_job(decode(canonical(dict(schema=1,version=VERSION,job_id=secrets.token_hex(16),nonce=secrets.token_hex(32),kind='qualification',issued=now,expires=now+3600,binding=binding,files=files))),now)
+ return valid_job(decode(canonical(dict(schema=1,version=VERSION,job_id=secrets.token_hex(16),nonce=secrets.token_hex(32),kind=kind,issued=now,expires=now+3600,binding=binding,files=files))),now)
 def bound_result(result,j):
  try:
   if len(canonical(result))>MAX_RESULT or set(result)!={'schema','job_id','nonce','binding','rows','capabilities','runtime'}:raise Rejected('Result shape/budget')

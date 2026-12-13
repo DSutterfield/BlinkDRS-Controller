@@ -1,4 +1,4 @@
-"""Protected Dell verifier service1.0.0,2026-12-10. Qualification mode only."""
+"""Protected Dell verifier service1.1.0,2026-12-13. Explicit bounded live pilot support."""
 from pathlib import Path
 import sys,os,json,time,subprocess,hashlib,base64,threading,ctypes,msvcrt
 ROOT=Path(sys.argv[1]).resolve();APP=ROOT/'app';R=ROOT/'runtime';sys.path[:0]=[str(APP),str(R/'lib'),str(R/'http')]
@@ -7,7 +7,7 @@ from verifier_client import Connection,file_sha
 from private_job import Job,available_memory
 from urllib.request import urlopen
 cfg=decode((APP/'service.json').read_bytes());NO_WINDOW=0x08004000
-def status(state,**values):atomic(ROOT/'public/status.json',dict(version=VERSION,state=state,utc=time.time(),mode='qualification',production_workers=3,**values))
+def status(state,**values):atomic(ROOT/'public/status.json',dict(version=VERSION,state=state,utc=time.time(),mode='pilot-capable',production_workers=3,**values))
 def native_health():
  if available_memory()<3*1024**3:return False
  prod=Path(cfg['analyzer_root'])
@@ -50,7 +50,7 @@ connection=None
 while True:
  try:
   if connection is None:
-   status('connecting_protected_role',fingerprint=fingerprint,**proof);connection=Connection(ROOT,cfg);health=connection.rpc('health');assert health['mode']=='qualification'and health['role']==cfg['role']
+   status('connecting_protected_role',fingerprint=fingerprint,**proof);connection=Connection(ROOT,cfg);health=connection.rpc('health');assert health['mode']=='pilot-capable'and health['role']==cfg['role']
    status('ready',fingerprint=fingerprint,gateway=health,**proof)
   if not native_health():status('waiting_controller_priority',**proof);time.sleep(10);continue
   answer=connection.rpc('claim');job=answer['job']

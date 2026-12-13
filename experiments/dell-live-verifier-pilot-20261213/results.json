@@ -1,0 +1,216 @@
+{
+  "started": 1797197448.5827386,
+  "finished": 1797198877.9581482,
+  "hours": 0.39704872488975523,
+  "cases": [
+    {
+      "catalog_id": 43850,
+      "accepted_at": 1797197993.554663,
+      "original_packet_exact": true,
+      "video_retained_exact": true,
+      "gallery_retained_exact": true,
+      "references_retained_exact": true,
+      "protected": false,
+      "comparison_control": false,
+      "provider_seconds": 50.1366239709896,
+      "gallery_export_seconds": 32.30113773304038,
+      "total_seconds": 463.6,
+      "pre_commit_seconds": 254.13099999998815,
+      "gate_wait_seconds": 0.0,
+      "pi_service_seconds": 209.46900000001187,
+      "commit_seconds": 209.46900000001187,
+      "duration_ms": 13764,
+      "camera": "Back Door"
+    },
+    {
+      "catalog_id": 43851,
+      "accepted_at": 1797198456.5360117,
+      "original_packet_exact": true,
+      "video_retained_exact": true,
+      "gallery_retained_exact": true,
+      "references_retained_exact": true,
+      "protected": true,
+      "issued_to_receipt_seconds": 107.66716885566711,
+      "receipt_to_provider_return_seconds": 220.94223523139954,
+      "protected_rows": 7,
+      "native_groups": 1,
+      "native_identity_decisions": 1,
+      "protected_owner_valid": true,
+      "comparison_control": true,
+      "comparison": {
+        "capabilities_exact": true,
+        "comparison_control": true,
+        "prepared_exact": true,
+        "source_exact": true
+      },
+      "provider_seconds": 371.14220050000586,
+      "gallery_export_seconds": 28.94090717600193,
+      "total_seconds": 640.3,
+      "pre_commit_seconds": 250.01899999998273,
+      "gate_wait_seconds": 0.0,
+      "pi_service_seconds": 390.2190000000119,
+      "commit_seconds": 390.28100000001723,
+      "duration_ms": 15040,
+      "camera": "Back Door"
+    },
+    {
+      "catalog_id": 43852,
+      "accepted_at": 1797198668.5405226,
+      "original_packet_exact": true,
+      "video_retained_exact": true,
+      "gallery_retained_exact": true,
+      "references_retained_exact": true,
+      "protected": true,
+      "issued_to_receipt_seconds": 154.1929953098297,
+      "receipt_to_provider_return_seconds": 12.242374658584595,
+      "protected_rows": 5,
+      "native_groups": 1,
+      "native_identity_decisions": 1,
+      "protected_owner_valid": true,
+      "comparison_control": false,
+      "provider_seconds": 201.1126964869909,
+      "gallery_export_seconds": 30.968407361011487,
+      "total_seconds": 554.7,
+      "pre_commit_seconds": 285.87199999999143,
+      "gate_wait_seconds": 56.969000000011874,
+      "pi_service_seconds": 211.84399999998277,
+      "commit_seconds": 268.8280000000086,
+      "duration_ms": 15030,
+      "camera": "Back Door"
+    },
+    {
+      "catalog_id": 43853,
+      "accepted_at": 1797198867.462992,
+      "original_packet_exact": true,
+      "video_retained_exact": true,
+      "gallery_retained_exact": true,
+      "references_retained_exact": true,
+      "protected": true,
+      "issued_to_receipt_seconds": 122.0838873386383,
+      "receipt_to_provider_return_seconds": 12.042672157287598,
+      "protected_rows": 5,
+      "native_groups": 2,
+      "native_identity_decisions": 1,
+      "protected_owner_valid": true,
+      "comparison_control": false,
+      "provider_seconds": 176.29807925096247,
+      "gallery_export_seconds": 29.248854232952,
+      "total_seconds": 654.5,
+      "pre_commit_seconds": 305.13999999998487,
+      "gate_wait_seconds": 150.45300000000861,
+      "pi_service_seconds": 198.90700000000652,
+      "commit_seconds": 349.36000000001513,
+      "duration_ms": 15040,
+      "camera": "Back Door"
+    }
+  ],
+  "api": {
+    "health": {
+      "samples": 123,
+      "maximum": 0.4091008839895949,
+      "p95": 0.013577635982073843,
+      "errors": 0
+    },
+    "liveview/status": {
+      "samples": 123,
+      "maximum": 0.08883660397259519,
+      "p95": 0.010271167033351958,
+      "errors": 0
+    },
+    "liveview/recording": {
+      "samples": 123,
+      "maximum": 0.022923002019524574,
+      "p95": 0.0088046450400725,
+      "errors": 0
+    },
+    "clips?limit=20": {
+      "samples": 123,
+      "maximum": 0.9104076329967938,
+      "p95": 0.2269775120075792,
+      "errors": 0
+    }
+  },
+  "sample_count": 123,
+  "sampling_gaps": [
+    {
+      "start": 1797197836.9549074,
+      "end": 1797197931.958251,
+      "seconds": 95.00334358215332
+    }
+  ],
+  "min_available_mib": 5823.66796875,
+  "threads_one": true,
+  "memory_guards": true,
+  "observed_validation_peak_mib": 1085.60546875,
+  "accepted": 4,
+  "accepted_per_hour": 10.074330300671894,
+  "new_failed_clips": [],
+  "original_twelve_acceptances_retained": true,
+  "pi_busy_warnings": 0,
+  "scoring_retries": 0,
+  "kernel_oom_events": 0,
+  "pi_threads": 1,
+  "dell_analyzer_workers": 3,
+  "pi_final_acceptance": true,
+  "pilot_disabled": true,
+  "claims_resumed": true,
+  "services": {
+    "blink-dvr": "active",
+    "blink-identity": "active",
+    "blink-pi-standby": "active",
+    "smbd": "active"
+  },
+  "postflight_api": {
+    "health": {
+      "seconds": 0.1952269999892451,
+      "status": "ok"
+    },
+    "about": {
+      "seconds": 0.004830154997762293,
+      "version": "1.2.141",
+      "date_updated": "2026-12-13"
+    },
+    "liveview/status": {
+      "seconds": 0.004236915032379329,
+      "active": false
+    },
+    "liveview/recording": {
+      "seconds": 0.0046775080263614655,
+      "state": "idle"
+    },
+    "clips?limit=20": {
+      "seconds": 0.18568352301372215
+    }
+  },
+  "protected_accepted": 3,
+  "native_fallback_accepted": 1,
+  "passed": true,
+  "dell_rpc_errors": {
+    "claim:ValueError": 2
+  },
+  "dell_scoring_retries": 0,
+  "dell_database_busy_warnings": 0,
+  "over_ten_minute_cases": [
+    43851,
+    43853
+  ],
+  "capacity_gain_proven": false,
+  "arrival_limited_small_controlled_sample": true,
+  "contains_two_controls": true,
+  "final_provider_version": "1.0.1",
+  "pilot_provider_version": "1.0.0",
+  "postpilot_tests": {
+    "passed": true,
+    "tests": 138,
+    "limits": {
+      "cpu.max": "20000 100000",
+      "memory.max": "536870912",
+      "memory.swap.max": "0",
+      "memory.peak": "39649280",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+    }
+  },
+  "steady_throughput_gain_established": false,
+  "production_verification_offload_left_enabled": false,
+  "new_installer_executed": false
+}

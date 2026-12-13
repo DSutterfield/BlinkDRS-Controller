@@ -1,10 +1,40 @@
-Protected Dell verifier — December 10, 2026
+Protected Dell verifier — December 13, 2026
 
-Service 1.0.0, Pi gateway 1.0.1, wire/package 1.0.0. Qualification mode ONLY.
-Core controller remains 1.2.140. Pi owns all live acceptance/scoring and stays
-one thread; the original Dell analyzer stays three workers. This component
-is not yet integrated into the live commit path. Do not enable it by changing
-a JSON flag: live jobs are explicitly rejected by the current wire contract.
+Service/gateway/wire1.1.0; controller core1.2.141; provider1.0.1. Defaults disabled.
+The revision-checked live pilot requires BOTH an operator-owned Pi config grant
+and a matching root-owned gateway pilot_id/until. Qualification jobs are separate;
+old1.0.0 qualification receipts remain readable. A qualification service cannot
+be enabled by an analyzer packet or an unbounded JSON flag. Live jobs require
+original physical reference hashes: retrospective reference rebinding is refused.
+
+Pi keeps one thread, authoritative freshness checks, final name scoring and the
+short acceptance transaction. Dell's original analyzer keeps three workers.
+The separate protected verifier remains serialized and limited to one logical
+CPU/1536MiB. No recognition thresholds, candidate pools or ranking rules change.
+The live_provider retains the original packet/gallery/job/receipt, checks protected
+receipt ownership and exact bindings, restores only native role-issued proofs,
+and uses native Pi replay on timeout, stale inputs, malformed/unavailable results,
+cache/gallery bounds or missing archive stores. Controller priority defers the
+same evidence. Identity edits recheck protected results; native legacy retries
+keep their previous behavior. Duplicate acceptance does not repeat verification.
+
+An initial protected control clip also runs native Pi replay on the exact pinned
+inputs and compares encoded source rows, native capability claims and Pi-prepared
+scoring EXACTLY. A mismatch selects the native result and creates quality-stop;
+further offload is disabled. The extra control cost is excluded from offload-only
+performance comparisons. The first successfully checked control authorizes the
+remaining small pilot sample; failed/unavailable control attempts do not silently
+skip that check. This is consistency evidence, not labelled accuracy proof.
+
+Pilot source lives here, but installation is explicit. Back up/drain before
+replacing Pi bridge/queue/pins; update release_info and verify API About. Use a
+new hash-sealed stage for Update-Dell-Verifier.cmd; the user runs its administrator
+step on Dell. It updates ONLY four protected app files with backups, retaining
+runtime/keys/data and leaving production analyzers running. Never rerun the original
+installer against an existing root. The pilot is bounded by time (at most the
+operator's short window), at most8 issued packets, per-packet wait<=300s and2GiB
+object store. No automatic cache cleanup/deletion. Revoke only this pilot's config;
+ordinary native analysis resumes. Run read-only observations through final acceptance.
 
 verifier_inputs exports at most 192 MiB, scope at most 16 clips. It preserves
 all identity samples, metadata/eligibility, native capped Type vectors and
@@ -78,6 +108,11 @@ Four actual protected-role/bounded-gallery replays reproduced original Pi source
 scoring and complete rollback publication hashes EXACTLY. Native private results,
 keys, lease tokens, catalogs and complete score/capability arrays are not in Git.
 See Notes/Protected-Dell-Verifier-2026-12-10.txt and experiment results.json.
-A controlled live integration/priority/disconnect/fallback pilot remains separate;
+The Dec10 qualification remains historical evidence; Dec13 live pilot results
+are documented separately. Do not call retained qualification jobs live throughput;
 this qualification proves consistency for the tested retained clips, not new
 human-labelled accuracy, production throughput gain or sub-ten-minute guarantees.
+
+Dec13 live pilot:4accepted,1nativefallback,1exactnonemptycontrol,0terminal failures/
+busy/OOM. Normal clips9:14.7/10:54.5; no sustained capacity gain established.
+Pilot grants revoked;138Pi regressions pass. See Notes/Dell-Live-Verification-Pilot-2026-12-13.txt.

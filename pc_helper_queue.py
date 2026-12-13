@@ -1,4 +1,4 @@
-"""Controller helper queue 1.2.136, 2026-12-07: relevant-input scoring fences."""
+"""Controller helper queue 1.2.141, 2026-12-13: bounded protected verifier pilot."""
 import json,sqlite3,time,uuid,shutil
 from contextlib import contextmanager,closing
 from pathlib import Path
@@ -37,9 +37,9 @@ def recover_local_jobs(db):
         conn.execute("""UPDATE identity_analysis_jobs SET state='failed',message='Worker interrupted; retry analysis',updated_at=CURRENT_TIMESTAMP
             WHERE state='running' AND NOT EXISTS(SELECT 1 FROM pc_helper_leases h WHERE h.catalog_id=identity_analysis_jobs.catalog_id AND h.status='leased')""")
 class Coordinator:
-    def __init__(self,db,archive,contract,zones,ready=lambda:False,clock=time.time,transfer_root=None,max_slots=2):
+    def __init__(self,db,archive,contract,zones,ready=lambda:False,clock=time.time,transfer_root=None,max_slots=2,verifier=None):
         if type(max_slots) is not int or not 1<=max_slots<=3:raise ValueError('Helper slots must be 1 to 3')
-        self.max_slots=max_slots
+        self.max_slots=max_slots;self.verifier=verifier
         self.db=Path(db);self.archive=Path(archive);self.contract=contract;self.zones=zones;self.ready=ready;self.clock=clock
         self.transfer_root=Path(transfer_root) if transfer_root is not None else None
         if not self.db.is_file() or not self.archive.is_dir():raise ValueError('Existing catalog and archive required')
@@ -201,7 +201,7 @@ class Coordinator:
                 return dict(status='accepted',duplicate=True)
         # Identity edits need only fresh Pi-side scoring, never repeated PC video
         # inference. Fence that scoring separately under the short write lock.
-        replayed=None
+        original_observations=observations;replayed=None;replay_revision=None
         for attempt in range(3):
             with closing(sqlite3.connect(self.db,timeout=30)) as conn:
                 conn.row_factory=sqlite3.Row
@@ -215,11 +215,13 @@ class Coordinator:
                 epoch=self._verify_inputs(conn,cid,manifest)
                 if packet['schema']==2:
                     if self.transfer_root is None:raise Conflict('Route replay transfer root unavailable')
-                    if replayed is None:
+                    if replayed is None or(self.verifier is not None and replay_revision!=identity_revision(conn)):
                         from pc_helper_route_transfer import replay
                         video=path_in(self.archive,conn.execute('SELECT video_path FROM clips WHERE id=?',(cid,)).fetchone()[0])
                         refs=path_in(self.transfer_root,'outgoing/'+packet['token']+'/references.sqlite')
-                        replayed=replay(packet,observations,manifest,video,refs,identity_db=self.db)
+                        replayed=self.verifier(conn,packet,data,original_observations,manifest,video,refs)if self.verifier else None
+                        if replayed is None:replayed=replay(packet,original_observations,manifest,video,refs,identity_db=self.db)
+                        replay_revision=identity_revision(conn)
                     observations=replayed
                 scoring_revision=identity_revision(conn)
                 scoring_context=publication_context(conn)

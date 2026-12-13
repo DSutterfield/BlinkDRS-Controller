@@ -415,3 +415,5 @@ Dell wrapper1.1.7 bounded preparation/validation overlap: Notes/Pi-Doorway-2026-
 Dell pre-Pi/cache profiling: Notes/Dell-PrePi-Profile-2026-12-10.txt. Cache8MiB retained after exact-output paired comparisons; focused proposal profiling is separate.
 
 Focused Dell proposal1/2 qualification: Notes/Dell-Proposal-Profile-2026-12-10.txt. All three full packets identical; paired compute12.9%faster at two proposal threads. Production handover/pilot is separate.
+
+Weekend audit and bounded live verifier pilot (December13): see [audit](Notes/Weekend-Audit-2026-12-13.txt) and [pilot](Notes/Dell-Live-Verification-Pilot-2026-12-13.txt). Pi retains final acceptance; pilot grants are revoked.

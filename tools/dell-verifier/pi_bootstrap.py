@@ -1,4 +1,4 @@
-"""Protected verifier SSH account bootstrap1.0.1,2026-12-10; root only."""
+"""Protected verifier SSH account bootstrap1.1.0,2026-12-13; root only."""
 from pathlib import Path
 import os,sys,json,subprocess,pwd,grp,hashlib,base64,shutil
 assert os.geteuid()==0
@@ -46,7 +46,7 @@ resultunit=run(['systemd-escape','--path','--suffix=mount',str(resulttarget)])
 subprocess.run(['systemctl','daemon-reload'],check=True);subprocess.run(['systemctl','enable','--now',resultunit],check=True);assert os.path.ismount(resulttarget)
 command='/usr/bin/ionice -c 3 /usr/bin/nice -n 19 /usr/bin/prlimit --as=536870912 --cpu=600 --nproc=16 /usr/bin/python3 -I -B '+str(CODE/'gateway_entry.py')+' --root '+str(ROOT)+' --role dell-verifier-v1'
 key=ROOT/'home/.ssh/authorized_keys';key.write_text('restrict,command="'+command+'" '+parts[0]+' '+parts[1]+' BlinkDRS-protected-verifier-v1\n');os.chmod(key,0o644)
-atomic(ROOT/'gateway.json',dict(version='1.0.1',date_updated='2026-12-10',uid=role.pw_uid,role='dell-verifier-v1',mode='qualification',mount_required=True,key_fingerprint=fingerprint,code_sha256=pins));os.chmod(ROOT/'gateway.json',0o644)
-receipt=dict(passed=True,version='1.0.1',date_updated='2026-12-10',uid=role.pw_uid,gid=role.pw_gid,producer_uid=producer.pw_uid,role='dell-verifier-v1',public_fingerprint=fingerprint,code=str(CODE),root=str(ROOT),forced_command=True,new_listener=False,controller_restarted=False,live_acceptance_enabled=False,archive_blob_store=str(store),mount_unit=unit)
+atomic(ROOT/'gateway.json',dict(version='1.1.0',date_updated='2026-12-13',uid=role.pw_uid,role='dell-verifier-v1',mode='pilot-capable',pilot_id='',pilot_until=0,mount_required=True,key_fingerprint=fingerprint,code_sha256=pins));os.chmod(ROOT/'gateway.json',0o644)
+receipt=dict(passed=True,version='1.1.0',date_updated='2026-12-13',uid=role.pw_uid,gid=role.pw_gid,producer_uid=producer.pw_uid,role='dell-verifier-v1',public_fingerprint=fingerprint,code=str(CODE),root=str(ROOT),forced_command=True,new_listener=False,controller_restarted=False,live_acceptance_enabled=False,archive_blob_store=str(store),mount_unit=unit)
 atomic(ROOT/'install-receipt.json',receipt);os.chmod(ROOT/'install-receipt.json',0o644)
 print(json.dumps(receipt))

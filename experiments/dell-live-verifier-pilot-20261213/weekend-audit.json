@@ -1,0 +1,86 @@
+{
+  "captured_utc": 1797196290.4929123,
+  "days": [
+    {
+      "date": "2026-12-10",
+      "hours": 24.0,
+      "accepted": 318,
+      "accepted_per_hour": 13.25,
+      "busy": 0,
+      "scoring_retries": 0,
+      "failed_catalog_clips": 0,
+      "median_seconds": 373.9,
+      "over_ten_minutes": 31,
+      "max_seconds": 992.3,
+      "busy_warning_coverage": "Pi journal retained only since Dec12 20:49 CST; Dell logs full window",
+      "dell_busy_warnings": 0,
+      "camera_settings_retries": 4,
+      "missing_presence_attempts": 0
+    },
+    {
+      "date": "2026-12-11",
+      "hours": 24.0,
+      "accepted": 198,
+      "accepted_per_hour": 8.25,
+      "busy": 0,
+      "scoring_retries": 0,
+      "failed_catalog_clips": 0,
+      "median_seconds": 258.85,
+      "over_ten_minutes": 3,
+      "max_seconds": 651.5,
+      "busy_warning_coverage": "Pi journal retained only since Dec12 20:49 CST; Dell logs full window",
+      "dell_busy_warnings": 0,
+      "camera_settings_retries": 32,
+      "missing_presence_attempts": 0,
+      "rpc_errors": {
+        "claim:ValueError": 32,
+        "heartbeat:Conflict": 12
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "hours": 24.0,
+      "accepted": 298,
+      "accepted_per_hour": 12.416666666666666,
+      "busy": 0,
+      "scoring_retries": 2,
+      "failed_catalog_clips": 1,
+      "median_seconds": 387.5,
+      "over_ten_minutes": 17,
+      "max_seconds": 1170.0,
+      "busy_warning_coverage": "Pi journal retained only since Dec12 20:49 CST; Dell logs full window",
+      "dell_busy_warnings": 0,
+      "camera_settings_retries": 14,
+      "missing_presence_attempts": 3,
+      "rpc_errors": {
+        "claim:ValueError": 17,
+        "heartbeat:Conflict": 6,
+        "commit:ValueError": 4
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "hours": 15.19180358674791,
+      "accepted": 154,
+      "accepted_per_hour": 10.1370452244615,
+      "busy": 0,
+      "scoring_retries": 0,
+      "failed_catalog_clips": 0,
+      "median_seconds": 365.95,
+      "over_ten_minutes": 2,
+      "max_seconds": 747.6,
+      "busy_warning_coverage": "Pi journal retained only since Dec12 20:49 CST; Dell logs full window",
+      "dell_busy_warnings": 0,
+      "camera_settings_retries": 15,
+      "missing_presence_attempts": 0,
+      "rpc_errors": {
+        "claim:ValueError": 15,
+        "heartbeat:Conflict": 12
+      }
+    }
+  ],
+  "historical_pi_journal_start_cst": "2026-12-12 20:49",
+  "historical_memory_peaks_available": false,
+  "whole_weekend_pi_warning_coverage": false,
+  "pilot_started": false
+}

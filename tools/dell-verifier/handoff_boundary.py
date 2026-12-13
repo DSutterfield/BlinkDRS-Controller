@@ -1,4 +1,4 @@
-"""PRIVATE handoff qualification 1.1.0. No production caller or credential.
+"""Authenticated handoff adapter 1.2.0,2026-12-13. Pi final acceptance.
 
 This tests a possible trusted verifier boundary. A MAC authenticates a role,
 not recognition correctness. Pi still owns freshness, scoring and acceptance.
@@ -110,7 +110,7 @@ def capture_capabilities(observations, fingerprint):
 
 
 def restore(body, packet, conn, fingerprint):
-    """Private post-authentication adapter; never called by deployed code.
+    """Post-authentication adapter; only protected receipts may reach this seam.
 
 Identity_revision and active profile checks happen here and again in native
 qualified()/Pi's unchanged final transaction. Partial restoration is discarded.

@@ -1,0 +1,60 @@
+BlinkDRS weekend audit — December 13, 2026 (America/Chicago)
+
+Read-only audit captured Sunday at 15:11 CST, before pilot changes.
+Pi core 1.2.140; Dell analyzer 1.0.63, three live model processes; protected
+verifier 1.0.0 ready in qualification mode. Laptop helper configuration disabled,
+as intended after Dell handover; BlinkDRS was not running at the process check.
+Pi DVR/identity/standby/SMB services active, zero service restart counters.
+No active analysis leases or queued jobs at capture: this is an arrival-limited
+calendar throughput report, not measured maximum processing capacity.
+
+Day (CST)         Accepted    Accepted/hour   Median total    >10 minutes
+Dec 11 Friday       198            8.25          4:18.85            3
+Dec 12 Saturday     298           12.42          6:27.50           17
+Dec 13 to 15:11     154           10.14          6:05.95            2
+
+Friday/Saturday combined: 496 accepted /48h =10.33 clips/hour. Friday's lower
+calendar rate did not mean slower clips: its median was substantially faster.
+The longest Saturday clip was Catio 43526, 1170s (19m30s). Total clip timings
+include inference, validation waits and Pi acceptance, from Dell run_one logs.
+They exclude the preceding claim/export request. Accepted counts come from the
+Pi catalog and agree with Dell's accepted messages.
+
+Failures and retries
+- One new terminal failed clip: Water Bowl 43470, 15.040s source, missing
+  source-bound presence feature. Three failed inference attempts on Saturday.
+  The three older Back Door route-budget failures remain separate from weekend
+  failures. No recordings/catalog evidence was cleared or requeued by this audit.
+- Dell RPC log: zero scoring retries Friday, two Saturday, zero Sunday at cutoff.
+- Camera-settings claim race/retry warnings: 32 Friday, 14 Saturday, 15 Sunday.
+  Saturday also had four commit-stage ValueError responses during camera-zone
+  availability problems; these are retries, not four terminal failed clips.
+- 30 heartbeat Conflict responses over Friday through Sunday cutoff all belong
+  to eventually accepted leases. 27 were already accepted by the failed RPC's
+  completion, four before request start. The remaining three were accepted later;
+  do not classify every heartbeat response as a proved completion race.
+- Zero database-busy/locked warnings in retained Dell logs for the full window.
+  Pi journal only retains Dec12 20:49 CST onward, so a whole-weekend zero warning
+  or zero kernel-OOM claim cannot be established. No busy or OOM events in the
+  retained Pi journal. No retrospective memory peak or latency histogram exists.
+- Two Blink Cloud 502 failures Sunday around14:02/14:08; health had recovered
+  (last_poll_error=null) at capture. These are external polling failures.
+
+Responsiveness and memory (current samples, not a weekend latency guarantee)
+Pi health21–63ms, clip-list168–383ms for three requests each. Later during light
+regressions, health and clip-list remained below1.5s admission bound. Initial
+MemAvailable6.11GiB. System card free1.87GiB (~97% used); archiveSSD3.14TiB free.
+Bulk verifier blobs/receipts remain on archiveSSD. No cleanup performed.
+Pi remains one validation thread; standby heavy model absent while Dell healthy.
+The three Dell analyzer workers are alive; protected service status is fresh.
+
+Private raw catalog metadata, transport tokens, journals, RPC records and logs
+are retained under work/weekend-audit-20261213 and the Pi deployment-check folder;
+only this sanitized report and summary metrics belong in Git.
+
+Matched stage timings (from all accepted lease tokens and Dell RPC records)
+Friday medians: pre-commit185.69s, commit77.73s, gate0s, Pi service72.56s.
+Saturday:239.32s,147.96s,0.016s,111.30s. Sunday:218.38s,146.26s,9.906s,117.34s.
+Phase medians do not sum to median total. Saturday's longest Catio43526 had
+276.89s pre-commit +893.11s commit:383.11s gatewait,507.97s Pi service.
+See the Dec13 live-pilot report for the subsequent controlled test.

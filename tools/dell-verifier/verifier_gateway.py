@@ -1,4 +1,4 @@
-"""Restricted SSH verifier gateway 1.0.1, 2026-12-10.
+"""Restricted SSH verifier gateway 1.1.0, 2026-12-13.
 
 Dedicated Unix account; root-owned forced command/code. No shell, SFTP, live
 catalog, arbitrary path, executable upload or production acceptance operation.
@@ -31,12 +31,15 @@ class Gateway:
   op=r.get('op')
   if op=='health':
    if set(r)!={'op','seq'}:raise Rejected('Health shape')
-   return dict(version=VERSION,role=self.role,mode='qualification',component_version='1.0.1',uid=os.geteuid()if hasattr(os,'geteuid')else None)
+   return dict(version=VERSION,role=self.role,mode='pilot-capable',component_version='1.1.0',uid=os.geteuid()if hasattr(os,'geteuid')else None)
   if op=='claim':
    if set(r)!={'op','seq'}:raise Rejected('Claim shape')
    for p in sorted((self.root/'inputs/jobs').glob('*.json')):
     try:j=self.load_job(p.stem)
     except Rejected:continue
+    if j['kind']=='live-pilot':
+     grant=decode(config.read_bytes())if config.exists()else{}
+     if grant.get('pilot_id')!=j['binding']['pilot_id']or grant.get('pilot_until',0)<=time.time():continue
     s=self.state(j['job_id'])
     if s.get('state')=='result':continue
     if s.get('state')=='leased'and s['expires']>time.time():continue

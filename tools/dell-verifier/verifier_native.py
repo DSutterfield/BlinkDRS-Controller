@@ -1,4 +1,4 @@
-"""Protected verifier native replay1.0.0,2026-12-10. No live scoring/commit."""
+"""Protected verifier native replay1.1.0,2026-12-13. Pi retains scoring/commit."""
 from pathlib import Path
 import os,sys,json,time
 ROOT=Path(sys.argv[1]).resolve();J=Path(sys.argv[2]).resolve()
@@ -26,8 +26,16 @@ packet,observations=evidence_decode(paths['packet'].read_bytes());m=decode(paths
 assert packet['manifest_sha256']==sha(canonical(m))and packet['video_sha256']==job['files']['video']['sha256']==m['video_sha256']
 # Old retrospective fixtures have reconstructed physical Type exports. This
 # explicit qualification-only binding can NEVER authorize a live packet.
-private=dict(m,references_sha256=job['files']['references']['sha256'])
-assert job['kind']=='qualification' and job['binding']['retrospective_reference_rebind'] is True
+if job['kind']=='qualification':
+ assert job['binding']['retrospective_reference_rebind'] is True
+ private=dict(m,references_sha256=job['files']['references']['sha256'])
+else:
+ assert job['kind']=='live-pilot'and job['binding']['retrospective_reference_rebind']is False
+ assert m['references_sha256']==job['files']['references']['sha256']
+ assert sha(paths['manifest'].read_bytes())==job['binding']['manifest_sha256']
+ assert sha(paths['packet'].read_bytes())==job['binding']['packet_sha256']
+ assert packet['token']==m['token']and packet['contract']==m['contract']and m['catalog_id']==job['binding']['catalog_id']
+ private=m
 out=replay(packet,observations,private,paths['video'],paths['references'],identity_db=paths['gallery'])
 caps=capture_capabilities(out,m['video_sha256'])
 result=dict(schema=1,job_id=job['job_id'],nonce=job['nonce'],binding=job['binding'],rows=encode_rows(out,True),capabilities=caps,runtime=runtime)

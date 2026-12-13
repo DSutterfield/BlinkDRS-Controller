@@ -1,0 +1,214 @@
+{
+  "2026-12-11": {
+    "matched": 198,
+    "medians": {
+      "total_seconds": 258.85,
+      "commit_seconds": 77.7259999999992,
+      "pi_service_seconds": 72.56250000000045,
+      "pi_queue_seconds": 0.0,
+      "pre_commit_seconds": 185.68949999999896
+    },
+    "long_clips": [
+      {
+        "catalog_id": 43287,
+        "total_seconds": 651.5,
+        "commit_seconds": 283.2970000000023,
+        "pi_service_seconds": 193.31300000000192,
+        "pi_queue_seconds": 89.98400000000038,
+        "pre_commit_seconds": 368.2029999999977
+      },
+      {
+        "catalog_id": 43278,
+        "total_seconds": 640.4,
+        "commit_seconds": 266.5159999999996,
+        "pi_service_seconds": 216.21900000000096,
+        "pi_queue_seconds": 50.28099999999904,
+        "pre_commit_seconds": 373.88400000000036
+      },
+      {
+        "catalog_id": 43288,
+        "total_seconds": 604.8,
+        "commit_seconds": 314.8590000000004,
+        "pi_service_seconds": 80.31199999999808,
+        "pi_queue_seconds": 234.53100000000268,
+        "pre_commit_seconds": 289.9409999999996
+      }
+    ]
+  },
+  "2026-12-12": {
+    "matched": 298,
+    "medians": {
+      "total_seconds": 387.5,
+      "commit_seconds": 147.9609999999957,
+      "pi_service_seconds": 111.2970000000023,
+      "pi_queue_seconds": 0.01600000000325963,
+      "pre_commit_seconds": 239.3154999999995
+    },
+    "long_clips": [
+      {
+        "catalog_id": 43526,
+        "total_seconds": 1170.0,
+        "commit_seconds": 893.1100000000006,
+        "pi_service_seconds": 507.97000000000116,
+        "pi_queue_seconds": 383.10899999999674,
+        "pre_commit_seconds": 276.8899999999994
+      },
+      {
+        "catalog_id": 43613,
+        "total_seconds": 754.5,
+        "commit_seconds": 385.53199999999924,
+        "pi_service_seconds": 179.17199999999866,
+        "pi_queue_seconds": 206.3440000000046,
+        "pre_commit_seconds": 368.96800000000076
+      },
+      {
+        "catalog_id": 43457,
+        "total_seconds": 710.7,
+        "commit_seconds": 327.54599999999846,
+        "pi_service_seconds": 215.23399999999674,
+        "pi_queue_seconds": 112.31200000000172,
+        "pre_commit_seconds": 383.1540000000016
+      },
+      {
+        "catalog_id": 43561,
+        "total_seconds": 707.5,
+        "commit_seconds": 348.39100000000326,
+        "pi_service_seconds": 178.25,
+        "pi_queue_seconds": 170.10899999999674,
+        "pre_commit_seconds": 359.10899999999674
+      },
+      {
+        "catalog_id": 43483,
+        "total_seconds": 693.3,
+        "commit_seconds": 315.92199999999866,
+        "pi_service_seconds": 229.84399999999732,
+        "pi_queue_seconds": 86.07800000000134,
+        "pre_commit_seconds": 377.3780000000013
+      },
+      {
+        "catalog_id": 43458,
+        "total_seconds": 669.3,
+        "commit_seconds": 306.1399999999994,
+        "pi_service_seconds": 166.36000000000058,
+        "pi_queue_seconds": 139.76499999999942,
+        "pre_commit_seconds": 363.16000000000054
+      },
+      {
+        "catalog_id": 43520,
+        "total_seconds": 664.1,
+        "commit_seconds": 347.6100000000006,
+        "pi_service_seconds": 221.29699999999866,
+        "pi_queue_seconds": 126.29699999999866,
+        "pre_commit_seconds": 316.48999999999944
+      },
+      {
+        "catalog_id": 43449,
+        "total_seconds": 662.6,
+        "commit_seconds": 354.71900000000096,
+        "pi_service_seconds": 174.90699999999924,
+        "pi_queue_seconds": 179.7970000000023,
+        "pre_commit_seconds": 307.88099999999906
+      },
+      {
+        "catalog_id": 43448,
+        "total_seconds": 657.0,
+        "commit_seconds": 304.46800000000076,
+        "pi_service_seconds": 185.68700000000172,
+        "pi_queue_seconds": 118.78099999999904,
+        "pre_commit_seconds": 352.53199999999924
+      },
+      {
+        "catalog_id": 43439,
+        "total_seconds": 647.2,
+        "commit_seconds": 286.15599999999904,
+        "pi_service_seconds": 208.28099999999904,
+        "pi_queue_seconds": 77.875,
+        "pre_commit_seconds": 361.044000000001
+      },
+      {
+        "catalog_id": 43556,
+        "total_seconds": 644.6,
+        "commit_seconds": 388.70300000000134,
+        "pi_service_seconds": 174.88999999999942,
+        "pi_queue_seconds": 213.81300000000192,
+        "pre_commit_seconds": 255.89699999999868
+      },
+      {
+        "catalog_id": 43551,
+        "total_seconds": 630.0,
+        "commit_seconds": 333.79699999999866,
+        "pi_service_seconds": 155.15699999999924,
+        "pi_queue_seconds": 178.63999999999942,
+        "pre_commit_seconds": 296.20300000000134
+      },
+      {
+        "catalog_id": 43468,
+        "total_seconds": 618.9,
+        "commit_seconds": 258.0,
+        "pi_service_seconds": 164.46900000000096,
+        "pi_queue_seconds": 93.53099999999904,
+        "pre_commit_seconds": 360.9
+      },
+      {
+        "catalog_id": 43578,
+        "total_seconds": 618.2,
+        "commit_seconds": 320.875,
+        "pi_service_seconds": 133.73399999999674,
+        "pi_queue_seconds": 187.125,
+        "pre_commit_seconds": 297.32500000000005
+      },
+      {
+        "catalog_id": 43569,
+        "total_seconds": 612.1,
+        "commit_seconds": 356.07799999999406,
+        "pi_service_seconds": 92.73400000000402,
+        "pi_queue_seconds": 263.32799999999406,
+        "pre_commit_seconds": 256.02200000000596
+      },
+      {
+        "catalog_id": 43599,
+        "total_seconds": 606.5,
+        "commit_seconds": 291.7809999999954,
+        "pi_service_seconds": 166.54699999999866,
+        "pi_queue_seconds": 125.23399999999674,
+        "pre_commit_seconds": 314.7190000000046
+      },
+      {
+        "catalog_id": 43456,
+        "total_seconds": 603.7,
+        "commit_seconds": 208.7970000000023,
+        "pi_service_seconds": 208.78100000000268,
+        "pi_queue_seconds": 0.0,
+        "pre_commit_seconds": 394.90299999999775
+      }
+    ]
+  },
+  "2026-12-13": {
+    "matched": 154,
+    "medians": {
+      "total_seconds": 365.95,
+      "commit_seconds": 146.25800000000163,
+      "pi_service_seconds": 117.3440000000046,
+      "pi_queue_seconds": 9.906000000002678,
+      "pre_commit_seconds": 218.3800000000003
+    },
+    "long_clips": [
+      {
+        "catalog_id": 43748,
+        "total_seconds": 747.6,
+        "commit_seconds": 473.45299999999406,
+        "pi_service_seconds": 152.625,
+        "pi_queue_seconds": 320.82799999999406,
+        "pre_commit_seconds": 274.14700000000596
+      },
+      {
+        "catalog_id": 43747,
+        "total_seconds": 647.2,
+        "commit_seconds": 241.53200000000652,
+        "pi_service_seconds": 241.5,
+        "pi_queue_seconds": 0.0,
+        "pre_commit_seconds": 405.6679999999935
+      }
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+Dell verification pilot — December13,2026 (America/Chicago)
+
+Outcome
+All4 new live clips accepted by Pi.3 used the protected Dell verifier;1 deliberately
+withheld verifier admission and proved native Pi fallback using the same packet.
+One protected result also passed EXACT native Pi source-row/capability/prepared
+scoring comparison:7observations,1linkedgroup,1nativeidentitydecision. No recognition
+threshold, pool, renderer, ranking or final acceptance rule was relaxed. This is
+consistency evidence on tested footage, not new human-labelled accuracy evidence.
+
+Pilot15:30:48.6–15:54:38.0CST (23m49.4s),4accepted =10.07/calendarhour.
+Friday/Saturday496/48h =10.33/hour; Friday8.25/hour,Saturday12.42/hour. The pilot
+has only4 BackDoor clips, two deliberate controls, different arrival/content mix,
+and a validation queue. This is NOT proof of a capacity gain or a regression.
+The sub-ten-minute objective is NOT achieved for every clip.
+
+Clip    Mode                       Total   Pre-commit  Queue wait  Pi service*
+43850   unavailable-admission test  7:43.6    4:14.1       0:00       3:29.5
+43851   protected+native control  10:40.3    4:10.0       0:00       6:30.2
+43852   protected, no repeat       9:14.7    4:45.9       0:57.0     3:31.8
+43853   protected, no repeat      10:54.5    5:05.1       2:30.5     3:18.9
+
+*Pi RPC service includes waits/transfers/Dell verification and Pi final scoring;
+it is not a Pi CPU-time measurement. Dell's run_one total excludes the preceding
+claim/export request. Fractions/transport overhead mean displayed phases round.
+Control43851's additional post-receipt check took220.94s; exclude it from normal
+offload timings. Native fallback43850 spent50.14s in packaging+15s timeout before
+Pi native work; this deliberate fault cost is not steady production behavior.
+
+Handoff evidence
+Each case exported an80.32MiB verifier gallery,55.13–55.14MiB references,~2.6–2.8MiB
+video and bounded packet/manifest. Four distinct gallery and reference hashes:
+whole-file caching did not reuse these snapshots. Gallery export alone took
+28.94–32.30s. Protected request-to-receipt times107.67/154.19/122.08s include
+transfer, polling and native verification. Normal post-receipt freshness/capability
+restoration took12.24/12.04s before final scoring. Pi's existing serialized RPC
+validation slot remains occupied while waiting; the pilot did not parallelize
+heavy Pi verification or claim to widen that slot asynchronously.
+
+The next measured opportunities are revision-checked gallery reuse, hash-checked
+reuse of recording/reference bytes already on Dell, and bounded asynchronous
+handoff which releases the waiting Pi slot while Pi retains final acceptance.
+Those are future changes, not enabled by this pilot. Raising thread counts was
+not used. Three original Dell analyzer workers and their13 package files remain
+unchanged; the separate serialized protected verifier has its existing1logicalCPU/
+1536MiB/BelowNormal containment, distinct role credential and admission gates.
+
+Failures, responsiveness and preservation
+-0new terminal failed clips;0scoring retries;0database-busy/locked warnings in both
+ full pilot Pi journal and Dell records;0kernel OOM events. Two camera-settings
+ claim ValueError retries occurred; do not report zero RPC errors.
+-3genuine protected native jobs, each admitted once,4nativegroups total and3native
+ identity decisions. The controlled fallback request was never admitted, so no
+ duplicate native Dell replay was spent on that expired request. Its source,
+ original packet, gallery and eventual native acceptance were verified exact.
+-All4 accepted original packet hashes, archive video hashes, gallery/reference
+ copies retained exact; all12 earlier comparison acceptance receipts remain.
+ Protected receipts UID999/non-writable-by-producer and full job/runtime/hash
+ bindings verified. No private key was read, copied or changed.
+-Pi actual bridge Torch/CV/proposal1/1/1. Heavy cgroupCPU100%,1536MiB,swap0;
+ separate light preparationCPU50%,512MiB. Observed validation peak
+ 1085.6MiB; minimum available memory
+ 5824MiB. No cap/OOM event observed.
+-123 API samples per endpoint. Health maximum0.409s,
+ p950.014s; clip-list maximum0.910s,
+ p950.227s. No sampled API failures. One95.0s gap came
+ from /proc cgroup ENODEV during process exit; observer1.0.1 now skips this race.
+ It did not stop analysis. These are sampled maxima, not continuous guarantees.
+ Pi catalog/receipt times still prove all acceptances. Laptop BlinkDRS was closed
+ at baseline, so this is not a direct UI/RDP responsiveness benchmark. Live View
+ stayed idle; actual live priority transitions were not forced in this run.
+
+Implementation and rollout
+Core1.2.141,service/gateway/wire1.1.0. The old Dec10 service was qualification-only;
+implemented an explicitly time/clip-bounded protected live-pilot job. No ordinary
+analyzer packet can choose the provider, grant, code, restored capabilities or
+retrospectively rebind references. Original physical hashes, gallery revision,
+source/review guards, nonce, role owner and runtime pins fence the handoff.
+Pi restores authenticated native proofs, performs authoritative scoring and keeps
+its existing short final transaction fences. Native fallback/priority deferral
+retain completed evidence. Duplicate acceptance avoids repeated verification.
+
+Dan ran the reviewed Windows administrator updater: PASSED, four app files only,
+backups retained, no original analyzer restart. Runtime scan took about8min;
+read-only administrator diagnostic proved4GB checked plus5.8MBprogress/5sec,
+all10 app hashes matching, no service error events. It had not stalled.
+Pi gateway1.1.0 backed up with4older protected receipt hashes preserved and both
+bulk input/receipt SSD mounts retained. No new listener/firewall/global sshd edit.
+Existing trusted administrative analyzer credentials were not revoked; this is
+role separation for verifier provenance/faults, not containment against admins.
+
+Safely drained analysis43849 before Pi bridge/queue/release changes, Live View/
+recording idle. Backups retained. Only DVR restarted for About metadata. Initial
+20s probe ended too early during normal startup; subsequent health/About passed
+1.2.141/Dec13. Claims resumed; identity/standby/SMB never restarted.
+
+137 isolated Pi regressions passed before live timing. Initial134-run failure
+exposed an unnecessary legacy replay-repeat change; narrowed it to protected
+results.136 then137 passed. After the pilot, provider1.0.1 hardened malformed
+operator-deadline fallback:35local component tests and138Pi regressions passed at
+CPU20%,512MiB,swap0. Backed-up inactive provider/pins replaced without service or
+analyzer restart. Valid pilot configuration behavior/recognition unchanged.
+Fresh-install metadata/stager/bootstrap aligned to1.1.0; syntax/PowerShell AST and
+local staging/hashes checked. No fresh installation/account/reboot was performed.
+
+Final state
+The observer stopped after4 accepted packets. Pi pilot configNone and matching
+root gateway grant REVOKED. Normal analysis continues, Pi1thread/final acceptance,
+Dell3 analyzer workers, protected service ready but not offloading production.
+Keep it disabled until input reuse/queue changes earn a broader controlled test.
+Source/code/evidence are documented here and in experiments/dell-live-verifier-
+pilot-20261213; raw tokens, nonces, galleries, packets and private score arrays
+stay outside Git in the private local/Pi deployment-check folders.
