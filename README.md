@@ -429,3 +429,5 @@ Focused Dell proposal1/2 qualification: Notes/Dell-Proposal-Profile-2026-12-10.t
 Weekend audit and bounded live verifier pilot (December13): see [audit](Notes/Weekend-Audit-2026-12-13.txt) and [pilot](Notes/Dell-Live-Verification-Pilot-2026-12-13.txt). Pi retains final acceptance; pilot grants are revoked.
 
 Dell input/analysis profiling: [three exact original-packet matches and next targets](Notes/Dell-Analysis-Profile-2026-12-14.txt). Production settings unchanged.
+
+SSD input comparison: [nine exact packet matches; modest gain held private](Notes/Dell-SSD-Input-Comparison-2026-12-14.txt).

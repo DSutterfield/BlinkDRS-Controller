@@ -1,0 +1,86 @@
+Dell SSD input/feature-geometry comparison — December14,2026
+
+Decision: keep this candidate PRIVATE. Whole-clip combined latency was1.44percent
+below the mean of its bracketing baselines. Every candidate case beat both
+baselines, but by only0.66–1.22percent against the final baseline. Combined
+baseline latency itself fell1.24percent between rounds. This is a small measured
+improvement; it does not establish a useful sustained accepted-throughput gain.
+No production implementation, configuration, thread setting or model was changed.
+Core146,guarded continuous verification and the three Dell workers continue.
+
+Safety/qualification
+Native startup checked Torch2.8.0,stdlib imports,5owned-lease tests,5pixel/layout/
+ownership/fallback tests and2compiled-head/anchor/model-fence tests. Frozen input,
+source/model/renderer and two private overlay hashes passed before any pause.
+The local unit head/anchor test used identical untrained weights for isolation;
+all actual trained full-clip comparisons below use the installed production models.
+Current source baseline hashes matched actual Dell installed source bytes.
+
+Paused only new claims; clips44080/44081/44082 drained and were accepted. Waited
+for live/private verifier idle plus stable healthy admission. Three active owned
+below-normal private workers ran each round while the three live models remained
+idle.90second private leases and independent180second owner-specific Pi recovery
+guard stayed active. All completed work retained. Live claims resumed normally,
+same primaryPIDs4712/9212/4856; active44083/44084/44085 at final check. Temporary
+guard disabled after resumption proof. No new failed jobs,busy warnings or OOM kills.
+
+Candidate details (only private overlays, baseline default)
+1.cvtColor-owned RGB tensor goes directly through the SAME ObjectDetection
+uint8-to-float transform, avoiding PIL/NumPy round-trip copies. Same shape,
+HWC-backed CHW strides,dtype,FP32 arithmetic. Source frames never mutated;
+float normalization owns its buffer. Custom/unsupported transforms keep PIL.
+2.Compiled neural core returns zero-element feature geometry descriptors for
+anchor generation instead of materializing unused full feature maps. Neural
+head tensors and anchor formulas unchanged. Model/training/CPU/precision
+fences and eager fallback remain. No caching,missing frames or threshold changes.
+Local bitwise pixel/resized-tensor/neural-head/anchor checks passed; actual
+same-input full encoded packets also matched as recorded below.
+
+Matched three-worker baseline/candidate/baseline, seconds:
+clip             baseline-before   candidate    baseline-after
+WaterBowl44055     249.828           245.422       247.047
+Picnic44053        317.281           311.579       313.766
+Catio44058         203.578           197.891       200.344
+sum                770.687           754.892       761.157
+Candidate vsmean   Water1.214%,Picnic1.250%,Catio2.015%;combined1.440%.
+All9 COMPLETE encoded packets SHA-matched their ORIGINAL accepted packet,
+including all observations,features,crops and route evidence. Same frozen video/
+zones/compact references,exact seeded per-slot Type caches,model weights,
+Torch/OpenCV1,proposal2,cache8MiB and three active workers every round.
+Fresh private models each round; startup excluded,first detail use included.
+Candidate direct input used1103/1194/1104images respectively,no input fallback.
+Compiled SSD counts563/606/561 identical every round,zero eager fallback.
+Private tests made zero live claims/publications. These are inference timings,
+not queue-to-acceptance time or accepted clips/hour. Do not add nested inclusive
+timings; analysis.json preserves exclusive stages for each round.
+
+Resolved previous unexplained cost
+Original broad sampled-analysis residual75–88seconds is mostly direct tiled
+SSD work bypassing LocalModels.detect. With direct timers, sampled-analysis
+residual falls to2.3–2.9seconds. Baseline compiled SSD core57.7–73.5seconds,
+NMS8.4–10.3seconds,resize6.1–7.1seconds,anchors1.8–2.0seconds,model fence1.2–1.5.
+Pixel conversion+PIL preparation drops roughly1.5–2seconds/clip. Feature-only
+output removal gives no separately established useful whole-clip improvement.
+Keep both changes experimental while pursuing the larger inference cost.
+
+Controller/memory
+812private endpoint probes,0errors. Maximum milliseconds:health109,clips-list484,
+LiveView-status32,recording47. Minimum available Dell6.484GiB. Final health40.5ms,
+list74.7ms; Core146 About,controller/helper/root hashes,normal claims and healthy
+continuous admission verified. Pi model/Torch1 unchanged; existing OpenCV3 stays.
+No interactive laptop/RDP UI performance test is claimed.
+
+Next qualified experiment, not deployed
+Four SSD images per batch instead of two targets the measured neural stage,
+without extra workers,threads,changed weights/precision,frames or order. A local
+raw-head gate compared batch4 against two batch2 calls over three seeds; every
+regression/classification tensor was bit-for-bit equal. That gate used identical
+untrained weights and does not replace actual trained full-clip packet checks.
+The next separate private package will repeat before/candidate/after on the same
+three frozen controls and hash every prepared SSD input in order, retain9full
+packets and enforce the same drain/responsiveness/memory/owner recovery guards.
+Production remains at its existing batch setting. No broader speed claim yet.
+
+Reproducible sources and sanitized measurements are in
+experiments/dell-ssd-input-20261214. Private footage,catalogs,manifests,packets,
+warm caches,recognition settings,sealed package data,models and keys stay external.
