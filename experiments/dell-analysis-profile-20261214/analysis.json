@@ -1,0 +1,365 @@
+{
+  "passed": true,
+  "date": "2026-12-14",
+  "profiler_version": "1.1.0",
+  "cases": [
+    {
+      "camera": "Water Bowl",
+      "catalog_id": 44055,
+      "analysis_seconds": 257.4059999999881,
+      "original_accepted_packet_exact": true,
+      "reference_load_prepare_variants_seconds": 1.9265492999693379,
+      "input_integrity_seconds": 0.24560899997595698,
+      "renderer_exclusive_seconds": 18.869532999728108,
+      "proposal_forward_seconds": 63.407972799934214,
+      "proposal_calls": 174,
+      "detail_forward_seconds": 44.51866360017448,
+      "detail_forward_calls": 68,
+      "detail_exact_duplicate_calls": 0,
+      "pet_feature_seconds": 14.120923900132766,
+      "sampled_analysis_uninstrumented_seconds": 75.82735789992148,
+      "proposal_probe_overhead_seconds": 6.154643699846929,
+      "proposal_repeat_calls": 0,
+      "proposal_repeat_native_seconds": 0.0,
+      "proposal_repeat_output_mismatches": 0,
+      "simulated_proposal_caches": {
+        "16777216": {
+          "bytes": 14113280,
+          "hits": 0,
+          "avoidable_native_seconds": 0.0
+        },
+        "33554432": {
+          "bytes": 31049216,
+          "hits": 0,
+          "avoidable_native_seconds": 0.0
+        },
+        "67108864": {
+          "bytes": 64921088,
+          "hits": 0,
+          "avoidable_native_seconds": 0.0
+        }
+      },
+      "exclusive_timing": {
+        "input_integrity.sha": 0.24560899997595698,
+        "renderer.__init__": 5.986901499971282,
+        "subject_type_learning.diverse_cat_references": 0.14149560002260841,
+        "subject_type_learning.load_references": 1.5676073999784421,
+        "subject_type_check.prepare_references": 0.06394889997318387,
+        "cat_type_variants.load_variants": 0.15349739999510348,
+        "renderer._start": 0.05505779999657534,
+        "renderer._read_source": 12.82757369976025,
+        "models.detect": 9.736178700084565,
+        "detail.model_load": 1.6582170000183396,
+        "detail.forward": 44.51866360017448,
+        "proposal.input_hash": 3.9139979000610765,
+        "proposal.native_forward": 63.407972799934214,
+        "proposal.output_hash": 2.2406457997858524,
+        "proposal.detect": 3.752627500158269,
+        "models._pet_features": 14.120923900132766,
+        "models.animal_type_embedding": 0.025506599951768294,
+        "subject_type_check.ranking_inputs": 0.65748640007223,
+        "subject_type_check.rank_types": 1.6151068998151459,
+        "animal_route_runtime.collect": 1.029904800147051,
+        "route_oriented_locations.collect": 0.1685823999287095,
+        "animal_route_runtime.collect_native_bridge": 0.03461809997679666,
+        "animal_route_runtime.collect_occlusion_bridge": 0.01982700001099147,
+        "animal_review_routes.recover": 12.679867300146725,
+        "animal_route_runtime.run": 0.5626641000271775,
+        "identity_worker.analyze_video": 75.82735789992148,
+        "cat_path_runtime.collect": 0.19081809994531795,
+        "analyze": 0.20193980005569756
+      },
+      "pet_feature_stats": {
+        "hits": 33,
+        "misses": 46,
+        "peak_bytes": 1199562
+      }
+    },
+    {
+      "camera": "Picnic Table/Play Area",
+      "catalog_id": 44053,
+      "analysis_seconds": 324.38999999998487,
+      "original_accepted_packet_exact": true,
+      "reference_load_prepare_variants_seconds": 1.860472399945138,
+      "input_integrity_seconds": 0.24543849998735823,
+      "renderer_exclusive_seconds": 18.58829750007135,
+      "proposal_forward_seconds": 58.448891300009564,
+      "proposal_calls": 196,
+      "detail_forward_seconds": 68.38411400010227,
+      "detail_forward_calls": 105,
+      "detail_exact_duplicate_calls": 0,
+      "pet_feature_seconds": 51.34578379965387,
+      "sampled_analysis_uninstrumented_seconds": 87.8400322998641,
+      "proposal_probe_overhead_seconds": 6.512490700057242,
+      "proposal_repeat_calls": 0,
+      "proposal_repeat_native_seconds": 0.0,
+      "proposal_repeat_output_mismatches": 0,
+      "simulated_proposal_caches": {
+        "16777216": {
+          "bytes": 14113280,
+          "hits": 0,
+          "avoidable_native_seconds": 0.0
+        },
+        "33554432": {
+          "bytes": 31049216,
+          "hits": 0,
+          "avoidable_native_seconds": 0.0
+        },
+        "67108864": {
+          "bytes": 64921088,
+          "hits": 0,
+          "avoidable_native_seconds": 0.0
+        }
+      },
+      "exclusive_timing": {
+        "input_integrity.sha": 0.24543849998735823,
+        "renderer.__init__": 5.9362850000325125,
+        "subject_type_learning.diverse_cat_references": 0.10280349999084137,
+        "subject_type_learning.load_references": 1.5466178999922704,
+        "subject_type_check.prepare_references": 0.06047449997276999,
+        "cat_type_variants.load_variants": 0.15057649998925626,
+        "renderer._start": 0.048454899981152266,
+        "renderer._read_source": 12.603557600057684,
+        "models.detect": 10.830822200048715,
+        "models._pet_features": 51.34578379965387,
+        "models.animal_type_embedding": 0.11424610042013228,
+        "subject_type_check.ranking_inputs": 0.6771904999623075,
+        "subject_type_check.rank_types": 3.763631699985126,
+        "detail.model_load": 1.6704719999979716,
+        "detail.forward": 68.38411400010227,
+        "proposal.input_hash": 4.126963099872228,
+        "proposal.native_forward": 58.448891300009564,
+        "proposal.output_hash": 2.3855276001850143,
+        "proposal.detect": 3.353578200301854,
+        "animal_route_runtime.collect": 0.8238997996086255,
+        "route_oriented_locations.collect": 0.16017229983117431,
+        "animal_route_runtime.collect_native_bridge": 0.024435299972537905,
+        "animal_route_runtime.collect_occlusion_bridge": 0.0086717999947723,
+        "animal_review_routes.recover": 8.48858000015025,
+        "animal_route_runtime.run": 0.8501702999637928,
+        "identity_worker.analyze_video": 87.8400322998641,
+        "cat_path_runtime.collect": 0.15752510001766495,
+        "analyze": 0.22311790005187504
+      },
+      "pet_feature_stats": {
+        "hits": 57,
+        "misses": 162,
+        "peak_bytes": 1722024,
+        "evictions": 98
+      }
+    },
+    {
+      "camera": "Catio",
+      "catalog_id": 44058,
+      "analysis_seconds": 208.29699999999139,
+      "original_accepted_packet_exact": true,
+      "reference_load_prepare_variants_seconds": 1.9212688000116032,
+      "input_integrity_seconds": 0.24578969995491207,
+      "renderer_exclusive_seconds": 20.52853389980737,
+      "proposal_forward_seconds": 33.70732580014737,
+      "proposal_calls": 90,
+      "detail_forward_seconds": 49.15620369982207,
+      "detail_forward_calls": 48,
+      "detail_exact_duplicate_calls": 0,
+      "pet_feature_seconds": 1.196751299983589,
+      "sampled_analysis_uninstrumented_seconds": 76.12249260020326,
+      "proposal_probe_overhead_seconds": 3.1352157001092564,
+      "proposal_repeat_calls": 6,
+      "proposal_repeat_native_seconds": 2.3703033999772742,
+      "proposal_repeat_output_mismatches": 0,
+      "simulated_proposal_caches": {
+        "16777216": {
+          "bytes": 14113280,
+          "hits": 6,
+          "avoidable_native_seconds": 2.3703033999772742
+        },
+        "33554432": {
+          "bytes": 31049216,
+          "hits": 6,
+          "avoidable_native_seconds": 2.3703033999772742
+        },
+        "67108864": {
+          "bytes": 64921088,
+          "hits": 6,
+          "avoidable_native_seconds": 2.3703033999772742
+        }
+      },
+      "exclusive_timing": {
+        "input_integrity.sha": 0.24578969995491207,
+        "renderer.__init__": 6.222497400041902,
+        "subject_type_learning.diverse_cat_references": 0.11748200000147335,
+        "subject_type_learning.load_references": 1.5853786999941804,
+        "subject_type_check.prepare_references": 0.04870519999531098,
+        "cat_type_variants.load_variants": 0.16970290002063848,
+        "renderer._start": 0.05295949999708682,
+        "renderer._read_source": 14.253076999768382,
+        "models.detect": 9.814928799925838,
+        "detail.model_load": 1.8280521999986377,
+        "detail.forward": 49.15620369982207,
+        "proposal.input_hash": 1.962998700037133,
+        "proposal.native_forward": 33.70732580014737,
+        "proposal.output_hash": 1.1722170000721235,
+        "proposal.detect": 2.029588499572128,
+        "models._pet_features": 1.196751299983589,
+        "models.animal_type_embedding": 0.0013650000328198075,
+        "subject_type_check.ranking_inputs": 0.26671610001358204,
+        "subject_type_check.rank_types": 0.49444489998859353,
+        "animal_route_runtime.collect": 1.0714212999737356,
+        "route_oriented_locations.collect": 0.28906580014154315,
+        "animal_route_runtime.collect_native_bridge": 0.01260539999930188,
+        "animal_route_runtime.collect_occlusion_bridge": 0.004962200007867068,
+        "animal_review_routes.recover": 5.5714011002273764,
+        "animal_route_runtime.run": 0.5214154998830054,
+        "identity_worker.analyze_video": 76.12249260020326,
+        "cat_path_runtime.collect": 0.22807450019172393,
+        "analyze": 0.14456530002644286
+      },
+      "pet_feature_stats": {
+        "hits": 0,
+        "misses": 4,
+        "peak_bytes": 26373
+      }
+    }
+  ],
+  "workers": 3,
+  "torch_threads": 1,
+  "opencv_threads": 1,
+  "proposal_threads": 2,
+  "feature_cache_mib": 8,
+  "pi_model_threads_unchanged": 1,
+  "all_original_packets_exact": true,
+  "production_code_or_settings_changed": false,
+  "live_claims": 0,
+  "live_catalog_writes": 0,
+  "source_model_renderer_fixture_qualification_passed": true,
+  "package_pins_exact_after_run": true,
+  "dell_minimum_available_gib": 6.602710723876953,
+  "private_model_load_seconds": [
+    70.70300000000861,
+    70.75,
+    70.70300000000861
+  ],
+  "private_probe_requests": 312,
+  "private_probe_errors": 0,
+  "private_api_ms": {
+    "clips?limit=20": {
+      "count": 78,
+      "median": 125.0,
+      "p95": 155.99999998812564,
+      "maximum": 171.99999999138527
+    },
+    "health": {
+      "count": 78,
+      "median": 15.000000013969839,
+      "p95": 16.00000000325963,
+      "maximum": 141.00000000325963
+    },
+    "liveview/recording": {
+      "count": 78,
+      "median": 0.0,
+      "p95": 30.999999988125637,
+      "maximum": 32.00000000651926
+    },
+    "liveview/status": {
+      "count": 78,
+      "median": 14.999999984866008,
+      "p95": 30.999999988125637,
+      "maximum": 32.00000000651926
+    }
+  },
+  "final_health": {
+    "utc": 1797283021.812172,
+    "start": 1797281971.8086538,
+    "claims_resumed": true,
+    "continuous_enabled": true,
+    "source_pins_exact": true,
+    "threads_changed": false,
+    "api": {
+      "health": {
+        "seconds": 0.04056446405593306,
+        "status": "ok"
+      },
+      "about": {
+        "seconds": 0.004016046994365752,
+        "version": "1.2.146"
+      },
+      "clips?limit=20": {
+        "seconds": 0.07345168595202267
+      },
+      "liveview/status": {
+        "seconds": 0.003866861923597753,
+        "active": false
+      },
+      "liveview/recording": {
+        "seconds": 0.0030887150205671787,
+        "state": "idle"
+      }
+    },
+    "drained_accepted": [
+      [
+        44066,
+        "accepted"
+      ],
+      [
+        44068,
+        "accepted"
+      ],
+      [
+        44069,
+        "accepted"
+      ]
+    ],
+    "live_active": [
+      [
+        44071
+      ],
+      [
+        44072
+      ],
+      [
+        44070
+      ]
+    ],
+    "failed_jobs": [],
+    "database_busy_lines": 0,
+    "kernel_oom_kill_events": 0
+  },
+  "coordinator": {
+    "utc": 1797282852.952717,
+    "phase": "private_profile_complete_claims_resumed"
+  },
+  "passive_transfer": {
+    "start": 1797278220.5088828,
+    "end": 1797281820.5088828,
+    "historical_malformed_or_incomplete_lines": 2,
+    "limitations": "Transfer log has no lease tokens or file paths; aggregate command durations cannot be joined exactly to individual clips.",
+    "modes": {
+      "download": {
+        "count": 46,
+        "median_seconds": 0.7580000000016298,
+        "p95_seconds": 1.7650000000139698,
+        "maximum_seconds": 4.187000000005355,
+        "failed_commands": 0,
+        "database_busy_warnings": 0
+      },
+      "upload": {
+        "count": 23,
+        "median_seconds": 0.5620000000053551,
+        "p95_seconds": 1.125,
+        "maximum_seconds": 2.9059999999881256,
+        "failed_commands": 0,
+        "database_busy_warnings": 0
+      }
+    }
+  },
+  "limitations": [
+    "Single diagnostic run per clip; main model startup excluded, first detail use included.",
+    "Private three-worker compute is not accepted-live throughput.",
+    "Nested inclusive times overlap; use exclusive timings, with uninstrumented residual left unattributed.",
+    "Proposal cache hits are simulated only; no tensor output was reused.",
+    "Direct tiled SSD forward/transform calls were not individually timed; do not attribute the entire sampled-analysis residual to SSD.",
+    "Historical transfer log has no lease tokens; download durations cannot be joined exactly per clip.",
+    "Instrumentation adds measured input/output hashing overhead; no before/after speedup is claimed.",
+    "Detailed-forward instrumentation includes input fingerprinting; proposal native-forward is isolated from hash timing."
+  ]
+}

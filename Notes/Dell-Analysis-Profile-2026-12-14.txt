@@ -1,0 +1,102 @@
+Dell input preparation and analysis profile — December14,2026
+
+Production unchanged: Core1.2.146, guarded continuous Dell verification enabled,
+Pi model/Torch1 and authoritative final acceptance, Dell3 primary workers with
+Torch/OpenCV1 and proposal2. Existing Pi OpenCV3/OMP1/BLAS1 settings unchanged.
+All three primary PIDs remained running throughout (4712,9212,4856).
+This is a diagnostic profile, not an optimization rollout or throughput trial.
+
+Safe handover and evidence
+Private profiler1.1.0 passed native Torch/stdlib imports,5lease tests and6probe
+tests plus original input/source/model/renderer fingerprint checks before the
+owned pause. Current route/review feature environment matched the live config.
+Only new claims were paused. Existing BackDoor clips44066,44068,44069 finished
+and were accepted. Waited for all live/private verification to become idle and
+guarded readiness to remain stable, then granted an expiring90second private
+lease. An independent180second owner-specific Pi guard protected automatic
+resumption; resource/LiveView/controller guards stayed active. The three live
+model processes stayed idle while three below-normal owned private workers ran.
+The private run made zero live claims or live catalog writes. Every private
+output/source reference remained available; nothing completed was discarded.
+Coordinator finished successfully and removed only its owned pause. The temporary
+guard was disabled after resumption was verified; normal guardian/verifier remain.
+Normal three-slot analysis resumed with clips44070,44071,44072 already leased.
+
+Fresh frozen fixtures came READONLY from the protected accepted-evidence archive:
+WaterBowl44055,PicnicTable44053,Catio44058, each15.03–15.04seconds. Compressed-object
+and raw-object SHA matched the durable ledger. Original packet/manifest matched
+the accepted live lease. All source pixels,zones,reference bytes,model graphs,
+precision,thresholds,frame coverage and recognition/publication fences preserved.
+Private copies used current compact reference databases(~58.36MB). Warm Type-cache
+copies were independent, current per-slot snapshots. Models were fresh private
+instances; startup70.70–70.75seconds excluded, first detailed-model use included.
+All THREE complete encoded packets SHA-matched their original accepted packets.
+This proves same-input output preservation for these cases, not a new accuracy study.
+
+Measured stages, seconds (nested inclusive times must not be added):
+stage                         WaterBowl    PicnicTable    Catio
+full private analyze          257.406      324.390        208.297
+reference load/prepare/variants  1.927        1.860          1.921
+input integrity hashes           .246         .245           .246
+renderer exclusive total       18.870       18.588         20.529
+proposal native forward        63.408       58.449         33.707
+detailed detector forward      44.519       68.384         49.156
+pet features                   14.121       51.346          1.197
+sampled-analysis residual      75.827       87.840         76.122
+proposal probe hash overhead    6.155        6.512          3.135
+
+Full private compute is3.47–5.41minutes; it is NOT full live claim-to-acceptance,
+and not an accepted-clips/hour measurement. One instrumented run per clip,
+different worker finish times/load, no paired uninstrumented speedup claim.
+The model timers contain observed hardware contention. Hash overhead is diagnostic
+and was not added to production. The detailed-forward timer also includes its
+diagnostic input fingerprinting; proposal native-forward timing excludes hashing.
+The broad sampled-analysis residual is real
+unattributed time, not proof of75–88seconds solely in SSD or Python overhead.
+
+Exact proposal reuse finding
+WaterBowl174calls/174unique;Picnic196/196;Catio90/84 (6exact repeats). Every
+repeated input produced identical output bytes. Simulated16/32/64MiB LRU budgets
+all had the SAME six hits, only2.370seconds native time total. The counter stores
+keys and sizes only; actual output tensors were NEVER cached or reused. Input
+hash overhead alone on Catio1.963seconds, so a large raw-output proposal cache
+has no demonstrated useful whole-clip benefit here. Detailed SSD inputs had
+zero duplicates on all three clips. Keep current cache settings.
+
+Next targets, in order
+1. Instrument direct tiled SSD batch forward/transform/preprocessing and the
+   enclosing search loops. AnimalSceneModels.grid calls iter_ssd_views directly,
+   bypassing LocalModels.detect (only18calls captured per clip). Those calls
+   currently sit inside the75–88second residual. RefinedAnimalSceneModels also
+   calls the detailed detector directly, bypassing DetailAnimalDetector.detect;
+   its actual neural forward IS measured here. Resolve the direct SSD split
+   before attributing the residual or changing scans, frames or detector coverage.
+2. Based on that split, test lossless FP32 preprocessing/buffer reuse or a model
+   execution improvement with the same pixels/order and exact full-packet checks.
+   Existing compiled SSD,owned normalization,batch2 and proposal2 are already on;
+   do not assume enabling those again is a new improvement. No such candidate
+   was qualified or deployed by this diagnostic run.
+3. Pet-feature work is clip-dependent (51.35seconds on Picnic,1.20 on Catio).
+   Larger cache settings were already rejected in the Dec10 matched comparison;
+   current hits/misses/evictions alone do not establish that a bigger cache helps.
+Reference-loading/network work is a low-priority target relative to inference.
+No recognition thresholds, sampling or completed-work retention were relaxed.
+
+Responsiveness and failures
+312 private-run endpoint probes,zero errors. Dell minimum available6.603GiB.
+API p95/max milliseconds:
+  health16/141;clips-list156/172;LiveView-status31/32;recording-status31/32.
+From drain-start through post-resumption check:new failed jobs0,database-busy
+warnings0,kernel OOM kills0. Final health40.6ms,clips-list73.5ms; About146 and
+exact controller/helper/root pins verified; continuous admission remains enabled.
+These are endpoint/headroom checks; no interactive laptop/RDP UI test is claimed.
+
+Passive transfer window1797278220.509–1797281820.509 (preceding recorded hour):
+46downloads median.758s,p951.765,max4.187;23uploads median.562,p951.125,max2.906.
+No failed transfer commands or busy warnings. Two old malformed/incomplete rows
+were retained/skipped. Transfer events lack lease tokens, so exact per-clip
+download joins and download-only deductions from live totals are not claimed.
+
+Reproducible diagnostic sources and sanitized measurements:
+experiments/dell-analysis-profile-20261214. Private clips,catalogs,manifests,
+packets,warm caches,recognition settings,keys and fixture hashes remain external.
