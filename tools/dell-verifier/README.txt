@@ -1,3 +1,8 @@
+Current guarded continuous deployment: controller1.2.146, December14,2026.
+See ../../Notes/Clip-Preparation-And-Continuous-Guard-2026-12-14.txt for admission,
+accepted-only custody, finite evidence budget and qualification. Pi1thread/final
+acceptance; Dell3 primary analyzers. Prior pilot notes below are historical.
+
 Protected Dell verifier — December 13, 2026
 
 Service/gateway/wire1.1.0; controller core1.2.141; provider1.0.1. Defaults disabled.

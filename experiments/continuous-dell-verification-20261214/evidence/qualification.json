@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-14",
+  "versions": {
+    "core": "1.2.146",
+    "provider": "1.3.1",
+    "guard": "1.1.0",
+    "store": "1.1.1",
+    "gateway": "1.3.2",
+    "windows_service": "1.3.1",
+    "windows_client": "1.2.1",
+    "wire": "1.1.0"
+  },
+  "qualification": {
+    "full_pi_tests": 253,
+    "full_pi_passed": true,
+    "final_focused_tests": 45,
+    "full_pi_test_memory_peak_bytes": 48570368,
+    "full_pi_test_oom_events": 0
+  },
+  "preparation_benchmark": {
+    "catalog_id": 44004,
+    "private_only": true,
+    "models_loaded": false,
+    "stages": {
+      "before": {
+        "context_seconds": 14.985309290001169,
+        "export_seconds": 21.065073750098236,
+        "copied_guard_seconds": 15.041748890071176,
+        "timed_preparation_seconds": 51.09213193017058,
+        "bytes": 57749504,
+        "logical_sha256": "ce66080878b5b1d59a42d6d5b5196be424c1454c43b4b8db755bbefc78c94f26"
+      },
+      "after": {
+        "context_seconds": 4.998270406969823,
+        "export_seconds": 8.418090975028463,
+        "copied_guard_seconds": 4.870702451909892,
+        "timed_preparation_seconds": 18.287063833908178,
+        "bytes": 58331136,
+        "logical_sha256": "ce66080878b5b1d59a42d6d5b5196be424c1454c43b4b8db755bbefc78c94f26"
+      }
+    },
+    "passed": true,
+    "exact_reference_rows": 2304,
+    "logical_rows_exact": true,
+    "max_health_seconds": 0.5743948969757184,
+    "finished": 1797272501.2751484
+  },
+  "catalog_migration": {
+    "passed": true,
+    "backup_bytes": 1827598336,
+    "exact_reference_rows": 2304,
+    "exact_excluded_ids": 129,
+    "data_rows_modified": 0,
+    "ordered_native_query_fingerprints_exact": true,
+    "indexes_present": true,
+    "full_backup_integrity_checked_online": false,
+    "backup_validation_mode": "completed SQLite backup; header, schema, page geometry and clip count verified",
+    "migration_seconds": 0.16767703497316688,
+    "utc": 1797274436.9636052
+  },
+  "phase1": {
+    "start": 1797269941.5991166,
+    "end": 1797271741.5991166,
+    "minutes": 30,
+    "accepted_per_hour": 18,
+    "protected_accepted": 8,
+    "prior_hour_accepted": 21,
+    "unsuccessful_attempt_statuses": [],
+    "terminal_failed": [],
+    "database_busy_lines": 0,
+    "kernel_oom_lines": 0,
+    "api_samples": 178,
+    "api_errors": 0,
+    "api_max": {
+      "health": 0.21415883098961785,
+      "clips?limit=20": 0.4908967399969697,
+      "liveview/status": 0.22577119199559093,
+      "liveview/recording": 0.023106894979719073
+    },
+    "minimum_available_mib": 5684.44921875,
+    "guard_stale_samples": 10,
+    "quality_proof": {
+      "capabilities_exact": true,
+      "comparison_control": true,
+      "prepared_exact": true,
+      "source_exact": true
+    },
+    "control_native_extra_seconds": 201.95484224602114
+  },
+  "phase1_total_accepted": 9,
+  "phase1_native_accepted": 1,
+  "phase2_status": "Completed30-minute window; guarded continuous verification remains enabled",
+  "cache_recovery": {
+    "pi_new_tests": 14,
+    "pi_new_passed": true,
+    "windows_new_tests": 14,
+    "windows_new_posix_skipped": 1,
+    "windows_client_compatibility_tests": 10,
+    "client_compatibility_passed": true,
+    "initial_ready_blob_bytes": 152229489,
+    "initial_ready_partial_bytes": 0,
+    "cache_budget_bytes": 2147483648,
+    "reclaimed_startup_total_measured": false,
+    "legacy_live_jobs_archived": 16,
+    "legacy_qualification_or_unmatched_preserved": 5,
+    "three_primary_workers_unchanged": true
+  },
+  "phase2": {
+    "start": 1797278509.5741262,
+    "end": 1797280309.5741262,
+    "minutes": 30.0,
+    "accepted_per_hour": 22.0,
+    "protected_accepted": 10,
+    "events": {
+      "issued": 12,
+      "protected_result_used": 10,
+      "verification_returned": 10,
+      "ready_peer_yield": 5
+    },
+    "prior_hour_accepted": 18,
+    "api_samples": 170,
+    "api_errors": 0,
+    "api_max": {
+      "health": 0.3116531999548897,
+      "clips?limit=20": 0.38989410700742155,
+      "liveview/status": 0.05806363304145634,
+      "liveview/recording": 0.02964928699657321
+    },
+    "minimum_available_mib": 5688.625,
+    "guard_stale_samples": 0,
+    "production_oom_kill_events": 0,
+    "observer_oom_kill_events": 1,
+    "maximum_sample_gap_seconds": 81.23927116394043,
+    "database_busy_lines": 0,
+    "custody_totals": [
+      47,
+      44,
+      44
+    ],
+    "total_accepted": 11,
+    "native_carry_in_accepted": 1,
+    "terminal_failures": 0,
+    "unsuccessful_relevant_attempts": 0,
+    "fallbacks": 0,
+    "source_capabilities_prepared_quality_exact": true,
+    "quality_stop": false,
+    "protected_claim_to_acceptance_median_seconds": 475.79242837429047,
+    "protected_claim_to_acceptance_max_seconds": 568.2392363548279,
+    "protected_at_least_10_minutes": 0,
+    "native_carry_in_seconds": 750.5696697235107,
+    "cache_peak_observed_bytes": 598315320,
+    "partial_files_reclaimed": 8,
+    "orphan_input_bytes_reclaimed": 466948096,
+    "dell_observation_errors": 0,
+    "dell_verifier_error_samples": 0,
+    "primary_worker_down_samples": 0,
+    "corrected_observer_peak_mib": 13.4,
+    "stage_medians_seconds": {
+      "claim_seconds": 13.10999999998603,
+      "input_and_analysis_seconds": 284.08819484710693,
+      "upload_seconds": 1.0336546897888184,
+      "validation_total": 148.98499999998603,
+      "validation_gate": 7.327999999979511,
+      "pi_service": 54.48500000004424
+    },
+    "protected_stage_medians_seconds": {
+      "claim_seconds": 13.085999999995693,
+      "input_and_analysis_seconds": 283.8097870349884,
+      "upload_seconds": 1.0419172048568726,
+      "validation_total": 145.53149999999732,
+      "validation_gate": 6.554499999983818,
+      "pi_service": 53.95350000000326,
+      "verification_wait_seconds": 80.21849999997357
+    },
+    "memory_maximum_sampled_bytes": {
+      "blink-dvr.service": 429228032,
+      "blink-identity.service": 1505988608,
+      "blink-verifier-custodian.service": 448557056,
+      "pi_rpc_scope": 883302400
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Ready receipt scheduling1.0.1,2026-12-13. Advisory only; never accepts a result."""
+"""Ready receipt scheduling1.1.0,2026-12-14. Advisory only; never accepts a result."""
 from pathlib import Path
 import os,stat,time,json
 from verifier_wire import canonical,decode,sha,valid_job,atomic,MAX_FRAME
@@ -47,7 +47,7 @@ def defer_to_ready(c,packet,data,manifest,provider,allow_pending=False):
    if v.get('pilot_id')!=cfg['pilot_id']or v.get('packet_sha256')!=digest or not 0<=now-v['started']<window:return
   else:
    if len(list(folder.glob('*.json')))>=32:return
-   atomic(p,dict(version='1.0.1',pilot_id=cfg['pilot_id'],packet_sha256=digest,started=now));p.chmod(0o600)
+   atomic(p,dict(version='1.1.0',pilot_id=cfg['pilot_id'],packet_sha256=digest,token=packet['token'],catalog_id=manifest['catalog_id'],started=now));p.chmod(0o600)
   if not provider.ready():raise Paused('Controller priority; ready receipt and original packet retained')
   provider.event('ready_peer_yield'if is_ready else'native_peer_grace',catalog_id=manifest['catalog_id'],ready_catalog_id=peer)
   raise VerificationPending('Dell verification gets bounded admission priority; retain exact native packet')

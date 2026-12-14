@@ -1,6 +1,6 @@
-"""Bounded live verifier provider1.2.1,2026-12-13. Pi owns final acceptance.
+"""Bounded live verifier provider1.3.1,2026-12-14. Pi owns final acceptance.
 
-Only the operator's time/clip-bounded grant enables this seam. All faults keep
+Only the operator's bounded pilot or healthy rolling continuous grant enables this seam. All faults keep
 original evidence and return None for Pi native replay. Never trust client caps.
 """
 from pathlib import Path
@@ -10,10 +10,12 @@ from verifier_inputs import file_sha,fresh
 from gallery_cache import GalleryCache
 from verifier_receipt import read_receipt,validate_current
 from handoff_boundary import restore,Fallback
+from continuous_mode import continuous,enabled,preparing,event_file
 
 class Provider:
  def __init__(self,db,cfg,ready):
-  self.db=Path(db);self.cfg=cfg;self.ready=ready
+  self.db=Path(db);self.cfg=dict(cfg);cfg=self.cfg;self.ready=ready
+  if continuous(cfg):cfg['until']=int(time.time())+3600
   if type(cfg.get('async_wait',False))is not bool:raise ValueError('Explicit async capability required')
   self.root=Path('/var/lib/blinkdrs-verifier');self.state=Path(cfg['state_directory'])
   if not self.state.resolve().is_relative_to(Path('/home/dan/BlinkDVR/.deployment-checks')):raise ValueError('Private pilot state required')
@@ -21,7 +23,7 @@ class Provider:
   if type(cfg['wait_seconds'])is not int or not 0<=cfg['wait_seconds']<=900:raise ValueError('Bounded wait required')
  def event(self,state,**values):
   self.state.mkdir(parents=True,exist_ok=True)
-  with(self.state/'events-private.jsonl').open('a')as f:f.write(json.dumps(dict(utc=time.time(),state=state,**values))+'\n')
+  with event_file(self.state,self.cfg).open('a')as f:f.write(json.dumps(dict(utc=time.time(),state=state,**values))+'\n')
  def blob(self,p):
   size=p.stat().st_size
   if not 0<size<=192*1024**2:raise Rejected('Input size bound')
@@ -44,6 +46,10 @@ class Provider:
   try:
    if not self.supported(c,packet):return None
    if time.time()+60>=self.cfg['until']or(self.state/'quality-stop.json').exists():return None
+   if continuous(self.cfg)and not enabled(self.root,self.cfg):
+    jf=self.state/sha(data)/'job.json'
+    if not jf.exists()or not(self.root/'results'/(decode(jf.read_bytes())['job_id']+'.json')).exists():
+     self.event('native_fallback',catalog_id=cid,error_kind='ContinuousGuardUnavailable',seconds=time.monotonic()-started);return None
    answer=self.run(c,packet,data,manifest,Path(video),Path(refs))
    self.event('verification_returned',catalog_id=cid,protected=answer is not None,seconds=time.monotonic()-started)
    return answer
@@ -60,6 +66,7 @@ class Provider:
   except Exception:return # An advisory probe may never invalidate saved work.
  def before_native(self,c,packet,data,m,pending_grace=True):
   from ready_priority import defer_to_ready
+  if not enabled(self.root,self.cfg):return
   return defer_to_ready(c,packet,data,m,self,allow_pending=pending_grace)
  def _pending(self,c,packet,data,m):
   from pc_helper_queue import VerificationPending,Paused
@@ -72,6 +79,7 @@ class Provider:
   if j['binding']['packet_sha256']!=sha(data)or j['binding']['pilot_id']!=self.cfg['pilot_id']:return
   if canonical(decode((folder/'manifest.json').read_bytes()))!=canonical(m):return
   if(self.root/'results'/(j['job_id']+'.json')).exists():return
+  if not enabled(self.root,self.cfg):return
   self.before_native(c,packet,data,m,pending_grace=False)
   if time.time()>=min(j['issued']+self.cfg['wait_seconds'],self.cfg['until']):return
   if not self.ready():raise Paused('Controller priority; pending packet retained')
@@ -83,22 +91,23 @@ class Provider:
   if not all(os.path.ismount(self.root/n)for n in('inputs/blobs','results')):raise Rejected('Archive stores unavailable')
   self.state.mkdir(parents=True,exist_ok=True);folder=self.state/digest
   if not folder.exists():
-   if len(list(self.state.glob('*/job.json')))>=self.cfg['maximum_clips']:return None
-   compare=self.cfg.get('compare_clips',1)>0 and not(self.state/'quality-passed.json').exists()
-   folder.mkdir();os.chmod(folder,0o750);atomic(folder/'quality-policy.json',dict(compare=compare))
-   (folder/'original-packet.json').write_bytes(data);(folder/'manifest.json').write_bytes(canonical(m))
-   if file_sha(video)!=m['video_sha256']or file_sha(refs)!=m['references_sha256']:raise Rejected('Original source mismatch')
-   gallery=GalleryCache(self.db,self.state/'gallery-cache').get(c,cid)
-   shutil.copyfile(gallery.pop('path'),folder/'gallery.sqlite');atomic(folder/'gallery-private.json',gallery)
-   validate_current_binding=gallery['binding']
-   if not fresh(c,validate_current_binding):raise Rejected('Gallery changed during packaging')
-   files={k:self.blob(p)for k,p in dict(video=video,references=refs,gallery=folder/'gallery.sqlite',packet=folder/'original-packet.json',manifest=folder/'manifest.json').items()}
-   runtime=decode((self.state/'runtime-pins.json').read_bytes())
-   binding=dict(catalog_id=cid,packet_sha256=digest,manifest_sha256=files['manifest']['sha256'],gallery_binding_sha256=sha(canonical(gallery['binding'])),runtime=runtime,retrospective_reference_rebind=False,pilot_id=self.cfg['pilot_id'])
-   job=new_job(binding,files,kind='live-pilot');job['expires']=min(job['issued']+self.cfg['wait_seconds']+60,int(self.cfg['until']))
-   # Atomic publication is last, after all blobs and durable local inputs exist.
-   atomic(folder/'job.json',job);os.umask(0o027);atomic(self.root/'inputs/jobs'/(job['job_id']+'.json'),job)
-   self.event('issued',catalog_id=cid,gallery_bytes=gallery['bytes'],export_seconds=gallery['seconds'],gallery_reused=gallery.get('reused',False))
+   with preparing(self.root)if continuous(self.cfg)else __import__('contextlib').nullcontext():
+    if len(list(self.state.glob('*/job.json')))>=self.cfg['maximum_clips']:return None
+    compare=self.cfg.get('compare_clips',1)>0 and not(self.state/'quality-passed.json').exists()
+    folder.mkdir();os.chmod(folder,0o750);atomic(folder/'quality-policy.json',dict(compare=compare))
+    (folder/'original-packet.json').write_bytes(data);(folder/'manifest.json').write_bytes(canonical(m))
+    if file_sha(video)!=m['video_sha256']or file_sha(refs)!=m['references_sha256']:raise Rejected('Original source mismatch')
+    gallery=GalleryCache(self.db,self.state/'gallery-cache').get(c,cid)
+    shutil.copyfile(gallery.pop('path'),folder/'gallery.sqlite');atomic(folder/'gallery-private.json',gallery)
+    validate_current_binding=gallery['binding']
+    if not fresh(c,validate_current_binding):raise Rejected('Gallery changed during packaging')
+    files={k:self.blob(p)for k,p in dict(video=video,references=refs,gallery=folder/'gallery.sqlite',packet=folder/'original-packet.json',manifest=folder/'manifest.json').items()}
+    runtime=decode((self.state/'runtime-pins.json').read_bytes())
+    binding=dict(catalog_id=cid,packet_sha256=digest,manifest_sha256=files['manifest']['sha256'],gallery_binding_sha256=sha(canonical(gallery['binding'])),runtime=runtime,retrospective_reference_rebind=False,pilot_id=self.cfg['pilot_id'])
+    job=new_job(binding,files,kind='live-pilot');job['expires']=min(job['issued']+self.cfg['wait_seconds']+60,int(self.cfg['until']))
+    # Atomic publication is last, after all blobs and durable local inputs exist.
+    atomic(folder/'job.json',job);os.umask(0o027);atomic(self.root/'inputs/jobs'/(job['job_id']+'.json'),job)
+    self.event('issued',catalog_id=cid,gallery_bytes=gallery['bytes'],export_seconds=gallery['seconds'],gallery_reused=gallery.get('reused',False))
   job=decode((folder/'job.json').read_bytes());gallery=decode((folder/'gallery-private.json').read_bytes())
   if job['binding']['packet_sha256']!=digest or job['binding']['pilot_id']!=self.cfg['pilot_id']:raise Rejected('Different saved packet grant')
   until=min(job['issued']+self.cfg['wait_seconds'],self.cfg['until']);path=self.root/'results'/(job['job_id']+'.json')
@@ -137,6 +146,6 @@ class Provider:
    atomic(folder/'quality-comparison.json',proof);self.event('quality_comparison',catalog_id=cid,**proof)
    if not all((source_exact,capabilities_exact,prepared_exact)):
     atomic(self.state/'quality-stop.json',proof);self.event('quality_native_selected',catalog_id=cid);return native
-   atomic(self.state/'quality-passed.json',proof)
+   if not continuous(self.cfg)or result['capabilities'].get('groups')or result['capabilities'].get('decisions'):atomic(self.state/'quality-passed.json',proof)
   self.event('protected_result_used',catalog_id=cid,rows=len(rows),received_utc=path.stat().st_mtime)
   return rows

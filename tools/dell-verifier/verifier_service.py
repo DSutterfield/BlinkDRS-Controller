@@ -1,14 +1,14 @@
-"""Protected Dell verifier service1.2.0,2026-12-13. Explicit bounded live pilot support."""
+"""Protected Dell verifier service1.3.1,2026-12-14. Explicit bounded live pilot support."""
 from pathlib import Path
 import sys,os,json,time,subprocess,hashlib,base64,threading,ctypes,msvcrt
 ROOT=Path(sys.argv[1]).resolve();APP=ROOT/'app';R=ROOT/'runtime';sys.path[:0]=[str(APP),str(R/'lib'),str(R/'http')]
 from verifier_wire import *
-from verifier_client import Connection,file_sha,reuse_local
+from verifier_client import Connection,file_sha,reuse_local,cleanup_accepted,cleanup_retained_inputs,cache_usage,publish_public
 from private_job import Job,available_memory
 from urllib.request import urlopen
-SERVICE_VERSION='1.2.0'
+SERVICE_VERSION='1.3.1'
 cfg=decode((APP/'service.json').read_bytes());NO_WINDOW=0x08004000
-def status(state,**values):atomic(ROOT/'public/status.json',dict(version=SERVICE_VERSION,state=state,utc=time.time(),mode='pilot-capable',production_workers=3,**values))
+def status(state,**values):publish_public(ROOT,'status.json',dict(version=SERVICE_VERSION,state=state,utc=time.time(),mode='pilot-capable',production_workers=3,**values))
 def native_health():
  if available_memory()<3*1024**3:return False
  prod=Path(cfg['analyzer_root'])
@@ -38,8 +38,11 @@ def qualify_identity():
  return dict(service_sid=cfg['service_sid'],session_id=0)
 ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(),0x4000)
 proof=qualify_identity();status('qualifying_protected_runtime',**proof)
-for n,h in decode((APP/'protected-files.json').read_bytes()).items():
- p=(ROOT/n).resolve();assert p.is_relative_to(ROOT)and file_sha(p)==h,'Protected runtime fingerprint mismatch'
+protected_files=decode((APP/'protected-files.json').read_bytes());checked_bytes=0;last_progress=0
+for checked,(n,h)in enumerate(protected_files.items(),1):
+ p=(ROOT/n).resolve();assert p.is_relative_to(ROOT)and file_sha(p)==h,'Protected runtime fingerprint mismatch';checked_bytes+=p.stat().st_size
+ if time.monotonic()-last_progress>3:
+  status('qualifying_protected_runtime',files_checked=checked,total_files=len(protected_files),bytes_checked=checked_bytes,**proof);last_progress=time.monotonic()
 key=ROOT/'keys/id_ed25519'
 if not key.exists():
  r=subprocess.run([str(R/'ssh/ssh-keygen.exe'),'-q','-t','ed25519','-N','','-C','BlinkDRS-protected-verifier-v1','-f',str(key)],creationflags=NO_WINDOW,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
@@ -54,6 +57,10 @@ while True:
    status('connecting_protected_role',fingerprint=fingerprint,**proof);connection=Connection(ROOT,cfg);health=connection.rpc('health');assert health['mode']=='pilot-capable'and health['role']==cfg['role']
    status('ready',fingerprint=fingerprint,gateway=health,**proof)
   if not native_health():status('waiting_controller_priority',**proof);time.sleep(10);continue
+  try:
+   gc=cleanup_accepted(ROOT,connection);gc.update(cleanup_retained_inputs(ROOT,connection));gc.update(cache_usage(ROOT))
+  except OSError as e:gc=dict(cleanup_error=type(e).__name__)
+  publish_public(ROOT,'cache-status.json',dict(version=SERVICE_VERSION,utc=time.time(),**gc))
   answer=connection.rpc('claim');job=answer['job']
   if job is None:status('ready',fingerprint=fingerprint,**proof);time.sleep(10);continue
   valid_job(job,time.time());lease=answer['lease'];jid=job['job_id'];J=ROOT/'data/jobs'/jid;J.mkdir(exist_ok=True);atomic(J/'job.json',job)
@@ -86,4 +93,4 @@ while True:
  except Exception as e:
   if connection:
    connection.close();connection=None
-  status('waiting_protected_connection_or_inputs',error_kind=type(e).__name__,fingerprint=fingerprint,**proof);time.sleep(15)
+  status('waiting_protected_connection_or_inputs',error_kind=type(e).__name__,error_detail=str(e)[:160],fingerprint=fingerprint,**proof);time.sleep(15)

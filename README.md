@@ -1,4 +1,8 @@
-Current controller1.2.144 ready-result priority and bounded native admission grace: [implementation and qualification](Notes/Ready-Dell-Result-Priority-2026-12-13.txt). Pi1thread/final acceptance, Dell3 workers; normal claims active and verification pilot grants closed.
+Current controller1.2.146 guarded continuous Dell verification and exact indexed preparation: [implementation, qualification and live measurements](Notes/Clip-Preparation-And-Continuous-Guard-2026-12-14.txt). Pi1thread/final acceptance, Dell3 primary workers; normal claims and guarded continuous verification active.
+
+Earlier controller1.2.145 guarded continuous Dell verification: [admission, accepted-result custody and supervised qualification](Notes/Continuous-Dell-Verification-2026-12-14.txt). The initial supervised measurement is documented in the current notes.
+
+Earlier controller1.2.144 ready-result priority and bounded native admission grace: [implementation and qualification](Notes/Ready-Dell-Result-Priority-2026-12-13.txt). Pi1thread/final acceptance, Dell3 workers; normal claims active and verification pilot grants closed.
 
 Broader live qualification: [eight protected acceptances, December13](Notes/Dell-Broader-Live-Verification-2026-12-13.txt). Bounded pilot finished; normal claims active and offload grants revoked.
 

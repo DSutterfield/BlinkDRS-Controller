@@ -1,0 +1,20 @@
+# Custodian1.1.0/store1.1.1,2026-12-14. No model worker.
+[Unit]
+Description=BlinkDRS continuous verifier evidence custodian
+After=blink-dvr.service network-online.target
+RequiresMountsFor=/home/dan/BlinkDVR /var/lib/blinkdrs-verifier/inputs/blobs /var/lib/blinkdrs-verifier/results /var/lib/blinkdrs-verifier/completed
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/python3 -I -B /opt/blinkdrs-verifier-v1/continuous_guard.py /var/lib/blinkdrs-verifier
+Restart=on-failure
+RestartSec=10
+CPUQuota=10%
+MemoryMax=512M
+MemorySwapMax=0
+Nice=19
+IOWeight=1
+IOSchedulingClass=idle
+UMask=0027
+[Install]
+WantedBy=multi-user.target

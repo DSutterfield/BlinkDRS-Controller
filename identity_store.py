@@ -1,4 +1,4 @@
-"""Local identity metadata, independent of recording source and Blink Cloud."""
+"""Identity metadata1.2.146,2026-12-14; exact indexed exclusion lookup."""
 import sqlite3
 from contextlib import contextmanager
 
@@ -45,6 +45,8 @@ def ensure_identities(conn):
     ensure_review_cache(conn)
     from subject_exclusions import ensure as ensure_subject_exclusions
     ensure_subject_exclusions(conn)
+    from holdout_lookup import ensure as ensure_holdout_lookup
+    ensure_holdout_lookup(conn)
     from pc_helper_revisions import ensure as ensure_helper_revisions
     ensure_helper_revisions(conn)
     from working_identity import ensure as ensure_working

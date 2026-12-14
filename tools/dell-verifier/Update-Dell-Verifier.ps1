@@ -1,4 +1,4 @@
-# Protected verifier maintenance1.1.0,2026-12-13. Updates ONLY its pinned app files.
+# Protected verifier maintenance1.2.0,2026-12-14. Updates ONLY its pinned app files.
 $ErrorActionPreference='Stop';$pkg=$PSScriptRoot;$root='C:\ProgramData\BlinkDRS\Verifier';$service='BlinkDRSVerifier'
 function Write-Json($p,$v){[IO.File]::WriteAllText($p,($v|ConvertTo-Json -Depth 70))}
 try{
@@ -28,7 +28,7 @@ try{
  Stop-Service -Name $service; (Get-Service $service).WaitForStatus('Stopped',[TimeSpan]::FromSeconds(30))
  try{
   foreach($name in $spec.old_app_hashes.PSObject.Properties.Name){Copy-Item -LiteralPath (Join-Path $pkg $name) -Destination (Join-Path $app $name) -Force}
-  $config.version=$spec.version;$config.date_updated='2026-12-13';$config.mode='pilot-capable';Write-Json (Join-Path $app 'service.json') $config
+  $config.version=$spec.version;$config.date_updated=$spec.date_updated;$config.mode='pilot-capable';Write-Json (Join-Path $app 'service.json') $config
   $protected=Get-Content -LiteralPath (Join-Path $app 'protected-files.json') -Raw|ConvertFrom-Json
   foreach($name in @($spec.old_app_hashes.PSObject.Properties.Name)+@('service.json')){$protected.('app/'+$name)=(Get-FileHash -LiteralPath (Join-Path $app $name)).Hash.ToLowerInvariant()}
   Write-Json (Join-Path $app 'protected-files.json') $protected

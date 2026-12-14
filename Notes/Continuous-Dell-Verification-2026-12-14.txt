@@ -1,0 +1,101 @@
+Historical initial Core145 rollout. Superseded by Clip-Preparation-And-Continuous-Guard-2026-12-14.txt (Core146). The initial role-state deletion was replaced by terminal-state retention to close accepted-claim races.
+
+Guarded continuous Dell verification — December 14, 2026
+
+Controller1.2.145; provider1.3.0; priority1.1.0; receipt reader1.1.0;
+protected Dell service1.3.0/client1.2.0; gateway1.3.0; root custodian1.0.0;
+evidence store1.0.1; continuous admission1.0.0. Wire/native contract1.1.0 unchanged.
+Pi remains one AI thread and owns current-input checks, name scoring and final
+acceptance. Dell retains three primary analyzers (Torch/CV1, proposal2). Its
+separate protected verifier remains serialized, one logical CPU/1536MiB.
+No model, recognition threshold, frame selection, ranking or human-review change.
+
+Admission and recovery
+The existing live-pilot wire kind and pilot-capable Windows capability label are
+compatibility envelopes, not authority to enable continuous operation. BOTH the
+operator-owned helper mode=continuous generation and matching root policy must
+be enabled. A fresh root-owned health record admits work. The root custodian
+checks source pins, controller health/list response, archive mounts/reserve,
+quality-stop, protected-role pulse and active-job heartbeat. An actively leased,
+healthy verifier need not claim another job while busy. Guard expiry/failure,
+input changes, deadlines, cache limits and malformed receipts select native Pi
+verification without discarding completed packets. Old pilot deadlines remain
+supported; continuous jobs individually retain a bounded 900-second wait. No
+lifetime eight-clip or time-expiry limit: eight is the active rolling window.
+
+The first nonempty protected capability result is also replayed by Pi on exact
+pinned inputs. Source rows, native capability fields and Pi-prepared scores must
+match exactly. Empty controls do not qualify the nonempty path. A disagreement
+stops new offload; native output remains authoritative. Existing ready-result
+priority (60 seconds/packet, 10-second pending grace) is unchanged.
+
+Accepted-only evidence custody
+A root-owned, FULL-synchronous SQLite ledger checks the live lease by token,
+accepted status, exact original packet SHA, catalog ID and complete manifest.
+After a 60-second acceptance grace, full packet/manifest/gallery/job/quality
+metadata, protected receipt and exact input blobs are compressed and hash-checked
+into an immutable completed-evidence store on the archive SSD. Files and parent
+directories are synced before the archived acknowledgement becomes available.
+Objects are SHA-deduplicated; completed evidence is not expired or deleted.
+
+Only then may redundant accepted working folders, receipts and unreferenced
+content-cache blobs be reclaimed. Every current/legacy job still pins its input
+objects. Unaccepted, unfinished, unknown or mismatched work is retained. The
+producer lock serializes new publication against reclamation, not compression.
+A persisted reclamation flag recovers a cleanup interrupted after admission-file
+removal or accepted-folder rename; damaged archive proof keeps duplicates.
+Unused old gallery generations and old segmented diagnostics are archived before
+working copies are reclaimed. Original recordings/catalogs/reviews are untouched.
+
+Windows accepts only the restricted gateway's exact packet/nonce/result/archive
+acknowledgement before deleting protected working duplicates. It verifies the
+resolved private-job path and rejects symlinks/junctions/reparse points. Pending
+results completed during an outage are returned for durable retention first;
+late retention receipts cannot authorize live acceptance. The protected role can
+explicitly acknowledge that a native-accepted job has no completed private
+output. Such a job is not claimed for analysis again. Local acknowledgement
+pointers are bounded; the complete Pi evidence archive remains retained.
+
+The protected role receives only a read-only bind view of the completed store,
+not traversal of Dan's private home or live-catalog access. Actual role-UID read
+succeeded and a write attempt was refused. Root custodian CPU10%, memory512MiB,
+swap0, Nice19/IOWeight1. Its archive is capped at128GiB with20GiB free reserve.
+Reaching the cap/reserve stops new offload and retains evidence; it does NOT
+silently expire completed data. This is a finite evidence budget and may require
+future archival/deduplication work for long unattended operation.
+
+Public status/cache metadata locks no longer abort native work/submission.
+The Windows full-runtime startup check now publishes files/bytes checked so
+progress is visible. Existing service/key identity, ACL boundary and main three
+analyzers were preserved. Admin updater backs up its two changed app files and
+config/hash manifest, restores them if replacement/start fails. Pi and root code
+were backed up, source-pinned and qualified; claims drained before Pi restart,
+health/About verified, and normal claims resumed. No active work was cancelled.
+
+Qualification so far
+212 full isolated Pi regressions passed; max sampled controller API0.607seconds,
+aggregate test memory40.7MiB, zero OOM/reclaims. Final focused suite39 tests passed,
+including12 rolling acceptances, late completion, bad archive proof, shared live
+inputs, read-only scratch, source/heartbeat/latency/storage guards, and interrupted
+accepted cleanup. Windows portable13 cases passed (POSIX custody skipped).
+Production live measurement is recorded below when the supervised run finishes.
+
+Preparation baseline (separate from capacity)
+Overnight110 accepted/16.433hours=6.694/hour; zero terminal failures, busy warnings
+or kernel OOM. Arrival/workload limited: not a capacity estimate. The recent30
+matched Dell attempts showed medians: claim28.46seconds (gate0); input download+
+analysis252.2seconds; upload0.98seconds; commit198.44seconds including gate45.94
+and Pi service141.41. Stage medians do not add to a median total. Accepted
+workspaces no longer retain video/reference files, so download versus inference
+cannot be separated retrospectively. No claim that all pre-Pi time is CPU work.
+
+Read-only live-catalog preparation profile (CPU20%, no models, private output):
+claim context15.42seconds; export23.20; copied reference guard16.38; hash2.22;
+reference snapshot57,749,504bytes; max health0.398seconds. These throttled profile
+timings are not unthrottled production claim times. Repeated exclusion/reference
+queries dominate. A private indexed candidate kept the ORIGINAL ABS time predicate
+and added a wider301-second indexed search range plus media/type/crop indexes.
+Same snapshot exclusion+guard17.40→4.67seconds; exact129 excluded IDs and2304
+reference rows/hashes. This candidate is not yet deployed and does not establish
+an end-to-end throughput improvement. Four portable randomized/boundary/dynamic
+policy tests pass. Continuous verification is measured first to isolate effects.

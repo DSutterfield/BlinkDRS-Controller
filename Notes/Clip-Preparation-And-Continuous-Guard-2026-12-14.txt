@@ -1,0 +1,211 @@
+Clip preparation and guarded continuous verification — December14,2026
+
+Installed Core1.2.146; provider1.3.1; independent custodian1.1.0;
+evidence store1.1.1; gateway1.3.2; protected Windows service1.3.1/client1.2.1.
+Wire/native1.1.0, priority1.1.0 and receipt reader1.1.0 unchanged.
+Pi remains one AI thread with authoritative freshness, scoring and acceptance.
+Dell retains three primary workers (Torch/CV1, proposal2), plus its existing
+serialized protected verifier (one logical CPU/1536MiB/below normal). No new
+model, threshold, frame sampling, ranking or human-review behavior.
+
+Initial continuous measurement
+Fixed30minute window1797269941.5991166–1797271741.5991166:9 accepted=18/hour,
+8 via protected verification and1 safely via Pi native verification. The preceding
+hour had21 acceptances; overnight110/16.433hours=6.694/hour was arrival limited.
+These are descriptive short windows with different clips, not matched capacity
+benchmarks. Three clips were already active at the start. Initial cold gallery
+export47.4seconds and a deliberate native comparison201.95seconds affected
+startup. Comparison source rows, capabilities and Pi-prepared scores were exact.
+No failed/released/expired attempts, terminal failures, database-busy warnings or
+kernel OOM in this window.178 API samples, zero errors; maximum health0.2142sec,
+list0.4909sec, liveview-status0.2258sec, recording-status0.0231sec. Minimum available
+memory5684MiB; sampled verification cgroup peak791MiB under1536MiB/swap0.
+More than eight jobs were issued and accepted evidence was archived/reclaimed
+on Pi. Dell public cleanup observations independently confirmed matching accepted
+working duplicates were reclaimed, with all three main workers alive.
+
+Why the guard needed another change
+Synchronous accepted-evidence compression delayed root health publication. Ten
+observations saw an expired guard; one clip selected native Pi verification.
+Its completed Dell output was retained and archived as well. Early guard return
+had no fallback log entry; final provider now logs that reason explicitly.
+
+The custodian now has a small non-model archival I/O thread. Main health checks
+never wait for its compression. Per-MiB progress permits fresh, active work;
+archive errors or90seconds without progress close admission. Existing source,
+role heartbeat, controller latency, storage reserve and recognition-stop checks
+remain. Both threads share CPU10%,512MiB/swap0, Nice19 and idle I/O scheduling;
+this does not add an inference worker. Accepted reclamation disappearing-file
+races are tolerated by the health reader. Compact terminal role states remain
+so a gateway claim snapshot racing accepted GC cannot reissue finished work.
+Packets, receipts and unused input working duplicates still need the complete
+protected archive acknowledgement before reclamation. Original recordings,
+live catalog data, human reviews, unaccepted and unfinished work remain intact.
+The completed evidence store retains its finite128GiB cap and20GiB reserve;
+at its budget it selects native fallback rather than expiring completed evidence.
+
+Continuous connection rollover
+The old gateway closed after1024 requests, including in the middle of a leased
+transfer. Final gateway uses1024 as a soft boundary and rotates on the next
+between-job claim. A1536-frame hard cap remains. The512-frame margin covers the
+bounded256MiB input set, rounding overhead, heartbeats and submission. An idle
+claim returns no job before closure; the existing Windows client reconnects.
+A planned reconnect may produce a transient connection-status observation;
+it is not an aborted analysis. No Windows service restart/UAC was needed for
+this correction. Dedicated UID/key/forced-command/read-only archive boundaries
+and Pi final-acceptance authority are unchanged.
+
+Exact indexed reference preparation
+The old holdout view repeatedly scanned clips with an OR join, and repeated
+crop exclusions lacked an index. The replacement UNION uses indexed media and
+camera/time lookups. The301-second indexed range is only a candidate superset:
+the ORIGINAL ABS(julianday difference)*86400<=300.001 predicate still decides
+membership. Additional Type model/kind/detection and crop-hash indexes keep the
+same eligible pool, ordering and LIMIT rules. Atomic savepoint migration does
+not commit caller work, restores the old schema on failure and preserves any
+unrecognized custom view or materialized policy table without alteration.
+
+Same private input, CPU20%, no models: context+export+copied guard51.0921→18.2871
+seconds (64.2% less time). Logical copied-table SHA remained
+ce66080878b5b1d59a42d6d5b5196be424c1454c43b4b8db755bbefc78c94f26;
+all2304 reference rows/hashes matched. Physical snapshot57,749,504→58,331,136bytes
+because schema/indexes changed; new leases bind their new physical SHA normally.
+Maximum sampled controller health0.5744sec during this private benchmark. This
+is a preparation benchmark, not a claim of64% more accepted clips/hour.
+
+Live catalog migration was atomic with a completed1,827,598,336-byte SQLite
+snapshot backup. All129 exclusions,2304 reference rows and ORDERED native-query
+fingerprints matched before/after, total_changes remained0, and four indexes
+were verified present. Index application itself0.1677seconds. No old catalog
+was restored over subsequent work. About/health146 and source/app/root code pins
+passed; normal claims resumed with the same continuous generation.
+
+Deployment incident and verification scope
+The first launcher placed the large backup inside the restart window; disk I/O
+made the outage longer than intended. The original controller was restored
+while the backup finished. A missing import path then stopped migration BEFORE
+DDL/source replacement; rollback returned145 and resumed claims. Imports were
+corrected/preflighted, new work drained again, and the completed backup reused.
+A full backup quick_check hit its600second I/O deadline without reporting a
+corruption error; it was not claimed as completed. The snapshot API had completed
+successfully. Header, page geometry/file length, schema and clip count were
+verified online; the final restart did no full-database scan. Exact logical and
+ordered recognition-input checks protected the non-destructive DDL transaction.
+The temporary checker saw cache reclaims but no OOM; its allowance alone was
+increased while ample memory was available. Inference limits were unchanged.
+Two saved packets took a long time during maintenance I/O and fresh scoring;
+no current analysis was killed. These maintenance intervals are excluded from
+the post-update throughput window. The corrected deployment succeeded.
+
+Qualification
+253 full isolated Pi tests passed, no errors/failures, maximum API0.6898sec,
+test aggregate peak46.3MiB, no memory-limit reclaims or OOM. Final focused45-case
+suite passed after accepted-GC/claim-race refinement. Windows full246-case run
+passed with26 POSIX cases skipped before final refinements; three gateway
+rotation component cases and40 preparation/holdout/reference cases also passed.
+The holdout runner reused the ORIGINAL database setup fixture without importing
+unused web-client dependencies; no web-client/API-integration test is claimed.
+All catalogs/videos used by regressions were isolated; no real models loaded.
+
+Clean post-update live measurement
+Completed fixed30minute post-cache-recovery window; results below.
+
+
+Accepted-only temporary input recovery
+Continuous admission was paused after protected input-staging rejection. Code
+inspection found failed local-reuse/download temporary input copies were not
+included in canonical blob reclamation. Exact protected pre-recovery counts
+were unavailable, so no claim is made that all rejection causes were proven.
+The three production workers continued with Pi native verification while the
+protected update was staged, hash-checked and installed with local UAC approval.
+The first user confirmation referred to the previous1.3.0 receipt; direct public
+status/receipt checks kept offload disabled until the new1.3.1 receipt appeared.
+
+Gateway1.3.2 includes the original input manifest only with a durable archive
+ACK. Client1.2.1 removes strictly named input temporary/canonical duplicates
+only after exact packet/result/archive proof and an all-unfinished-job pin scan.
+Unknown/unaccepted/shared input copies and all completed result evidence stay.
+The bounded64-pointer sweep rotates; old gateways omit input_files and fail
+closed without cleanup. Cache budget remains2GiB; no retention/recognition guard
+was weakened. Service1.3.1 reports cache usage and a bounded error detail.
+Pi14 new recovery tests passed; Windows13 portable cases passed/1POSIX skipped,
+and10 existing client cleanup compatibility cases passed. Original source and
+configuration files were backed up before replacement. No controller restart
+was needed for this cache recovery update.
+
+Sixteen old live-pilot jobs across four generations were matched exactly to
+live accepted packet/manifest/lease records, durably archived and reclaimed
+through the same custody machinery. Four qualification jobs and one unmatched
+job were preserved, as were original old working folders. This replaces the
+earlier temporary policy of retaining all21 legacy admissions.
+
+After the protected full runtime qualification completed, public cache usage
+was152229489bytes with zero temporary partial bytes, below the unchanged2GiB
+budget. Per-cycle reclaimed counters had already reset; total bytes reclaimed
+during startup were not measured and are not inferred. All three main analyzer
+PIDs stayed unchanged. Pi health/About146, exact source/root pins, matching
+continuous generation, passed quality proof, no quality-stop and fresh Root
+custodian status were checked before enabling continuous admission. Pi keeps
+one model thread/final acceptance; Dell keeps three primary analyzers.
+
+
+Post-cache-recovery live result (fixed30minutes)
+UTC1797278509.5741262–1797280309.5741262:11 accepted=22/hour, versus18 in the
+preceding hour and9/30minutes=18/hour in the initial continuous pilot. This is
+a descriptive22.2% higher observed rate, not a matched capacity/recognition
+benchmark: clips differ, three jobs were active at startup, and queued arrivals
+continue. Ten acceptances used protected Dell verification; one carry-in used
+Pi native verification. No fallback events, failed relevant lease statuses,
+terminal analysis failures, database-busy warnings or production OOM kills.
+
+All10 protected claim-to-acceptance times were below10minutes: median475.79sec
+(7.93minutes), maximum568.24sec(9.47minutes). The legacy native carry-in took
+750.57seconds(12.51minutes); the all-clip under10minute goal is therefore NOT
+claimed. These times exclude the backlog before claim. No completed work was
+discarded. More than8 new protected jobs were admitted/accepted, exercising
+rolling cleanup rather than a lifetime8-job cap.
+
+170 recorded controller samples had zero API errors or stale-guard samples.
+Maximum response seconds:health.312,clips-list.390,LiveView.058,recording.030.
+Minimum available memory5688.6MiB. Maximum sampled memory:controller409.3MiB,
+identity service1436.2MiB,custodian427.8MiB,Pi RPC842.4MiB. All sampled production
+cgroup OOM-kill deltas were0. The three Dell primary PIDs remained unchanged,
+with zero worker-down or protected-verifier error samples.
+
+Measurement harness incident: the initial temporary observer reached its own
+128MiB memory cap and was killed once; the three kernel matching lines describe
+ONE OOM kill, not three. It had not explicitly closed SQLite connections between
+samples. contextlib.closing fixed its connection lifetime; restarted observer
+completed normally under the SAME128MiB cap, peak13.4MiB. The largest sampling
+gap was81.24seconds. Catalog acceptance timestamps still cover the exact whole
+window; responsiveness/memory maxima apply only to recorded samples. Production
+code, inference limits and continuous admission were unchanged by this repair.
+
+Accepted-only cleanup reclaimed8 temporary input files/466948096bytes during
+the observed window. Peak public blob-cache usage598315320bytes(570.6MiB), well
+below2GiB; partial usage returned to0 between batches. Active/unaccepted inputs
+remain pinned and may legitimately leave a temporary copy until archival.
+Ledger totals at window end:47 registered,44 archived,44 working duplicates
+reclaimed; remaining unfinished/legacy evidence stays. Full archive budget and
+20GiB reserve checks remain active. Ordinary claims and guarded continuous
+verification stay enabled after temporary observers finish.
+
+Stage evidence/remaining preparation
+All11 matched live clips:median claim13.11sec,input+analysis284.09sec,
+upload1.03sec,commit148.98sec,commit gate7.33sec,Pi service54.49sec. Historical
+recent30 baseline medians:claim28.46sec,input+analysis252.2sec,upload.98sec,
+commit198.44sec,gate45.94sec,Pi service141.41sec. Different clips/conditions mean
+these stage medians are diagnostic, not a controlled speedup attribution.
+Accepted workspaces remove original video/reference input copies, so historical
+download time cannot be separated reliably from inference; no inference-only
+comparison is claimed. Dell input+analysis remains the largest measured stage.
+The same-input private preparation comparison above is the controlled result:
+51.09→18.29seconds(64.2% less), identical logical/ordered recognition inputs.
+Live first cold gallery17.56sec versus reused4.55/4.39sec; later valid new gallery
+generation17.19sec and reused.82sec. Revision/freshness checks remain required.
+
+Final runtime verification:Core146 About/health, exact source/app/root hashes,
+fresh matching continuous generation, normal claims, no quality-stop, and three
+Dell workers. Pi Torch/OMP/BLAS remain1; its pre-existing OpenCV setting3 is
+unchanged ("one Pi thread" refers to model/Torch parallelism). Dell analyzer
+Torch/CV1 and proposal2 remain unchanged. No thread setting changed in this work.

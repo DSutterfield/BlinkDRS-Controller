@@ -1,4 +1,4 @@
-"""Pi verifier receipt/freshness reader1.0.0,2026-12-10. Never commits."""
+"""Pi verifier receipt/freshness reader1.1.0,2026-12-14. Never commits."""
 from pathlib import Path
 import os,stat
 from verifier_wire import *
@@ -11,6 +11,7 @@ def read_receipt(root,jid,expected_uid):
   if not stat.S_ISREG(meta.st_mode)or meta.st_uid!=expected_uid or meta.st_mode&0o022 or meta.st_size>MAX_FRAME:raise Rejected('Unprotected verifier receipt')
   with os.fdopen(fd,'rb',closefd=False)as f:receipt=decode(f.read(MAX_FRAME+1))
  finally:os.close(fd)
+ if receipt.get('late_retention_only'):raise Rejected('Late retained evidence is not a live acceptance proof')
  j=valid_job(decode((root/'inputs/jobs'/(jid+'.json')).read_bytes()),time.time())
  if receipt['role']!='dell-verifier-v1'or receipt['job_id']!=jid or receipt['nonce']!=j['nonce']or canonical(receipt['binding'])!=canonical(j['binding']):raise Rejected('Verifier receipt authority/binding')
  result=bound_result(receipt['result'],j)
