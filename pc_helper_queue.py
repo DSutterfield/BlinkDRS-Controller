@@ -1,4 +1,4 @@
-"""Controller helper queue 1.2.142, 2026-12-13: bounded protected verifier pilot."""
+"""Controller helper queue 1.2.144, 2026-12-13: bounded protected verifier pilot."""
 import json,sqlite3,time,uuid,shutil
 from contextlib import contextmanager,closing
 from pathlib import Path
@@ -226,7 +226,12 @@ class Coordinator:
                         replayed=self.verifier(conn,packet,data,original_observations,manifest,video,refs)if self.verifier else None
                         if self.verifier is not None and identity_revision(conn)!=proof_revision:
                             replayed=None;continue
-                        if replayed is None:replayed=replay(packet,original_observations,manifest,video,refs,identity_db=self.db)
+                        if replayed is None:
+                            # A receipt may arrive during source preparation. Recheck
+                            # admission just before expensive native replay.
+                            if self.verifier is not None and hasattr(self.verifier,'before_native'):
+                                self.verifier.before_native(conn,packet,data,manifest)
+                            replayed=replay(packet,original_observations,manifest,video,refs,identity_db=self.db)
                         replay_revision=identity_revision(conn)
                     observations=replayed
                 scoring_revision=identity_revision(conn)

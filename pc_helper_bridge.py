@@ -1,4 +1,4 @@
-"""Controller bridge 1.2.142, 2026-12-13: time-bounded verifier pilot."""
+"""Controller bridge 1.2.144, 2026-12-13: time-bounded verifier pilot."""
 import argparse,json,sys,re,os,shutil
 from pathlib import Path
 from pc_helper_queue import Coordinator,path_in,ReferenceChanged,ScoringDeferred,VerificationPending

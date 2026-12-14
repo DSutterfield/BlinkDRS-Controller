@@ -1,0 +1,164 @@
+{
+  "passed": true,
+  "date": "2026-12-13",
+  "final_versions": {
+    "core": "1.2.144",
+    "provider": "1.2.1",
+    "ready_priority": "1.0.1",
+    "protected_service": "1.2.0",
+    "gateway": "1.2.1"
+  },
+  "policy": {
+    "ready_priority_total_seconds_per_packet": 60,
+    "pending_peer_native_grace_seconds": 10,
+    "pending_grace_only_before_native": true,
+    "already_running_work_not_preempted": true,
+    "legacy_owners_unchanged": true
+  },
+  "qualification": {
+    "pi_regressions": 183,
+    "pi_skips": 1,
+    "windows_distinct_component_cases_qualified_across_runs": 69,
+    "installed_module_regressions": 18,
+    "four_second_arrival_coordinator_test": true
+  },
+  "hardware_test": {
+    "core_version": "1.2.143",
+    "private_catalog_only": true,
+    "protected_jobs": 2,
+    "native_jobs": 1,
+    "original_packets_retained": true,
+    "recognition_business_fields_exact": true,
+    "live_original_acceptances_retained": true,
+    "first_native_candidate_yield_seconds": 0.27778184198541567,
+    "ready_commit_seconds": [
+      19.319904749980196,
+      7.9076504170079716
+    ],
+    "both_ready_to_second_accept_seconds": 29.050375938415527,
+    "native_commit_after_ready_seconds": 223.1691838389961,
+    "calls": [
+      {
+        "catalog_id": 43851,
+        "status": "retry_verification",
+        "seconds": 123.96701780398143
+      },
+      {
+        "catalog_id": 43852,
+        "status": "retry_verification",
+        "seconds": 9.55874898302136
+      },
+      {
+        "catalog_id": 43853,
+        "status": "retry_verification",
+        "seconds": 0.27778184198541567
+      },
+      {
+        "catalog_id": 43851,
+        "status": "accepted",
+        "seconds": 19.319904749980196
+      },
+      {
+        "catalog_id": 43852,
+        "status": "accepted",
+        "seconds": 7.9076504170079716
+      },
+      {
+        "catalog_id": 43853,
+        "status": "accepted",
+        "seconds": 223.1691838389961
+      }
+    ],
+    "api": {
+      "health": {
+        "samples": 64,
+        "errors": 0,
+        "maximum": 0.09921571204904467
+      },
+      "clips?limit=20": {
+        "samples": 64,
+        "errors": 0,
+        "maximum": 0.3810784430243075
+      }
+    },
+    "memory_limit_bytes": 1610612736,
+    "aggregate_cgroup_peak_bytes": 1610670080,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 114,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "memory_scope": "Includes cold gallery export, two protected acceptances, native replay and file cache in one bounded cgroup.",
+    "dell_status_samples": 18,
+    "dell_three_workers_alive": true,
+    "observed_dell_protected_peak_mib": 804.34765625,
+    "controller_busy_lines": 0,
+    "kernel_oom_lines": 0,
+    "protected_receipt_checks": [
+      {
+        "catalog_id": 43851,
+        "binding_exact": true,
+        "receipt_sha_exact": true,
+        "protected_owner": true,
+        "role_exact": true,
+        "attempts": 1,
+        "retained": true
+      },
+      {
+        "catalog_id": 43852,
+        "binding_exact": true,
+        "receipt_sha_exact": true,
+        "protected_owner": true,
+        "role_exact": true,
+        "attempts": 1,
+        "retained": true
+      }
+    ]
+  },
+  "cleanup": {
+    "original_driver_grant_revocation_succeeded": false,
+    "filename_corrected": true,
+    "final_grants_revoked": true,
+    "idempotence_checked": true
+  },
+  "final_health": {
+    "passed": true,
+    "utc": 1797207403.0647554,
+    "claims_resumed": true,
+    "production_offload_enabled": false,
+    "private_grant_revoked": true,
+    "source_pin_count": 172,
+    "app_pin_count": 8,
+    "source_pins_exact": true,
+    "app_pins_exact": true,
+    "gateway_code_pins_exact": true,
+    "api": {
+      "health": {
+        "seconds": 0.05410247098188847,
+        "status": "ok"
+      },
+      "about": {
+        "seconds": 0.006376432022079825,
+        "version": "1.2.144",
+        "date_updated": "2026-12-13"
+      },
+      "clips?limit=20": {
+        "seconds": 0.10209904698422179
+      }
+    },
+    "services": {
+      "blink-dvr": "active",
+      "blink-identity": "active",
+      "blink-pi-standby": "active",
+      "smbd": "active"
+    },
+    "new_terminal_failures": [],
+    "pi_threads": 1,
+    "dell_workers": 3,
+    "pi_final_acceptance": true
+  },
+  "performance_scope": "Controlled retained-clip ordering test for ready priority; final pending-grace race tested with frozen-clock Coordinator fixtures and actual installed modules. No post-grace live throughput claim."
+}

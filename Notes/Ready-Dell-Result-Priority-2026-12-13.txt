@@ -1,0 +1,129 @@
+Ready Dell result admission priority — December 13, 2026
+
+Final state
+Controller1.2.144, provider1.2.1, ready_priority1.0.1 installed and pinned. Pi still
+owns final scoring/acceptance at one AI thread; Dell still has three analyzers.
+Protected service1.2.0/gateway1.2.1/wire1.1.0 unchanged. Normal claims resumed;
+helper offload configurationNone and matching private gateway grant0. This does
+not permanently enable verification offload. No Windows update or restart needed.
+
+Problem and behavior
+The preceding live pilot had a ready result wait behind native Pi verification.
+Closer timing shows the final receipt arrived4657.321 after the outside-grant
+native path was selected4653.729: a3.6-second admission race. Checking only already
+ready receipts cannot catch that case. The final change handles both ready work
+and this brief late-arrival window without interrupting an admitted native replay.
+
+- Before expensive source preparation, new/still-pending work yields to another
+  currently leased packet with a protected receipt. Its own ready receipt always
+  proceeds, preventing two ready workers from yielding circularly.
+- Immediately before expensive native replay, recheck ready peers. This also
+  catches receipts that arrived during source preparation.
+- Only at this final native admission point, an outstanding eligible protected
+  job gets a one-time10-second grace to finish. New protected input preparation
+  never waits for this grace. A receipt arriving four seconds later gets ready
+  priority on retry instead of waiting behind newly started native replay.
+- The same persistent per-original-packet budget is bounded60seconds total from
+  first scheduling deferral; the pending-only window is10seconds. Polls/restarts/
+  new peer hints cannot renew it. At most32small budget files are retained. This
+  bounds admission retries, not the execution time of an already admitted peer.
+  Already-running native work finishes normally. No preemption, cancellation,
+  duplicate detector inference or additional Pi validation worker was introduced.
+
+Scope, authority and fallback
+Only the configured async operator pilot and existing Dell slot1–3 owners use
+this status. The ordinary Dell retry_verification response releases its existing
+mutex, waits outside the gate, renews the lease and retries the exact saved packet.
+Other/legacy owners keep their native behavior. No Dell wrapper change required.
+
+Hints require a current-pilot job, exact packet-folder/manifest binding, a matching
+live unexpired leased peer and supported owner. A ready hint additionally requires
+a regular expected-UID receipt without producer write permissions and within the
+size bound. The full role receipt/nonce/runtime/proof/hash/revision validation
+still occurs on admission; receipt presence is never acceptance authority.
+Wrong/stale/malformed/accepted/expired hints cannot invalidate saved work; metadata
+errors fall through to native. Timed-out peers do not get pending grace. Controller
+priority and recognition quality-stop rules retain precedence. No identity,
+threshold, source-pool, sampling, model, ranking or human-review changes.
+
+Controlled hardware ordering qualification
+Using the actual protected Dell service, two original retained clips43851/43852
+were submitted, then acceptance deliberately held until BOTH receipts existed.
+Third retained packet43853 was attempted first as the native candidate after its
+two-packet grant was exhausted. It yielded in0.277782seconds. Ready commits then
+completed in19.319905/7.907650seconds (about29.05seconds including process startup
+from the both-ready boundary). Only afterward did the original native candidate
+run and accept, taking223.169184seconds. All three were published ONLY into a
+separate copied catalog. Published identity/type/confidence/time/confirmation/
+model fields matched the previously accepted same-input fixture exactly; all live
+original accepted packet hashes and recordings remained intact.
+
+This ready-order hardware phase ran Core1.2.143/priority1.0.0. Final1.2.144 adds
+only the native pending-grace refinement, qualified by the four-second simulated
+arrival Coordinator test and final full/installed regressions. It is not a new
+live throughput comparison. The hardware test intentionally held the first
+receipt to create a two-ready conflict; do not treat commit durations as complete
+arrival-to-acceptance latency or as production clip processing time. It did not
+repeat native Pi shadow verification for both protected clips; the prior exact
+native controls qualified the unchanged recognition seam. Both protected requests
+were admitted once, with expected role owner/mode/binding/nonce and retained
+result SHA verified. Native candidate packet/inference was never discarded.
+
+Resources and responsiveness
+64samples/endpoint:0errors, health max0.099216s, clip-list max0.381078s. No controller
+database busy/locked warnings or kernel OOM lines in the hardware interval.
+Three Dell analyzer slots stayed alive in every sampled status. Protected replay
+remained serialized, BelowNormal, its existing one-logical-core/1536MiB limits.
+
+Pi test cgroup kept CPU100%,MemoryMax1536MiB,swap0. Peak1610670080bytes (about the
+nominal1536MiB cap, with page-accounting overshoot); memory.events max114,oom0,
+oom_kill0. Kernel reclaim occurred and all three accepted normally. This aggregate
+group includes cold export, multiple acceptance children, native replay and file
+cache; it is not a standalone production worker's anonymous-memory measurement.
+A mid-native sample had about405MiB anonymous plus682MiB file cache. The cap was
+not raised, swap not enabled and recognition not reduced. Preserve this protection
+and distinguish reclaim pressure from an aborted analysis.
+
+Validation
+183Pi regressions passed (one Windows mutex case skipped on Linux).69distinct
+Windows verifier component cases qualified across a68-case run plus18focused
+cases including the final Coordinator race test. The actual installed Pi modules
+were preloaded/path-checked, then all18admission cases passed on them. Coverage
+includes bounded persistent budgets, accepted/missing/expired/wrong-owner peers,
+corrupt metadata, controller priority, own-ready deadlock prevention, late receipt
+arrival, no pending grace for new input staging, timed-out peers, exact retained
+packet retries/duplicates and no repeated native inference for protected results.
+Final production source/app/gateway pins exact; About1.2.144/December13 verified.
+
+Test harness issues were corrected, without changing recognition or live results:
+first expiry test mixed a frozen clock with real job issuance under CPU throttling;
+job issuance now uses the same fixture clock. First hardware-driver cleanup used
+the wrong config filename, so its original result correctly records grant cleanup
+false. Corrected the script, explicitly revoked the matching grant and ran it twice
+to prove idempotence; separate cleanup-proof records final closure. The initial
+installed smoke launcher assumed tests existed in the production checkout; it now
+loads staged fixtures after preloading/path-checking installed application modules.
+Original failed-run evidence remains private; final183/18runs pass.
+
+Deployment and recovery
+Claims paused while current clips completed; none killed/cancelled. Backups in
+archive .deployment-checks/ready-result-priority-20261213/deployment-backup and
+/deployment-backup-grace cover affected source and helper config. Source hashes
+updated for three root modules and eight verifier app pins, including new
+ready_priority.py. Keep this file AND its configured SHA when staging the provider.
+Only DVR restarted, twice for the two qualified revisions, each with Live View/
+recording idle. Standby/identity/SMB and Dell models/services were not restarted.
+Saved SSH fingerprint verified. Private bulk fixtures stayed on the archive SSD;
+no credential, key, listener, firewall or boot-configuration changes.
+
+Final checks: DVR/identity/standby/SMB active, controller healthy,172source/8app
+pins exact, gateway code pins exact, no new terminal production failures during
+the change, normal claims active and grants closed. Preserve all originals,
+receipts and backups. To roll back, safely drain/confirm idle and restore matching
+code plus helper pins/config from the appropriate backup; do not remove recordings,
+accepted evidence or human reviews. A longer natural-clip pilot would measure
+production tail latency; this change does not claim sustained throughput gains.
+
+Sanitized evidence: experiments/ready-result-priority-20261213/results.json.
+Raw packets, manifests, score arrays, copies, original run/cleanup evidence and
+logs remain in private local work/archive deployment-check folders outside Git.

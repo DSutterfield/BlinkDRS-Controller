@@ -1,4 +1,4 @@
-"""Bounded live verifier provider1.1.1,2026-12-13. Pi owns final acceptance.
+"""Bounded live verifier provider1.2.1,2026-12-13. Pi owns final acceptance.
 
 Only the operator's time/clip-bounded grant enables this seam. All faults keep
 original evidence and return None for Pi native replay. Never trust client caps.
@@ -58,15 +58,21 @@ class Provider:
   try:return self._pending(c,packet,data,m)
   except(VerificationPending,Paused):raise
   except Exception:return # An advisory probe may never invalidate saved work.
+ def before_native(self,c,packet,data,m,pending_grace=True):
+  from ready_priority import defer_to_ready
+  return defer_to_ready(c,packet,data,m,self,allow_pending=pending_grace)
  def _pending(self,c,packet,data,m):
   from pc_helper_queue import VerificationPending,Paused
   if not self.cfg.get('async_wait')or time.time()>=self.cfg['until']or not self.supported(c,packet):return
   folder=self.state/sha(data);jp=folder/'job.json'
-  if not jp.exists():return
+  # Own ready receipt must proceed, so two ready workers cannot yield to
+  # each other. New or still-pending work yields before expensive guards.
+  if not jp.exists():return self.before_native(c,packet,data,m,pending_grace=False)
   j=decode(jp.read_bytes())
   if j['binding']['packet_sha256']!=sha(data)or j['binding']['pilot_id']!=self.cfg['pilot_id']:return
   if canonical(decode((folder/'manifest.json').read_bytes()))!=canonical(m):return
   if(self.root/'results'/(j['job_id']+'.json')).exists():return
+  self.before_native(c,packet,data,m,pending_grace=False)
   if time.time()>=min(j['issued']+self.cfg['wait_seconds'],self.cfg['until']):return
   if not self.ready():raise Paused('Controller priority; pending packet retained')
   raise VerificationPending('Protected verification pending; no source checks or scoring yet')
