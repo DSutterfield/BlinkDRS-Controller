@@ -1,0 +1,768 @@
+{
+  "passed": true,
+  "original_packets_exact": true,
+  "cases": [
+    {
+      "catalog_id": 44055,
+      "baseline_before": 258.1719999999914,
+      "candidate": 261.28100000001723,
+      "baseline_after": 256.9059999999881,
+      "exact_packet_all_rounds": true,
+      "candidate_input_stats": {
+        "input_sha256": "e35dea5cc08e38642764bc47ac3390a1ef6b6d57b0c4097d4b65bf39f0aff333",
+        "batch_size": 4,
+        "images": 1103,
+        "batches": {
+          "4": 261,
+          "1": 23,
+          "2": 18
+        }
+      },
+      "compiled_stats": [
+        {
+          "compiled": 563,
+          "fallback": 0
+        },
+        {
+          "compiled": 302,
+          "fallback": 0
+        },
+        {
+          "compiled": 563,
+          "fallback": 0
+        }
+      ],
+      "stage_seconds": {
+        "analyze": [
+          0.1730585000186693,
+          0.1592625000339467,
+          0.1619065000268165
+        ],
+        "animal_review_routes.recover": [
+          12.581746099662269,
+          12.67453360039508,
+          12.611766899965005
+        ],
+        "animal_route_runtime.collect": [
+          1.0056429000978824,
+          0.992849399743136,
+          0.9492313002119772
+        ],
+        "animal_route_runtime.collect_native_bridge": [
+          0.03549199999542907,
+          0.03366089999326505,
+          0.034510199999203905
+        ],
+        "animal_route_runtime.collect_occlusion_bridge": [
+          0.017660000012256205,
+          0.01699540001573041,
+          0.017540100001497194
+        ],
+        "animal_route_runtime.run": [
+          0.5317111999029294,
+          0.5321070999198128,
+          0.5188524000404868
+        ],
+        "cat_path_runtime.collect": [
+          0.2148458000156097,
+          0.20043130009435117,
+          0.19181849993765354
+        ],
+        "cat_type_variants.load_variants": [
+          0.15455439998186193,
+          0.14823009999236092,
+          0.1495516000140924
+        ],
+        "detail.forward": [
+          42.14020080008777,
+          42.42347899990273,
+          41.99189489995479
+        ],
+        "detail.model_load": [
+          1.6924839999701362,
+          1.6830141999816988,
+          1.693533000012394
+        ],
+        "identity_worker.analyze_video": [
+          2.5288201000366826,
+          2.4553695004433393,
+          2.481501800735714
+        ],
+        "input_integrity.sha": [
+          0.24639279997791164,
+          0.25230669998563826,
+          0.24801229999866337
+        ],
+        "models._pet_features": [
+          14.259140600101091,
+          14.222284699877491,
+          14.186862600035965
+        ],
+        "models.animal_type_embedding": [
+          0.023711099900538102,
+          0.024490500072715804,
+          0.024630799744045362
+        ],
+        "models.detect": [
+          0.17103129968745634,
+          0.11151679995236918,
+          0.18274669983657077
+        ],
+        "proposal.detect": [
+          4.030588000023272,
+          3.8314178002183326,
+          3.8677456002042163
+        ],
+        "proposal.native_forward": [
+          63.82653719992959,
+          63.58976389991585,
+          63.37264629974379
+        ],
+        "renderer.__init__": [
+          6.065994000033243,
+          5.877405500039458,
+          5.770981399953598
+        ],
+        "renderer._read_source": [
+          12.583779400534695,
+          12.745486899715615,
+          12.706797899940284
+        ],
+        "renderer._start": [
+          0.056098699977155775,
+          0.06199630003538914,
+          0.08646379999117926
+        ],
+        "route_oriented_locations.collect": [
+          0.17118269996717572,
+          0.16529350003111176,
+          0.1693329999980051
+        ],
+        "ssd.anchors": [
+          1.7554192000825424,
+          1.3207974001124967,
+          1.7644134000584017
+        ],
+        "ssd.convert_pixels": [
+          2.812697299174033,
+          2.9425267995684408,
+          2.8291836999414954
+        ],
+        "ssd.fence": [
+          1.2195401998760644,
+          0.6639007000485435,
+          1.2010442998143844
+        ],
+        "ssd.forward": [
+          0.24760999949648976,
+          0.35253929943428375,
+          0.23934970001573674
+        ],
+        "ssd.neural_core": [
+          58.04131000023335,
+          62.09548749984242,
+          58.26020179959596
+        ],
+        "ssd.nms": [
+          8.327405100077158,
+          8.38209890012513,
+          8.319250600441592
+        ],
+        "ssd.pixel_prepare": [
+          11.427443700667936,
+          11.212461500253994,
+          11.172614000097383
+        ],
+        "ssd.transform.batch_images": [
+          0.5968182000506204,
+          0.7693118000461254,
+          0.5906725999084301
+        ],
+        "ssd.transform.forward": [
+          0.0956223007524386,
+          0.08703280016197823,
+          0.09795939951436594
+        ],
+        "ssd.transform.normalize": [
+          0.9917966992652509,
+          0.9867131997889373,
+          0.9452183000685181
+        ],
+        "ssd.transform.postprocess": [
+          0.13187620011740364,
+          0.12474580021807924,
+          0.13035279998439364
+        ],
+        "ssd.transform.resize": [
+          6.094303699937882,
+          6.280457500106422,
+          6.027719800360501
+        ],
+        "subject_type_check.prepare_references": [
+          0.04375869999057613,
+          0.05324449998443015,
+          0.0452054999768734
+        ],
+        "subject_type_check.rank_types": [
+          1.5623228001059033,
+          1.4835495002917014,
+          1.5698764999688137
+        ],
+        "subject_type_check.ranking_inputs": [
+          0.6736353002488613,
+          0.6725393996748608,
+          0.6494289999245666
+        ],
+        "subject_type_learning.diverse_cat_references": [
+          0.09445989999221638,
+          0.10482629999751225,
+          0.08998109999811277
+        ],
+        "subject_type_learning.load_references": [
+          1.5524866000050679,
+          1.572455199988326,
+          1.5611194999946747
+        ]
+      },
+      "improvement_vs_before_percent": -1.2042359357428178,
+      "improvement_vs_after_percent": -1.7029575019771068,
+      "improvement_vs_mean_percent": -1.4529838199370282
+    },
+    {
+      "catalog_id": 44053,
+      "baseline_before": 324.98400000002584,
+      "candidate": 327.35899999999674,
+      "baseline_after": 322.56299999999464,
+      "exact_packet_all_rounds": true,
+      "candidate_input_stats": {
+        "input_sha256": "182d1cb7666043961c9cc7d3a09aab1784646501f6e193f6793545017f9eefb5",
+        "batch_size": 4,
+        "images": 1194,
+        "batches": {
+          "4": 294,
+          "1": 18
+        }
+      },
+      "compiled_stats": [
+        {
+          "compiled": 606,
+          "fallback": 0
+        },
+        {
+          "compiled": 312,
+          "fallback": 0
+        },
+        {
+          "compiled": 606,
+          "fallback": 0
+        }
+      ],
+      "stage_seconds": {
+        "analyze": [
+          0.19757630006643012,
+          0.1740408000187017,
+          0.16968120000092313
+        ],
+        "animal_review_routes.recover": [
+          8.532276900281431,
+          8.52257839977392,
+          8.561503200180596
+        ],
+        "animal_route_runtime.collect": [
+          0.7879568000789732,
+          0.7859333001251798,
+          0.801765200245427
+        ],
+        "animal_route_runtime.collect_native_bridge": [
+          0.024476499995216727,
+          0.024801599996862933,
+          0.024285999999847263
+        ],
+        "animal_route_runtime.collect_occlusion_bridge": [
+          0.008573200000682846,
+          0.008383800013689324,
+          0.008468700019875541
+        ],
+        "animal_route_runtime.run": [
+          0.6828458999516442,
+          0.6824513999163173,
+          0.6850727000273764
+        ],
+        "cat_path_runtime.collect": [
+          0.15243129993905313,
+          0.1495946999930311,
+          0.15156519995070994
+        ],
+        "cat_type_variants.load_variants": [
+          0.15045630000531673,
+          0.16394600001513027,
+          0.14653240001644008
+        ],
+        "detail.forward": [
+          64.90838719991734,
+          65.76635810005246,
+          64.95458030005102
+        ],
+        "detail.model_load": [
+          1.6416477999882773,
+          1.6073572000022978,
+          1.5971590999979526
+        ],
+        "identity_worker.analyze_video": [
+          3.0046288996527437,
+          2.7842245992505923,
+          2.8404794000380207
+        ],
+        "input_integrity.sha": [
+          0.2456286999513395,
+          0.25752219997229986,
+          0.2502484999713488
+        ],
+        "models._pet_features": [
+          51.52118320012232,
+          51.35110560015892,
+          50.35406640000292
+        ],
+        "models.animal_type_embedding": [
+          0.06437310011824593,
+          0.07933819992467761,
+          0.06262800013064407
+        ],
+        "models.detect": [
+          0.16853660001652315,
+          0.10567150000133552,
+          0.1810931000218261
+        ],
+        "proposal.detect": [
+          3.3684576001833193,
+          3.2960605998232495,
+          3.303764199867146
+        ],
+        "proposal.native_forward": [
+          56.56735529980506,
+          56.94545239995932,
+          57.087843900051666
+        ],
+        "renderer.__init__": [
+          5.851315699983388,
+          5.839853200013749,
+          5.809620099957101
+        ],
+        "renderer._read_source": [
+          12.314907699968899,
+          12.862162600300508,
+          13.146352099516662
+        ],
+        "renderer._start": [
+          0.1346097999776248,
+          0.047689099999843165,
+          0.05268289995728992
+        ],
+        "route_oriented_locations.collect": [
+          0.15589629995520227,
+          0.15430110003217123,
+          0.15854200013563968
+        ],
+        "ssd.anchors": [
+          1.992811300442554,
+          1.4348504000809044,
+          1.9651174997270573
+        ],
+        "ssd.convert_pixels": [
+          3.332617700303672,
+          3.318393499677768,
+          3.133083099295618
+        ],
+        "ssd.fence": [
+          1.3928366999898572,
+          0.7258313999918755,
+          1.4054122999368701
+        ],
+        "ssd.forward": [
+          0.288379000761779,
+          0.4214690001681447,
+          0.3147064005606808
+        ],
+        "ssd.neural_core": [
+          70.19516850012587,
+          72.5150665997935,
+          68.88264019996859
+        ],
+        "ssd.nms": [
+          9.716274099628208,
+          9.539761800318956,
+          9.55212440007017
+        ],
+        "ssd.pixel_prepare": [
+          12.419547099940246,
+          12.160608800651971,
+          12.014316400745884
+        ],
+        "ssd.transform.batch_images": [
+          0.8067306003067642,
+          0.9954444002069067,
+          0.7433398001012392
+        ],
+        "ssd.transform.forward": [
+          0.11274830001639202,
+          0.12777569913305342,
+          0.11824509967118502
+        ],
+        "ssd.transform.normalize": [
+          1.1289564992766827,
+          1.1509871001762804,
+          1.1078013999795076
+        ],
+        "ssd.transform.postprocess": [
+          0.15098789933836088,
+          0.13676759987720288,
+          0.1526293994684238
+        ],
+        "ssd.transform.resize": [
+          7.042818100220757,
+          7.171925200382248,
+          6.881082200445235
+        ],
+        "subject_type_check.prepare_references": [
+          0.05859569998574443,
+          0.050364900002023205,
+          0.04905770000186749
+        ],
+        "subject_type_check.rank_types": [
+          3.5595393996627536,
+          3.6221784003137145,
+          3.591525800176896
+        ],
+        "subject_type_check.ranking_inputs": [
+          0.6524219000712037,
+          0.6455548998783343,
+          0.6573242997110356
+        ],
+        "subject_type_learning.diverse_cat_references": [
+          0.09222510000108741,
+          0.11138399998890236,
+          0.08958780000102706
+        ],
+        "subject_type_learning.load_references": [
+          1.5537538999924436,
+          1.6304903000127524,
+          1.5557042000000365
+        ]
+      },
+      "improvement_vs_before_percent": -0.7308052088628078,
+      "improvement_vs_after_percent": -1.4868413302214374,
+      "improvement_vs_mean_percent": -1.1074099640601787
+    },
+    {
+      "catalog_id": 44058,
+      "baseline_before": 210.65599999998813,
+      "candidate": 213.68700000000536,
+      "baseline_after": 208.81299999999464,
+      "exact_packet_all_rounds": true,
+      "candidate_input_stats": {
+        "input_sha256": "c561b28d79d5daa026614e0f3a9a3e8155bba5eeec34a42434b69d7bc2a11a34",
+        "batch_size": 4,
+        "images": 1104,
+        "batches": {
+          "4": 269,
+          "1": 18,
+          "2": 5
+        }
+      },
+      "compiled_stats": [
+        {
+          "compiled": 561,
+          "fallback": 0
+        },
+        {
+          "compiled": 292,
+          "fallback": 0
+        },
+        {
+          "compiled": 561,
+          "fallback": 0
+        }
+      ],
+      "stage_seconds": {
+        "analyze": [
+          0.13234980005654506,
+          0.10593360004713759,
+          0.10912499998812564
+        ],
+        "animal_review_routes.recover": [
+          5.594571099936729,
+          5.6197931001661345,
+          5.185660600080155
+        ],
+        "animal_route_runtime.collect": [
+          1.0186650999530684,
+          1.0127545999130234,
+          1.0028187000425532
+        ],
+        "animal_route_runtime.collect_native_bridge": [
+          0.014762400009203702,
+          0.05605529999593273,
+          0.01340850000269711
+        ],
+        "animal_route_runtime.collect_occlusion_bridge": [
+          0.0054318000038620085,
+          0.00526559998979792,
+          0.005053300003055483
+        ],
+        "animal_route_runtime.run": [
+          0.43840669994824566,
+          0.40648890007287264,
+          0.41800280002644286
+        ],
+        "cat_path_runtime.collect": [
+          0.24400939993211068,
+          0.23424630003864877,
+          0.23076560007757507
+        ],
+        "cat_type_variants.load_variants": [
+          0.16207389999181032,
+          0.15326270001241937,
+          0.16866369999479502
+        ],
+        "detail.forward": [
+          46.28410500002792,
+          46.08768150000833,
+          45.79907710000407
+        ],
+        "detail.model_load": [
+          1.8919107999827247,
+          1.7210159999667667,
+          1.736828700028127
+        ],
+        "identity_worker.analyze_video": [
+          2.531884599797195,
+          2.3210044000297785,
+          2.4340605991892517
+        ],
+        "input_integrity.sha": [
+          0.2477425999531988,
+          0.25879280001390725,
+          0.25044180001714267
+        ],
+        "models._pet_features": [
+          1.318855599995004,
+          1.3083887000393588,
+          1.2259940000076313
+        ],
+        "models.animal_type_embedding": [
+          0.0021244000527076423,
+          0.001557899930048734,
+          0.0011860999802593142
+        ],
+        "models.detect": [
+          0.1721767999988515,
+          0.12432200004695915,
+          0.18113569999695756
+        ],
+        "proposal.detect": [
+          2.1731114000140224,
+          2.0983537001011427,
+          1.9393714999896474
+        ],
+        "proposal.native_forward": [
+          33.288633299962385,
+          33.59265790000791,
+          33.47628399991663
+        ],
+        "renderer.__init__": [
+          6.111556599964388,
+          6.053185699973255,
+          5.877429399988614
+        ],
+        "renderer._read_source": [
+          14.34647260030033,
+          14.480970199801959,
+          14.173516799899517
+        ],
+        "renderer._start": [
+          0.09576149997883476,
+          0.05486999999266118,
+          0.055255800019949675
+        ],
+        "route_oriented_locations.collect": [
+          0.19624430002295412,
+          0.19838009992963634,
+          0.19589710005675443
+        ],
+        "ssd.anchors": [
+          1.7491922001354396,
+          1.2899518001067918,
+          1.7524968998914119
+        ],
+        "ssd.convert_pixels": [
+          2.975167699943995,
+          2.9547577005869243,
+          2.842123000009451
+        ],
+        "ssd.fence": [
+          1.199495900189504,
+          0.6422343000012916,
+          1.2002033000462689
+        ],
+        "ssd.forward": [
+          0.2639964012487326,
+          0.36894299954292364,
+          0.2722765001526568
+        ],
+        "ssd.neural_core": [
+          57.14896179945208,
+          61.460803499940084,
+          57.80376469984185
+        ],
+        "ssd.nms": [
+          8.855885700089857,
+          8.82643200038001,
+          8.71764230041299
+        ],
+        "ssd.pixel_prepare": [
+          11.808162099856418,
+          11.503807299333857,
+          11.33535440074047
+        ],
+        "ssd.transform.batch_images": [
+          0.5988356996676885,
+          0.7829127002914902,
+          0.6126413994352333
+        ],
+        "ssd.transform.forward": [
+          0.11088720167754218,
+          0.09057769944774918,
+          0.12128100145491771
+        ],
+        "ssd.transform.normalize": [
+          1.0017253989935853,
+          1.0254169002582785,
+          0.9818171994702425
+        ],
+        "ssd.transform.postprocess": [
+          0.1315456993470434,
+          0.12541460036300123,
+          0.13032199963345192
+        ],
+        "ssd.transform.resize": [
+          6.078316499537323,
+          6.285769899724983,
+          6.100043399608694
+        ],
+        "subject_type_check.prepare_references": [
+          0.05666520001250319,
+          0.04991079997853376,
+          0.055599499988602474
+        ],
+        "subject_type_check.rank_types": [
+          0.48182389995781705,
+          0.46397130002151243,
+          0.4702888000465464
+        ],
+        "subject_type_check.ranking_inputs": [
+          0.2656346000148915,
+          0.2682646999601275,
+          0.26064699995913543
+        ],
+        "subject_type_learning.diverse_cat_references": [
+          0.11517260002437979,
+          0.09638500001165085,
+          0.09405410001636483
+        ],
+        "subject_type_learning.load_references": [
+          1.544798599963542,
+          1.558598899981007,
+          1.598353399982443
+        ]
+      },
+      "improvement_vs_before_percent": -1.4388386753842284,
+      "improvement_vs_after_percent": -2.334145862571217,
+      "improvement_vs_mean_percent": -1.884525435736196
+    }
+  ],
+  "dell_minimum_available_gib": 6.928279876708984,
+  "api_errors": 0,
+  "api_samples": 892,
+  "api_max_seconds": {
+    "clips?limit=20": 0.4370000000053551,
+    "health": 0.10999999998603016,
+    "liveview/recording": 0.0470000000204891,
+    "liveview/status": 0.03200000000651926
+  },
+  "models_startup_excluded": true,
+  "workers": 3,
+  "torch_cv_threads": 1,
+  "proposal_threads": 2,
+  "production_changed": false,
+  "sum_clip_latency_seconds": {
+    "baseline_before": 793.8120000000054,
+    "candidate": 802.3270000000193,
+    "baseline_after": 788.2819999999774
+  },
+  "sum_improvement_vs_bracket_mean_percent": -1.4259582553284524,
+  "candidate_beats_both_baselines_all_cases": false,
+  "final_health": {
+    "utc": 1797288997.3128777,
+    "start": 1797287512.7404299,
+    "claims_resumed": true,
+    "continuous_enabled": true,
+    "source_pins_exact": true,
+    "threads_changed": false,
+    "api": {
+      "health": {
+        "seconds": 0.05282175098545849,
+        "status": "ok"
+      },
+      "about": {
+        "seconds": 0.004555766936391592,
+        "version": "1.2.146"
+      },
+      "clips?limit=20": {
+        "seconds": 0.07564984809141606
+      },
+      "liveview/status": {
+        "seconds": 0.0034729369217529893,
+        "active": false
+      },
+      "liveview/recording": {
+        "seconds": 0.003093085950240493,
+        "state": "idle"
+      }
+    },
+    "drained_accepted": [
+      [
+        44092,
+        "accepted"
+      ],
+      [
+        44093,
+        "accepted"
+      ],
+      [
+        44094,
+        "accepted"
+      ]
+    ],
+    "live_active": [
+      [
+        44095
+      ],
+      [
+        44096
+      ],
+      [
+        44097
+      ]
+    ],
+    "failed_jobs": [],
+    "database_busy_lines": 0,
+    "kernel_oom_kill_events": 0
+  },
+  "decision": "Reject four-image SSD batching; retain production batch2",
+  "limitations": [
+    "One candidate between two baselines on three fixed clips; no sustained accepted-throughput measurement.",
+    "Timings include identical per-image hashing and diagnostic wrappers,exclude model startup,transfer and final Pi acceptance.",
+    "No frames/views omitted; ordered prepared-input digest and full original packet match for all9analyses.",
+    "Observed neural inference cost increased; no specific cache,thermal or scheduler cause was proven."
+  ]
+}

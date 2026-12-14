@@ -1,0 +1,84 @@
+Dell SSD batch-size comparison — December14,2026
+
+Decision: REJECT batch4. Retain installed batch2,one Pi model/Torch thread and
+three Dell primary workers. Four-image batches took1.426percent MORE combined
+clip latency than the mean of their two-image bracketing baselines. Every
+candidate clip was slower than BOTH baselines. No production source,thread,
+configuration,weight,precision,threshold,frame coverage or retention change.
+The earlier copy/feature-geometry candidate remains private (modest1.44%gain).
+
+Private comparison1.3.0,three active workers Torch/OpenCV1/proposal2/cache8MiB.
+Fresh private models every round; same accepted frozen video,zone,compact
+reference bytes and seeded per-slot Type caches. Main live3models remained
+idle during private compute,with unchanged primaryPIDs4712/9212/4856. Only SSD
+image batching changed; no copy/compact-feature experiment was bundled here.
+
+Safety
+Native preflight checked Torch2.8.0/stdlib,5owned-lease tests,source/models/
+renderer/frozen corpus and two overlay hashes. A native raw neural gate used
+identical untrained weights:batch4 equaled concatenated two batch2 calls for
+regression/classification heads over three seeds (zero bit differences). This
+unit gate is separate from the actual trained full-clip checks below.
+Paused only NEW claims with an owner-specific expiry guard; live Pergola44092,
+Pergola44093 and BackDoor44094 all finished and were accepted. Waited until
+protected verification was idle and admission healthy,then granted private
+90second leases refreshed by coordinator; independent Pi180second expiry
+protected resumption.3GiB Dell reserve,controller/LiveView and owned Windows
+kill-on-close/below-normal protections stayed active. No current analysis killed.
+
+Matched full private analysis seconds:
+clip          batch2-before    batch4-candidate   batch2-after
+Water44055     258.172          261.281            256.906
+Picnic44053    324.984          327.359            322.563
+Catio44058     210.656          213.687            208.813
+sum            793.812          802.327            788.282
+Candidate slower vsbracketmean:Water1.453%,Picnic1.107%,Catio1.885%;combined1.426%.
+Baseline ordering drift~.70percent is retained; candidate was slower than both
+individual baselines as well. These are diagnostic compute latencies,not live
+claim-to-acceptance or accepted clips/hour. Model startup excluded. Ordered
+per-image hashing/timers add overhead to all rounds; no uninstrumented speed
+claim is made and no historical-profile timing is used as this trial's baseline.
+
+Exact quality/work conservation
+Every one of9 COMPLETE encoded packets SHA-matched its ORIGINAL accepted
+packet (all observations,features,JPEGs and route evidence). Each prepared SSD
+image's shape/pixels were hashed IN ORDER before normalization; all three
+rounds have the same per-clip aggregate digest and image counts. No SSD inputs
+were omitted/reordered or replaced by cached SSD outputs; source/reference bytes
+were unchanged.
+All actual trained-model work and acceptance guards preserved.
+
+Prepared images and neural forward batches:
+Water1103images:baseline563calls;candidate302calls (261x4,18x2,23x1).
+Picnic1194images:baseline606calls;candidate312calls (294x4,18x1).
+Catio1104images:baseline561calls;candidate292calls (269x4,5x2,18x1).
+Baseline repeated counts/digests identical before/after; zero eager/unsupported
+compiled fallback on all9runs. Fewer forward invocations did not mean lower
+latency:the candidate's compiled neural stage itself took longer. Example
+Water58.04/62.10/58.26seconds(B2/B4/B2),Catio57.15/61.46/57.80;Picnic70.20/72.52/
+68.88. Model-fence and anchor overhead fell with fewer calls,insufficient to
+offset the neural cost. Cache/thermal/scheduler mechanisms were not measured;
+do not present an unverified hardware explanation as the cause.
+
+Responsiveness/recovery
+892private endpoint probes,zero errors. Maximum milliseconds:health110,
+clips-list437,LiveView-status32,recording47. Dell minimum available6.928GiB.
+From drain through final postflight:0new failed jobs,0database-busy warnings,
+0kernel OOM kills. All completed originals and private outputs retained.
+Coordinator exited0 and resumed only its owned pause. Continuous verification
+remains enabled,normal3slot claims resumed (44095/44096/44097),all source/app/root
+pins exact,About146 and health confirmed. Temporary recovery guard disabled
+after verification. No other service/model restart or budget change.
+No interactive laptop/RDP UI latency test was performed.
+
+Conclusion
+Keep current two-image SSD batching. Larger batches and proposal caching have
+not established useful gains on these measured controls. Source-level copy
+removal showed only a small private gain. Further optimization needs a different
+measured target; neither rejected batching nor increased cache is a deployment
+recommendation. The test does not establish the maximum capacity of the Dell.
+
+Reproducible sources/sanitized analysis:
+experiments/dell-ssd-batch-20261214. Private footage,catalogs,source manifests,
+packets,caches,recognition settings,model weights,package seals and keys remain
+external. Retain the negative result rather than rerunning this setting blindly.

@@ -431,3 +431,5 @@ Weekend audit and bounded live verifier pilot (December13): see [audit](Notes/We
 Dell input/analysis profiling: [three exact original-packet matches and next targets](Notes/Dell-Analysis-Profile-2026-12-14.txt). Production settings unchanged.
 
 SSD input comparison: [nine exact packet matches; modest gain held private](Notes/Dell-SSD-Input-Comparison-2026-12-14.txt).
+
+SSD batch comparison: [nine exact packets and ordered inputs; batch4 slower, batch2 retained](Notes/Dell-SSD-Batch-Comparison-2026-12-14.txt).
