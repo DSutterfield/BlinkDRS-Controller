@@ -1,0 +1,595 @@
+{
+  "passed": true,
+  "workers": 3,
+  "torch_cv_threads": 1,
+  "proposal_threads": 2,
+  "production_changed": false,
+  "original_packets_exact": true,
+  "cases": [
+    {
+      "catalog_id": 44055,
+      "original_packet_exact": true,
+      "prepared_inputs_exact": true,
+      "compute_seconds": [
+        257.0320000000065,
+        273.48499999998603,
+        253.78200000000652
+      ],
+      "detail_initialization_seconds": [
+        1.7551805999828503,
+        19.900460500008194,
+        1.6589946000021882
+      ],
+      "compute_excluding_detail_initialization_seconds": [
+        255.27681940002367,
+        253.58453949997784,
+        252.12300540000433
+      ],
+      "detail_forward_seconds": [
+        41.60748379983124,
+        40.449791400227696,
+        41.509919899865054
+      ],
+      "gross_improvement_vs_bracket_mean_percent": -7.078114538747587,
+      "warm_improvement_vs_bracket_mean_percent": 0.045476129236596954,
+      "detail_forward_improvement_vs_bracket_mean_percent": 2.6682990571432024,
+      "candidate_beats_both_gross": false,
+      "candidate_beats_both_warm": false,
+      "candidate_backbone_stats": [
+        {
+          "compiled": 38,
+          "fallback": 0,
+          "compile_seconds": 9.437999999994645,
+          "startup_checks": [
+            {
+              "height": 640,
+              "width": 640,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 640,
+              "width": 640,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 576,
+              "width": 1024,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 576,
+              "width": 1024,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 576,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 576,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 640,
+              "width": 1024,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 640,
+              "width": 1024,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 640,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 640,
+              "layout": "channels_last",
+              "exact": true
+            }
+          ],
+          "optimize_numerics": false
+        },
+        {
+          "compiled": 30,
+          "fallback": 0,
+          "compile_seconds": 8.796999999991385,
+          "startup_checks": [
+            {
+              "height": 640,
+              "width": 640,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 640,
+              "width": 640,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 576,
+              "width": 1024,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 576,
+              "width": 1024,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 576,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 576,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 640,
+              "width": 1024,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 640,
+              "width": 1024,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 640,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 640,
+              "layout": "channels_last",
+              "exact": true
+            }
+          ],
+          "optimize_numerics": false
+        }
+      ]
+    },
+    {
+      "catalog_id": 44053,
+      "original_packet_exact": true,
+      "prepared_inputs_exact": true,
+      "compute_seconds": [
+        322.4220000000205,
+        338.5780000000086,
+        318.7190000000119
+      ],
+      "detail_initialization_seconds": [
+        1.6120213999820407,
+        18.784127299993997,
+        1.5752978999807965
+      ],
+      "compute_excluding_detail_initialization_seconds": [
+        320.80997860003845,
+        319.7938727000146,
+        317.1437021000311
+      ],
+      "detail_forward_seconds": [
+        63.99624180002138,
+        63.71936219991767,
+        64.76840290005202
+      ],
+      "gross_improvement_vs_bracket_mean_percent": -5.617329105451539,
+      "warm_improvement_vs_bracket_mean_percent": -0.256141589804222,
+      "detail_forward_improvement_vs_bracket_mean_percent": 1.029723883699973,
+      "candidate_beats_both_gross": false,
+      "candidate_beats_both_warm": false,
+      "candidate_backbone_stats": [
+        {
+          "compiled": 75,
+          "fallback": 0,
+          "compile_seconds": 10.219000000011874,
+          "startup_checks": [
+            {
+              "height": 640,
+              "width": 640,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 640,
+              "width": 640,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 576,
+              "width": 1024,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 576,
+              "width": 1024,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 576,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 576,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 640,
+              "width": 1024,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 640,
+              "width": 1024,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 640,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 640,
+              "layout": "channels_last",
+              "exact": true
+            }
+          ],
+          "optimize_numerics": false
+        },
+        {
+          "compiled": 30,
+          "fallback": 0,
+          "compile_seconds": 6.937000000005355,
+          "startup_checks": [
+            {
+              "height": 640,
+              "width": 640,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 640,
+              "width": 640,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 576,
+              "width": 1024,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 576,
+              "width": 1024,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 576,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 576,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 640,
+              "width": 1024,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 640,
+              "width": 1024,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 640,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 640,
+              "layout": "channels_last",
+              "exact": true
+            }
+          ],
+          "optimize_numerics": false
+        }
+      ]
+    },
+    {
+      "catalog_id": 44058,
+      "original_packet_exact": true,
+      "prepared_inputs_exact": true,
+      "compute_seconds": [
+        209.23500000001513,
+        227.625,
+        206.54699999999139
+      ],
+      "detail_initialization_seconds": [
+        1.7837107000232209,
+        21.89973169998848,
+        1.7130231999908574
+      ],
+      "compute_excluding_detail_initialization_seconds": [
+        207.4512892999919,
+        205.72526830001152,
+        204.83397680000053
+      ],
+      "detail_forward_seconds": [
+        45.572561000008136,
+        44.576730699976906,
+        45.17716310004471
+      ],
+      "gross_improvement_vs_bracket_mean_percent": -9.492474421690419,
+      "warm_improvement_vs_bracket_mean_percent": 0.2024640627751538,
+      "detail_forward_improvement_vs_bracket_mean_percent": 1.7589725103066212,
+      "candidate_beats_both_gross": false,
+      "candidate_beats_both_warm": false,
+      "candidate_backbone_stats": [
+        {
+          "compiled": 18,
+          "fallback": 0,
+          "compile_seconds": 9.35899999999674,
+          "startup_checks": [
+            {
+              "height": 640,
+              "width": 640,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 640,
+              "width": 640,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 576,
+              "width": 1024,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 576,
+              "width": 1024,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 576,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 576,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 640,
+              "width": 1024,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 640,
+              "width": 1024,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 640,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 640,
+              "layout": "channels_last",
+              "exact": true
+            }
+          ],
+          "optimize_numerics": false
+        },
+        {
+          "compiled": 30,
+          "fallback": 0,
+          "compile_seconds": 10.76600000000326,
+          "startup_checks": [
+            {
+              "height": 640,
+              "width": 640,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 640,
+              "width": 640,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 576,
+              "width": 1024,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 576,
+              "width": 1024,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 576,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 576,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 640,
+              "width": 1024,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 640,
+              "width": 1024,
+              "layout": "channels_last",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 640,
+              "layout": "contiguous",
+              "exact": true
+            },
+            {
+              "height": 1024,
+              "width": 640,
+              "layout": "channels_last",
+              "exact": true
+            }
+          ],
+          "optimize_numerics": false
+        }
+      ]
+    }
+  ],
+  "sum_compute_seconds": [
+    788.6890000000421,
+    839.6879999999946,
+    779.0480000000098
+  ],
+  "sum_warm_compute_seconds": [
+    783.538087300054,
+    779.103680500004,
+    774.1006843000359
+  ],
+  "gross_improvement_vs_bracket_mean_percent": -7.121028590888247,
+  "warm_improvement_vs_bracket_mean_percent": -0.03650329012636845,
+  "candidate_beats_both_baselines_all_cases": false,
+  "candidate_beats_both_warm_baselines_all_cases": false,
+  "dell_minimum_available_gib": 5.866504669189453,
+  "api_samples": 836,
+  "api_errors": 0,
+  "api_max_seconds": {
+    "clips?limit=20": 0.34299999999348074,
+    "health": 0.062000000005355105,
+    "liveview/recording": 0.0779999999795109,
+    "liveview/status": 0.062000000005355105
+  },
+  "final_health": {
+    "utc": 1797298529.2806606,
+    "start": 1797297230.3309278,
+    "claims_resumed": true,
+    "continuous_enabled": true,
+    "source_pins_exact": true,
+    "threads_changed": false,
+    "api": {
+      "health": {
+        "seconds": 0.0404155389405787,
+        "status": "ok"
+      },
+      "about": {
+        "seconds": 0.003986598923802376,
+        "version": "1.2.146"
+      },
+      "clips?limit=20": {
+        "seconds": 0.07689636794384569
+      },
+      "liveview/status": {
+        "seconds": 0.0034477110020816326,
+        "active": false
+      },
+      "liveview/recording": {
+        "seconds": 0.0030716939363628626,
+        "state": "idle"
+      }
+    },
+    "drained_accepted": [
+      [
+        44144,
+        "accepted"
+      ],
+      [
+        44145,
+        "accepted"
+      ],
+      [
+        44146,
+        "accepted"
+      ]
+    ],
+    "live_active": [
+      [
+        44147
+      ]
+    ],
+    "failed_jobs": [],
+    "database_busy_lines": 0,
+    "kernel_oom_kill_events": 0
+  },
+  "decision": "Reject conservative detail-backbone compilation; retain production inference",
+  "limitations": [
+    "Three fixed clips; one candidate round bracketed by two controls, not a sustained accepted-throughput trial.",
+    "Fresh private models per round. Gross compute includes lazy detail initialization; warm estimate subtracts measured detail.model_load, including compilation and exact startup tests. Two detail detector instances were constructed in every candidate clip; initialization is per analysis in this harness, not proven amortized across live clips. Warm values are estimates, not a separate warm-model replay.",
+    "Baseline and candidate have identical SSD diagnostic wrappers and per-image hashes; these add overhead.",
+    "No interactive laptop latency measurement. No change to Windows power policy, Pi threads, model weights, precision, thresholds or frame coverage."
+  ]
+}

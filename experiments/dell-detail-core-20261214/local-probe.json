@@ -1,0 +1,175 @@
+{
+  "torch": "2.8.0+cpu",
+  "threads": 1,
+  "results": [
+    {
+      "shape": [
+        640,
+        640
+      ],
+      "candidate": "eager",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "seconds": [
+        0.12386490008793771,
+        0.11908970004878938,
+        0.10980270011350513
+      ]
+    },
+    {
+      "shape": [
+        640,
+        640
+      ],
+      "candidate": "conservative",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "seconds": [
+        0.2108218998182565,
+        0.10155060002580285,
+        0.09973370004445314
+      ]
+    },
+    {
+      "shape": [
+        640,
+        640
+      ],
+      "candidate": "frozen",
+      "exact": false,
+      "max_abs_difference": 5.0067901611328125e-06,
+      "seconds": [
+        0.14153550006449223,
+        0.1035472999792546,
+        0.0909161998424679
+      ]
+    },
+    {
+      "shape": [
+        640,
+        640
+      ],
+      "candidate": "optimized",
+      "exact": false,
+      "max_abs_difference": 1.671910285949707e-05,
+      "seconds": [
+        0.12166439997963607,
+        0.08587350021116436,
+        0.08386970008723438
+      ]
+    },
+    {
+      "shape": [
+        640,
+        1024
+      ],
+      "candidate": "eager",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "seconds": [
+        0.18552589998580515,
+        0.1882327999919653,
+        0.20670099998824298
+      ]
+    },
+    {
+      "shape": [
+        640,
+        1024
+      ],
+      "candidate": "conservative",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "seconds": [
+        0.1783104999922216,
+        0.17046559997834265,
+        0.15250100009143353
+      ]
+    },
+    {
+      "shape": [
+        640,
+        1024
+      ],
+      "candidate": "frozen",
+      "exact": false,
+      "max_abs_difference": 5.364418029785156e-06,
+      "seconds": [
+        0.1537421999964863,
+        0.1560835000127554,
+        0.15203260001726449
+      ]
+    },
+    {
+      "shape": [
+        640,
+        1024
+      ],
+      "candidate": "optimized",
+      "exact": false,
+      "max_abs_difference": 4.303455352783203e-05,
+      "seconds": [
+        0.17231159983202815,
+        0.16169560002163053,
+        0.1836286000907421
+      ]
+    },
+    {
+      "shape": [
+        1024,
+        640
+      ],
+      "candidate": "eager",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "seconds": [
+        0.20081449998542666,
+        0.19935390003956854,
+        0.19872069987468421
+      ]
+    },
+    {
+      "shape": [
+        1024,
+        640
+      ],
+      "candidate": "conservative",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "seconds": [
+        0.18132130010053515,
+        0.19332700013183057,
+        0.1860581999644637
+      ]
+    },
+    {
+      "shape": [
+        1024,
+        640
+      ],
+      "candidate": "frozen",
+      "exact": false,
+      "max_abs_difference": 5.245208740234375e-06,
+      "seconds": [
+        0.1435487000271678,
+        0.14669160009361804,
+        0.14839860005304217
+      ]
+    },
+    {
+      "shape": [
+        1024,
+        640
+      ],
+      "candidate": "optimized",
+      "exact": false,
+      "max_abs_difference": 3.707408905029297e-05,
+      "seconds": [
+        0.15955450013279915,
+        0.15178949991241097,
+        0.16356520005501807
+      ]
+    }
+  ],
+  "warnings": []
+}

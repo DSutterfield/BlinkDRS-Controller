@@ -435,3 +435,5 @@ SSD input comparison: [nine exact packet matches; modest gain held private](Note
 SSD batch comparison: [nine exact packets and ordered inputs; batch4 slower, batch2 retained](Notes/Dell-SSD-Batch-Comparison-2026-12-14.txt).
 
 Windows execution-speed comparison: [same-clip QoS measurements and safeguards](Notes/Dell-Windows-QoS-Comparison-2026-12-14.txt).
+
+Detail-backbone comparison: [conservative compilation, exact recognition and startup costs](Notes/Dell-Detail-Backbone-Comparison-2026-12-14.txt).

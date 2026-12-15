@@ -1,0 +1,51 @@
+Dell conservative detail-backbone comparison — December 14, 2026
+
+Reject conservative detail-backbone compilation; retain production inference
+Gross combined improvement versus bracket mean: -7.121%
+Estimated warm combined improvement versus bracket mean: -0.037%
+
+Private comparison1.0.0; three workers, Torch/OpenCV1, proposal2, SSD batch2, feature cache8MiB.
+Candidate uses torch.jit.freeze(optimize_numerics=False) only for the detail backbone.
+Same pinned FP32 weights and all original proposal/ROI/identity/postprocessing paths.
+Default freeze and optimize_for_inference were rejected locally because tensors differed.
+Conservative variant passed10 exact shape/layout checks on trained weights, plus
+gradient/parameter-mutation fallback gates on laptop and Dell before live claims paused.
+
+All9complete recognition packets exactly match their ORIGINAL accepted packet.
+Ordered SSD prepared-image hashes/counts identical across rounds; no frames omitted.
+Candidate detail startup checked five shapes in two layouts bit-for-bit.
+Unsupported state/input uses original backbone; compiled/fallback counters recorded.
+
+Matched private compute seconds (baseline before / candidate / baseline after):
+44055 / 257.032 / 273.485 / 253.782
+  detail initialization: 1.755 / 19.900 / 1.659
+  detail forward: 41.607 / 40.450 / 41.510
+  estimated compute excluding detail initialization: 255.277 / 253.585 / 252.123
+44053 / 322.422 / 338.578 / 318.719
+  detail initialization: 1.612 / 18.784 / 1.575
+  detail forward: 63.996 / 63.719 / 64.768
+  estimated compute excluding detail initialization: 320.810 / 319.794 / 317.144
+44058 / 209.235 / 227.625 / 206.547
+  detail initialization: 1.784 / 21.900 / 1.713
+  detail forward: 45.573 / 44.577 / 45.177
+  estimated compute excluding detail initialization: 207.451 / 205.725 / 204.834
+
+Minimum Dell available memory: 5.867 GiB
+API samples 836; errors 0; maximum seconds {"clips?limit=20": 0.34299999999348074, "health": 0.062000000005355105, "liveview/recording": 0.0779999999795109, "liveview/status": 0.062000000005355105}
+Final health {"api": {"about": {"seconds": 0.003986598923802376, "version": "1.2.146"}, "clips?limit=20": {"seconds": 0.07689636794384569}, "health": {"seconds": 0.0404155389405787, "status": "ok"}, "liveview/recording": {"seconds": 0.0030716939363628626, "state": "idle"}, "liveview/status": {"active": false, "seconds": 0.0034477110020816326}}, "claims_resumed": true, "continuous_enabled": true, "database_busy_lines": 0, "drained_accepted": [[44144, "accepted"], [44145, "accepted"], [44146, "accepted"]], "failed_jobs": [], "kernel_oom_kill_events": 0, "live_active": [[44147]], "source_pins_exact": true, "start": 1797297230.3309278, "threads_changed": false, "utc": 1797298529.2806606}
+
+Safe drain: live Pergola44144/44145/44146 accepted before private compute.
+Owned expiring pause and private-run leases, independent Pi recovery guard,
+3GiB Dell memory reserve, below-normal kill-on-close private workers, controller
+and Live View guards retained. Normal claims resumed; unused guard disabled.
+No completed work discarded. Production sources/settings unchanged.
+Pi remains one model/Torch thread; Dell remains three primary analyzers.
+
+Limitations:
+Three fixed clips; one candidate round bracketed by two controls, not a sustained accepted-throughput trial.
+Fresh private models per round. Gross compute includes lazy detail initialization; warm estimate subtracts measured detail.model_load, including compilation and exact startup tests. Two detail detector instances were constructed in every candidate clip; initialization is per analysis in this harness, not proven amortized across live clips. Warm values are estimates, not a separate warm-model replay.
+Baseline and candidate have identical SSD diagnostic wrappers and per-image hashes; these add overhead.
+No interactive laptop latency measurement. No change to Windows power policy, Pi threads, model weights, precision, thresholds or frame coverage.
+
+Sanitized sources/results: experiments/dell-detail-core-20261214.
+Private media,catalogs,packets,models,recognition settings and package seals remain external.
