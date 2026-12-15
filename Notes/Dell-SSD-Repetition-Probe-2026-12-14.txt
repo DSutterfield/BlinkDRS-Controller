@@ -1,0 +1,63 @@
+Dell passive SSD repetition probe — December 14, 2026
+
+No repeated ordered SSD batches in this frozen corpus; do not build a batch-result cache based on this evidence.
+
+One private round,three workers,Torch/OpenCV1,proposal2,SSD batch2,feature cache8MiB.
+Every actual inference call executed. No output tensors reused or inference skipped.
+Same three previously accepted frozen clips with original source/model/renderer pins.
+Full encoded packets match ORIGINAL accepted results; prepared-input hash/count/order
+matches the preceding accepted baseline as an independent instrumentation check.
+
+Counts by clip: images / repeated individual images / calls / repeated ordered batches
+44053: 1194 / 0 / 606 / 0
+  conflicts: image 0,batch 0;cross-context image repeats 0
+  same batch-size/position image repeats 0;conflicts 0
+  measured repeated-batch forward seconds 0.000000;probe hash seconds 13.076
+  bounded cache simulations {"128": {"ending_bytes": 934132, "hits": 0, "measured_forward_seconds": 0.0}, "32": {"ending_bytes": 934132, "hits": 0, "measured_forward_seconds": 0.0}, "8": {"ending_bytes": 934132, "hits": 0, "measured_forward_seconds": 0.0}}
+44055: 1103 / 0 / 563 / 0
+  conflicts: image 0,batch 0;cross-context image repeats 0
+  same batch-size/position image repeats 0;conflicts 0
+  measured repeated-batch forward seconds 0.000000;probe hash seconds 11.769
+  bounded cache simulations {"128": {"ending_bytes": 867140, "hits": 0, "measured_forward_seconds": 0.0}, "32": {"ending_bytes": 867140, "hits": 0, "measured_forward_seconds": 0.0}, "8": {"ending_bytes": 867140, "hits": 0, "measured_forward_seconds": 0.0}}
+44058: 1104 / 0 / 561 / 0
+  conflicts: image 0,batch 0;cross-context image repeats 0
+  same batch-size/position image repeats 0;conflicts 0
+  measured repeated-batch forward seconds 0.000000;probe hash seconds 11.872
+  bounded cache simulations {"128": {"ending_bytes": 878088, "hits": 0, "measured_forward_seconds": 0.0}, "32": {"ending_bytes": 878088, "hits": 0, "measured_forward_seconds": 0.0}, "8": {"ending_bytes": 878088, "hits": 0, "measured_forward_seconds": 0.0}}
+
+Total images 3401;individual repeats 0;ordered calls 1730;ordered repeats 0
+Measured repeated-batch work 0.000000s;hash overhead 36.717s
+
+Fingerprint/simulation safeguards
+Input keys include CPU tensor dtype,shape,strides and all exact bytes BEFORE owned
+in-place normalization. Output keys include all labels,scores,boxes,shapes and
+dtypes. Record both individual-input repetition and ordered full-batch repetition,
+including output conflicts and calling phase. Simulated LRU8/32/128MiB counts only
+hash metadata and a conservative per-entry allowance; no real result cache allocated.
+Metadata bounded at20000calls per worker; all actual inference still runs.
+Tensor-native gate verifies clone/type/shape/stride distinction,pre-normalization
+snapshots,returned object identity and all repeated actual callbacks execute.
+Unit gates verify batch order,output conflicts,storage/count bounds; lease tests pass.
+
+Safety
+Minimum Dell available memory 6.481GiB;API requests 284;errors 0
+API maximum seconds {"clips?limit=20": 0.39000000001396984, "health": 0.062000000005355105, "liveview/recording": 0.030999999988125637, "liveview/status": 0.046999999991385266}
+Final health {"api": {"about": {"seconds": 0.003960081958211958, "version": "1.2.146"}, "clips?limit=20": {"seconds": 0.07969706202857196}, "health": {"seconds": 0.0414299980038777, "status": "ok"}, "liveview/recording": {"seconds": 0.0031198810320347548, "state": "idle"}, "liveview/status": {"active": false, "seconds": 0.003495750017464161}}, "claims_resumed": true, "continuous_enabled": true, "database_busy_lines": 0, "drained_accepted": [[44150, "accepted"], [44151, "accepted"], [44152, "accepted"]], "failed_jobs": [], "kernel_oom_kill_events": 0, "live_active": [[44155], [44153], [44154]], "source_pins_exact": true, "start": 1797299140.2981796, "threads_changed": false, "utc": 1797299866.656665}
+Live Catio44150,Pergola44151,WaterBowl44152 drained and accepted. Protected verifier
+idle before probe; owner-specific expiring pause/run leases,independent Pi recovery
+guard,3GiB Dell reserve,below-normal kill-on-close workers and controller/LiveView
+guards retained. Live claims resumed; unused guard disabled. No completed work lost.
+Production source/settings unchanged; Pi one model/Torch thread,Dell three workers.
+
+Limitations:
+One passive diagnostic round on three frozen clips; no cache implemented and no measured cache speedup.
+Ordered-batch repeat time is diagnostic measured work, not guaranteed recoverable latency.
+Single-image repetition does not alone establish batch-independent reuse safety.
+Input/output hashing and JSON logging add diagnostic overhead; do not compare this total time with uninstrumented inference.
+
+No throughput/cache-speedup claim or production-cache recommendation follows solely
+from repeat counts. Any future cache needs model/configuration/input invalidation,
+bounded owned results,mutation/collision defenses and same-clip recognition tests.
+
+Sanitized sources/results: experiments/dell-ssd-reuse-20261214.
+Private corpus,frames,catalogs,packets,models,recognition settings and seals stay external.

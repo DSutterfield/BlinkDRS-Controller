@@ -1,0 +1,240 @@
+{
+  "passed": true,
+  "version": "1.0.0",
+  "workers": 3,
+  "torch_cv_threads": 1,
+  "proposal_threads": 2,
+  "production_changed": false,
+  "reuse_enabled": false,
+  "original_packets_exact": true,
+  "cases": [
+    {
+      "catalog_id": 44055,
+      "original_packet_exact": true,
+      "prior_prepared_inputs_exact": true,
+      "seconds": 267.4530000000086,
+      "probe": {
+        "version": "1.0.0",
+        "calls": 563,
+        "images": 1103,
+        "unique_images": 1103,
+        "image_repeats": 0,
+        "image_output_conflicts": 0,
+        "cross_context_image_repeats": 0,
+        "unique_ordered_batches": 563,
+        "ordered_batch_repeats": 0,
+        "ordered_batch_output_conflicts": 0,
+        "forward_seconds": 77.67308090010192,
+        "hash_seconds": 11.768820600118488,
+        "input_bytes_hashed": 2162073600,
+        "repeated_batch_measured_forward_seconds": 0.0,
+        "simulations": {
+          "8": {
+            "hits": 0,
+            "measured_forward_seconds": 0.0,
+            "ending_bytes": 867140
+          },
+          "32": {
+            "hits": 0,
+            "measured_forward_seconds": 0.0,
+            "ending_bytes": 867140
+          },
+          "128": {
+            "hits": 0,
+            "measured_forward_seconds": 0.0,
+            "ending_bytes": 867140
+          }
+        },
+        "reuse_enabled": false,
+        "limitations": "Repeated-batch time is measured diagnostic call time, not a benchmarked cache saving. Individual image repeats do not establish batch-independent output equality or safe reuse."
+      },
+      "repeat_image_fraction": 0.0,
+      "repeat_batch_fraction": 0.0,
+      "same_size_and_position_image_repeats": 0,
+      "same_size_and_position_output_conflicts": 0,
+      "contexts": {
+        "identity_worker.analyze_video": 563
+      },
+      "repeated_batches": []
+    },
+    {
+      "catalog_id": 44053,
+      "original_packet_exact": true,
+      "prior_prepared_inputs_exact": true,
+      "seconds": 332.0780000000086,
+      "probe": {
+        "version": "1.0.0",
+        "calls": 606,
+        "images": 1194,
+        "unique_images": 1194,
+        "image_repeats": 0,
+        "image_output_conflicts": 0,
+        "cross_context_image_repeats": 0,
+        "unique_ordered_batches": 606,
+        "ordered_batch_repeats": 0,
+        "ordered_batch_output_conflicts": 0,
+        "forward_seconds": 89.00508679935592,
+        "hash_seconds": 13.076133900292916,
+        "input_bytes_hashed": 2250104832,
+        "repeated_batch_measured_forward_seconds": 0.0,
+        "simulations": {
+          "8": {
+            "hits": 0,
+            "measured_forward_seconds": 0.0,
+            "ending_bytes": 934132
+          },
+          "32": {
+            "hits": 0,
+            "measured_forward_seconds": 0.0,
+            "ending_bytes": 934132
+          },
+          "128": {
+            "hits": 0,
+            "measured_forward_seconds": 0.0,
+            "ending_bytes": 934132
+          }
+        },
+        "reuse_enabled": false,
+        "limitations": "Repeated-batch time is measured diagnostic call time, not a benchmarked cache saving. Individual image repeats do not establish batch-independent output equality or safe reuse."
+      },
+      "repeat_image_fraction": 0.0,
+      "repeat_batch_fraction": 0.0,
+      "same_size_and_position_image_repeats": 0,
+      "same_size_and_position_output_conflicts": 0,
+      "contexts": {
+        "identity_worker.analyze_video": 606
+      },
+      "repeated_batches": []
+    },
+    {
+      "catalog_id": 44058,
+      "original_packet_exact": true,
+      "prior_prepared_inputs_exact": true,
+      "seconds": 221.79699999999139,
+      "probe": {
+        "version": "1.0.0",
+        "calls": 561,
+        "images": 1104,
+        "unique_images": 1104,
+        "image_repeats": 0,
+        "image_output_conflicts": 0,
+        "cross_context_image_repeats": 0,
+        "unique_ordered_batches": 561,
+        "ordered_batch_repeats": 0,
+        "ordered_batch_output_conflicts": 0,
+        "forward_seconds": 78.21259169990662,
+        "hash_seconds": 11.872405600035563,
+        "input_bytes_hashed": 2210291712,
+        "repeated_batch_measured_forward_seconds": 0.0,
+        "simulations": {
+          "8": {
+            "hits": 0,
+            "measured_forward_seconds": 0.0,
+            "ending_bytes": 878088
+          },
+          "32": {
+            "hits": 0,
+            "measured_forward_seconds": 0.0,
+            "ending_bytes": 878088
+          },
+          "128": {
+            "hits": 0,
+            "measured_forward_seconds": 0.0,
+            "ending_bytes": 878088
+          }
+        },
+        "reuse_enabled": false,
+        "limitations": "Repeated-batch time is measured diagnostic call time, not a benchmarked cache saving. Individual image repeats do not establish batch-independent output equality or safe reuse."
+      },
+      "repeat_image_fraction": 0.0,
+      "repeat_batch_fraction": 0.0,
+      "same_size_and_position_image_repeats": 0,
+      "same_size_and_position_output_conflicts": 0,
+      "contexts": {
+        "identity_worker.analyze_video": 561
+      },
+      "repeated_batches": []
+    }
+  ],
+  "total_images": 3401,
+  "total_calls": 1730,
+  "total_image_repeats": 0,
+  "total_ordered_batch_repeats": 0,
+  "total_image_output_conflicts": 0,
+  "total_ordered_batch_output_conflicts": 0,
+  "repeated_batch_measured_seconds": 0.0,
+  "total_hash_seconds": 36.71736010044697,
+  "dell_minimum_available_gib": 6.480808258056641,
+  "api_samples": 284,
+  "api_errors": 0,
+  "api_max_seconds": {
+    "clips?limit=20": 0.39000000001396984,
+    "health": 0.062000000005355105,
+    "liveview/recording": 0.030999999988125637,
+    "liveview/status": 0.046999999991385266
+  },
+  "limitations": [
+    "One passive diagnostic round on three frozen clips; no cache implemented and no measured cache speedup.",
+    "Ordered-batch repeat time is diagnostic measured work, not guaranteed recoverable latency.",
+    "Single-image repetition does not alone establish batch-independent reuse safety.",
+    "Input/output hashing and JSON logging add diagnostic overhead; do not compare this total time with uninstrumented inference."
+  ],
+  "final_health": {
+    "utc": 1797299866.656665,
+    "start": 1797299140.2981796,
+    "claims_resumed": true,
+    "continuous_enabled": true,
+    "source_pins_exact": true,
+    "threads_changed": false,
+    "api": {
+      "health": {
+        "seconds": 0.0414299980038777,
+        "status": "ok"
+      },
+      "about": {
+        "seconds": 0.003960081958211958,
+        "version": "1.2.146"
+      },
+      "clips?limit=20": {
+        "seconds": 0.07969706202857196
+      },
+      "liveview/status": {
+        "seconds": 0.003495750017464161,
+        "active": false
+      },
+      "liveview/recording": {
+        "seconds": 0.0031198810320347548,
+        "state": "idle"
+      }
+    },
+    "drained_accepted": [
+      [
+        44150,
+        "accepted"
+      ],
+      [
+        44151,
+        "accepted"
+      ],
+      [
+        44152,
+        "accepted"
+      ]
+    ],
+    "live_active": [
+      [
+        44155
+      ],
+      [
+        44153
+      ],
+      [
+        44154
+      ]
+    ],
+    "failed_jobs": [],
+    "database_busy_lines": 0,
+    "kernel_oom_kill_events": 0
+  },
+  "decision": "No repeated ordered SSD batches in this frozen corpus; do not build a batch-result cache based on this evidence."
+}
