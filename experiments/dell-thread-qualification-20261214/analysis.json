@@ -1,0 +1,351 @@
+{
+  "version": "1.0.0",
+  "raw_inference_complete": true,
+  "production_changed": false,
+  "workers": 3,
+  "torch_threads_by_arm": [
+    1,
+    2,
+    1
+  ],
+  "opencv_threads": 1,
+  "proposal_threads": 2,
+  "cases": [
+    {
+      "catalog_id": 44055,
+      "seconds": [
+        256.0469999999914,
+        268.68799999999464,
+        253.4220000000205
+      ],
+      "improvement_vs_bracket_mean_percent": -5.477663999178903,
+      "candidate_beats_both": false,
+      "candidate_packet_exact": false,
+      "candidate_raw_packet_comparison": {
+        "nonfloating_values_and_order_exact": true,
+        "numeric_difference_count": 15173,
+        "maximum_absolute_numeric_difference": 3.0517578125e-05,
+        "numeric_path_examples": [
+          "/observations/0/confidence",
+          "/observations/0/embedding/0",
+          "/observations/0/embedding/1",
+          "/observations/0/embedding/2",
+          "/observations/0/embedding/3",
+          "/observations/0/embedding/4",
+          "/observations/0/embedding/5",
+          "/observations/0/embedding/6",
+          "/observations/0/embedding/7",
+          "/observations/0/embedding/8",
+          "/observations/0/embedding/9",
+          "/observations/0/embedding/10",
+          "/observations/0/embedding/11",
+          "/observations/0/embedding/12",
+          "/observations/0/embedding/13",
+          "/observations/0/embedding/14",
+          "/observations/0/embedding/15",
+          "/observations/0/embedding/16",
+          "/observations/0/embedding/17",
+          "/observations/0/embedding/18"
+        ],
+        "categorical_difference_count": 0,
+        "categorical_path_examples": []
+      },
+      "prepared_inputs_exact": true,
+      "compiled_fallbacks": [
+        0,
+        0,
+        0
+      ],
+      "stage_wall_seconds": {
+        "ssd.neural_core": [
+          58.09177959992667,
+          55.80221870035166,
+          56.90049580010236
+        ],
+        "detail.forward": [
+          41.57104150010855,
+          35.06030360001023,
+          41.3247640998452
+        ],
+        "models._pet_features": [
+          14.066672999906586,
+          9.869555100012803,
+          14.078750599932391
+        ],
+        "proposal.native_forward": [
+          63.49634590023197,
+          89.35544620029395,
+          63.61816610023379
+        ],
+        "renderer._read_source": [
+          12.093627700436627,
+          13.219755599740893,
+          12.077460399857955
+        ]
+      }
+    },
+    {
+      "catalog_id": 44053,
+      "seconds": [
+        320.8429999999935,
+        307.6570000000065,
+        319.35899999999674
+      ],
+      "improvement_vs_bracket_mean_percent": 3.8875230005494457,
+      "candidate_beats_both": true,
+      "candidate_packet_exact": false,
+      "candidate_raw_packet_comparison": {
+        "nonfloating_values_and_order_exact": true,
+        "numeric_difference_count": 20373,
+        "maximum_absolute_numeric_difference": 4.57763671875e-05,
+        "numeric_path_examples": [
+          "/observations/0/embedding/0",
+          "/observations/0/embedding/1",
+          "/observations/0/embedding/2",
+          "/observations/0/embedding/3",
+          "/observations/0/embedding/4",
+          "/observations/0/embedding/5",
+          "/observations/0/embedding/6",
+          "/observations/0/embedding/7",
+          "/observations/0/embedding/8",
+          "/observations/0/embedding/9",
+          "/observations/0/embedding/10",
+          "/observations/0/embedding/11",
+          "/observations/0/embedding/12",
+          "/observations/0/embedding/13",
+          "/observations/0/embedding/14",
+          "/observations/0/embedding/15",
+          "/observations/0/embedding/16",
+          "/observations/0/embedding/17",
+          "/observations/0/embedding/18",
+          "/observations/0/embedding/19"
+        ],
+        "categorical_difference_count": 0,
+        "categorical_path_examples": []
+      },
+      "prepared_inputs_exact": true,
+      "compiled_fallbacks": [
+        0,
+        0,
+        0
+      ],
+      "stage_wall_seconds": {
+        "ssd.neural_core": [
+          68.18922870003735,
+          65.13277499959804,
+          68.81265919987345
+        ],
+        "detail.forward": [
+          65.32073229979142,
+          55.19415940006729,
+          64.69966539996676
+        ],
+        "models._pet_features": [
+          50.791085099685006,
+          33.749559299933026,
+          51.36468790002982
+        ],
+        "proposal.native_forward": [
+          56.77656889986247,
+          73.88793439982692,
+          56.5690518002084
+        ],
+        "renderer._read_source": [
+          11.289858799427748,
+          12.850149499776307,
+          10.88150300027337
+        ]
+      }
+    },
+    {
+      "catalog_id": 44058,
+      "seconds": [
+        209.375,
+        218.59399999998277,
+        206.48399999999674
+      ],
+      "improvement_vs_bracket_mean_percent": -5.128901863364498,
+      "candidate_beats_both": false,
+      "candidate_packet_exact": true,
+      "candidate_raw_packet_comparison": {
+        "nonfloating_values_and_order_exact": true,
+        "numeric_difference_count": 0,
+        "maximum_absolute_numeric_difference": 0.0,
+        "numeric_path_examples": [],
+        "categorical_difference_count": 0,
+        "categorical_path_examples": []
+      },
+      "prepared_inputs_exact": true,
+      "compiled_fallbacks": [
+        0,
+        0,
+        0
+      ],
+      "stage_wall_seconds": {
+        "ssd.neural_core": [
+          58.56532510032412,
+          55.68761899980018,
+          57.48104930008412
+        ],
+        "detail.forward": [
+          45.55031909994432,
+          42.622474800096825,
+          45.01551380002638
+        ],
+        "models._pet_features": [
+          1.2360418000316713,
+          0.8712291000119876,
+          1.2057836999883875
+        ],
+        "proposal.native_forward": [
+          33.209609099983936,
+          45.81062639990705,
+          33.49871139979223
+        ],
+        "renderer._read_source": [
+          13.587696000176948,
+          17.74274449981749,
+          13.413603799795965
+        ]
+      }
+    }
+  ],
+  "sum_compute_seconds": [
+    786.2649999999849,
+    794.9389999999839,
+    779.265000000014
+  ],
+  "improvement_vs_bracket_mean_percent": -1.555256047470764,
+  "candidate_beats_both_baselines_all_cases": false,
+  "dell_minimum_available_gib": 6.055698394775391,
+  "api_samples": 816,
+  "api_errors": 0,
+  "api_max_seconds": {
+    "clips?limit=20": 0.3279999999795109,
+    "health": 0.07800000000861473,
+    "liveview/recording": 0.046999999991385266,
+    "liveview/status": 0.046999999991385266
+  },
+  "limitations": [
+    "Three Cat clips only; one candidate between two controls, no sustained live accepted-throughput trial.",
+    "Compute excludes initial LocalModels startup but includes lazy detail initialization and identical diagnostic wrappers.",
+    "Raw numerical similarity is not recognition qualification; inspect separate Pi replay/scoring/publication results."
+  ],
+  "qualification": {
+    "state": "complete",
+    "utc": 1797304106.6073866,
+    "results": [],
+    "live_catalog_writes": 0,
+    "qualification_performed": false,
+    "qualified_for_tested_fixtures": false,
+    "production_deployment_authorized_by_test": false,
+    "comparisons": [],
+    "performance_gate": {
+      "schema": 1,
+      "run_recognition": false,
+      "packets_archive_sha256": "403ce403d18227d7474342ec8e5d0e2c891be23fd64560c2859856e6d75a7c05",
+      "sum_compute_seconds": {
+        "baseline-before": 786.2649999999849,
+        "candidate": 794.9389999999839,
+        "baseline-after": 779.265000000014
+      },
+      "reason": "Candidate did not beat both matched timing controls; reject on performance without claiming recognition qualification"
+    },
+    "reason": "Rejected by timing gate; full recognition evaluation intentionally not performed"
+  },
+  "qualified_for_tested_fixtures": false,
+  "final_health": {
+    "utc": 1797304326.0701675,
+    "start": 1797300675.6282535,
+    "claims_resumed": true,
+    "continuous_enabled": true,
+    "source_pins_exact": true,
+    "threads_changed": false,
+    "api": {
+      "health": {
+        "seconds": 0.04085725999902934,
+        "status": "ok"
+      },
+      "about": {
+        "seconds": 0.0040363980224356055,
+        "version": "1.2.146"
+      },
+      "clips?limit=20": {
+        "seconds": 0.07334968692157418
+      },
+      "liveview/status": {
+        "seconds": 0.0034378250129520893,
+        "active": false
+      },
+      "liveview/recording": {
+        "seconds": 0.0030840859981253743,
+        "state": "idle"
+      }
+    },
+    "drained_accepted": [
+      [
+        44157,
+        "accepted"
+      ],
+      [
+        44158,
+        "accepted"
+      ],
+      [
+        44159,
+        "accepted"
+      ],
+      [
+        44160,
+        "accepted"
+      ],
+      [
+        44161,
+        "accepted"
+      ],
+      [
+        44162,
+        "accepted"
+      ],
+      [
+        44163,
+        "accepted"
+      ],
+      [
+        44164,
+        "accepted"
+      ],
+      [
+        44165,
+        "accepted"
+      ],
+      [
+        44166,
+        "accepted"
+      ],
+      [
+        44167,
+        "accepted"
+      ],
+      [
+        44168,
+        "accepted"
+      ]
+    ],
+    "live_active": [
+      [
+        44171
+      ],
+      [
+        44169
+      ],
+      [
+        44170
+      ]
+    ],
+    "failed_jobs": [],
+    "database_busy_lines": 0,
+    "kernel_oom_kill_events": 0
+  },
+  "decision": "Reject global Torch2/default-wait candidate:1.555percent slower in aggregate; keep production Torch1."
+}

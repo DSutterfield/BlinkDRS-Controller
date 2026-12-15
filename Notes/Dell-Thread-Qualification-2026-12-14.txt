@@ -1,0 +1,73 @@
+Dell1/2/1Torch-thread comparison — December14,2026
+
+Reject global Torch2/default-wait candidate:1.555percent slower in aggregate; keep production Torch1.
+
+Three workers throughout;OpenCV1,proposal2,SSD batch2,feature cache8MiB unchanged.
+Fresh models each round,identical frozen recordings/references and per-slot warm seed.
+Both Torch1baseline packets match original accepted packets exactly on all three clips.
+Torch2Catio packet also exact;Water/Picnic packets differ only numerically,maximum
+absolute difference4.57763671875e-05. No nonfloating value,key,count,order or JPEG
+differences in any candidate packet. Prepared SSD pixels/order/counts exact.
+This is NOT final recognition qualification:Pi replay/scoring/publication intentionally
+SKIPPED after the candidate failed the matched timing gate. Never call these9packets
+all byte-identical or claim unchanged final naming/ranking from this test.
+
+Compute seconds,excluding initial LocalModels startup:
+clip / Torch1before / Torch2 / Torch1after
+44055 / 256.047 / 268.688 / 253.422
+44053 / 320.843 / 307.657 / 319.359
+44058 / 209.375 / 218.594 / 206.484
+
+Combined compute [786.2649999999849, 794.9389999999839, 779.265000000014];improvement versus bracket mean -1.555%
+Water/Catio slower;Picnic faster. Old December6~8%gain is not reproduced by the
+current optimized runtime/corpus. No live accepted-throughput claim follows.
+
+Measured lead for follow-up:
+Torch SSD/detail/pet stages became faster,but identical proposal-call counts took
+more time despite unchanged ORT2and disabled ORT session spinning. This supports
+investigating idle Torch/OpenMP contention;it does not yet prove the cause.
+44055 stage seconds {"detail.forward": [41.57104150010855, 35.06030360001023, 41.3247640998452], "models._pet_features": [14.066672999906586, 9.869555100012803, 14.078750599932391], "proposal.native_forward": [63.49634590023197, 89.35544620029395, 63.61816610023379], "renderer._read_source": [12.093627700436627, 13.219755599740893, 12.077460399857955], "ssd.neural_core": [58.09177959992667, 55.80221870035166, 56.90049580010236]}
+44053 stage seconds {"detail.forward": [65.32073229979142, 55.19415940006729, 64.69966539996676], "models._pet_features": [50.791085099685006, 33.749559299933026, 51.36468790002982], "proposal.native_forward": [56.77656889986247, 73.88793439982692, 56.5690518002084], "renderer._read_source": [11.289858799427748, 12.850149499776307, 10.88150300027337], "ssd.neural_core": [68.18922870003735, 65.13277499959804, 68.81265919987345]}
+44058 stage seconds {"detail.forward": [45.55031909994432, 42.622474800096825, 45.01551380002638], "models._pet_features": [1.2360418000316713, 0.8712291000119876, 1.2057836999883875], "proposal.native_forward": [33.209609099983936, 45.81062639990705, 33.49871139979223], "renderer._read_source": [13.587696000176948, 17.74274449981749, 13.413603799795965], "ssd.neural_core": [58.56532510032412, 55.68761899980018, 57.48104930008412]}
+
+Native local wait-policy probe (separate from full-clip/Dell speed test):
+libiomp5md.dll reported200ms block time in both controls,0withPASSIVE/KMP_BLOCKTIME0.
+30compute+20ms-idle iterations:CPU0.6875/0.03125/0.6875seconds(B/P/B),
+wall0.635/0.645/0.632seconds. Tensor hashes exact across all three. These are
+synthetic CPU-idle measurements,not95percent faster inference or a Dell speedup.
+Reference:https://www.intel.com/content/www/us/en/docs/dpcpp-cpp-compiler/developer-guide-reference/2025-0/supported-environment-variables.html
+
+Safety and production
+Minimum Dell available 6.056GiB;API samples816;errors0
+Max API seconds {"clips?limit=20": 0.3279999999795109, "health": 0.07800000000861473, "liveview/recording": 0.046999999991385266, "liveview/status": 0.046999999991385266}
+Full-session health {"api": {"about": {"seconds": 0.0040363980224356055, "version": "1.2.146"}, "clips?limit=20": {"seconds": 0.07334968692157418}, "health": {"seconds": 0.04085725999902934, "status": "ok"}, "liveview/recording": {"seconds": 0.0030840859981253743, "state": "idle"}, "liveview/status": {"active": false, "seconds": 0.0034378250129520893}}, "claims_resumed": true, "continuous_enabled": true, "database_busy_lines": 0, "drained_accepted": [[44157, "accepted"], [44158, "accepted"], [44159, "accepted"], [44160, "accepted"], [44161, "accepted"], [44162, "accepted"], [44163, "accepted"], [44164, "accepted"], [44165, "accepted"], [44166, "accepted"], [44167, "accepted"], [44168, "accepted"]], "failed_jobs": [], "kernel_oom_kill_events": 0, "live_active": [[44171], [44169], [44170]], "source_pins_exact": true, "start": 1797300675.6282535, "threads_changed": false, "utc": 1797304326.0701675}
+All12live clips44157–44168accepted,including normal work during online preparation.
+Original Dell PIDs4712/9212/4856 and configuration SHA74A77F0C2B91B45CA7D7950E24EA811DAF7A34E1E6462BEB8464C77950AFECB0unchanged.
+PiCore1.2.146,model/Torch1,continuous verification and final acceptance unchanged.
+Private jobs only;owned drain and expiring leases,independent recovery guardian,
+3GiBDellreserve,Piavailable-memory/temperature/latency/LiveView guards retained.
+
+Setup limitations and retained diagnostics:
+First private full-catalog backup hit its300second setup deadline;live claims resumed.
+Partial copy retained;read-only online retry allowed production to continue.
+Copy-job256MiB cap repeatedly constrained FILE CACHE,not model heap;changed to1GiB
+then3GiB only after anonymous memory12MiB and available Pi memory>6GiB were verified.
+Production memory caps/threads/priorities never changed. NoOOMkills. New private
+copy alone used journal/synchronousOFF followed by explicit fsync. Original live DB
+opened read-only. Full SQLite backup API completed,copy schema/page/count checks
+and full-fileSHA passed. Whole-history quick_check was stopped and NOT completed;
+do not claim a full integrity scan passed. Unrelated full-history scanning delayed setup.
+Readonly catalog-frozen.sqlite1,827,598,336bytes retained on Pi with source/assets/
+renderer hashes. Runtime setup errors and partial data retained,not analysis failures.
+Retry pause guard-file ownership fixed through atomic replacement.
+Pi scoring harness prepared one reusable working copy with COMMIT authorizer denial
+and rollback after captured results,avoiding six fullcopies.14semantic/coverage/lease/
+rollback tests passed;actual Pi cases not run because performance gate rejected.
+
+Limitations:
+Three Cat clips only; one candidate between two controls, no sustained live accepted-throughput trial.
+Compute excludes initial LocalModels startup but includes lazy detail initialization and identical diagnostic wrappers.
+Raw numerical similarity is not recognition qualification; inspect separate Pi replay/scoring/publication results.
+
+Reproducible sources/sanitized evidence:experiments/dell-thread-qualification-20261214.
+Private media,packets,reference catalogs,full catalog and package seals remain external.

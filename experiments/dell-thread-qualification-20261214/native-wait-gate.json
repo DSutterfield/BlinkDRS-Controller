@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "mode": "baseline",
+      "torch_threads": 2,
+      "blocktime_ms": 200,
+      "wall_seconds": 0.6346299999859184,
+      "cpu_seconds": 0.6875,
+      "outputs_sha256": "0733390cfdf20c0cd34050e7fb9d76ef454f2c26c72b7719a76670bdf1c4a1bf",
+      "wait_policy": null,
+      "blocktime_environment": null
+    },
+    {
+      "mode": "passive",
+      "torch_threads": 2,
+      "blocktime_ms": 0,
+      "wall_seconds": 0.6448648001533002,
+      "cpu_seconds": 0.03125,
+      "outputs_sha256": "0733390cfdf20c0cd34050e7fb9d76ef454f2c26c72b7719a76670bdf1c4a1bf",
+      "wait_policy": "PASSIVE",
+      "blocktime_environment": "0"
+    },
+    {
+      "mode": "baseline",
+      "torch_threads": 2,
+      "blocktime_ms": 200,
+      "wall_seconds": 0.6321020000614226,
+      "cpu_seconds": 0.6875,
+      "outputs_sha256": "0733390cfdf20c0cd34050e7fb9d76ef454f2c26c72b7719a76670bdf1c4a1bf",
+      "wait_policy": null,
+      "blocktime_environment": null
+    }
+  ],
+  "output_tensors_exact": true,
+  "production_changed": false
+}
