@@ -1,0 +1,39 @@
+Dell process-local Windows execution-speed comparison — December 14, 2026
+
+No consistent QoS gain; retain production system-managed policy
+Combined clip latency improvement versus bracket mean: 0.558%
+
+Three workers; Torch/OpenCV1, proposal2, SSD batch2, feature cache8MiB in every arm.
+Baseline ControlMask0/StateMask0 (system managed); candidate ControlMask1/StateMask0
+(explicitly disable execution-speed throttling). All remain below-normal priority0x4000.
+Only disposable private candidate processes changed policy. No global power-plan change.
+
+Same frozen original accepted clips, compact reference bytes and warm per-slot caches.
+Nine full encoded recognition packets match original accepted packets exactly.
+Ordered prepared-image digest and image counts match across all rounds.
+Zero compiled fallback required by result gates. No omitted frames or precision changes.
+
+Clip / baseline before / candidate / baseline after (compute seconds)
+44055 / 259.860 / 255.156 / 253.391
+44053 / 324.468 / 320.313 / 317.969
+44058 / 212.265 / 207.453 / 206.671
+
+Dell minimum available memory: 5.806 GiB
+Controller samples: 824; errors: 0
+Maximum endpoint seconds: {"clips?limit=20": 0.26600000000325963, "health": 0.0470000000204891, "liveview/recording": 0.03200000000651926, "liveview/status": 0.031000000017229468}
+Final health and accepted drained clips: {"api": {"about": {"seconds": 0.00406684004701674, "version": "1.2.146"}, "clips?limit=20": {"seconds": 0.07354116905480623}, "health": {"seconds": 0.04052461206447333, "status": "ok"}, "liveview/recording": {"seconds": 0.003004861995577812, "state": "idle"}, "liveview/status": {"active": false, "seconds": 0.0034430649830028415}}, "claims_resumed": true, "continuous_enabled": true, "database_busy_lines": 0, "drained_accepted": [[44138, "accepted"], [44139, "accepted"], [44140, "accepted"]], "failed_jobs": [], "kernel_oom_kill_events": 0, "live_active": [[44142], [44143], [44141]], "source_pins_exact": true, "start": 1797295363.3773293, "threads_changed": false, "utc": 1797296727.7334797}
+
+Safety: safely drained original live clips44138/44139/44140; protected verifier idle
+before private compute. Owned expiring claim-pause guard, bounded private run leases,
+below-normal kill-on-close Windows jobs,3GiB memory reserve and API/Live View guards.
+Normal claims resumed afterward. Production source/settings and completed work retained.
+Pi remains one model/Torch thread; Dell remains three primary workers.
+
+Limitations:
+Three fixed clips and one candidate round bracketed by two baselines; no sustained live accepted-throughput measurement.
+Compute timings exclude model startup,transfer and Pi final acceptance; identical diagnostic wrappers and per-image hashing add overhead to all arms.
+No hardware effective-clock,temperature,power-adapter or firmware diagnosis; process-level QoS experiment only.
+No interactive laptop or Remote Desktop latency measurement.
+
+Private footage,packets,catalogs,models,recognition settings and sealed manifests remain external.
+Reproducible diagnostic sources and sanitized analysis: experiments/dell-qos-20261214.
