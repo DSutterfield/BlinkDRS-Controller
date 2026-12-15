@@ -445,3 +445,5 @@ Dell thread qualification: [matched timing controls, numerical differences and p
 Dell wait-policy correction: [passive waiting was already enabled; redundant test stopped safely](Notes/Dell-Thread-Wait-2026-12-14.txt).
 
 Dell proposal contention: [four-arm timing and recognition checks](Notes/Dell-Proposal-Contention-2026-12-14.txt).
+
+Dell fixed-core pairs: [four-round timing and qualification](Notes/Dell-Core-Pairs-2026-12-15.txt).

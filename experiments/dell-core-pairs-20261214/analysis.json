@@ -1,0 +1,1551 @@
+{
+  "complete": true,
+  "production_changed": false,
+  "cases": [
+    {
+      "catalog_id": 44055,
+      "seconds": {
+        "baseline-before": 265.68700000003446,
+        "torch2-control": 259.25,
+        "candidate": 264.75,
+        "baseline-after": 261.73500000004424
+      },
+      "proposal_input_sequences_exact_between_torch2_arms": true,
+      "proposal_output_sequences_exact_between_torch2_arms": true,
+      "proposal_calls": {
+        "baseline-before": 174,
+        "torch2-control": 174,
+        "candidate": 174,
+        "baseline-after": 174
+      },
+      "proposal_native": {
+        "baseline-before": {
+          "calls": 174,
+          "wall_seconds": 63.45643509976799,
+          "exclusive_wall_seconds": 63.45643509976799,
+          "cpu_seconds": 115.5625
+        },
+        "torch2-control": {
+          "calls": 174,
+          "wall_seconds": 69.8417224001023,
+          "exclusive_wall_seconds": 69.8417224001023,
+          "cpu_seconds": 123.3125
+        },
+        "candidate": {
+          "calls": 174,
+          "wall_seconds": 70.35135740006808,
+          "exclusive_wall_seconds": 70.35135740006808,
+          "cpu_seconds": 124.328125
+        },
+        "baseline-after": {
+          "calls": 174,
+          "wall_seconds": 62.35538530029589,
+          "exclusive_wall_seconds": 62.35538530029589,
+          "cpu_seconds": 113.96875
+        }
+      },
+      "torch2_control_packet_comparison": {
+        "nonfloating_values_and_order_exact": true,
+        "numeric_difference_count": 15173,
+        "maximum_absolute_numeric_difference": 3.0517578125e-05,
+        "numeric_path_examples": [
+          "/observations/0/confidence",
+          "/observations/0/embedding/0",
+          "/observations/0/embedding/1",
+          "/observations/0/embedding/2",
+          "/observations/0/embedding/3",
+          "/observations/0/embedding/4",
+          "/observations/0/embedding/5",
+          "/observations/0/embedding/6",
+          "/observations/0/embedding/7",
+          "/observations/0/embedding/8",
+          "/observations/0/embedding/9",
+          "/observations/0/embedding/10",
+          "/observations/0/embedding/11",
+          "/observations/0/embedding/12",
+          "/observations/0/embedding/13",
+          "/observations/0/embedding/14",
+          "/observations/0/embedding/15",
+          "/observations/0/embedding/16",
+          "/observations/0/embedding/17",
+          "/observations/0/embedding/18"
+        ],
+        "categorical_difference_count": 0,
+        "categorical_path_examples": []
+      },
+      "proposal_input_sequences_exact_between_production_and_torch2": true,
+      "proposal_output_sequences_exact_between_production_and_torch2": true,
+      "model_load_seconds_by_arm": {
+        "baseline-before": 94.35899999999674,
+        "torch2-control": 27.92200000002049,
+        "candidate": 27.65600000001723,
+        "baseline-after": 27.60899999999674
+      },
+      "affinity_by_arm": {
+        "baseline-before": {
+          "mode": "baseline-before",
+          "slot": 1,
+          "requested_mask": 63,
+          "layout": {
+            "full_mask": 63,
+            "pairs": [
+              3,
+              12,
+              48
+            ],
+            "core_masks": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ]
+          },
+          "actual": {
+            "process_mask": 63,
+            "system_mask": 63
+          },
+          "topology": {
+            "active_groups": 1,
+            "cores": [
+              {
+                "mask": 1,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 2,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 4,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 8,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 16,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 32,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              }
+            ],
+            "process_mask": 63,
+            "system_mask": 63
+          }
+        },
+        "torch2-control": {
+          "mode": "torch2-control",
+          "slot": 1,
+          "requested_mask": 63,
+          "layout": {
+            "full_mask": 63,
+            "pairs": [
+              3,
+              12,
+              48
+            ],
+            "core_masks": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ]
+          },
+          "actual": {
+            "process_mask": 63,
+            "system_mask": 63
+          },
+          "topology": {
+            "active_groups": 1,
+            "cores": [
+              {
+                "mask": 1,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 2,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 4,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 8,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 16,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 32,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              }
+            ],
+            "process_mask": 63,
+            "system_mask": 63
+          }
+        },
+        "candidate": {
+          "mode": "candidate",
+          "slot": 1,
+          "requested_mask": 3,
+          "layout": {
+            "full_mask": 63,
+            "pairs": [
+              3,
+              12,
+              48
+            ],
+            "core_masks": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ]
+          },
+          "actual": {
+            "process_mask": 3,
+            "system_mask": 63
+          },
+          "topology": {
+            "active_groups": 1,
+            "cores": [
+              {
+                "mask": 1,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 2,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 4,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 8,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 16,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 32,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              }
+            ],
+            "process_mask": 63,
+            "system_mask": 63
+          }
+        },
+        "baseline-after": {
+          "mode": "baseline-after",
+          "slot": 1,
+          "requested_mask": 63,
+          "layout": {
+            "full_mask": 63,
+            "pairs": [
+              3,
+              12,
+              48
+            ],
+            "core_masks": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ]
+          },
+          "actual": {
+            "process_mask": 63,
+            "system_mask": 63
+          },
+          "topology": {
+            "active_groups": 1,
+            "cores": [
+              {
+                "mask": 1,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 2,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 4,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 8,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 16,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 32,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              }
+            ],
+            "process_mask": 63,
+            "system_mask": 63
+          }
+        }
+      },
+      "decoder_affinity_checks": {
+        "baseline-before": 5,
+        "torch2-control": 5,
+        "candidate": 5,
+        "baseline-after": 5
+      },
+      "candidate_packet_exact_against_torch2_control": true,
+      "candidate_packet_comparison": {
+        "nonfloating_values_and_order_exact": true,
+        "numeric_difference_count": 15173,
+        "maximum_absolute_numeric_difference": 3.0517578125e-05,
+        "numeric_path_examples": [
+          "/observations/0/confidence",
+          "/observations/0/embedding/0",
+          "/observations/0/embedding/1",
+          "/observations/0/embedding/2",
+          "/observations/0/embedding/3",
+          "/observations/0/embedding/4",
+          "/observations/0/embedding/5",
+          "/observations/0/embedding/6",
+          "/observations/0/embedding/7",
+          "/observations/0/embedding/8",
+          "/observations/0/embedding/9",
+          "/observations/0/embedding/10",
+          "/observations/0/embedding/11",
+          "/observations/0/embedding/12",
+          "/observations/0/embedding/13",
+          "/observations/0/embedding/14",
+          "/observations/0/embedding/15",
+          "/observations/0/embedding/16",
+          "/observations/0/embedding/17",
+          "/observations/0/embedding/18"
+        ],
+        "categorical_difference_count": 0,
+        "categorical_path_examples": []
+      },
+      "candidate_packet_exact": false,
+      "prepared_ssd_inputs_exact": true,
+      "compiled_fallbacks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_seconds": {
+        "ssd.neural_core": {
+          "baseline-before": 59.04675950057572,
+          "torch2-control": 59.71024540049257,
+          "candidate": 58.423979899671394,
+          "baseline-after": 57.688695200311486
+        },
+        "detail.forward": {
+          "baseline-before": 41.75955109996721,
+          "torch2-control": 35.231428099796176,
+          "candidate": 34.98069669987308,
+          "baseline-after": 41.7392241001362
+        },
+        "models._pet_features": {
+          "baseline-before": 14.064574400079437,
+          "torch2-control": 9.818937099771574,
+          "candidate": 9.525738100113813,
+          "baseline-after": 14.253873699752148
+        },
+        "proposal.native_forward": {
+          "baseline-before": 63.45643509976799,
+          "torch2-control": 69.8417224001023,
+          "candidate": 70.35135740006808,
+          "baseline-after": 62.35538530029589
+        },
+        "renderer._read_source": {
+          "baseline-before": 12.731487799319439,
+          "torch2-control": 12.878109000099357,
+          "candidate": 19.857221599668264,
+          "baseline-after": 12.73285239993129
+        }
+      }
+    },
+    {
+      "catalog_id": 44053,
+      "seconds": {
+        "baseline-before": 331.60999999998603,
+        "torch2-control": 306.10999999998603,
+        "candidate": 311.670999999973,
+        "baseline-after": 328.03100000001723
+      },
+      "proposal_input_sequences_exact_between_torch2_arms": true,
+      "proposal_output_sequences_exact_between_torch2_arms": true,
+      "proposal_calls": {
+        "baseline-before": 196,
+        "torch2-control": 196,
+        "candidate": 196,
+        "baseline-after": 196
+      },
+      "proposal_native": {
+        "baseline-before": {
+          "calls": 196,
+          "wall_seconds": 58.3649478998268,
+          "exclusive_wall_seconds": 58.3649478998268,
+          "cpu_seconds": 109.671875
+        },
+        "torch2-control": {
+          "calls": 196,
+          "wall_seconds": 65.30689800012624,
+          "exclusive_wall_seconds": 65.30689800012624,
+          "cpu_seconds": 119.65625
+        },
+        "candidate": {
+          "calls": 196,
+          "wall_seconds": 66.54262980009662,
+          "exclusive_wall_seconds": 66.54262980009662,
+          "cpu_seconds": 121.171875
+        },
+        "baseline-after": {
+          "calls": 196,
+          "wall_seconds": 59.427689499629196,
+          "exclusive_wall_seconds": 59.427689499629196,
+          "cpu_seconds": 110.21875
+        }
+      },
+      "torch2_control_packet_comparison": {
+        "nonfloating_values_and_order_exact": true,
+        "numeric_difference_count": 20373,
+        "maximum_absolute_numeric_difference": 4.57763671875e-05,
+        "numeric_path_examples": [
+          "/observations/0/embedding/0",
+          "/observations/0/embedding/1",
+          "/observations/0/embedding/2",
+          "/observations/0/embedding/3",
+          "/observations/0/embedding/4",
+          "/observations/0/embedding/5",
+          "/observations/0/embedding/6",
+          "/observations/0/embedding/7",
+          "/observations/0/embedding/8",
+          "/observations/0/embedding/9",
+          "/observations/0/embedding/10",
+          "/observations/0/embedding/11",
+          "/observations/0/embedding/12",
+          "/observations/0/embedding/13",
+          "/observations/0/embedding/14",
+          "/observations/0/embedding/15",
+          "/observations/0/embedding/16",
+          "/observations/0/embedding/17",
+          "/observations/0/embedding/18",
+          "/observations/0/embedding/19"
+        ],
+        "categorical_difference_count": 0,
+        "categorical_path_examples": []
+      },
+      "proposal_input_sequences_exact_between_production_and_torch2": true,
+      "proposal_output_sequences_exact_between_production_and_torch2": true,
+      "model_load_seconds_by_arm": {
+        "baseline-before": 94.35899999999674,
+        "torch2-control": 27.92200000002049,
+        "candidate": 27.14100000000326,
+        "baseline-after": 27.5
+      },
+      "affinity_by_arm": {
+        "baseline-before": {
+          "mode": "baseline-before",
+          "slot": 2,
+          "requested_mask": 63,
+          "layout": {
+            "full_mask": 63,
+            "pairs": [
+              3,
+              12,
+              48
+            ],
+            "core_masks": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ]
+          },
+          "actual": {
+            "process_mask": 63,
+            "system_mask": 63
+          },
+          "topology": {
+            "active_groups": 1,
+            "cores": [
+              {
+                "mask": 1,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 2,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 4,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 8,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 16,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 32,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              }
+            ],
+            "process_mask": 63,
+            "system_mask": 63
+          }
+        },
+        "torch2-control": {
+          "mode": "torch2-control",
+          "slot": 2,
+          "requested_mask": 63,
+          "layout": {
+            "full_mask": 63,
+            "pairs": [
+              3,
+              12,
+              48
+            ],
+            "core_masks": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ]
+          },
+          "actual": {
+            "process_mask": 63,
+            "system_mask": 63
+          },
+          "topology": {
+            "active_groups": 1,
+            "cores": [
+              {
+                "mask": 1,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 2,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 4,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 8,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 16,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 32,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              }
+            ],
+            "process_mask": 63,
+            "system_mask": 63
+          }
+        },
+        "candidate": {
+          "mode": "candidate",
+          "slot": 2,
+          "requested_mask": 12,
+          "layout": {
+            "full_mask": 63,
+            "pairs": [
+              3,
+              12,
+              48
+            ],
+            "core_masks": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ]
+          },
+          "actual": {
+            "process_mask": 12,
+            "system_mask": 63
+          },
+          "topology": {
+            "active_groups": 1,
+            "cores": [
+              {
+                "mask": 1,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 2,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 4,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 8,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 16,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 32,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              }
+            ],
+            "process_mask": 63,
+            "system_mask": 63
+          }
+        },
+        "baseline-after": {
+          "mode": "baseline-after",
+          "slot": 2,
+          "requested_mask": 63,
+          "layout": {
+            "full_mask": 63,
+            "pairs": [
+              3,
+              12,
+              48
+            ],
+            "core_masks": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ]
+          },
+          "actual": {
+            "process_mask": 63,
+            "system_mask": 63
+          },
+          "topology": {
+            "active_groups": 1,
+            "cores": [
+              {
+                "mask": 1,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 2,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 4,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 8,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 16,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 32,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              }
+            ],
+            "process_mask": 63,
+            "system_mask": 63
+          }
+        }
+      },
+      "decoder_affinity_checks": {
+        "baseline-before": 5,
+        "torch2-control": 5,
+        "candidate": 5,
+        "baseline-after": 5
+      },
+      "candidate_packet_exact_against_torch2_control": true,
+      "candidate_packet_comparison": {
+        "nonfloating_values_and_order_exact": true,
+        "numeric_difference_count": 20373,
+        "maximum_absolute_numeric_difference": 4.57763671875e-05,
+        "numeric_path_examples": [
+          "/observations/0/embedding/0",
+          "/observations/0/embedding/1",
+          "/observations/0/embedding/2",
+          "/observations/0/embedding/3",
+          "/observations/0/embedding/4",
+          "/observations/0/embedding/5",
+          "/observations/0/embedding/6",
+          "/observations/0/embedding/7",
+          "/observations/0/embedding/8",
+          "/observations/0/embedding/9",
+          "/observations/0/embedding/10",
+          "/observations/0/embedding/11",
+          "/observations/0/embedding/12",
+          "/observations/0/embedding/13",
+          "/observations/0/embedding/14",
+          "/observations/0/embedding/15",
+          "/observations/0/embedding/16",
+          "/observations/0/embedding/17",
+          "/observations/0/embedding/18",
+          "/observations/0/embedding/19"
+        ],
+        "categorical_difference_count": 0,
+        "categorical_path_examples": []
+      },
+      "candidate_packet_exact": false,
+      "prepared_ssd_inputs_exact": true,
+      "compiled_fallbacks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_seconds": {
+        "ssd.neural_core": {
+          "baseline-before": 68.65983389993198,
+          "torch2-control": 65.83019190013874,
+          "candidate": 65.27061100030551,
+          "baseline-after": 67.05052890174557
+        },
+        "detail.forward": {
+          "baseline-before": 64.40662209974835,
+          "torch2-control": 55.565284400072414,
+          "candidate": 53.719121999980416,
+          "baseline-after": 63.683673099498264
+        },
+        "models._pet_features": {
+          "baseline-before": 51.10517209942918,
+          "torch2-control": 34.803759299742524,
+          "candidate": 35.39109200047096,
+          "baseline-after": 50.57491199992364
+        },
+        "proposal.native_forward": {
+          "baseline-before": 58.3649478998268,
+          "torch2-control": 65.30689800012624,
+          "candidate": 66.54262980009662,
+          "baseline-after": 59.427689499629196
+        },
+        "renderer._read_source": {
+          "baseline-before": 12.496780699235387,
+          "torch2-control": 12.480120199907105,
+          "candidate": 19.331726499367505,
+          "baseline-after": 11.921329899865668
+        }
+      }
+    },
+    {
+      "catalog_id": 44058,
+      "seconds": {
+        "baseline-before": 214.73399999999674,
+        "torch2-control": 211.35999999998603,
+        "candidate": 218.93700000003446,
+        "baseline-after": 210.51600000000326
+      },
+      "proposal_input_sequences_exact_between_torch2_arms": true,
+      "proposal_output_sequences_exact_between_torch2_arms": true,
+      "proposal_calls": {
+        "baseline-before": 90,
+        "torch2-control": 90,
+        "candidate": 90,
+        "baseline-after": 90
+      },
+      "proposal_native": {
+        "baseline-before": {
+          "calls": 90,
+          "wall_seconds": 33.89587689982727,
+          "exclusive_wall_seconds": 33.89587689982727,
+          "cpu_seconds": 63.109375
+        },
+        "torch2-control": {
+          "calls": 90,
+          "wall_seconds": 37.28126379963942,
+          "exclusive_wall_seconds": 37.28126379963942,
+          "cpu_seconds": 66.859375
+        },
+        "candidate": {
+          "calls": 90,
+          "wall_seconds": 38.83165199967334,
+          "exclusive_wall_seconds": 38.83165199967334,
+          "cpu_seconds": 67.953125
+        },
+        "baseline-after": {
+          "calls": 90,
+          "wall_seconds": 33.34284589998424,
+          "exclusive_wall_seconds": 33.34284589998424,
+          "cpu_seconds": 63.53125
+        }
+      },
+      "torch2_control_packet_comparison": {
+        "nonfloating_values_and_order_exact": true,
+        "numeric_difference_count": 0,
+        "maximum_absolute_numeric_difference": 0.0,
+        "numeric_path_examples": [],
+        "categorical_difference_count": 0,
+        "categorical_path_examples": []
+      },
+      "proposal_input_sequences_exact_between_production_and_torch2": true,
+      "proposal_output_sequences_exact_between_production_and_torch2": true,
+      "model_load_seconds_by_arm": {
+        "baseline-before": 94.35899999999674,
+        "torch2-control": 27.82799999997951,
+        "candidate": 27.45299999997951,
+        "baseline-after": 27.56200000003446
+      },
+      "affinity_by_arm": {
+        "baseline-before": {
+          "mode": "baseline-before",
+          "slot": 3,
+          "requested_mask": 63,
+          "layout": {
+            "full_mask": 63,
+            "pairs": [
+              3,
+              12,
+              48
+            ],
+            "core_masks": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ]
+          },
+          "actual": {
+            "process_mask": 63,
+            "system_mask": 63
+          },
+          "topology": {
+            "active_groups": 1,
+            "cores": [
+              {
+                "mask": 1,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 2,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 4,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 8,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 16,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 32,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              }
+            ],
+            "process_mask": 63,
+            "system_mask": 63
+          }
+        },
+        "torch2-control": {
+          "mode": "torch2-control",
+          "slot": 3,
+          "requested_mask": 63,
+          "layout": {
+            "full_mask": 63,
+            "pairs": [
+              3,
+              12,
+              48
+            ],
+            "core_masks": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ]
+          },
+          "actual": {
+            "process_mask": 63,
+            "system_mask": 63
+          },
+          "topology": {
+            "active_groups": 1,
+            "cores": [
+              {
+                "mask": 1,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 2,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 4,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 8,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 16,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 32,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              }
+            ],
+            "process_mask": 63,
+            "system_mask": 63
+          }
+        },
+        "candidate": {
+          "mode": "candidate",
+          "slot": 3,
+          "requested_mask": 48,
+          "layout": {
+            "full_mask": 63,
+            "pairs": [
+              3,
+              12,
+              48
+            ],
+            "core_masks": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ]
+          },
+          "actual": {
+            "process_mask": 48,
+            "system_mask": 63
+          },
+          "topology": {
+            "active_groups": 1,
+            "cores": [
+              {
+                "mask": 1,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 2,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 4,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 8,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 16,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 32,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              }
+            ],
+            "process_mask": 63,
+            "system_mask": 63
+          }
+        },
+        "baseline-after": {
+          "mode": "baseline-after",
+          "slot": 3,
+          "requested_mask": 63,
+          "layout": {
+            "full_mask": 63,
+            "pairs": [
+              3,
+              12,
+              48
+            ],
+            "core_masks": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ]
+          },
+          "actual": {
+            "process_mask": 63,
+            "system_mask": 63
+          },
+          "topology": {
+            "active_groups": 1,
+            "cores": [
+              {
+                "mask": 1,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 2,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 4,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 8,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 16,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              },
+              {
+                "mask": 32,
+                "group": 0,
+                "flags": 0,
+                "efficiency_class": 0
+              }
+            ],
+            "process_mask": 63,
+            "system_mask": 63
+          }
+        }
+      },
+      "decoder_affinity_checks": {
+        "baseline-before": 5,
+        "torch2-control": 5,
+        "candidate": 5,
+        "baseline-after": 5
+      },
+      "candidate_packet_exact_against_torch2_control": true,
+      "candidate_packet_comparison": {
+        "nonfloating_values_and_order_exact": true,
+        "numeric_difference_count": 0,
+        "maximum_absolute_numeric_difference": 0.0,
+        "numeric_path_examples": [],
+        "categorical_difference_count": 0,
+        "categorical_path_examples": []
+      },
+      "candidate_packet_exact": true,
+      "prepared_ssd_inputs_exact": true,
+      "compiled_fallbacks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_seconds": {
+        "ssd.neural_core": {
+          "baseline-before": 58.660014901310205,
+          "torch2-control": 59.1988303012331,
+          "candidate": 58.02818880137056,
+          "baseline-after": 57.60258750047069
+        },
+        "detail.forward": {
+          "baseline-before": 45.6858549999306,
+          "torch2-control": 40.63893869979074,
+          "candidate": 40.76269670034526,
+          "baseline-after": 45.087708899984136
+        },
+        "models._pet_features": {
+          "baseline-before": 1.2288440999109298,
+          "torch2-control": 0.9621116000344045,
+          "candidate": 0.8972049001022242,
+          "baseline-after": 1.3318550000549294
+        },
+        "proposal.native_forward": {
+          "baseline-before": 33.89587689982727,
+          "torch2-control": 37.28126379963942,
+          "candidate": 38.83165199967334,
+          "baseline-after": 33.34284589998424
+        },
+        "renderer._read_source": {
+          "baseline-before": 14.0735467991326,
+          "torch2-control": 14.853168300236575,
+          "candidate": 22.710523099871352,
+          "baseline-after": 13.764357900596224
+        }
+      }
+    }
+  ],
+  "sum_compute_seconds": {
+    "baseline-before": 812.0310000000172,
+    "torch2-control": 776.7199999999721,
+    "candidate": 795.3580000000075,
+    "baseline-after": 800.2820000000647
+  },
+  "candidate_beats_all_controls": false,
+  "dell_minimum_available_gib": 6.011127471923828,
+  "api_samples": 1148,
+  "api_errors": 0,
+  "api_max_seconds": {
+    "clips?limit=20": 0.4380000000237487,
+    "health": 0.11000000004423782,
+    "liveview/recording": 0.03200000000651926,
+    "liveview/status": 0.0470000000204891
+  },
+  "limitations": [
+    "Three Cat-camera fixtures; no general Person/Dog qualification.",
+    "Fixed round order, one candidate round; no sustained live accepted-throughput claim.",
+    "Hashes/timings are not final recognition qualification; inspect separate isolated Pi results.",
+    "One-second process phase and CPU samples are observational; stage CPU values are process-wide."
+  ],
+  "qualification": {
+    "state": "complete",
+    "utc": 1797350354.3672817,
+    "results": [],
+    "live_catalog_writes": 0,
+    "qualification_performed": false,
+    "qualified_for_tested_fixtures": false,
+    "production_deployment_authorized_by_test": false,
+    "comparisons": [],
+    "performance_gate": {
+      "schema": 1,
+      "run_recognition": false,
+      "packets_archive_sha256": "e6f6ea00e2cae8b621315ce5991ef277463a94d26b1930f3b3fc52c49e68a3f0",
+      "sum_compute_seconds": {
+        "baseline-before": 812.0310000000172,
+        "torch2-control": 776.7199999999721,
+        "candidate": 795.3580000000075,
+        "baseline-after": 800.2820000000647
+      },
+      "reason": "Candidate did not beat all three matched timing controls; reject on performance without claiming recognition qualification"
+    },
+    "reason": "Rejected by timing gate; full recognition evaluation intentionally not performed"
+  },
+  "dell_restored": {
+    "slots_alive": {
+      "1": {
+        "pid": 4712,
+        "alive": true
+      },
+      "2": {
+        "pid": 9212,
+        "alive": true
+      },
+      "3": {
+        "pid": 4856,
+        "alive": true
+      }
+    },
+    "same_pids_as_previous_session": true,
+    "config_sha256": "74a77f0c2b91b45ca7d7950e24ea811daf7a34e1e6462beb8464c77950afecb0"
+  },
+  "pi_resources": {
+    "samples": 112,
+    "minimum_available_gib": 6.014423370361328,
+    "maximum_temperature_c": 52.582
+  },
+  "native_affinity_preflight": {
+    "passed": true,
+    "topology": {
+      "active_groups": 1,
+      "cores": [
+        {
+          "mask": 1,
+          "group": 0,
+          "flags": 0,
+          "efficiency_class": 0
+        },
+        {
+          "mask": 2,
+          "group": 0,
+          "flags": 0,
+          "efficiency_class": 0
+        },
+        {
+          "mask": 4,
+          "group": 0,
+          "flags": 0,
+          "efficiency_class": 0
+        },
+        {
+          "mask": 8,
+          "group": 0,
+          "flags": 0,
+          "efficiency_class": 0
+        },
+        {
+          "mask": 16,
+          "group": 0,
+          "flags": 0,
+          "efficiency_class": 0
+        },
+        {
+          "mask": 32,
+          "group": 0,
+          "flags": 0,
+          "efficiency_class": 0
+        }
+      ],
+      "process_mask": 63,
+      "system_mask": 63
+    },
+    "layout": {
+      "full_mask": 63,
+      "pairs": [
+        3,
+        12,
+        48
+      ],
+      "core_masks": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ]
+    },
+    "rows": [
+      {
+        "requested_mask": 3,
+        "before": {
+          "process_mask": 63,
+          "system_mask": 63
+        },
+        "actual": {
+          "process_mask": 3,
+          "system_mask": 63
+        },
+        "inherited_child": {
+          "process_mask": 3,
+          "system_mask": 63
+        }
+      },
+      {
+        "requested_mask": 12,
+        "before": {
+          "process_mask": 63,
+          "system_mask": 63
+        },
+        "actual": {
+          "process_mask": 12,
+          "system_mask": 63
+        },
+        "inherited_child": {
+          "process_mask": 12,
+          "system_mask": 63
+        }
+      },
+      {
+        "requested_mask": 48,
+        "before": {
+          "process_mask": 63,
+          "system_mask": 63
+        },
+        "actual": {
+          "process_mask": 48,
+          "system_mask": 63
+        },
+        "inherited_child": {
+          "process_mask": 48,
+          "system_mask": 63
+        }
+      }
+    ],
+    "parent_unchanged": true,
+    "only_owned_short_lived_processes_modified": true
+  },
+  "pinned_slowdown_vs_unrestricted_torch2_percent": 2.399577711406442,
+  "stage_comparison_with_unrestricted_torch2": [
+    {
+      "clip": 44055,
+      "full_delta": 5.5,
+      "decoder_read_seconds": [
+        12.878109000099357,
+        19.857221599668264
+      ],
+      "proposal_seconds": [
+        69.8417224001023,
+        70.35135740006808
+      ],
+      "ssd_seconds": [
+        59.71024540049257,
+        58.423979899671394
+      ],
+      "detail_seconds": [
+        35.231428099796176,
+        34.98069669987308
+      ]
+    },
+    {
+      "clip": 44053,
+      "full_delta": 5.5609999999869615,
+      "decoder_read_seconds": [
+        12.480120199907105,
+        19.331726499367505
+      ],
+      "proposal_seconds": [
+        65.30689800012624,
+        66.54262980009662
+      ],
+      "ssd_seconds": [
+        65.83019190013874,
+        65.27061100030551
+      ],
+      "detail_seconds": [
+        55.565284400072414,
+        53.719121999980416
+      ]
+    },
+    {
+      "clip": 44058,
+      "full_delta": 7.577000000048429,
+      "decoder_read_seconds": [
+        14.853168300236575,
+        22.710523099871352
+      ],
+      "proposal_seconds": [
+        37.28126379963942,
+        38.83165199967334
+      ],
+      "ssd_seconds": [
+        59.1988303012331,
+        58.02818880137056
+      ],
+      "detail_seconds": [
+        40.63893869979074,
+        40.76269670034526
+      ]
+    }
+  ],
+  "final_health": {
+    "utc": 1797350392.9391844,
+    "start": 1797348561.4602427,
+    "claims_resumed": true,
+    "continuous_enabled": true,
+    "source_pins_exact": true,
+    "threads_changed": false,
+    "api": {
+      "health": {
+        "seconds": 0.062463433016091585,
+        "status": "ok"
+      },
+      "about": {
+        "seconds": 0.007913666893728077,
+        "version": "1.2.146"
+      },
+      "clips?limit=20": {
+        "seconds": 0.10662436904385686
+      },
+      "liveview/status": {
+        "seconds": 0.007160446024499834,
+        "active": false
+      },
+      "liveview/recording": {
+        "seconds": 0.00498350802809,
+        "state": "idle"
+      }
+    },
+    "drained_accepted": [
+      [
+        44349,
+        "accepted"
+      ],
+      [
+        44350,
+        "accepted"
+      ],
+      [
+        44351,
+        "accepted"
+      ]
+    ],
+    "live_active": [
+      [
+        44352
+      ],
+      [
+        44353
+      ]
+    ],
+    "failed_jobs": [],
+    "database_busy_lines": 0,
+    "kernel_oom_kill_events": 0
+  },
+  "decision": "Reject fixed-core Torch2 candidate on performance; retain production Torch1/proposal2 with three unrestricted Dell workers."
+}
