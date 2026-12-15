@@ -447,3 +447,5 @@ Dell wait-policy correction: [passive waiting was already enabled; redundant tes
 Dell proposal contention: [four-arm timing and recognition checks](Notes/Dell-Proposal-Contention-2026-12-14.txt).
 
 Dell fixed-core pairs: [four-round timing and qualification](Notes/Dell-Core-Pairs-2026-12-15.txt).
+
+Dell unrestricted decoders: [five-arm affinity comparison and qualification](Notes/Dell-Free-Decoders-2026-12-15.txt).
