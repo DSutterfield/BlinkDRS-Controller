@@ -1,0 +1,125 @@
+Dell thread-wait investigation - December 14, 2026
+
+Do not repeat or deploy the passive-wait proposal: production and prior full-clip comparison already use passive waiting.
+
+Finding
+Dell configuration and frozen benchmark recognition settings both have ai_passive_wait=True.
+benchmark_base.settings calls pc_helper_background.route_environment, which applies
+OMP_WAIT_POLICY=PASSIVE and KMP_BLOCKTIME=0 before model import in EVERY benchmark arm.
+The prior Torch1/2/1 experiment was therefore passive in all arms, despite its default-wait label.
+Its 1.555% aggregate Torch2 regression and raw packet comparisons remain valid.
+No fresh full-clip inference finished in this redundant test; no Pi replay/scoring was performed.
+No recognition or accepted-throughput improvement is claimed.
+
+Why the standalone preflight misled
+The standalone Torch2 probe did not apply project route settings. Its200/0/200ms
+and identical synthetic tensors were real, but did not describe full BlinkDRS model processes.
+Attempt1 stopped at incorrect blocktime assertion after models loaded. Attempt2 stopped
+at the effective-environment assertion. Both stopped before clip inference.
+The duplicated historical drain record also blocked a retry before mutation; only after
+read-only confirmation of resumed claims/inactive private services was a guarded retry allowed.
+All private diagnostic failures retained. No production analysis was cancelled or discarded.
+
+Recovery
+All current drain clips44190/44191/44192 accepted. New live clips44193/44194/44195 active.
+Dell primary PIDs4712/9212/4856 alive; configuration SHA unchanged.
+PiCore1.2.146, model/Torch1, final acceptance and continuous verification unchanged.
+Dell remains three workers/Torch1/proposal2. Owned pause removed; unused private guardian disabled.
+No failed jobs, database-busy warnings or kernelOOM kills in current test window.
+Final health54ms; clip list79ms. Source pins exact.
+
+{
+  "date": "2026-12-14",
+  "decision": "Do not repeat or deploy the passive-wait proposal: production and prior full-clip comparison already use passive waiting.",
+  "inference_trials_completed": 0,
+  "recognition_qualification_performed": false,
+  "production_settings_changed": false,
+  "effective_route_environment": {
+    "OMP_WAIT_POLICY": "PASSIVE",
+    "KMP_BLOCKTIME": "0"
+  },
+  "config_sha256": "74a77f0c2b91b45ca7d7950e24ea811daf7a34e1e6462beb8464c77950afecb0",
+  "primary_slots": {
+    "1": {
+      "pid": 4712,
+      "alive": true
+    },
+    "2": {
+      "pid": 9212,
+      "alive": true
+    },
+    "3": {
+      "pid": 4856,
+      "alive": true
+    }
+  },
+  "final_health": {
+    "utc": 1797307669.0104752,
+    "start": 1797307225.1996515,
+    "claims_resumed": true,
+    "continuous_enabled": true,
+    "source_pins_exact": true,
+    "threads_changed": false,
+    "api": {
+      "health": {
+        "seconds": 0.053723533055745065,
+        "status": "ok"
+      },
+      "about": {
+        "seconds": 0.0057527979370206594,
+        "version": "1.2.146"
+      },
+      "clips?limit=20": {
+        "seconds": 0.0787299070507288
+      },
+      "liveview/status": {
+        "seconds": 0.0051301519852131605,
+        "active": false
+      },
+      "liveview/recording": {
+        "seconds": 0.003771397052332759,
+        "state": "idle"
+      }
+    },
+    "drained_accepted": [
+      [
+        44190,
+        "accepted"
+      ],
+      [
+        44191,
+        "accepted"
+      ],
+      [
+        44192,
+        "accepted"
+      ]
+    ],
+    "live_active": [
+      [
+        44193
+      ],
+      [
+        44194
+      ],
+      [
+        44195
+      ]
+    ],
+    "failed_jobs": [],
+    "database_busy_lines": 0,
+    "kernel_oom_kill_events": 0
+  },
+  "setup_failures": [
+    "Attempt1 stopped before inference: incorrect baseline blocktime>0 assertion.",
+    "Attempt2 stopped before inference: corrected baseline-env assertion exposed inherited PASSIVE/0 settings.",
+    "Duplicate-drain record rejected before mutation; read-only checks proved prior resume and inactive private units. Guarded retry retained historical marker."
+  ],
+  "correction": "Earlier Torch1/2/1 test described default wait, but benchmark_base.settings applied route_environment with ai_passive_wait=True in every arm. Its measured timings and packet results remain valid; the global Torch2 candidate was already passive. The standalone native probe omitted production route settings and does not establish a full-stack opportunity.",
+  "next_lead": "Profile proposal/native-forward contention and call scheduling; passive waiting is already enabled. Do not repeat global Torch2 or claim a new speedup."
+}
+
+Next evidence needed
+Investigate proposal/native-forward contention and scheduling, since Torch2 made those
+calls slower even with passive waiting already enabled. Do not repeat the passive-wait
+comparison or treat the standalone synthetic idle gain as a production speedup.

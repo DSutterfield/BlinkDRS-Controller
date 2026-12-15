@@ -1,3 +1,7 @@
+CORRECTION, December14,2026: all arms already used PASSIVE/KMP_BLOCKTIME0, inherited
+from route_environment(ai_passive_wait=True). The default-wait label below is incorrect;
+timings and packet results remain valid. See Dell-Thread-Wait-2026-12-14.txt.
+
 Dell1/2/1Torch-thread comparison — December14,2026
 
 Reject global Torch2/default-wait candidate:1.555percent slower in aggregate; keep production Torch1.

@@ -441,3 +441,5 @@ Detail-backbone comparison: [conservative compilation, exact recognition and sta
 SSD reuse investigation: [passive exact-input repetition and output checks](Notes/Dell-SSD-Repetition-Probe-2026-12-14.txt).
 
 Dell thread qualification: [matched timing controls, numerical differences and performance-gated replay](Notes/Dell-Thread-Qualification-2026-12-14.txt).
+
+Dell wait-policy correction: [passive waiting was already enabled; redundant test stopped safely](Notes/Dell-Thread-Wait-2026-12-14.txt).
